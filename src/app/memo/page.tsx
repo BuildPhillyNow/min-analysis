@@ -1,0 +1,406 @@
+"use client";
+
+import { PageSection } from "@/components/layout/PageSection";
+import { DataTable } from "@/components/ui/DataTable";
+import { DID, UNIT_LOSS, UNIT_PRODUCTION, MIN_PIPELINE } from "@/data/min-stats";
+import { MIHB_CUMULATIVE, CUMULATIVE_COMPARISON, LOST_REVENUE } from "@/data/mihb-stats";
+import { OREGON_SB1521, POLICY_COMPARISON } from "@/data/peer-cities";
+import quarterlyData from "@/data/generated/quarterly-permits.json";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  ReferenceLine,
+  ReferenceArea,
+  BarChart,
+  Bar,
+} from "recharts";
+
+const fmt = (n: number) => n.toLocaleString();
+
+const chartData = quarterlyData.map((d) => ({
+  ...d,
+  label: `${d.quarter.slice(0, 4)} ${d.quarter.slice(4)}`,
+}));
+
+const minIdx = chartData.findIndex((d) => d.quarter === "2022Q3");
+const rushStart = chartData.findIndex((d) => d.quarter === "2021Q4");
+const rushEnd = chartData.findIndex((d) => d.quarter === "2022Q1");
+
+export default function MemoPage() {
+  return (
+    <>
+      {/* Memo Header */}
+      <div className="bg-white border-b-4 border-bpn-green">
+        <div className="max-w-4xl mx-auto px-4 py-12">
+          <div className="flex items-center gap-3 mb-6">
+            <img src="/images/bpn-icon-green.png" alt="BPN" className="h-10" />
+            <span className="font-(family-name:--font-display) font-bold text-lg text-gray-800">
+              Build Philly Now
+            </span>
+          </div>
+          <div className="text-sm text-gray-500 uppercase tracking-widest mb-4">
+            Memorandum
+          </div>
+          <div className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm text-gray-700 mb-6">
+            <span className="font-bold">TO:</span>
+            <span>Members of Philadelphia City Council</span>
+            <span className="font-bold">FROM:</span>
+            <span>Jon Geeting, Build Philly Now</span>
+            <span className="font-bold">DATE:</span>
+            <span>March 2026</span>
+            <span className="font-bold">RE:</span>
+            <span>
+              The Mixed-Income Neighborhoods Overlay: A Parcel-Level Impact
+              Analysis and Recommendations for Reform
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-3 print:hidden">
+            <a
+              href="/BPN_MIN_Memo.pdf"
+              download
+              className="inline-block px-4 py-2 bg-bpn-green text-white rounded text-sm font-medium hover:bg-bpn-green-dark transition-colors"
+            >
+              Download Memo (PDF) →
+            </a>
+            <a
+              href="/data/"
+              className="inline-block px-4 py-2 border border-bpn-green text-bpn-green rounded text-sm font-medium hover:bg-bpn-cream transition-colors"
+            >
+              Full Data Package →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Executive Summary */}
+      <PageSection>
+        <div className="max-w-4xl mx-auto prose-sm">
+          <h2 className="font-(family-name:--font-display) text-2xl font-black mb-4">
+            Executive Summary
+          </h2>
+          <p className="text-gray-700 mb-3">
+            Philadelphia&rsquo;s Mixed-Income Neighborhoods (MIN) overlay imposed a
+            20% affordable housing requirement at 40% of Area Median Income (AMI),
+            with no public subsidy,
+            on residential developments of 10 or more units in portions of Council
+            Districts 3 and 7. It took effect July 18, 2022.
+          </p>
+          <p className="text-gray-700 mb-3">
+            This analysis examines {fmt(DID.totalPermits)} building permits (January
+            2019 – December 2025) using a difference-in-differences design that
+            compares development inside the MIN overlay to development outside MIN
+            but within the same council districts. Every methodological choice is
+            deliberately conservative.
+          </p>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 my-6">
+            <div className="bg-min-red-light rounded-lg p-3 text-center border border-red-200">
+              <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">
+                −{DID.newConstruction.didEffect}
+              </div>
+              <div className="text-xs text-gray-600">percentage point decline in new construction (≥10u)</div>
+            </div>
+            <div className="bg-min-red-light rounded-lg p-3 text-center border border-red-200">
+              <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">
+                {UNIT_LOSS.headlineLabel}
+              </div>
+              <div className="text-xs text-gray-600">est. housing units never built</div>
+            </div>
+            <div className="bg-min-red-light rounded-lg p-3 text-center border border-red-200">
+              <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">
+                {UNIT_LOSS.affordableUnitsLostLabel}
+              </div>
+              <div className="text-xs text-gray-600">affordable units lost (20% set-aside)</div>
+            </div>
+            <div className="bg-gray-100 rounded-lg p-3 text-center">
+              <div className="font-(family-name:--font-display) font-black text-2xl">
+                {UNIT_LOSS.affordableUnitsProduced}
+              </div>
+              <div className="text-xs text-gray-600">affordable units delivered</div>
+            </div>
+          </div>
+
+          <p className="text-gray-700">
+            The existing TOD overlay shows no evidence of counteracting MIN&rsquo;s
+            chilling effect. The Mayor&rsquo;s Transit-Oriented Communities bill
+            faces an estimated 20.9% yield reduction from MIN. Meanwhile, the
+            city&rsquo;s voluntary Mixed Income Housing Bonus (MIHB) has produced
+            300 affordable units and {MIHB_CUMULATIVE.contributionsLabel} in Housing
+            Trust Fund revenue using the incentive-based approach MIN rejected.
+            Portland, Oregon faced the same problems, reformed its program with full
+            public funding, and saw construction restart. Oregon has since made
+            unfunded inclusionary zoning illegal.
+          </p>
+        </div>
+      </PageSection>
+
+      {/* Section 1: The Core Finding */}
+      <PageSection background="cream">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
+            1. The Core Finding: A {DID.newConstruction.didEffect}-Point Collapse
+          </h2>
+
+          <DataTable
+            caption="New construction permits with ≥10 confirmed units, annualized"
+            headers={["", "Pre-MIN", "Post-MIN", "Change"]}
+            rows={[
+              ["Inside MIN", `${DID.newConstruction.insidePreRate}/yr`, `${DID.newConstruction.insidePostRate}/yr`, `−${DID.newConstruction.insideDeclinePct}%`],
+              ["Outside MIN (control)", `${DID.newConstruction.outsidePreRate}/yr`, `${DID.newConstruction.outsidePostRate}/yr`, `−${DID.newConstruction.outsideDeclinePct}%`],
+              ["MIN effect (DiD)", "", "", `−${DID.newConstruction.didEffect} percentage points`],
+            ]}
+          />
+
+          <p className="text-sm text-gray-600 mt-3 mb-4">
+            The {DID.newConstruction.outsideDeclinePct}% decline outside MIN captures
+            market-wide headwinds. The additional {DID.newConstruction.didEffect}{" "}
+            points inside MIN is the policy&rsquo;s measured impact.
+          </p>
+
+          <div className="bg-white rounded-xl p-4 shadow-sm">
+            <div className="text-sm font-semibold text-gray-700 mb-2">
+              Large Permits (10+ units) by Quarter — Inside vs. Outside MIN
+            </div>
+            <ResponsiveContainer width="100%" height={300}>
+              <LineChart data={chartData} margin={{ top: 10, right: 20, left: 0, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <XAxis dataKey="label" tick={{ fontSize: 10 }} interval={3} />
+                <YAxis tick={{ fontSize: 10 }} />
+                <Tooltip contentStyle={{ fontSize: 11 }} />
+                <Legend wrapperStyle={{ fontSize: 11 }} formatter={(v) => v === "largeInside" ? "Inside MIN" : "Outside MIN"} />
+                {rushStart >= 0 && rushEnd >= 0 && (
+                  <ReferenceArea x1={chartData[rushStart]?.label} x2={chartData[rushEnd]?.label} fill="#fef3c7" fillOpacity={0.5} />
+                )}
+                {minIdx >= 0 && (
+                  <ReferenceLine x={chartData[minIdx]?.label} stroke="#c0392b" strokeWidth={2} strokeDasharray="5 5" label={{ value: "MIN", position: "top", fontSize: 10, fill: "#c0392b" }} />
+                )}
+                <Line type="monotone" dataKey="largeInside" stroke="#c0392b" strokeWidth={2} dot={{ r: 2 }} name="largeInside" />
+                <Line type="monotone" dataKey="largeOutside" stroke="#3b82f6" strokeWidth={2} dot={{ r: 2 }} name="largeOutside" />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      </PageSection>
+
+      {/* Section 2: Unit Loss */}
+      <PageSection>
+        <div className="max-w-4xl mx-auto">
+          <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
+            2. Estimated Housing Units Lost
+          </h2>
+          <p className="text-gray-700 mb-4">
+            {UNIT_LOSS.lostPermits} fewer large permits were filed inside MIN than
+            expected under a flat (0% growth) pre-MIN rate. Three estimators for
+            the resulting unit loss:
+          </p>
+
+          <DataTable
+            headers={["Estimator", "Avg Units/Permit", "Lost Units", "Lost Affordable (20%)"]}
+            rows={[
+              [UNIT_LOSS.estimators.mean.label, UNIT_LOSS.estimators.mean.avgUnits.toFixed(1), fmt(UNIT_LOSS.estimators.mean.lostUnits), fmt(Math.round(UNIT_LOSS.estimators.mean.lostUnits * 0.2))],
+              [UNIT_LOSS.estimators.trimmedMean.label, UNIT_LOSS.estimators.trimmedMean.avgUnits.toFixed(1), fmt(UNIT_LOSS.estimators.trimmedMean.lostUnits), fmt(Math.round(UNIT_LOSS.estimators.trimmedMean.lostUnits * 0.2))],
+              [UNIT_LOSS.estimators.median.label, UNIT_LOSS.estimators.median.avgUnits.toFixed(1), fmt(UNIT_LOSS.estimators.median.lostUnits), fmt(Math.round(UNIT_LOSS.estimators.median.lostUnits * 0.2))],
+            ]}
+          />
+          <p className="text-xs text-gray-500 mt-2">
+            We use the trimmed mean ({UNIT_LOSS.headlineLabel}) as the headline
+            estimate, excluding outlier mega-projects.
+          </p>
+        </div>
+      </PageSection>
+
+      {/* Section 3: Transit-Oriented Zoning Hit Hardest */}
+      <PageSection background="cream">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
+            3. Transit-Oriented Zoning Categories Hit Hardest
+          </h2>
+          <p className="text-gray-700 mb-4">
+            52% of all lost housing units inside MIN were in Floor Area Ratio
+            (FAR) bonus zones
+            (CMX-3/4/5, RMX-3, IRMX, ICMX) — the commercial and mixed-use
+            categories deliberately mapped along transit corridors. These zones
+            declined 68% in permits. RM-1 (small multi-family) was flat (+1%)
+            because most projects stay under MIN&rsquo;s 10-unit trigger.
+          </p>
+          <DataTable
+            caption="Large permits inside MIN by zoning category"
+            headers={["Zone", "Pre", "Post", "Change", "Pre Units", "Post Units"]}
+            rows={[
+              ["CMX-5", "3", "0", "−100%", "886", "0"],
+              ["CMX-2.5", "19", "3", "−82%", "853", "68"],
+              ["CMX-3", "8", "2", "−72%", "539", "70"],
+              ["IRMX", "15", "5", "−63%", "1,026", "346"],
+              ["CMX-4", "10", "4", "−55%", "1,303", "1,059"],
+              ["CMX-2", "22", "7", "−65%", "538", "154"],
+              ["RM-1", "22", "20", "+1%", "660", "599"],
+            ]}
+          />
+        </div>
+      </PageSection>
+
+      {/* Section 4: MIHB Comparison */}
+      <PageSection>
+        <div className="max-w-4xl mx-auto">
+          <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
+            4. The Voluntary Bonus Outperformed the Mandate
+          </h2>
+          <DataTable
+            headers={["Metric", "MIHB (Voluntary)", "MIN (Mandatory)"]}
+            rows={[
+              ["Affordable units delivered", fmt(CUMULATIVE_COMPARISON.mihb.affordableCreated), fmt(CUMULATIVE_COMPARISON.min.affordableDelivered)],
+              ["Under construction", fmt(CUMULATIVE_COMPARISON.mihb.affordableUnderConstruction), fmt(CUMULATIVE_COMPARISON.min.affordableUnderConstruction)],
+              ["Revenue to city", CUMULATIVE_COMPARISON.mihb.revenueLabel, CUMULATIVE_COMPARISON.min.revenueLabel],
+              ["Effect on production", "Incentivizes density", "Deters construction"],
+              ["Geography", "Citywide", "CD3 + CD7 only"],
+            ]}
+          />
+          <p className="text-gray-700 mt-4">
+            MIN also banned the fee-in-lieu option that generates MIHB revenue.
+            If the ~{fmt(LOST_REVENUE.lostUnits)} lost units had been built under
+            MIHB, the city would have collected an estimated{" "}
+            {LOST_REVENUE.estimatedLostRevenueLabel} for the Housing Trust Fund —
+            enough for ~{fmt(LOST_REVENUE.householdsHelped)} Basic Systems Repair
+            grants for low-income homeowners.
+          </p>
+        </div>
+      </PageSection>
+
+      {/* Section 5: MIN Pipeline */}
+      <PageSection background="cream">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
+            5. MIN&rsquo;s Pipeline: Mostly Paper
+          </h2>
+          <DataTable
+            headers={["Status", "Projects", "Total Units", "Affordable"]}
+            rows={[
+              ["Delivered (CO)", String(MIN_PIPELINE.delivered.projects), fmt(MIN_PIPELINE.delivered.totalUnits), fmt(MIN_PIPELINE.delivered.affordableUnits)],
+              ["Under construction", String(MIN_PIPELINE.underConstruction.projects), fmt(MIN_PIPELINE.underConstruction.totalUnits), fmt(MIN_PIPELINE.underConstruction.affordableUnits)],
+              ["Expired ZP", String(MIN_PIPELINE.zoningOnly.expired.projects), fmt(MIN_PIPELINE.zoningOnly.expired.totalUnits), fmt(MIN_PIPELINE.zoningOnly.expired.affordableUnits)],
+              ["Stalled (18+ mo)", String(MIN_PIPELINE.zoningOnly.stalled.projects), fmt(MIN_PIPELINE.zoningOnly.stalled.totalUnits), fmt(MIN_PIPELINE.zoningOnly.stalled.affordableUnits)],
+              ["Recent ZP", String(MIN_PIPELINE.zoningOnly.recent.projects), fmt(MIN_PIPELINE.zoningOnly.recent.totalUnits), fmt(MIN_PIPELINE.zoningOnly.recent.affordableUnits)],
+            ]}
+          />
+          <p className="text-xs text-gray-500 mt-2">
+            3 zoning permits have expired. Average time since ZP for paper-only
+            projects: {MIN_PIPELINE.zoningOnly.avgMonthsSinceZP} months. None of
+            the 18 projects are subsidized/LIHTC — all private market.
+          </p>
+        </div>
+      </PageSection>
+
+      {/* Section 6: TOC Impact */}
+      <PageSection>
+        <div className="max-w-4xl mx-auto">
+          <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
+            6. Threat to the Transit-Oriented Communities Bill
+          </h2>
+          <p className="text-gray-700 mb-3">
+            Mayor Parker&rsquo;s TOC bill expands the TOD overlay from 500 feet to a
+            quarter mile. But §14-513(5)(a)(.2) explicitly blocks the 30% FAR bonus
+            for CMX-3/4/5/RMX-3 parcels inside MIN. Combined with behavioral
+            deterrence, MIN is estimated to cost 3,032 of the 14,527 housing units
+            TOC would otherwise produce — a 20.9% reduction.
+          </p>
+          <DataTable
+            headers={["District", "TOC Yield (no MIN)", "MIN Loss", "Net Yield"]}
+            rows={[
+              ["D3 (Gauthier)", "5,880", "−1,779 (30%)", "4,101"],
+              ["D7 (Lozada)", "6,076", "−1,253 (21%)", "4,823"],
+              ["D1 (Squilla)", "2,571", "0", "2,571"],
+              ["Total", "14,527", "−3,032 (20.9%)", "11,495"],
+            ]}
+          />
+        </div>
+      </PageSection>
+
+      {/* Section 7: Peer Cities */}
+      <PageSection background="cream">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
+            7. Other Cities Found a Better Way
+          </h2>
+          <p className="text-gray-700 mb-4">
+            Portland enacted an unfunded IZ mandate in 2017. Permits fell 40%.
+            Threshold gaming doubled. In 2024, Portland and Multnomah County fully
+            funded the program (~$220K/unit subsidy). Gaming returned to normal.
+            Construction restarted. On March 4, 2026, Oregon passed SB 1521 making
+            unfunded IZ illegal statewide. Philadelphia&rsquo;s MIN — 20% at 40%
+            AMI with no subsidy — would not survive that standard.
+          </p>
+        </div>
+      </PageSection>
+
+      {/* Section 8: Recommendations */}
+      <PageSection>
+        <div className="max-w-4xl mx-auto">
+          <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
+            8. Recommendations
+          </h2>
+          <div className="space-y-4">
+            <div className="flex gap-3">
+              <span className="font-(family-name:--font-display) font-black text-xl text-bpn-green">1.</span>
+              <div>
+                <strong>Fund the gap.</strong> Close the $175K–$225K per-unit gap
+                between market and affordable rents using the Housing Trust Fund, tax abatement
+                savings, and PILOT revenue — as Portland now does at ~$220K/unit.
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <span className="font-(family-name:--font-display) font-black text-xl text-bpn-green">2.</span>
+              <div>
+                <strong>Adjust rates and ratios.</strong> Align set-aside percentages
+                and AMI targets with what the market can deliver given available
+                funding. Portland offers 10% at 60% AMI or 20% at 80% AMI.
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <span className="font-(family-name:--font-display) font-black text-xl text-bpn-green">3.</span>
+              <div>
+                <strong>Restore fee-in-lieu and exempt TOC from the FAR block.</strong>{" "}
+                Remove §14-513(5)(a)(.2)&rsquo;s MIN exclusion to unlock 1,364 TOC
+                units. Restore the fee option to generate Housing Trust Fund revenue.
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <span className="font-(family-name:--font-display) font-black text-xl text-bpn-green">4.</span>
+              <div>
+                <strong>Require calibration studies.</strong> Biennial reviews tied
+                to construction costs and market rents, as Oregon now requires.
+              </div>
+            </div>
+          </div>
+        </div>
+      </PageSection>
+
+      {/* Closing */}
+      <PageSection background="cream">
+        <div className="max-w-3xl mx-auto text-center">
+          <p className="text-gray-700 text-lg">
+            The goal of mixed-income neighborhoods is sound. The mechanism needs to
+            change. Portland found a better way. Oregon made it the law.
+            Philadelphia can do the same.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3 print:hidden">
+            <a href="/the-evidence/" className="px-4 py-2 bg-bpn-dark text-white rounded text-sm font-medium hover:bg-gray-800">
+              Full Evidence →
+            </a>
+            <a href="/data/" className="px-4 py-2 bg-bpn-green text-white rounded text-sm font-medium hover:bg-bpn-green-dark">
+              Data Download →
+            </a>
+            <a href="https://map.buildphillynow.org" className="px-4 py-2 border border-bpn-green text-bpn-green rounded text-sm font-medium hover:bg-bpn-cream">
+              Explore the Map →
+            </a>
+          </div>
+        </div>
+      </PageSection>
+    </>
+  );
+}
