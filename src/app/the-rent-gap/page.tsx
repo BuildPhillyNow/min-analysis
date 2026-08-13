@@ -23,17 +23,17 @@ const usd = (n: number) => `$${n.toLocaleString()}`;
 const safmrGaps = RENT_GAP_ZIPS.map((z) => z.safmr_minus_min_2br);
 const minSafmrGap = Math.min(...safmrGaps);
 const maxSafmrGap = Math.max(...safmrGaps);
-const marketGaps = RENT_GAP_ZIPS.map((z) => z.market_minus_min_2br ?? 0).filter(
-  (n) => n > 0,
-);
-const minMarketGap = Math.min(...marketGaps);
-const maxMarketGap = Math.max(...marketGaps);
-
 const chartData = RENT_GAP_ZIPS.map((z) => ({
   hood: z.hood,
   voucher: z.safmr.br2,
-  market: z.market_2br_est,
+  marketBlended: z.market_allunit,
+  market2br: z.market_2br_est,
 }));
+
+// How often the voucher standard sits above even the blended Zillow index
+const aboveBlended = RENT_GAP_ZIPS.filter(
+  (z) => z.market_allunit != null && z.safmr.br2 > z.market_allunit,
+).length;
 
 export default function RentGapPage() {
   return (
@@ -103,14 +103,17 @@ export default function RentGapPage() {
                 }}
               />
               <Bar dataKey="voucher" name="Voucher pays (HUD SAFMR)" fill="#16a34a" radius={[3, 3, 0, 0]} />
-              <Bar dataKey="market" name="Market 2BR (est.)" fill="#3b82f6" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="marketBlended" name="Zillow market (blended index)" fill="#93c5fd" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="market2br" name="Zillow 2BR (upper est.)" fill="#3b82f6" radius={[3, 3, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
         <p className="text-xs text-gray-500 mt-2">
           Sorted by the voucher-vs-MIN gap. SAFMR and MIN rents are official and
-          bedroom-specific; the market bar is a Zillow-derived approximation (ZORI
-          is all-unit blended), so read it as directional.
+          bedroom-specific. The true 2-bedroom market sits between the two Zillow
+          columns (the blended index understates a 2BR; the ×900-sqft estimate
+          overstates it) — and the voucher standard lands inside or above that band,
+          which is the point: HUD is not paying below market to reach these rents.
         </p>
       </PageSection>
 
@@ -128,37 +131,61 @@ export default function RentGapPage() {
             the work the mandate assumes the private market will absorb.
           </p>
         </Callout>
+        <Callout variant="info" title="Does HUD overpay? Often, yes — which sharpens the point">
+          <p>
+            A common landlord observation is that the voucher pays above the going
+            rent. The data bears it out: HUD&rsquo;s SAFMR sits <strong>at or above the
+            blended Zillow market in {aboveBlended} of these {RENT_GAP_ZIPS.length}{" "}
+            MIN ZIPs</strong> (well above it in Fishtown and Grays Ferry). So the
+            voucher isn&rsquo;t merely closing a gap up to market — it is often paying
+            market-or-better. That reinforces, rather than weakens, the conclusion: the
+            affordability in a voucher-occupied MIN unit is delivered by a federal
+            subsidy paying full freight, not by the mandate.
+          </p>
+        </Callout>
       </PageSection>
 
-      <PageSection background="cream" heading="The gap the developer eats without a voucher">
+      <PageSection background="cream" heading="What the mandate costs a developer — and why a voucher erases it">
         <p className="text-gray-700 mb-4">
-          Strip the voucher away and the market rent still towers over MIN&rsquo;s
-          cap. For a market-rate developer meeting the mandate with no subsidy, the
-          difference between the market 2-bedroom and MIN&rsquo;s {usd(MIN_RENTS.br2)}{" "}
-          is roughly <strong>{usd(minMarketGap)} to {usd(maxMarketGap)} per month,
-          per affordable unit</strong> — on the order of{" "}
-          <strong>$110,000 to $250,000 per unit over a 15-year compliance period</strong>.
-          That is the unfunded cost the overlay assigns to the private sector, and the
-          reason the math fails for most projects.
+          Without a voucher, a market-rate developer meeting the mandate forgoes the
+          difference between the market rent and MIN&rsquo;s {usd(MIN_RENTS.br2)} cap on
+          each affordable 2-bedroom. How large that is depends on the true market rent —
+          which sits somewhere between the two Zillow columns above — so it is a range,
+          and a narrower one in the lower-cost neighborhoods where MIN mostly builds,
+          not a single headline number. We deliberately don&rsquo;t reduce it to one
+          figure. The table below shows both the conservative (blended-index) and upper
+          (2BR-scaled) market estimates against the cap.
+        </p>
+        <p className="text-gray-700 mb-4">
+          And a voucher tenant erases even that: because HUD pays the SAFMR standard —
+          at or above the blended market in most of these ZIPs — the developer collects
+          more than the cap, not less. The below-market rent is a cost only where a MIN
+          unit is filled at market by an unsubsidized tenant.
         </p>
         <DataTable
-          caption="Monthly 2-bedroom rent by MIN ZIP: MIN cap vs. voucher standard (SAFMR) vs. market (est.)"
-          headers={["ZIP — neighborhood", "MIN cap", "Voucher (SAFMR)", "vs. MIN", "Market (est.)", "vs. MIN"]}
+          caption="Monthly 2-bedroom rent by MIN ZIP: MIN cap vs. voucher standard (SAFMR) vs. the Zillow market range"
+          headers={["ZIP — neighborhood", "MIN cap", "Voucher (SAFMR)", "Market: blended", "Market: 2BR est.", "SAFMR vs. blended mkt"]}
           rows={RENT_GAP_ZIPS.map((z) => [
             `${z.zip} — ${z.hood}`,
             usd(MIN_RENTS.br2),
             usd(z.safmr.br2),
-            `+${usd(z.safmr_minus_min_2br)}`,
+            z.market_allunit ? usd(z.market_allunit) : "—",
             z.market_2br_est ? usd(z.market_2br_est) : "—",
-            z.market_minus_min_2br ? `+${usd(z.market_minus_min_2br)}` : "—",
+            z.market_allunit
+              ? z.safmr.br2 - z.market_allunit >= 0
+                ? `+${usd(z.safmr.br2 - z.market_allunit)}`
+                : `−${usd(z.market_allunit - z.safmr.br2)}`
+              : "—",
           ])}
         />
         <Callout variant="info" title="This is what &ldquo;fund the gap&rdquo; means">
           <p>
-            The market-minus-MIN gap is the subsidy the program never provides.
-            Closing it — through the AHTF, abatement savings, or PILOT revenue, as
-            Portland did at ~$220k/unit — is what would let a MIN unit get built on
-            private financing instead of stalling. See{" "}
+            The mandate provides no subsidy of its own. Where a MIN unit is built and
+            filled at market without a voucher, the developer absorbs the below-market
+            rent; where it pencils, a federal voucher is usually doing the work. Either
+            way, a public source is closing the gap — so fund it directly, through the
+            AHTF, abatement savings, or PILOT revenue, as Portland did at ~$220k/unit,
+            instead of leaving projects to stall. See{" "}
             <a href="/solutions/" className="underline font-semibold">Solutions</a>.
           </p>
         </Callout>
