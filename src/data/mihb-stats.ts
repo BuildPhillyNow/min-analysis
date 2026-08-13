@@ -6,6 +6,7 @@
  * - 2020 Mixed Income Housing Bonus Report (City of Philadelphia DPD)
  * - 2021 Mixed Income Housing Bonus Report (City of Philadelphia DPD)
  * - 2023 Mixed Income Housing Programs Report (City of Philadelphia DPD)
+ * - 2025 Mixed Income Housing Program Report (City of Philadelphia DPD, Aug 2026) — latest
  *
  * MIHB is the voluntary density bonus program (§14-702(7)).
  * MIN is the mandatory overlay (§14-533).
@@ -63,18 +64,30 @@ export const MIHB_ANNUAL = [
     bonusMarketUnits: 1060,
     note: "20 projects got CO. 61 aff units created. First MIN CO (1615 Foulkrod).",
   },
+  {
+    year: 2025,
+    projects: 4,
+    payments: 585767,
+    affordableUnitsStarted: 72,
+    bonusMarketUnits: 473,
+    note: "Per 2025 MIR: 17 developments completed, 72 aff + 473 market-rate units. First year payments fell below $1M since 2019. 14 new MIN units (40% AMI). $0 from MIN.",
+  },
 ];
 
 // ===== MIHB Cumulative (from 2024 report — most recent) =====
 
 export const MIHB_CUMULATIVE = {
-  /** Through end of 2024 (from 2024 Mixed Income Housing Programs Report) */
-  asOf: "December 2024",
-  totalAffordableCreated: 141,
+  /** Through end of 2025 (from 2025 Mixed Income Housing Program Report) */
+  asOf: "December 2025",
+  /** BUILT (CO'd) affordable units per 2025 MIR: 213 total MIH − 19 MIN = 194 MIHB */
+  totalAffordableCreated: 194,
+  /** Approved for construction, not yet built (2025 MIR pipeline: 123 total − 21 MIN ≈ 102) */
+  totalAffordableInPipeline: 102,
+  /** Deprecated created+under-construction figure (300) from the 2024 report — do not present as "built" */
   totalAffordableUnderConstruction: 159,
   totalAffordableCombined: 300,
-  totalContributions: 36300000,
-  contributionsLabel: "$36.3M",
+  totalContributions: 36885767, // $36.3M through 2024 + $585,767 in 2025
+  contributionsLabel: "$36.9M",
   /** From 2021 data: ~77% chose fee-in-lieu, ~23% built units on-site */
   feeInLieuPct: 77,
   onSitePct: 23,
@@ -88,6 +101,33 @@ export const MIHB_CUMULATIVE = {
   projectsUnderConstruction: 22,
   affordableUnderConstruction: 136,
   marketRateUnderConstruction: 1060,
+};
+
+// ===== 2025 Mixed Income Housing Program Report — authoritative headline facts =====
+// Combined MIH program (MIHB + MIN). Source: City of Philadelphia DPD, Aug 2026.
+
+export const MIH_2025_REPORT = {
+  asOf: "December 2025",
+  /** Since 2017 (whole MIH program, completed) */
+  developmentsSince2017: 49,
+  affordableSince2017: 213,
+  marketRateSince2017: 1511,
+  /** Split of the 213 completed affordable units */
+  minAffordable: 19, // 40% AMI, since MIN took effect Jul 2022
+  mihbAffordable: 194, // 213 − 19
+  /** 2025 alone */
+  developments2025: 17,
+  affordable2025: 72,
+  marketRate2025: 473,
+  minNew2025: 14,
+  payments2025: 585767,
+  paymentsProjects2025: 4, // all MIHB; $0 from MIN
+  /** Pipeline (approved for construction, not yet built) */
+  pipelineDevelopments: 30,
+  pipelineAffordable: 123,
+  pipelineMarketRate: 891,
+  pipelineMinProjects: 5,
+  pipelineMinAffordable: 21,
 };
 
 // ===== MIHB Fee-in-Lieu Rates (from 2023 report, page 8) =====
@@ -143,27 +183,34 @@ export const YEAR_BY_YEAR = [
     mihb: { affordableBP: 136, affordableCO: 61, marketRateBonus: 1060, revenue: 1500000 },
     min: { affordableBP: 11, affordableCO: 5, marketRate: 41, revenue: 0, note: "2 more reach BP. First CO: 1615 Foulkrod (5 aff units leased)" },
   },
+  {
+    year: 2025,
+    mihb: { affordableBP: null, affordableCO: 58, marketRateBonus: 473, revenue: 585767 },
+    min: { affordableBP: 21, affordableCO: 14, marketRate: null, revenue: 0, note: "14 new MIN units (40% AMI); total MIN now 19. Pipeline 5 projects / 21 aff. $0 revenue." },
+  },
 ];
 
 export const CUMULATIVE_COMPARISON = {
   mihb: {
-    affordableCreated: 141,
-    affordableUnderConstruction: 159,
-    affordableTotal: 300,
-    totalRevenue: 36300000,
-    revenueLabel: "$36.3M",
+    affordableCreated: 194, // built (CO'd), 2025 MIR
+    affordableInPipeline: 102, // approved, not yet built
+    affordableUnderConstruction: 102,
+    affordableTotal: 194, // built only — the honest "delivered" number
+    totalRevenue: 36885767,
+    revenueLabel: "$36.9M",
     marketRateBonusUnits: "1,000+",
-    programYears: "2019–2024 (6 years)",
+    programYears: "2019–2025 (7 years)",
   },
   min: {
-    affordableDelivered: 18,
-    affordableUnderConstruction: 15,
-    affordablePaperOnly: 112,
+    affordableDelivered: 19, // 2025 MIR
+    affordableInPipeline: 21, // 2025 MIR pipeline
+    affordableUnderConstruction: 21,
+    affordablePaperOnly: 112, // our zoning-only tally (zoning permit, no building permit)
     totalRevenue: 0,
     revenueLabel: "$0",
-    estimatedUnitsLost: 3000,
-    estimatedAffordableLost: 600,
-    programYears: "Jul 2022–2024 (2.5 years)",
+    estimatedUnitsLost: 450, // matched control, methodology §2
+    estimatedAffordableLost: 90,
+    programYears: "Jul 2022–2025 (3 years)",
   },
 };
 
@@ -175,11 +222,11 @@ export const MIN_VS_MIHB = {
     type: "Voluntary incentive",
     mechanism: "Density bonus in exchange for affordable units or payment to Housing Trust Fund",
     geography: "Citywide",
-    affordableDelivered: 141,
-    affordableUnderConstruction: 159,
-    affordableCombined: 300,
-    revenueToCity: 36300000,
-    revenueLabel: "$36.3M",
+    affordableDelivered: 194, // built (CO'd), 2025 MIR
+    affordableUnderConstruction: 102, // approved pipeline
+    affordableCombined: 194, // built only
+    revenueToCity: 36885767,
+    revenueLabel: "$36.9M",
     feeInLieuAvailable: true,
     effectOnProduction: "Incentivizes additional density — developers build MORE because of the program",
     affordabilityLevel: "50% or 60% AMI (developer chooses)",
@@ -190,8 +237,8 @@ export const MIN_VS_MIHB = {
     type: "Mandatory requirement",
     mechanism: "20% affordability mandate on 10+ unit projects, no public subsidy",
     geography: "Parts of Council Districts 3 and 7",
-    affordableDelivered: 18,
-    affordableUnderConstruction: 15,
+    affordableDelivered: 19, // 2025 MIR
+    affordableUnderConstruction: 21, // 2025 MIR pipeline
     affordablePaperOnly: 112,
     revenueToCity: 0,
     revenueLabel: "$0",
@@ -207,26 +254,30 @@ export const MIN_VS_MIHB = {
 // If lost projects had been built under MIHB instead:
 
 export const LOST_REVENUE = {
-  /** From our DiD analysis: ~3,000 lost units (trimmed mean) */
-  lostUnits: 3000,
+  /** Matched-control deterred units (METHODOLOGY.md §2) — supersedes the ~3,000 within-district figure */
+  lostUnits: 450,
+  /** ~77% of deterred units would have chosen fee-in-lieu (citywide MIHB behavior) */
+  feeInLieuRate: 0.77,
+  estimatedFeePayingUnits: 347, // 450 × 0.77
   /** MIHB fee for density zones: $10,900/DU (MIN rate, most conservative) */
   perUnitFee: 10900,
-  /** Estimated lost HTF revenue */
-  estimatedLostRevenue: 32700000,
-  estimatedLostRevenueLabel: "~$32.7M",
+  /** Estimated lost HTF revenue: 347 × $10,900 */
+  estimatedLostRevenue: 3782700,
+  estimatedLostRevenueLabel: "~$3.8M",
   /** At ~$15,000 per BSRP grant */
   bsrpGrantSize: 15000,
   /** Households that could have received home repairs */
-  householdsHelped: 2180,
+  householdsHelped: 252,
   /** Basic Systems Repair Program grant maximum */
   bsrpMaxGrant: 20000,
   /** Note about the estimate */
-  note: "Conservative estimate using the MIN fee rate ($10,900/DU), which is lower than the MIHB rate ($13,600–$17,700/DU). If developers had paid at the MIHB low-income rate, the lost revenue would be $53M+.",
+  note: "Rescaled to the market-strength-matched deterrent (~450 new-construction units, methodology §2), applying the ~77% fee-in-lieu share. Uses the conservative MIN fee rate ($10,900/DU); at the MIHB low-income rate ($17,700/DU) the estimate is ~$6.1M. Supersedes the earlier within-district figure (~$25–33M), which rested on the inflated within-district deterrent.",
   /** Alternative calculation at MIHB Low Income rate */
   atMihbLowRate: {
     perUnitFee: 17700,
-    estimatedLostRevenue: 53100000,
-    householdsHelped: 3540,
+    estimatedLostRevenue: 6142050, // 347 × $17,700
+    estimatedLostRevenueLabel: "~$6.1M",
+    householdsHelped: 409,
   },
 };
 
@@ -243,23 +294,23 @@ export const LOST_REVENUE = {
  * Every dollar MIN suppressed had to be borrowed at municipal bond rates instead.
  */
 export const CD3_CD7_LOST_REVENUE = {
-  /** Our DiD analysis: ~3,000 units lost inside MIN (trimmed mean) */
-  lostUnitsInsideMin: 3000,
+  /** Matched-control deterred units inside MIN (METHODOLOGY.md §2) — supersedes ~3,000 */
+  lostUnitsInsideMin: 450,
   /** Not all lost units would have used MIHB — ~77% chose fee-in-lieu citywide */
   feeInLieuRate: 0.77,
-  /** Units that would have paid fee: 3,000 × 77% = ~2,310 */
-  estimatedFeePayingUnits: 2310,
+  /** Units that would have paid fee: 450 × 77% = ~347 */
+  estimatedFeePayingUnits: 347,
   /** Conservative fee: $10,900/DU (MIN rate for density zones) */
   conservativeFee: 10900,
-  /** Conservative lost revenue: 2,310 × $10,900 = ~$25.2M */
-  conservativeLostRevenue: 25179000,
-  conservativeLostRevenueLabel: "~$25M",
-  /** At MIHB rate: 2,310 × $17,700 = ~$40.9M */
-  mihbRateLostRevenue: 40887000,
-  mihbRateLostRevenueLabel: "~$41M",
+  /** Conservative lost revenue: 347 × $10,900 = ~$3.8M */
+  conservativeLostRevenue: 3782300,
+  conservativeLostRevenueLabel: "~$3.8M",
+  /** At MIHB rate: 347 × $17,700 = ~$6.1M */
+  mihbRateLostRevenue: 6141900,
+  mihbRateLostRevenueLabel: "~$6.1M",
   /** BSRP equivalents at $15K/grant */
-  conservativeBsrpGrants: 1679,
-  mihbRateBsrpGrants: 2726,
+  conservativeBsrpGrants: 252,
+  mihbRateBsrpGrants: 409,
   /** HOME bond comparison */
   homeBond: {
     totalBorrowed: 400000000,

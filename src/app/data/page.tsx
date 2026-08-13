@@ -103,15 +103,25 @@ export default function DataPage() {
           </p>
 
           <h3 className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">
-            Unit Loss Estimation
+            Deterrent Estimation (units, matched control)
           </h3>
           <p className="text-gray-700 mb-3">
-            The unit loss estimate uses a 0% growth counterfactual — a flat
-            continuation of the pre-MIN permit rate with no assumed market growth.
-            This is deliberately conservative. The 64 lost permits are multiplied by
-            three estimators of average project size (mean, trimmed mean, median) to
-            provide a range. The headline uses the trimmed mean (~3,000 units) to
-            reduce the influence of a few very large projects on the estimate.
+            Housing supply is counted in units, and against a control matched on
+            market strength — not just geography. MIN covers the stronger-market
+            submarkets of CD3 and CD7, so the parcels left outside MIN within those
+            districts are the weaker-market leftovers. Comparing the two (a naive
+            within-district difference) books the whole strong-versus-weak gap as
+            &ldquo;MIN&rdquo; and overstates the effect.
+          </p>
+          <p className="text-gray-700 mb-3">
+            The headline restricts the non-MIN control to citywide parcels whose land
+            value per square foot falls inside the inside-MIN band. Against that
+            matched control, MIN deterred roughly <strong>400–500 new-construction
+            units</strong> (DiD of +16 to +23 percentage points), stable across the
+            10-, 20-, and 50-unit cutoffs and across outlier trimming. The earlier
+            within-district estimate — 64 lost permits times average project size —
+            runs to ~1,000–2,200 units and is retained only as a labeled upper
+            bound.
           </p>
 
           <h3 className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">
@@ -138,11 +148,13 @@ export default function DataPage() {
             </li>
             <li>
               <strong>Density-bonus zones (RM-1/CMX-1/CMX-2/CMX-2.5) in MIN:</strong>{" "}
-              50% density bonus is legally available, but a 0.44 DiD-adjusted
-              behavioral deterrent is applied to projects with 10+ unit capacity.
-              The 0.44 rate derives from the empirical finding: expected production
-              without MIN = 28.7/yr; actual with MIN = 16.0/yr; ratio =
-              16.0/28.7 = 0.557; deterrent = 1 − 0.557 = 0.443.
+              50% density bonus is legally available, but a behavioral deterrent is
+              applied to projects with 10+ unit capacity. The rate used here (0.44)
+              derives from the within-district comparison (expected 28.7/yr, actual
+              16.0/yr) and is therefore an upper bound: the matched-control deterrent
+              is smaller (~450 units citywide). This component is under revision
+              against the matched control, so the behavioral share of the TOC
+              estimate below should be read as provisional.
             </li>
           </ul>
           <p className="text-gray-700 mb-3">
@@ -155,11 +167,13 @@ export default function DataPage() {
             MIHB Revenue Comparison
           </h3>
           <p className="text-gray-700 mb-3">
-            Lost Housing Trust Fund revenue is estimated by multiplying the ~3,000
-            lost units by the MIN fee-in-lieu rate ($10,900/DU for density zones).
-            This is conservative — the MIHB Low Income rate is $17,700/DU. The Basic
-            Systems Repair Program comparison uses an average grant of ~$15,000 per
-            household (program maximum: $20,000).
+            Lost Housing Trust Fund revenue takes the matched-control deterrent
+            (~450 units), applies the ~77% fee-in-lieu share seen in citywide MIHB
+            behavior (~347 units), and multiplies by the MIN fee rate ($10,900/DU
+            for density zones), giving ~$3.8M. This is conservative — at the MIHB
+            Low Income rate ($17,700/DU) it is ~$6.1M. The Basic Systems Repair
+            Program comparison uses an average grant of ~$15,000 per household
+            (program maximum: $20,000).
           </p>
 
           <h3 className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">

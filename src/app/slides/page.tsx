@@ -68,11 +68,11 @@ export default function SlidesPage() {
         </Slide>
 
         {/* Slide 1: The Finding */}
-        <Slide number={1} title="The Policy Produced 18 Affordable Units While Deterring ~3,000 Homes">
+        <Slide number={1} title={`The Policy Produced ${UNIT_LOSS.affordableUnitsProduced} Affordable Units While Deterring ${UNIT_LOSS.headlineLabel} Homes`}>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="bg-min-red-light rounded-xl p-4 text-center border border-red-200">
               <div className="font-(family-name:--font-display) font-black text-3xl text-min-red">−{DID.newConstruction.didEffect}</div>
-              <div className="text-xs text-gray-600 mt-1">percentage point decline (new construction ≥10u)</div>
+              <div className="text-xs text-gray-600 mt-1">pp new-construction gap inside MIN vs. surrounding districts (raw within-district)</div>
             </div>
             <div className="bg-min-red-light rounded-xl p-4 text-center border border-red-200">
               <div className="font-(family-name:--font-display) font-black text-3xl text-min-red">{UNIT_LOSS.headlineLabel}</div>
@@ -90,8 +90,8 @@ export default function SlidesPage() {
           <p className="text-sm text-gray-600 mt-4">
             New construction of 10+ unit buildings: {DID.newConstruction.insidePreRate}/yr → {DID.newConstruction.insidePostRate}/yr inside MIN,
             vs. {DID.newConstruction.outsidePreRate}/yr → {DID.newConstruction.outsidePostRate}/yr outside.
-            The control group decline ({DID.newConstruction.outsideDeclinePct}%) captures market headwinds.
-            The additional {DID.newConstruction.didEffect} points is MIN.
+            The raw within-district gap is {DID.newConstruction.didEffect} points; against a market-matched
+            control MIN&rsquo;s isolated effect is {UNIT_LOSS.matchedControlDid.label}, about {UNIT_LOSS.headlineLabel} deterred units.
           </p>
         </Slide>
 
@@ -104,8 +104,8 @@ export default function SlidesPage() {
           </p>
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-white/10 rounded-xl p-4">
-              <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">~2,151</div>
-              <div className="text-sm text-gray-300">units lost in FAR-bonus zones</div>
+              <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">−68%</div>
+              <div className="text-sm text-gray-300">permit drop in FAR-bonus zones (42 → 12)</div>
               <div className="text-xs text-gray-400 mt-1">CMX-3/4/5, RMX-3, IRMX — the zones mapped for density near transit</div>
             </div>
             <div className="bg-white/10 rounded-xl p-4">
@@ -121,15 +121,15 @@ export default function SlidesPage() {
           <div className="grid grid-cols-2 gap-6">
             <div className="bg-green-50 rounded-xl p-5 border border-green-200">
               <div className="text-bpn-green font-bold text-sm mb-3">MIHB (Voluntary)</div>
-              <div className="font-(family-name:--font-display) font-black text-2xl text-bpn-green">{CUMULATIVE_COMPARISON.mihb.affordableTotal}</div>
-              <div className="text-sm text-gray-600">affordable units (created + under construction)</div>
+              <div className="font-(family-name:--font-display) font-black text-2xl text-bpn-green">{CUMULATIVE_COMPARISON.mihb.affordableCreated}</div>
+              <div className="text-sm text-gray-600">affordable units built ({CUMULATIVE_COMPARISON.mihb.affordableInPipeline} more in pipeline)</div>
               <div className="font-(family-name:--font-display) font-black text-2xl text-bpn-green mt-3">{CUMULATIVE_COMPARISON.mihb.revenueLabel}</div>
               <div className="text-sm text-gray-600">to Housing Trust Fund</div>
             </div>
             <div className="bg-min-red-light rounded-xl p-5 border border-red-200">
               <div className="text-min-red font-bold text-sm mb-3">MIN (Mandatory)</div>
-              <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">{CUMULATIVE_COMPARISON.min.affordableDelivered + CUMULATIVE_COMPARISON.min.affordableUnderConstruction}</div>
-              <div className="text-sm text-gray-600">affordable units (delivered + under construction)</div>
+              <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">{CUMULATIVE_COMPARISON.min.affordableDelivered}</div>
+              <div className="text-sm text-gray-600">affordable units built ({CUMULATIVE_COMPARISON.min.affordableInPipeline} more in pipeline)</div>
               <div className="font-(family-name:--font-display) font-black text-2xl text-min-red mt-3">{CUMULATIVE_COMPARISON.min.revenueLabel}</div>
               <div className="text-sm text-gray-600">to Housing Trust Fund</div>
             </div>
@@ -140,25 +140,26 @@ export default function SlidesPage() {
         </Slide>
 
         {/* Slide 4: TOC Impact */}
-        <Slide number={4} title="MIN Threatens 20.9% of the TOC Bill's Housing Yield" dark>
+        <Slide number={4} title="MIN Blocks the TOC Bill's FAR Bonus — a 1,364-Unit Floor" dark>
           <div className="grid grid-cols-3 gap-4 mb-4">
             <div className="bg-white/10 rounded-xl p-4 text-center">
               <div className="font-(family-name:--font-display) font-black text-2xl text-green-400">+14,527</div>
               <div className="text-xs text-gray-400">TOC yield without MIN</div>
             </div>
             <div className="bg-white/10 rounded-xl p-4 text-center">
-              <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">−3,032</div>
-              <div className="text-xs text-gray-400">units lost to MIN</div>
+              <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">−1,364</div>
+              <div className="text-xs text-gray-400">FAR bonus blocked by law</div>
             </div>
             <div className="bg-white/10 rounded-xl p-4 text-center">
-              <div className="font-(family-name:--font-display) font-black text-2xl">+11,495</div>
-              <div className="text-xs text-gray-400">TOC yield with MIN</div>
+              <div className="font-(family-name:--font-display) font-black text-2xl">+13,163</div>
+              <div className="text-xs text-gray-400">TOC yield with MIN (−9.4%)</div>
             </div>
           </div>
           <p className="text-gray-300 text-sm">
-            §14-513(5)(a)(.2) blocks the 30% FAR bonus for CMX-3/4/5/RMX-3 in MIN (−1,364 units).
-            Behavioral deterrent costs an additional 1,668 units in density zones.
-            D3 loses 30% of its yield. 46th Street — D3&rsquo;s strongest station — loses 68%.
+            §14-513(5)(a)(.2) blocks the 30% FAR bonus for CMX-3/4/5/RMX-3 inside MIN — a
+            1,364-unit loss that follows directly from the statute. A behavioral deterrent
+            likely adds more on top, but that estimate is being revised against the
+            market-matched control and is not counted here.
           </p>
         </Slide>
 

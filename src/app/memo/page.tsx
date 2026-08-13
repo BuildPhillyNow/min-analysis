@@ -104,13 +104,13 @@ export default function MemoPage() {
               <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">
                 −{DID.newConstruction.didEffect}
               </div>
-              <div className="text-xs text-gray-600">percentage point decline in new construction (≥10u)</div>
+              <div className="text-xs text-gray-600">pp new-construction gap inside MIN vs. surrounding districts (raw within-district)</div>
             </div>
             <div className="bg-min-red-light rounded-lg p-3 text-center border border-red-200">
               <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">
                 {UNIT_LOSS.headlineLabel}
               </div>
-              <div className="text-xs text-gray-600">est. housing units never built</div>
+              <div className="text-xs text-gray-600">est. new-construction units deterred (matched control)</div>
             </div>
             <div className="bg-min-red-light rounded-lg p-3 text-center border border-red-200">
               <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">
@@ -129,9 +129,10 @@ export default function MemoPage() {
           <p className="text-gray-700">
             The existing TOD overlay shows no evidence of counteracting MIN&rsquo;s
             chilling effect. The Mayor&rsquo;s Transit-Oriented Communities bill
-            faces an estimated 20.9% yield reduction from MIN. Meanwhile, the
-            city&rsquo;s voluntary Mixed Income Housing Bonus (MIHB) has produced
-            300 affordable units and {MIHB_CUMULATIVE.contributionsLabel} in Housing
+            would lose at least 1,364 units where MIN blocks its FAR bonus by
+            statute. Meanwhile, the city&rsquo;s voluntary Mixed Income Housing Bonus
+            (MIHB) has built {MIHB_CUMULATIVE.totalAffordableCreated} affordable
+            units and {MIHB_CUMULATIVE.contributionsLabel} in Housing
             Trust Fund revenue using the incentive-based approach MIN rejected.
             Portland, Oregon faced the same problems, reformed its program with full
             public funding, and saw construction restart. Oregon has since made
@@ -144,7 +145,7 @@ export default function MemoPage() {
       <PageSection background="cream">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
-            1. The Core Finding: A {DID.newConstruction.didEffect}-Point Collapse
+            1. The Core Finding: New Construction Fell {DID.newConstruction.insideDeclinePct}% Inside MIN
           </h2>
 
           <DataTable
@@ -152,10 +153,17 @@ export default function MemoPage() {
             headers={["", "Pre-MIN", "Post-MIN", "Change"]}
             rows={[
               ["Inside MIN", `${DID.newConstruction.insidePreRate}/yr`, `${DID.newConstruction.insidePostRate}/yr`, `−${DID.newConstruction.insideDeclinePct}%`],
-              ["Outside MIN (control)", `${DID.newConstruction.outsidePreRate}/yr`, `${DID.newConstruction.outsidePostRate}/yr`, `−${DID.newConstruction.outsideDeclinePct}%`],
-              ["MIN effect (DiD)", "", "", `−${DID.newConstruction.didEffect} percentage points`],
+              ["Outside MIN (within-district)", `${DID.newConstruction.outsidePreRate}/yr`, `${DID.newConstruction.outsidePostRate}/yr`, `−${DID.newConstruction.outsideDeclinePct}%`],
+              ["Within-district gap (upper bound)", "", "", `−${DID.newConstruction.didEffect} percentage points`],
             ]}
           />
+          <p className="text-sm text-gray-600 mt-3">
+            That within-district gap compares MIN&rsquo;s strong-market submarkets to the
+            weaker-market parcels left outside it, so it overstates MIN&rsquo;s effect.
+            Against a control matched on market strength, MIN&rsquo;s isolated effect is{" "}
+            {UNIT_LOSS.matchedControlDid.label} — about {UNIT_LOSS.headlineLabel} deterred
+            new-construction units.
+          </p>
 
           <p className="text-sm text-gray-600 mt-3 mb-4">
             The {DID.newConstruction.outsideDeclinePct}% decline outside MIN captures
@@ -254,8 +262,8 @@ export default function MemoPage() {
           <DataTable
             headers={["Metric", "MIHB (Voluntary)", "MIN (Mandatory)"]}
             rows={[
-              ["Affordable units delivered", fmt(CUMULATIVE_COMPARISON.mihb.affordableCreated), fmt(CUMULATIVE_COMPARISON.min.affordableDelivered)],
-              ["Under construction", fmt(CUMULATIVE_COMPARISON.mihb.affordableUnderConstruction), fmt(CUMULATIVE_COMPARISON.min.affordableUnderConstruction)],
+              ["Affordable units built", fmt(CUMULATIVE_COMPARISON.mihb.affordableCreated), fmt(CUMULATIVE_COMPARISON.min.affordableDelivered)],
+              ["In pipeline (approved)", fmt(CUMULATIVE_COMPARISON.mihb.affordableInPipeline), fmt(CUMULATIVE_COMPARISON.min.affordableInPipeline)],
               ["Revenue to city", CUMULATIVE_COMPARISON.mihb.revenueLabel, CUMULATIVE_COMPARISON.min.revenueLabel],
               ["Effect on production", "Incentivizes density", "Deters construction"],
               ["Geography", "Citywide", "CD3 + CD7 only"],
@@ -305,12 +313,14 @@ export default function MemoPage() {
           <p className="text-gray-700 mb-3">
             Mayor Parker&rsquo;s TOC bill expands the TOD overlay from 500 feet to a
             quarter mile. But §14-513(5)(a)(.2) explicitly blocks the 30% FAR bonus
-            for CMX-3/4/5/RMX-3 parcels inside MIN. Combined with behavioral
-            deterrence, MIN is estimated to cost 3,032 of the 14,527 housing units
-            TOC would otherwise produce — a 20.9% reduction.
+            for CMX-3/4/5/RMX-3 parcels inside MIN — a 1,364-unit loss that follows
+            directly from the statute, about 9% of the 14,527 units TOC would
+            otherwise produce. A behavioral deterrent likely adds more; the figures
+            below include that component, which is being revised against the
+            market-matched control and should be read as provisional.
           </p>
           <DataTable
-            headers={["District", "TOC Yield (no MIN)", "MIN Loss", "Net Yield"]}
+            headers={["District", "TOC Yield (no MIN)", "MIN Loss*", "Net Yield"]}
             rows={[
               ["D3 (Gauthier)", "5,880", "−1,779 (30%)", "4,101"],
               ["D7 (Lozada)", "6,076", "−1,253 (21%)", "4,823"],
@@ -318,6 +328,11 @@ export default function MemoPage() {
               ["Total", "14,527", "−3,032 (20.9%)", "11,495"],
             ]}
           />
+          <p className="text-xs text-gray-500 mt-2">
+            *Includes the 1,364-unit statutory FAR-bonus block (a hard floor) plus a
+            provisional behavioral-deterrent estimate under revision against the
+            matched control.
+          </p>
         </div>
       </PageSection>
 

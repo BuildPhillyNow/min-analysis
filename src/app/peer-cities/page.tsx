@@ -270,8 +270,8 @@ export default function PeerCitiesPage() {
             Oregon state law points to a clear consensus: inclusionary zoning
             produces affordable housing when it is funded, and suppresses housing
             production when it is not. Philadelphia&rsquo;s own data confirms
-            this — MIHB (voluntary, funded) has produced 300 affordable units and
-            $36.3M in revenue, while MIN (mandatory, unfunded) has delivered 18
+            this — MIHB (voluntary, funded) has created 194 affordable units and
+            $36.9M in revenue, while MIN (mandatory, unfunded) has delivered 19
             units and $0.
           </p>
           <p className="text-gray-700 text-lg">
