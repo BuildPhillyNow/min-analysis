@@ -12,7 +12,7 @@ export default function HomePage() {
       <section className="bg-bpn-dark text-white py-16 md:py-24">
         <div className="max-w-5xl mx-auto px-4 text-center">
           <p className="text-sm uppercase tracking-widest text-gray-400 mb-4">
-            Build Philly Now &middot; March 2026
+            Build Philly Now &middot; Updated August 2026
           </p>
           <h1 className="font-(family-name:--font-display) text-4xl md:text-6xl font-black leading-tight mb-6">
             The Mixed-Income Neighborhoods Overlay:{" "}
@@ -20,8 +20,8 @@ export default function HomePage() {
           </h1>
           <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-10">
             Philadelphia&rsquo;s MIN overlay imposed an unfunded 20% affordability
-            mandate on new housing development of 10 or more units. Three and a half
-            years later, the policy has produced{" "}
+            mandate on new housing development of 10 or more units. Three years in,
+            the policy has produced{" "}
             <strong className="text-white">{UNIT_LOSS.affordableUnitsProduced} affordable units</strong>.
             {" "}Meanwhile, an estimated{" "}
             <strong className="text-min-red">{UNIT_LOSS.headlineLabel} housing units</strong>
@@ -35,11 +35,11 @@ export default function HomePage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
             <div className="bg-white/10 rounded-xl p-4">
               <div className="font-(family-name:--font-display) font-black text-3xl md:text-4xl text-min-red">
-                −{DID.newConstruction.didEffect}
+                $0
               </div>
               <div className="text-xs text-gray-400 mt-1">
-                percentage-point new-construction gap inside MIN vs. surrounding
-                districts (raw within-district; matched-control effect is smaller)
+                contributed to the Housing Trust Fund — MIN forgoes the fee-in-lieu
+                that funds affordable housing
               </div>
             </div>
             <div className="bg-white/10 rounded-xl p-4">
@@ -126,8 +126,14 @@ export default function HomePage() {
             {
               href: "/near-transit/",
               title: "Near Transit",
-              desc: "How MIN destroyed near-transit development — and why the existing TOD overlay didn't help",
+              desc: "How MIN blocks the transit-zone FAR bonus by statute — and why the existing TOD overlay can't offset it",
               color: "border-orange-500",
+            },
+            {
+              href: "/the-rent-gap/",
+              title: "The Rent Gap",
+              desc: "What MIN requires vs. what a voucher pays vs. the market — and why vouchers, not the mandate, are what make units pencil",
+              color: "border-purple-500",
             },
             {
               href: "/peer-cities/",
