@@ -10,6 +10,12 @@
  * Pre-MIN: Jan 2019 – Jul 17, 2022 (3.54 years)
  * Post-MIN: Jul 18, 2022 – Dec 31, 2025 (3.45 years)
  * Equal-length periods; annualized rates used throughout.
+ *
+ * RECONCILED (Aug 2026) against the City of Philadelphia 2025 Mixed Income Housing
+ * Program Report: production confirmed at 19 MIN units (40% AMI). The deterrent
+ * headline now uses the market-strength-MATCHED control (~450 new-construction
+ * units, METHODOLOGY.md §2); the within-district trimmed-mean (~3,000) is demoted
+ * to a labeled upper bound. See UNIT_LOSS.
  */
 
 // ===== Core DiD Finding =====
@@ -58,27 +64,39 @@ export const DID = {
   largePermits: 247,
 };
 
-// ===== Unit Loss Estimates =====
-// Based on ≥10-unit projects inside MIN — the category MIN directly regulates.
-// 64 lost permits (122 expected at flat pre-MIN rate, 58 actual).
+// ===== Unit Loss / Deterrent Estimates =====
+// Based on ≥10-unit new-construction projects inside MIN — the category MIN regulates.
+//
+// HEADLINE = deterred new-construction units against a market-strength-MATCHED
+// citywide control (METHODOLOGY.md §2). This supersedes the earlier within-district
+// trimmed-mean estimate (~3,000), which the same methodology now classifies as an
+// upper bound contaminated by control selection (MIN blankets the strong-market
+// submarkets; the parcels left outside MIN within CD3/CD7 are weaker-market leftovers).
 
 export const UNIT_LOSS = {
   lostPermits: 64,
-  /** Three estimators for lost units — presented together for transparency */
+  /** Defensible headline: matched-control deterred new-construction units */
+  headline: 450,
+  headlineLabel: "~450",
+  deterredRange: { low: 400, high: 500, label: "400–500" },
+  /** Matched-control new-construction unit DiD (stable across 10/20/50u cutoffs) */
+  matchedControlDid: { low: 16, high: 23, label: "+16 to +23 pp" },
+  /** Within-district DiD — retained as a labeled UPPER BOUND only, not the headline */
+  withinDistrictUpperBound: { low: 1000, high: 2200, label: "~1,000–2,200" },
+  /** Legacy within-district permit-based estimators — SUPERSEDED; kept for transparency */
   estimators: {
-    mean: { avgUnits: 60.4, lostUnits: 3866, label: "Mean" },
-    trimmedMean: { avgUnits: 46.6, lostUnits: 2983, label: "Trimmed mean (5th–95th percentile)" },
-    median: { avgUnits: 30.0, lostUnits: 1920, label: "Median" },
+    mean: { avgUnits: 60.4, lostUnits: 3866, label: "Mean (within-district, superseded)" },
+    trimmedMean: { avgUnits: 46.6, lostUnits: 2983, label: "Trimmed mean (within-district, superseded)" },
+    median: { avgUnits: 30.0, lostUnits: 1920, label: "Median (within-district, superseded)" },
   },
-  /** Headline uses trimmed mean — excludes outlier mega-projects */
-  headline: 3000,
-  headlineLabel: "~3,000",
-  /** Affordable units that would have been required under MIN's own 20% set-aside */
-  affordableUnitsLost: 600,
-  affordableUnitsLostLabel: "~600",
-  /** What MIN actually produced (CO-issued projects only) */
-  affordableUnitsProduced: 18,
-  /** Distribution context */
+  /** Affordable units deterred = 20% set-aside applied to deterred units (matched control) */
+  affordableUnitsLost: 90,
+  affordableUnitsLostLabel: "~90",
+  affordableUnitsLostUpperBoundLabel: "~200–440",
+  /** What MIN actually produced — City of Philadelphia 2025 Mixed Income Housing Program Report */
+  affordableUnitsProduced: 19,
+  producedSource: "City of Philadelphia 2025 Mixed Income Housing Program Report (Aug 2026)",
+  /** Distribution context (within-district large projects) */
   distribution: {
     p25: 17,
     p50: 30,
@@ -99,19 +117,39 @@ export const UNIT_PRODUCTION = {
 
 export const MIN_PIPELINE = {
   delivered: {
-    projects: 3,
-    totalUnits: 67,
-    affordableUnits: 18,
+    projects: 4,
+    totalUnits: 85,
+    /** MIN-attributable affordable units (40% AMI). City 2025 MIR: 19 total MIN units. */
+    affordableUnits: 19,
+    affordableUnitsNote:
+      "City 2025 MIR reports 19 MIN units (40% AMI): 14 new in 2025 + 5 prior. The dual " +
+      "MIN;MIHB projects (W Norris, N Front) split affordability between 40% AMI (MIN) and " +
+      "50% AMI (MIHB); per-project 'affordable' below is the total across both programs.",
     addresses: [
-      { address: "1615 Foulkrod St", units: 23, affordable: 5, cd: 7, coDate: "2024-08-23" },
-      { address: "1611 Foulkrod St", units: 11, affordable: 3, cd: 7, coDate: "2025-02-20" },
-      { address: "300-10 W Norris St", units: 33, affordable: 10, cd: 7, coDate: "2025-05-02" },
+      { address: "1615 Foulkrod St", units: 23, affordable: 5, cd: 7, program: "MIN", coDate: "2024-08-23" },
+      { address: "1611 Foulkrod St", units: 11, affordable: 3, cd: 7, program: "MIN", coDate: "2025-02-20" },
+      { address: "300-10 W Norris St", units: 33, affordable: 10, cd: 7, program: "MIN; MIHB", coDate: "2025-05-02" },
+      { address: "2520 N Front St", units: 18, affordable: 6, cd: 7, program: "MIN; MIHB", coDate: "2025" },
     ],
+  },
+  /** Authoritative MIN pipeline per City 2025 MIR, Appendix Table 2 (building permit issued, not yet built) */
+  cityPipeline2025: {
+    projects: 5,
+    affordableUnits: 21,
+    addresses: [
+      { address: "1450 Grays Ferry Ave", units: 3, affordable: 1, cd: 3, bpYear: 2022 },
+      { address: "1931-33 N 2nd St", units: 21, affordable: 5, cd: 7, bpYear: 2024 },
+      { address: "239-43 S Farragut St", units: 17, affordable: 4, cd: 3, bpYear: 2025 },
+      { address: "2301 Jasper St", units: 15, affordable: 3, cd: 7, bpYear: 2025 },
+      { address: "5001-05 Frankford Ave", units: 39, affordable: 8, cd: 7, bpYear: 2025 },
+    ],
+    note: "First CD3 MIN projects appear here (Grays Ferry, Farragut) — completed MIN remains 100% CD7.",
   },
   underConstruction: {
     projects: 3,
     totalUnits: 56,
     affordableUnits: 15,
+    note: "Internal analysis taxonomy; see cityPipeline2025 for the City's authoritative pipeline figures.",
   },
   zoningOnly: {
     total: { projects: 12, totalUnits: 487, affordableUnits: 112 },

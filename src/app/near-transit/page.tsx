@@ -8,7 +8,11 @@ const fmt = (n: number) => n.toLocaleString();
 
 /**
  * TOC yield data from the TOC advocacy site analysis.
- * Hybrid methodology: FAR bonus blocked by law + DiD 0.44 behavioral.
+ * Hybrid: FAR bonus blocked by law (1,364 units, a hard floor) + a behavioral
+ * deterrent. The behavioral component rests on the within-district DiD and is
+ * PROVISIONAL pending re-derivation against the market-matched control (~450
+ * citywide). minTotalImpact / per-station minLoss therefore include a provisional
+ * component; minFarBlocked is the defensible floor.
  */
 const TOC_IMPACT = {
   totalRealisticNoMin: 14527,
@@ -198,7 +202,8 @@ export default function NearTransitPage() {
                 categories mapped along transit corridors
               </div>
               <div className="text-xs text-gray-500 mt-2">
-                ~2,151 units lost from 42 → 12 permits (−68%)
+                permits in these zones fell 42 → 12 (−68%) — the biggest share of
+                the within-district decline
               </div>
             </div>
             <div className="bg-bpn-card rounded-xl p-5">
@@ -244,11 +249,14 @@ export default function NearTransitPage() {
             TOD overlay from 500 feet to a quarter mile around the same 13 MFL
             stations, granting a 50% density bonus for smaller-scale zones and a 30%
             FAR bonus for larger commercial zones. But the bill explicitly excludes
-            the 30% FAR bonus for properties inside the MIN overlay (§14-513(5)(a)(.2)).
-            Combined with the behavioral deterrent MIN creates, the overlay is
-            estimated to cost {fmt(TOC_IMPACT.minTotalImpact)} of the{" "}
-            {fmt(TOC_IMPACT.totalRealisticNoMin)} housing units the bill would
-            otherwise unlock — a {TOC_IMPACT.minPctOfYield}% reduction.
+            the 30% FAR bonus for properties inside the MIN overlay (§14-513(5)(a)(.2)) —
+            a {fmt(TOC_IMPACT.minFarBlocked)}-unit loss that follows directly from the
+            statute, about {Math.round((TOC_IMPACT.minFarBlocked / TOC_IMPACT.totalRealisticNoMin) * 100)}% of the{" "}
+            {fmt(TOC_IMPACT.totalRealisticNoMin)} units the bill would otherwise unlock.
+            A behavioral deterrent likely compounds this; the additional{" "}
+            {fmt(TOC_IMPACT.minBehavioral)}-unit estimate shown below rests on the
+            within-district comparison and is being revised against the market-matched
+            control, so treat it as provisional.
           </p>
 
           <div className="grid md:grid-cols-3 gap-4 mb-6">
@@ -265,7 +273,7 @@ export default function NearTransitPage() {
               </div>
               <div className="text-sm text-gray-600 mt-1">Units lost to MIN</div>
               <div className="text-xs text-gray-400">
-                {fmt(TOC_IMPACT.minFarBlocked)} FAR blocked + {fmt(TOC_IMPACT.minBehavioral)} behavioral
+                {fmt(TOC_IMPACT.minFarBlocked)} FAR blocked (law) + {fmt(TOC_IMPACT.minBehavioral)} behavioral (provisional)
               </div>
             </div>
             <div className="bg-bpn-card rounded-xl p-5 text-center">
@@ -300,9 +308,12 @@ export default function NearTransitPage() {
           <p className="text-sm text-gray-500 mt-2 mb-6">
             Yields are for near-term opportunity sites (soft sites) using the BPN
             zoning rules engine with Eriksen &amp; Orlando (2022) construction cost
-            thresholds. MIN impact uses a hybrid methodology: FAR bonus blocked by
-            law for CMX-3/4/5/RMX-3 + DiD-adjusted 0.44 behavioral deterrent for
-            density zones with 10+ unit capacity.
+            thresholds. MIN impact combines a hard floor — the FAR bonus blocked by
+            law for CMX-3/4/5/RMX-3 (1,364 units) — with a behavioral-deterrent
+            estimate for density zones with 10+ unit capacity. The behavioral share
+            rests on the within-district comparison and is being revised against the
+            market-matched control, so per-station losses that include it are
+            provisional.
           </p>
         </div>
       </PageSection>
@@ -426,13 +437,13 @@ export default function NearTransitPage() {
             MIN has already suppressed near-transit development by{" "}
             {TRANSIT_PROXIMITY.allPermitsNearTransit.swingPp} percentage points.
             The existing 500-foot TOD overlay could not overcome it. Now the same
-            overlay threatens to reduce the TOC bill&rsquo;s housing yield by{" "}
-            {TOC_IMPACT.minPctOfYield}% — nearly {fmt(TOC_IMPACT.minTotalImpact)} units
-            that Philadelphia needs to meet its 30,000-home goal.
+            overlay blocks the TOC bill&rsquo;s FAR bonus by statute — at least{" "}
+            {fmt(TOC_IMPACT.minFarBlocked)} units toward Philadelphia&rsquo;s
+            30,000-home goal, with a behavioral deterrent likely adding more.
           </p>
           <p className="text-gray-700 text-lg">
             The choice facing Council is whether to let an unfunded affordability
-            mandate — one that has produced 18 affordable units in three years —
+            mandate — one that has produced 19 affordable units in three years —
             continue to undermine the city&rsquo;s most significant transit-oriented
             housing initiative.
           </p>

@@ -221,8 +221,8 @@ export default function SolutionsPage() {
           <p className="text-gray-700 text-lg mb-4">
             The fundamental question is not whether Philadelphia should promote
             mixed-income development — it should. The question is whether the cost
-            of that goal falls entirely on the private sector (producing 18 affordable
-            units and suppressing thousands of homes) or is shared with the public
+            of that goal falls entirely on the private sector (producing 19 affordable
+            units and deterring an estimated 450 more) or is shared with the public
             (producing both affordable and market-rate housing, as Portland now
             demonstrates).
           </p>

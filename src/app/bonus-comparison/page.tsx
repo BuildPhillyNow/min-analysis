@@ -57,9 +57,9 @@ export default function BonusComparisonPage() {
               <div className="space-y-3">
                 <div>
                   <div className="font-(family-name:--font-display) font-black text-3xl text-bpn-green">
-                    {MIHB_CUMULATIVE.totalAffordableCombined}
+                    {MIHB_CUMULATIVE.totalAffordableCreated}
                   </div>
-                  <div className="text-sm text-gray-600">affordable units created or under construction</div>
+                  <div className="text-sm text-gray-600">affordable units built ({MIHB_CUMULATIVE.totalAffordableInPipeline} more in the pipeline)</div>
                 </div>
                 <div>
                   <div className="font-(family-name:--font-display) font-black text-3xl text-bpn-green">
@@ -68,7 +68,7 @@ export default function BonusComparisonPage() {
                   <div className="text-sm text-gray-600">in payments to the city for housing programs</div>
                 </div>
                 <p className="text-xs text-gray-500 mt-2">
-                  Citywide, since 2019. Source: 2024 Mixed Income Housing Programs Report.
+                  Citywide, since 2017. Source: 2025 Mixed Income Housing Program Report.
                 </p>
               </div>
             </div>

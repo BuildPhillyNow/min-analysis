@@ -38,7 +38,8 @@ export default function HomePage() {
                 −{DID.newConstruction.didEffect}
               </div>
               <div className="text-xs text-gray-400 mt-1">
-                percentage point decline in new construction permits (≥10 units)
+                percentage-point new-construction gap inside MIN vs. surrounding
+                districts (raw within-district; matched-control effect is smaller)
               </div>
             </div>
             <div className="bg-white/10 rounded-xl p-4">
@@ -87,24 +88,23 @@ export default function HomePage() {
             below-market units with no public contribution. At 40% of Area Median
             Income (AMI) and current
             construction costs, the gap between market rents and affordable rents makes
-            the math impossible for most projects. The result is predictable and now
-            empirically demonstrated: developers don&rsquo;t build.
+            the math impossible for most projects, and the permit record now shows the
+            consequence — fewer of them get built.
           </p>
 
           <Callout variant="warning" title="The core finding">
             <p>
-              New construction of 10+ unit buildings inside MIN declined at an
-              annualized rate of{" "}
-              <strong>{DID.newConstruction.didEffect} percentage points</strong> more
-              than the control group — from {DID.newConstruction.insidePreRate} permits/year
-              to {DID.newConstruction.insidePostRate}/year inside MIN, versus{" "}
-              {DID.newConstruction.outsidePreRate}/year to{" "}
-              {DID.newConstruction.outsidePostRate}/year outside. The{" "}
-              {DID.newConstruction.outsideDeclinePct}% decline outside MIN captures
-              market-wide headwinds (interest rates, construction costs, tax abatement
-              changes). The additional {DID.newConstruction.didEffect} points inside
-              MIN is the overlay&rsquo;s measured impact, isolated from everything
-              else affecting the market.
+              New construction of 10+ unit buildings inside MIN fell from{" "}
+              {DID.newConstruction.insidePreRate} permits/year to{" "}
+              {DID.newConstruction.insidePostRate}/year — a steeper drop than the{" "}
+              {DID.newConstruction.outsidePreRate}-to-{DID.newConstruction.outsidePostRate}/year
+              decline elsewhere in the same districts, which reflects market-wide
+              headwinds (interest rates, construction costs, the abatement phase-out).
+              The raw within-district gap is {DID.newConstruction.didEffect} percentage
+              points, but that compares MIN&rsquo;s strong-market submarkets against the
+              weaker-market parcels left outside it. Against a control matched on market
+              strength, MIN&rsquo;s isolated effect is {UNIT_LOSS.matchedControlDid.label}
+              {" "}— about {UNIT_LOSS.headlineLabel} deterred new-construction units.
             </p>
           </Callout>
         </div>

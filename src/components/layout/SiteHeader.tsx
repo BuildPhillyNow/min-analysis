@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { href: "/the-evidence/", label: "The Evidence" },
   { href: "/bonus-comparison/", label: "MIHB vs MIN" },
   { href: "/near-transit/", label: "Transit-Oriented Housing" },
+  { href: "/the-rent-gap/", label: "The Rent Gap" },
   { href: "/peer-cities/", label: "Peer Cities" },
   { href: "/solutions/", label: "Solutions" },
   { href: "/memo/", label: "Memo" },
