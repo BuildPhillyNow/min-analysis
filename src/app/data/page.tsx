@@ -116,12 +116,19 @@ export default function DataPage() {
           <p className="text-gray-700 mb-3">
             The headline restricts the non-MIN control to citywide parcels whose land
             value per square foot falls inside the inside-MIN band. Against that
-            matched control, MIN deterred roughly <strong>400–500 new-construction
-            units</strong> (DiD of +16 to +23 percentage points), stable across the
-            10-, 20-, and 50-unit cutoffs and across outlier trimming. The earlier
-            within-district estimate — 64 lost permits times average project size —
-            runs to ~1,000–2,200 units and is retained only as a labeled upper
-            bound.
+            matched control, new construction of 10+ unit buildings was deterred by{" "}
+            <strong>~450 units</strong> (a DiD of +16 to +23 percentage points), stable
+            across the 10-, 20-, and 50-unit cutoffs and across outlier trimming.
+            Counting conversions — which MIN also regulates — raises the total to a{" "}
+            <strong>~1,000–1,400</strong> unit range, our headline for all housing
+            deterred; that conversion channel is directionally clear but spikier
+            (dominated by a couple of mega-conversions), so we cite it as a range.
+          </p>
+          <p className="text-gray-700 mb-3">
+            The older within-district permit×size method — 64 lost permits times
+            average project size — runs to ~1,900–3,900 units. We retain it only for
+            transparency, as an upper bound: its control is the weaker-market parcels
+            left outside MIN, so it overstates.
           </p>
 
           <h3 className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">
@@ -167,11 +174,12 @@ export default function DataPage() {
             MIHB Revenue Comparison
           </h3>
           <p className="text-gray-700 mb-3">
-            Lost Housing Trust Fund revenue takes the matched-control deterrent
-            (~450 units), applies the ~77% fee-in-lieu share seen in citywide MIHB
-            behavior (~347 units), and multiplies by the MIN fee rate ($10,900/DU
-            for density zones), giving ~$3.8M. This is conservative — at the MIHB
-            Low Income rate ($17,700/DU) it is ~$6.1M. The Basic Systems Repair
+            Lost Housing Trust Fund revenue takes only the conservative
+            new-construction deterrent (~450 units) — not the full conversion-inclusive
+            total — applies the ~77% fee-in-lieu share seen in citywide MIHB behavior
+            (~347 units), and multiplies by the MIN fee rate ($10,900/DU for density
+            zones), giving ~$3.8M. This is conservative — at the MIHB Low Income rate
+            ($17,700/DU) it is ~$6.1M. The Basic Systems Repair
             Program comparison uses an average grant of ~$15,000 per household
             (program maximum: $20,000).
           </p>

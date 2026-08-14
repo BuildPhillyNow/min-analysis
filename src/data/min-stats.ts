@@ -75,24 +75,31 @@ export const DID = {
 
 export const UNIT_LOSS = {
   lostPermits: 64,
-  /** Defensible headline: matched-control deterred new-construction units */
-  headline: 450,
-  headlineLabel: "~450",
-  deterredRange: { low: 400, high: 500, label: "400–500" },
-  /** Matched-control new-construction unit DiD (stable across 10/20/50u cutoffs) */
+  /**
+   * HEADLINE: total housing units deterred vs a market-strength-matched control,
+   * counting new construction AND conversions (methodology §2). The new-construction
+   * core is stable (~450, a +16–23 pp DiD); the conversion channel adds the rest but
+   * is spikier (dominated by a couple of mega-conversions), so we cite the total as a
+   * range. This SUPERSEDES the within-district permit×size method (see below), which
+   * runs far higher because its control is the weaker-market parcels left outside MIN.
+   */
+  headline: 1200,
+  headlineLabel: "~1,200",
+  deterredTotalRange: { low: 1000, high: 1400, label: "1,000–1,400" },
+  /** Stable new-construction-only component — the matched-control DiD figure */
+  newConstructionUnits: 450,
+  newConstructionLabel: "~450",
   matchedControlDid: { low: 16, high: 23, label: "+16 to +23 pp" },
-  /** Within-district DiD — retained as a labeled UPPER BOUND only, not the headline */
-  withinDistrictUpperBound: { low: 1000, high: 2200, label: "~1,000–2,200" },
-  /** Legacy within-district permit-based estimators — SUPERSEDED; kept for transparency */
+  /** Within-district permit×size method — SUPERSEDED; control selection inflates it */
+  withinDistrictUpperBound: { low: 1920, high: 3866, label: "~1,900–3,900" },
   estimators: {
     mean: { avgUnits: 60.4, lostUnits: 3866, label: "Mean (within-district, superseded)" },
     trimmedMean: { avgUnits: 46.6, lostUnits: 2983, label: "Trimmed mean (within-district, superseded)" },
     median: { avgUnits: 30.0, lostUnits: 1920, label: "Median (within-district, superseded)" },
   },
-  /** Affordable units deterred = 20% set-aside applied to deterred units (matched control) */
-  affordableUnitsLost: 90,
-  affordableUnitsLostLabel: "~90",
-  affordableUnitsLostUpperBoundLabel: "~200–440",
+  /** Affordable units deterred ≈ 20% of the total deterred (MIN covers conversions too) */
+  affordableUnitsLost: 240,
+  affordableUnitsLostLabel: "~240",
   /** What MIN actually produced — City of Philadelphia 2025 Mixed Income Housing Program Report */
   affordableUnitsProduced: 19,
   producedSource: "City of Philadelphia 2025 Mixed Income Housing Program Report (Aug 2026)",

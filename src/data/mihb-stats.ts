@@ -208,8 +208,8 @@ export const CUMULATIVE_COMPARISON = {
     affordablePaperOnly: 112, // our zoning-only tally (zoning permit, no building permit)
     totalRevenue: 0,
     revenueLabel: "$0",
-    estimatedUnitsLost: 450, // matched control, methodology §2
-    estimatedAffordableLost: 90,
+    estimatedUnitsLost: 1200, // matched control, all types incl. conversions (~1,000–1,400)
+    estimatedAffordableLost: 240,
     programYears: "Jul 2022–2025 (3 years)",
   },
 };

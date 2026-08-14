@@ -58,7 +58,7 @@ export const PEER_PROGRAMS: CityProgram[] = [
     triggerSize: "10+ units",
     fundingMechanism: "None. Developer absorbs full cost. Fee-in-lieu banned (5% waiver available but never used).",
     costPerUnit: null,
-    outcome: "19 affordable units delivered (per City 2025 MIR). ~450 new-construction units deterred against a market-matched control. $0 revenue to city.",
+    outcome: "19 affordable units delivered (per City 2025 MIR). ~1,000–1,400 housing units deterred against a market-matched control (counting conversions; ~450 new-construction). $0 revenue to city.",
     thresholdGaming: "No threshold gaming detected — developers are not downsizing, they are simply not building.",
     yearEnacted: 2022,
     yearReformed: null,

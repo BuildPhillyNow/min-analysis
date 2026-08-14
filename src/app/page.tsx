@@ -104,7 +104,8 @@ export default function HomePage() {
               points, but that compares MIN&rsquo;s strong-market submarkets against the
               weaker-market parcels left outside it. Against a control matched on market
               strength, MIN&rsquo;s isolated effect is {UNIT_LOSS.matchedControlDid.label}
-              {" "}— about {UNIT_LOSS.headlineLabel} deterred new-construction units.
+              {" "}— about {UNIT_LOSS.newConstructionLabel} deterred new-construction units,
+              and roughly {UNIT_LOSS.headlineLabel} once conversions are counted.
             </p>
           </Callout>
         </div>

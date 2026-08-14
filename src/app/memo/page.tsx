@@ -110,7 +110,7 @@ export default function MemoPage() {
               <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">
                 {UNIT_LOSS.headlineLabel}
               </div>
-              <div className="text-xs text-gray-600">est. new-construction units deterred (matched control)</div>
+              <div className="text-xs text-gray-600">housing units deterred (matched control, incl. conversions)</div>
             </div>
             <div className="bg-min-red-light rounded-lg p-3 text-center border border-red-200">
               <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">
@@ -161,8 +161,8 @@ export default function MemoPage() {
             That within-district gap compares MIN&rsquo;s strong-market submarkets to the
             weaker-market parcels left outside it, so it overstates MIN&rsquo;s effect.
             Against a control matched on market strength, MIN&rsquo;s isolated effect is{" "}
-            {UNIT_LOSS.matchedControlDid.label} — about {UNIT_LOSS.headlineLabel} deterred
-            new-construction units.
+            {UNIT_LOSS.matchedControlDid.label} — about {UNIT_LOSS.newConstructionLabel} deterred
+            new-construction units, and roughly {UNIT_LOSS.headlineLabel} once conversions are counted.
           </p>
 
           <p className="text-sm text-gray-600 mt-3 mb-4">
@@ -204,8 +204,10 @@ export default function MemoPage() {
           </h2>
           <p className="text-gray-700 mb-4">
             {UNIT_LOSS.lostPermits} fewer large permits were filed inside MIN than
-            expected under a flat (0% growth) pre-MIN rate. Three estimators for
-            the resulting unit loss:
+            expected under a flat (0% growth) pre-MIN rate. Multiplying that by average
+            project size gives a within-district estimate — shown below for transparency,
+            but superseded: it compares MIN to the weaker-market parcels left outside it,
+            so it runs high.
           </p>
 
           <DataTable
@@ -217,8 +219,10 @@ export default function MemoPage() {
             ]}
           />
           <p className="text-xs text-gray-500 mt-2">
-            We use the trimmed mean ({UNIT_LOSS.headlineLabel}) as the headline
-            estimate, excluding outlier mega-projects.
+            Headline instead: against a market-matched control, MIN deterred an estimated{" "}
+            <strong>{UNIT_LOSS.headlineLabel} housing units</strong> ({UNIT_LOSS.deterredTotalRange.label},
+            counting conversions; the stable new-construction core is {UNIT_LOSS.newConstructionLabel})
+            — below the within-district figures above.
           </p>
         </div>
       </PageSection>

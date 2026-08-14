@@ -233,10 +233,12 @@ export default function TheEvidencePage() {
 
           <p className="text-gray-700 mb-4">
             {UNIT_LOSS.lostPermits} fewer large permits were filed inside MIN than
-            expected under a flat (0% growth) continuation of the pre-MIN rate. The
-            number of lost housing units depends on the average project size. Because
-            the distribution of project sizes is skewed — a few very large projects
-            pull the average up — we present three estimators for transparency:
+            expected under a flat (0% growth) continuation of the pre-MIN rate.
+            Multiplying that shortfall by average project size gives a{" "}
+            <strong>within-district</strong> estimate of the units lost. We show all three
+            estimators below for transparency — but this method is superseded: it compares
+            MIN to the other parcels in the same districts, which are the weaker-market
+            leftovers, so it overstates the effect. That is why these numbers run high.
           </p>
 
           <DataTable
@@ -250,18 +252,21 @@ export default function TheEvidencePage() {
           />
 
           <p className="text-sm text-gray-500 mt-2 mb-6">
-            The trimmed mean excludes the largest and smallest 5% of projects to
-            reduce the influence of a few mega-projects ({UNIT_LOSS.distribution.projectsOver100} projects
-            over 100 units, max {UNIT_LOSS.distribution.max}). The median ({UNIT_LOSS.distribution.p50} units)
-            represents the typical project. We use the trimmed mean ({UNIT_LOSS.headlineLabel} units)
-            as the headline estimate.
+            Our headline does <strong>not</strong> use these within-district numbers. Against a
+            control matched on market strength — comparable strong-market parcels citywide,
+            not the weaker leftovers — MIN deterred an estimated{" "}
+            <strong>{UNIT_LOSS.headlineLabel} housing units</strong> ({UNIT_LOSS.deterredTotalRange.label},
+            counting conversions). The stable new-construction core of that is{" "}
+            {UNIT_LOSS.newConstructionLabel} (a {UNIT_LOSS.matchedControlDid.label} difference-in-differences);
+            conversions add the rest but are spikier. It lands below the within-district figures above
+            precisely because those overstate.
           </p>
 
           <div className="grid md:grid-cols-3 gap-4">
             <div className="bg-white rounded-xl p-5 text-center shadow-sm border-t-4 border-min-red">
               <div className="font-(family-name:--font-display) font-black text-3xl text-min-red">{UNIT_LOSS.headlineLabel}</div>
               <div className="text-sm text-gray-600 mt-1">Estimated housing units never built</div>
-              <div className="text-xs text-gray-400 mt-1">trimmed mean estimate</div>
+              <div className="text-xs text-gray-400 mt-1">market-matched, incl. conversions ({UNIT_LOSS.deterredTotalRange.label})</div>
             </div>
             <div className="bg-white rounded-xl p-5 text-center shadow-sm border-t-4 border-min-red">
               <div className="font-(family-name:--font-display) font-black text-3xl text-min-red">{UNIT_LOSS.affordableUnitsLostLabel}</div>

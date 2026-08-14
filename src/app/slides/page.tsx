@@ -91,7 +91,7 @@ export default function SlidesPage() {
             New construction of 10+ unit buildings: {DID.newConstruction.insidePreRate}/yr → {DID.newConstruction.insidePostRate}/yr inside MIN,
             vs. {DID.newConstruction.outsidePreRate}/yr → {DID.newConstruction.outsidePostRate}/yr outside.
             The raw within-district gap is {DID.newConstruction.didEffect} points; against a market-matched
-            control MIN&rsquo;s isolated effect is {UNIT_LOSS.matchedControlDid.label}, about {UNIT_LOSS.headlineLabel} deterred units.
+            control MIN&rsquo;s isolated effect is {UNIT_LOSS.matchedControlDid.label}, about {UNIT_LOSS.newConstructionLabel} new-construction units — roughly {UNIT_LOSS.headlineLabel} with conversions.
           </p>
         </Slide>
 
