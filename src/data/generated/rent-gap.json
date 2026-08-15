@@ -35,20 +35,6 @@
       "market_minus_min_2br": 402
     },
     {
-      "zip": "19140",
-      "hood": "Hunting Park",
-      "safmr": {
-        "br0": 1130,
-        "br1": 1230,
-        "br2": 1460,
-        "br3": 1750
-      },
-      "market_allunit": 1330,
-      "market_2br_est": 1662,
-      "safmr_minus_min_2br": 385,
-      "market_minus_min_2br": 587
-    },
-    {
       "zip": "19139",
       "hood": "Mantua",
       "safmr": {
@@ -131,26 +117,13 @@
       "market_2br_est": 2338,
       "safmr_minus_min_2br": 1225,
       "market_minus_min_2br": 1263
-    },
-    {
-      "zip": "19146",
-      "hood": "Grays Ferry",
-      "safmr": {
-        "br0": 1800,
-        "br1": 1960,
-        "br2": 2330,
-        "br3": 2790
-      },
-      "market_allunit": 2063,
-      "market_2br_est": 2579,
-      "safmr_minus_min_2br": 1255,
-      "market_minus_min_2br": 1504
     }
   ],
   "meta": {
     "safmrSource": "HUD FY2026 Small Area Fair Market Rents (revised), Philadelphia MSA METRO37980M37980",
     "minSource": "City of Philadelphia 2025 Mixed Income Housing Program Report, Table 2 (40% AMI gross rent limits)",
     "marketSource": "Zillow ZORI (Observed Rent Index), 2026-06-30, all-unit blended by ZIP; 2BR estimate = $/sqft x ~900 sqft",
-    "note": "SAFMR is the base payment standard; PHA sets voucher payment standards at 90\u2013110% of SAFMR. Market 2BR is an approximation (ZORI is not bedroom-split)."
+    "note": "SAFMR is the base payment standard; PHA sets voucher payment standards at 90\u2013110% of SAFMR. Market 2BR is an approximation (ZORI is not bedroom-split).",
+    "curationNote": "ZIPs limited to those containing actual MIN parcels (CD3/CD7). 19140 (Hunting Park) and 19146 (Grays Ferry) removed 2026-08: boundary slivers with 0 MIN parcels; their ZIP-blended rents reflected non-MIN areas (Graduate Hospital, etc.)."
   }
 }
