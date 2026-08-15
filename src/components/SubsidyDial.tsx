@@ -72,7 +72,8 @@ export const SubsidyDial = () => {
         <p className="text-gray-300 text-sm mt-1">
           With no public subsidy, an IZ mandate only pencils once market rents reach the{" "}
           <span className="text-white font-semibold">self-finance zone</span> — where the market-rate
-          units can carry the affordable ones. Move the dials; watch the zone move.
+          units can carry the affordable ones. The dials set the mandate — how deep, how many. The bars are
+          each neighborhood&rsquo;s actual market rent; those don&rsquo;t move.
         </p>
       </div>
 
@@ -84,7 +85,7 @@ export const SubsidyDial = () => {
           </label>
           <input type="range" min={30} max={150} step={5} value={ami}
             onChange={(e) => setAmi(Number(e.target.value))} className="w-full accent-min-red" />
-          <div className="text-xs text-gray-400 mt-1">40% = MIN&rsquo;s target &middot; 80&ndash;120% = workforce band</div>
+          <div className="text-xs text-gray-400 mt-1">Mandate depth &middot; 40% = MIN&rsquo;s target &middot; 80&ndash;120% = workforce</div>
         </div>
         <div>
           <label className="flex justify-between text-sm font-semibold text-gray-700 mb-2">
@@ -110,8 +111,9 @@ export const SubsidyDial = () => {
       {nonBinding && (
         <div className="px-6 pb-3 -mt-1 bg-bpn-cream text-xs text-gray-500">
           At {ami}% AMI the required rent already meets a developer&rsquo;s break-even, so the mandate no
-          longer discounts anything — the zone is just ordinary market-rate feasibility, and it stops moving
-          as you raise the AMI target or the set-aside share.
+          longer discounts anything — the zone is just ordinary market-rate feasibility. Neighborhoods still
+          short of it are held back by rents, not the mandate: their market rents don&rsquo;t cover new
+          construction even with no requirement at all.
         </div>
       )}
 
