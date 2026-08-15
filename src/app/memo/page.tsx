@@ -408,8 +408,8 @@ export default function MemoPage() {
             Philadelphia can do the same.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3 print:hidden">
-            <a href="/the-evidence/" className="px-4 py-2 bg-bpn-dark text-white rounded text-sm font-medium hover:bg-gray-800">
-              Full Evidence →
+            <a href="/#q2" className="px-4 py-2 bg-bpn-dark text-white rounded text-sm font-medium hover:bg-gray-800">
+              The evidence →
             </a>
             <a href="/data/" className="px-4 py-2 bg-bpn-green text-white rounded text-sm font-medium hover:bg-bpn-green-dark">
               Data Download →
