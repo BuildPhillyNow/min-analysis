@@ -71,9 +71,9 @@ export const SubsidyDial = () => {
         </h3>
         <p className="text-gray-300 text-sm mt-1">
           With no public subsidy, an IZ mandate only pencils once market rents reach the{" "}
-          <span className="text-white font-semibold">self-finance zone</span> — where the market-rate
+          <span className="text-white font-semibold">self-finance zone</span>, where the market-rate
           units can carry the affordable ones. The dials set the mandate — how deep, how many. The bars are
-          each neighborhood&rsquo;s actual market rent; those don&rsquo;t move.
+          each neighborhood&rsquo;s real market rent, and they don&rsquo;t move.
         </p>
       </div>
 
@@ -111,9 +111,9 @@ export const SubsidyDial = () => {
       {nonBinding && (
         <div className="px-6 pb-3 -mt-1 bg-bpn-cream text-xs text-gray-500">
           At {ami}% AMI the required rent already meets a developer&rsquo;s break-even, so the mandate no
-          longer discounts anything — the zone is just ordinary market-rate feasibility. Neighborhoods still
-          short of it are held back by rents, not the mandate: their market rents don&rsquo;t cover new
-          construction even with no requirement at all.
+          longer discounts anything, and the zone is now plain market-rate feasibility. Neighborhoods still
+          short of it are limited by rents rather than the mandate: their market rents don&rsquo;t cover new
+          construction even with no requirement.
         </div>
       )}
 
@@ -155,20 +155,19 @@ export const SubsidyDial = () => {
 
       <div className="px-6 pb-5">
         <div className="rounded-lg bg-min-red-light border border-red-200 px-4 py-2.5 text-sm text-gray-700">
-          MIN&rsquo;s premise is <strong>high and rising rents.</strong> At its actual dial (20% @ 40% AMI),
-          most of the overlay sits below the zone — the mandate is a bet that these neighborhoods keep
-          climbing toward luxury rents. If rents stall or fall, it stops producing.
+          MIN assumes <strong>high and rising rents.</strong> At its real settings (20% @ 40% AMI) most of
+          the overlay sits below the zone. The mandate is a bet that these neighborhoods keep climbing toward
+          luxury rents; if rents stall, it stops producing.
         </div>
         <p className="text-xs text-gray-400 mt-3">
           Rough band. The self-finance zone is the 2BR market rent at which the market-rate units&rsquo;
-          margin covers the affordable discount, shown across a plausible range of all-in development cost at
-          ~6% yield-on-cost. Hard construction cost is roughly constant citywide; what varies most by
-          neighborhood is land, which rises with rents — so holding one cost band across every neighborhood
-          is, if anything, generous to the mandate in the priciest areas. Rents from Zillow (Jun 2026), AMI
-          rents from the 2025 MIR. This marks{" "}
-          <strong>cost break-even, not a bankable return</strong> — an independent 150-unit pro forma finds
-          a financeable deal needs 2BR rents above this band, so &ldquo;breaks even&rdquo; neighborhoods may
-          still not attract financing. The rigorous per-project version is a full pro forma.
+          margin covers the affordable discount, at roughly a 6% yield on cost across a range of all-in
+          development cost. Hard construction cost is about the same citywide; land is the part that varies by
+          neighborhood, and it rises with rents, so a single cost band runs generous to the mandate in the
+          priciest areas. Rents from Zillow (Jun 2026), AMI rents from the 2025 MIR. This is{" "}
+          <strong>cost break-even, not a bankable return</strong>: a separate 150-unit pro forma finds a
+          financeable deal needs 2BR rents above the band, so even &ldquo;breaks even&rdquo; neighborhoods may
+          not attract financing. The rigorous version is a full per-project pro forma.
         </p>
       </div>
     </div>

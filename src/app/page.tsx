@@ -149,9 +149,9 @@ export default function HomePage() {
         <RentGapChart />
 
         <p className="text-gray-700 mb-6">
-          Without a voucher, an unfunded mandate can fund the affordable units only from the market-rate units in the
-          same building. That cross-subsidy works only where rents clear a threshold set by development cost. The
-          model shows where each MIN neighborhood stands, under any program terms.
+          Without a voucher, an unfunded mandate can pay for the affordable units only out of the market-rate units
+          in the same building. That cross-subsidy works only where rents clear a break-even set by development cost.
+          The dial below shows where each MIN neighborhood lands, for any mandate you set.
         </p>
         <SubsidyDial />
         <p className="text-gray-600 mt-6">
