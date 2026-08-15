@@ -13,3 +13,9 @@
   --font-display: var(--font-outfit), system-ui, sans-serif;
   --font-body: var(--font-dm-sans), system-ui, sans-serif;
 }
+
+/* Offset anchor jumps so section headers clear the sticky nav (h-16 = 4rem). */
+html {
+  scroll-padding-top: 5rem;
+  scroll-behavior: smooth;
+}

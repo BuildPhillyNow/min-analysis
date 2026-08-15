@@ -2,24 +2,37 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Overview" },
-  { href: "/the-evidence/", label: "The Evidence" },
-  { href: "/bonus-comparison/", label: "MIHB vs MIN" },
-  { href: "/near-transit/", label: "Transit-Oriented Housing" },
-  { href: "/the-rent-gap/", label: "The Rent Gap" },
-  { href: "/peer-cities/", label: "Peer Cities" },
-  { href: "/solutions/", label: "Solutions" },
-  { href: "/memo/", label: "Memo" },
-  { href: "/slides/", label: "Slides" },
+  { href: "/#top", label: "Overview" },
+  { href: "/#q1", label: "The Case" },
+  { href: "/#q4", label: "Compare" },
+  { href: "/#q5", label: "H.O.M.E." },
+  { href: "/#close", label: "Solutions" },
   { href: "/data/", label: "Data" },
+  { href: "/memo/", label: "Memo" },
 ];
 
 export const SiteHeader = () => {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // Next's <Link href="/#q1"> doesn't scroll to the fragment when already on "/".
+  // On the home page, intercept hash links and scroll the target into view ourselves
+  // (scroll-padding-top in globals.css handles the sticky-header offset).
+  const handleHashNav = (href: string) => (e: MouseEvent<HTMLAnchorElement>) => {
+    setMenuOpen(false);
+    const hashIdx = href.indexOf("#");
+    if (hashIdx === -1 || pathname !== "/") return;
+    const id = href.slice(hashIdx + 1);
+    const el = document.getElementById(id);
+    if (el) {
+      e.preventDefault();
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.replaceState(null, "", `#${id}`);
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 bg-white border-b-2 border-bpn-green shadow-sm">
@@ -43,6 +56,7 @@ export const SiteHeader = () => {
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={handleHashNav(item.href)}
                 className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                   isActive
                     ? "bg-bpn-green text-white"
@@ -79,7 +93,7 @@ export const SiteHeader = () => {
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={() => setMenuOpen(false)}
+                onClick={handleHashNav(item.href)}
                 className={`block px-4 py-3 text-sm font-medium border-b border-gray-100 ${
                   isActive ? "bg-bpn-green/10 text-bpn-green" : "text-gray-700"
                 }`}

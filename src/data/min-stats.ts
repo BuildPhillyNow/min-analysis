@@ -120,6 +120,23 @@ export const UNIT_PRODUCTION = {
   outside: { pre: 1024, post: 683, preRate: 289, postRate: 198, declinePct: 31.6 },
 };
 
+// ===== What actually got built inside MIN since it took effect =====
+// Source: Philadelphia CARTO `permits` (10+ unit Building/Residential-Building projects
+// inside the /MIN overlay, permit issued on/after 2022-07-18), classified by program.
+// Deduplicated by parcel. Pulled Aug 2026.
+
+export const INSIDE_MIN_BUILT = {
+  since: "July 18, 2022",
+  projects: 59,
+  unitsPermitted: 2833,
+  unitsCompleted: 996, // certificate of occupancy issued
+  /** Affordable units by source: subsidized (LIHTC/public) vs. the MIN mandate itself */
+  affordableSubsidized: 466,
+  affordableMandate: 89,
+  /** Most recent completed MIN development — 2520 N Front St, CO 2025-09-17 (CARTO). No MIN CO since. */
+  lastCompletion: "September 2025",
+};
+
 // ===== MIN Project Pipeline (from Planning Department list) =====
 
 export const MIN_PIPELINE = {

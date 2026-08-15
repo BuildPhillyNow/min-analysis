@@ -5,6 +5,7 @@ import { PageSection } from "@/components/layout/PageSection";
 import { Callout } from "@/components/ui/Callout";
 import { DataTable } from "@/components/ui/DataTable";
 import { StatCard } from "@/components/ui/StatCard";
+import { SubsidyDial } from "@/components/SubsidyDial";
 import { MIN_RENTS, RENT_GAP_ZIPS, RENT_GAP_META } from "@/data/rent-gap";
 import {
   Bar,
@@ -189,6 +190,17 @@ export default function RentGapPage() {
             <a href="/solutions/" className="underline font-semibold">Solutions</a>.
           </p>
         </Callout>
+      </PageSection>
+
+      <PageSection background="cream" heading="How high would rents have to go for the mandate to work?">
+        <p className="text-gray-700 mb-6">
+          An unfunded mandate has no public money, so the market-rate units have to carry the
+          affordable ones — and that only pencils once rents clear a threshold set by construction
+          cost, not by the neighborhood. Move the dials to see where that self-finance zone lands,
+          and how far each MIN neighborhood&rsquo;s current rents sit below it. It is, in the end,
+          a bet that rents keep climbing.
+        </p>
+        <SubsidyDial />
       </PageSection>
 
       <PageSection heading="Sources">

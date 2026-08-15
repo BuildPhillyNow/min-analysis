@@ -210,7 +210,7 @@ export const CUMULATIVE_COMPARISON = {
     revenueLabel: "$0",
     estimatedUnitsLost: 1200, // matched control, all types incl. conversions (~1,000–1,400)
     estimatedAffordableLost: 240,
-    programYears: "Jul 2022–2025 (3 years)",
+    programYears: "Jul 2022 – 2025 report (no new completions in 2026, per CARTO)",
   },
 };
 

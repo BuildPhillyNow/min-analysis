@@ -443,7 +443,7 @@ export default function NearTransitPage() {
           </p>
           <p className="text-gray-700 text-lg">
             The choice facing Council is whether to let an unfunded affordability
-            mandate — one that has produced 19 affordable units in three years —
+            mandate — one that has produced 19 affordable units in four years —
             continue to undermine the city&rsquo;s most significant transit-oriented
             housing initiative.
           </p>
