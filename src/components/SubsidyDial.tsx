@@ -12,8 +12,9 @@ import { RENT_GAP_ZIPS } from "@/data/rent-gap";
  * self-finance line: (BE − s·affRent)/(1−s) where the affordability cap binds (affRent < BE),
  * and simply BE where it does not — i.e. at workforce income levels the affordable rent no
  * longer discounts, so the constraint is just ordinary market-rate feasibility.
- * BE (2BR break-even, ~6% yield-on-cost) is shown as a BAND across a plausible construction-cost
- * range (an exogenous market variable, not a policy lever). Rough; rigorous = full pro forma.
+ * BE (2BR break-even, ~6% yield-on-cost) is shown as a BAND across a plausible all-in development-cost
+ * range. Hard construction cost is ~constant citywide; land is the geographic variable and rises with
+ * rents, so a single citywide band is generous to the mandate in high-rent areas. Rough; rigorous = pro forma.
  */
 
 const AMI40_2BR = 1075;
@@ -101,7 +102,7 @@ export const SubsidyDial = () => {
         </span>{" "}
         an unfunded mandate self-finances only where 2BR rents reach the{" "}
         <strong className="text-min-red">≈ {usd(thrLow)}–{usd(thrHigh)}/mo</strong> zone (it varies with
-        construction cost).{" "}
+        development cost).{" "}
         <strong>{nClears}</strong> of {rows.length} neighborhoods clear it outright,{" "}
         <strong>{nBorder}</strong> are borderline, <strong>{nShort}</strong> fall short.
       </div>
@@ -158,8 +159,11 @@ export const SubsidyDial = () => {
         </div>
         <p className="text-xs text-gray-400 mt-3">
           Rough band. The self-finance zone is the 2BR market rent at which the market-rate units&rsquo;
-          margin covers the affordable discount, shown across a plausible range of construction cost at
-          ~6% yield-on-cost. Rents from Zillow (Jun 2026), AMI rents from the 2025 MIR. This marks{" "}
+          margin covers the affordable discount, shown across a plausible range of all-in development cost at
+          ~6% yield-on-cost. Hard construction cost is roughly constant citywide; what varies most by
+          neighborhood is land, which rises with rents — so holding one cost band across every neighborhood
+          is, if anything, generous to the mandate in the priciest areas. Rents from Zillow (Jun 2026), AMI
+          rents from the 2025 MIR. This marks{" "}
           <strong>cost break-even, not a bankable return</strong> — an independent 150-unit pro forma finds
           a financeable deal needs 2BR rents above this band, so &ldquo;breaks even&rdquo; neighborhoods may
           still not attract financing. The rigorous per-project version is a full pro forma.

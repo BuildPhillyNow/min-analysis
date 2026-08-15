@@ -150,7 +150,7 @@ export default function HomePage() {
 
         <p className="text-gray-700 mb-6">
           Without a voucher, an unfunded mandate can fund the affordable units only from the market-rate units in the
-          same building. That cross-subsidy works only where rents clear a threshold set by construction cost. The
+          same building. That cross-subsidy works only where rents clear a threshold set by development cost. The
           model shows where each MIN neighborhood stands, under any program terms.
         </p>
         <SubsidyDial />
