@@ -274,8 +274,13 @@ export default function MemoPage() {
             ]}
           />
           <p className="text-gray-700 mt-4">
-            MIN also banned the fee-in-lieu option that generates MIHB revenue.
-            If the ~{fmt(LOST_REVENUE.lostUnits)} lost units had been built under
+            MIN can collect a fee, but only for the last 5 of its 20 points and only
+            with a Planning and Development waiver (&sect;14-533(3)(b)(.1), at $9/sqft
+            or $10,900 per unit); the first 15% must be built on site with no buyout.
+            In three years that option has raised{" "}
+            {CUMULATIVE_COMPARISON.min.revenueLabel}, because the projects that would
+            pay it are not being built. If the
+            ~{fmt(LOST_REVENUE.lostUnits)} deterred units had instead been built under
             MIHB, the city would have collected an estimated{" "}
             {LOST_REVENUE.estimatedLostRevenueLabel} for the Housing Trust Fund —
             enough for ~{fmt(LOST_REVENUE.householdsHelped)} Basic Systems Repair
@@ -383,9 +388,12 @@ export default function MemoPage() {
             <div className="flex gap-3">
               <span className="font-(family-name:--font-display) font-black text-xl text-bpn-green">3.</span>
               <div>
-                <strong>Restore fee-in-lieu and exempt TOC from the FAR block.</strong>{" "}
-                Remove §14-513(5)(a)(.2)&rsquo;s MIN exclusion to unlock 1,364 TOC
-                units. Restore the fee option to generate Housing Trust Fund revenue.
+                <strong>Broaden the fee-in-lieu waiver.</strong>{" "}
+                MIN&rsquo;s buyout reaches only the last 5 of its 20 points and needs a
+                discretionary waiver; it has raised {CUMULATIVE_COMPARISON.min.revenueLabel}{" "}
+                since 2022. Widening it &mdash; or pairing the mandate with subsidy &mdash;
+                would let projects that cannot carry 20% at 40% AMI contribute to the
+                Housing Trust Fund instead of not building at all.
               </div>
             </div>
             <div className="flex gap-3">
