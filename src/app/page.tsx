@@ -11,6 +11,7 @@ import { ProductionDeclineChart } from "@/components/ProductionDeclineChart";
 import { DID, UNIT_LOSS, UNIT_PRODUCTION, MIN_PIPELINE, INSIDE_MIN_BUILT } from "@/data/min-stats";
 import { MIH_2025_REPORT, CUMULATIVE_COMPARISON, BANNED_BONUSES } from "@/data/mihb-stats";
 import { RENT_GAP_ZIPS, MIN_RENTS } from "@/data/rent-gap";
+import districtBreakout from "@/data/generated/district-breakout.json";
 
 const fmt = (n: number) => n.toLocaleString();
 const usd = (n: number) => `$${Math.round(n).toLocaleString()}`;
@@ -117,6 +118,33 @@ export default function HomePage() {
           comparison area only to {Math.round(100 - UNIT_PRODUCTION.outside.declinePct)}%{" "}
           ({fmt(UNIT_PRODUCTION.outside.preRate)} → {fmt(UNIT_PRODUCTION.outside.postRate)}). The gap between the two is
           the decline attributable to MIN.
+        </p>
+
+        <h3 className="font-(family-name:--font-display) text-lg font-black mb-3">
+          By council district
+        </h3>
+        <DataTable
+          caption="Large projects (10+ units), permitted units per year, before and after July 18, 2022"
+          headers={["District", "Area", "Before", "After", "Change"]}
+          rows={(["3", "7"] as const).flatMap((d) =>
+            (["inside", "outside"] as const).map((area) => {
+              const x = districtBreakout.districts[d][area];
+              return [
+                `District ${d}`,
+                area === "inside" ? "Inside MIN" : "Outside MIN",
+                `${fmt(x.preRate)}/yr`,
+                `${fmt(x.postRate)}/yr`,
+                `−${Math.abs(Math.round(x.changePct))}%`,
+              ];
+            }),
+          )}
+        />
+        <p className="text-sm text-gray-500 mt-3 mb-6">
+          MIN covers parts of Council Districts 3 and 7. In District 3, units inside the overlay fell{" "}
+          {Math.abs(Math.round(districtBreakout.districts["3"].inside.changePct))}% while the rest of the district
+          fell {Math.abs(Math.round(districtBreakout.districts["3"].outside.changePct))}%. In District 7, the overlay
+          and its surroundings fell by similar amounts ({Math.abs(Math.round(districtBreakout.districts["7"].inside.changePct))}%
+          and {Math.abs(Math.round(districtBreakout.districts["7"].outside.changePct))}%), so the clearest gap sits in District 3.
         </p>
 
         <Callout variant="warning" title="Roughly as much deterred as built">

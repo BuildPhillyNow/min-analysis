@@ -6,6 +6,7 @@ import { DID, UNIT_LOSS, UNIT_PRODUCTION, MIN_PIPELINE } from "@/data/min-stats"
 import { MIHB_CUMULATIVE, CUMULATIVE_COMPARISON, LOST_REVENUE } from "@/data/mihb-stats";
 import { OREGON_SB1521, POLICY_COMPARISON } from "@/data/peer-cities";
 import quarterlyData from "@/data/generated/quarterly-permits.json";
+import districtBreakout from "@/data/generated/district-breakout.json";
 import {
   LineChart,
   Line,
@@ -27,6 +28,23 @@ const chartData = quarterlyData.map((d) => ({
   ...d,
   label: `${d.quarter.slice(0, 4)} ${d.quarter.slice(4)}`,
 }));
+
+const D3 = districtBreakout.districts["3"];
+const D7 = districtBreakout.districts["7"];
+const pctStr = (n: number) => `${n < 0 ? "−" : "+"}${Math.abs(Math.round(n))}%`;
+const districtRows = (["3", "7"] as const).flatMap((d) =>
+  (["inside", "outside"] as const).map((area) => {
+    const x = districtBreakout.districts[d][area];
+    return [
+      `District ${d}`,
+      area === "inside" ? "Inside MIN" : "Outside MIN",
+      `${fmt(x.preRate)}/yr`,
+      `${fmt(x.postRate)}/yr`,
+      pctStr(x.changePct),
+      `${x.preProjects} → ${x.postProjects}`,
+    ];
+  }),
+);
 
 const minIdx = chartData.findIndex((d) => d.quarter === "2022Q3");
 const rushStart = chartData.findIndex((d) => d.quarter === "2021Q4");
@@ -95,8 +113,8 @@ export default function MemoPage() {
             This analysis examines {fmt(DID.totalPermits)} building permits (January
             2019 – December 2025) using a difference-in-differences design that
             compares development inside the MIN overlay to development outside MIN
-            but within the same council districts. Every methodological choice is
-            deliberately conservative.
+            but within the same council districts. The sections below report both the
+            raw within-district gap and the lower matched-control estimate.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 my-6">
@@ -127,8 +145,7 @@ export default function MemoPage() {
           </div>
 
           <p className="text-gray-700">
-            The existing TOD overlay shows no evidence of counteracting MIN&rsquo;s
-            chilling effect. The Mayor&rsquo;s Transit-Oriented Communities bill
+            The existing TOD overlay does not offset MIN&rsquo;s drag on permits. The Mayor&rsquo;s Transit-Oriented Communities bill
             would lose at least 1,364 units where MIN blocks its FAR bonus by
             statute. Meanwhile, the city&rsquo;s voluntary Mixed Income Housing Bonus
             (MIHB) has built {MIHB_CUMULATIVE.totalAffordableCreated} affordable
@@ -162,13 +179,31 @@ export default function MemoPage() {
             weaker-market parcels left outside it, so it overstates MIN&rsquo;s effect.
             Against a control matched on market strength, MIN&rsquo;s isolated effect is{" "}
             {UNIT_LOSS.matchedControlDid.label} — about {UNIT_LOSS.newConstructionLabel} deterred
-            new-construction units, and roughly {UNIT_LOSS.headlineLabel} once conversions are counted.
+            new-construction units, and roughly {UNIT_LOSS.headlineLabel} when conversions count.
           </p>
 
           <p className="text-sm text-gray-600 mt-3 mb-4">
-            The {DID.newConstruction.outsideDeclinePct}% decline outside MIN captures
+            The {DID.newConstruction.outsideDeclinePct}% decline outside MIN reflects
             market-wide headwinds. The additional {DID.newConstruction.didEffect}{" "}
-            points inside MIN is the policy&rsquo;s measured impact.
+            points inside MIN are the policy&rsquo;s estimated impact.
+          </p>
+
+          <h3 className="font-(family-name:--font-display) text-lg font-black mt-8 mb-3">
+            By council district: the damage concentrates in District 3
+          </h3>
+          <DataTable
+            caption="Large projects (10+ units), permitted units per year, before and after July 18, 2022"
+            headers={["District", "Area", "Before", "After", "Change", "Projects (before → after)"]}
+            rows={districtRows}
+          />
+          <p className="text-sm text-gray-600 mt-3">
+            MIN covers parts of Council Districts 3 (Gauthier) and 7 (Lozada). In District 3, permitted
+            units inside the overlay fell {pctStr(D3.inside.changePct).slice(1)} while the rest of the district
+            fell {pctStr(D3.outside.changePct).slice(1)}. In District 7, units inside the overlay fell{" "}
+            {pctStr(D7.inside.changePct).slice(1)} and the rest of the district fell{" "}
+            {pctStr(D7.outside.changePct).slice(1)}, so the District 7 overlay fell in line with its
+            surroundings. The District 7 comparison rests on {D7.outside.postProjects} projects outside the overlay
+            after July 2022, so read it as a direction, not a precise rate.
           </p>
 
           <div className="bg-white rounded-xl p-4 shadow-sm">
@@ -203,11 +238,11 @@ export default function MemoPage() {
             2. Estimated Housing Units Lost
           </h2>
           <p className="text-gray-700 mb-4">
-            {UNIT_LOSS.lostPermits} fewer large permits were filed inside MIN than
-            expected under a flat (0% growth) pre-MIN rate. Multiplying that by average
-            project size gives a within-district estimate — shown below for transparency,
-            but superseded: it compares MIN to the weaker-market parcels left outside it,
-            so it runs high.
+            Builders filed {UNIT_LOSS.lostPermits} fewer large permits inside MIN than
+            a flat (0% growth) pre-MIN rate predicts. Multiplying that by average
+            project size gives a within-district estimate. The table shows it for
+            transparency, but the matched estimate replaces it: the within-district
+            estimate compares MIN to the weaker-market parcels outside it, so it runs high.
           </p>
 
           <DataTable
@@ -219,10 +254,10 @@ export default function MemoPage() {
             ]}
           />
           <p className="text-xs text-gray-500 mt-2">
-            Headline instead: against a market-matched control, MIN deterred an estimated{" "}
-            <strong>{UNIT_LOSS.headlineLabel} housing units</strong> ({UNIT_LOSS.deterredTotalRange.label},
-            counting conversions; the stable new-construction core is {UNIT_LOSS.newConstructionLabel})
-            — below the within-district figures above.
+            The headline estimate uses a market-matched control: MIN deterred about{" "}
+            <strong>{UNIT_LOSS.headlineLabel} housing units</strong> ({UNIT_LOSS.deterredTotalRange.label}
+            counting conversions). The stable new-construction core is {UNIT_LOSS.newConstructionLabel}.
+            Both sit below the within-district figures above.
           </p>
         </div>
       </PageSection>
@@ -236,9 +271,9 @@ export default function MemoPage() {
           <p className="text-gray-700 mb-4">
             52% of all lost housing units inside MIN were in Floor Area Ratio
             (FAR) bonus zones
-            (CMX-3/4/5, RMX-3, IRMX, ICMX) — the commercial and mixed-use
-            categories deliberately mapped along transit corridors. These zones
-            declined 68% in permits. RM-1 (small multi-family) was flat (+1%)
+            (CMX-3/4/5, RMX-3, IRMX, ICMX), the commercial and mixed-use
+            categories the City mapped along transit corridors. Permits in these zones
+            fell 68%. RM-1 (small multi-family) was flat (+1%)
             because most projects stay under MIN&rsquo;s 10-unit trigger.
           </p>
           <DataTable
@@ -274,12 +309,12 @@ export default function MemoPage() {
             ]}
           />
           <p className="text-gray-700 mt-4">
-            MIN can collect a fee, but only for the last 5 of its 20 points and only
+            MIN lets a developer pay a fee for only the last 5 of its 20 points, and only
             with a Planning and Development waiver (&sect;14-533(3)(b)(.1), at $9/sqft
-            or $10,900 per unit); the first 15% must be built on site with no buyout.
-            In three years that option has raised{" "}
+            or $10,900 per unit). The first 15% requires on-site units with no buyout.
+            In three years the option has raised{" "}
             {CUMULATIVE_COMPARISON.min.revenueLabel}, because the projects that would
-            pay it are not being built. If the
+            pay it are not getting built. If the
             ~{fmt(LOST_REVENUE.lostUnits)} deterred units had instead been built under
             MIHB, the city would have collected an estimated{" "}
             {LOST_REVENUE.estimatedLostRevenueLabel} for the Housing Trust Fund —
@@ -324,9 +359,8 @@ export default function MemoPage() {
             quarter mile. But §14-513(5)(a)(.2) explicitly blocks the 30% FAR bonus
             for CMX-3/4/5/RMX-3 parcels inside MIN — a 1,364-unit loss that follows
             directly from the statute, about 9% of the 14,527 units TOC would
-            otherwise produce. A behavioral deterrent likely adds more; the figures
-            below include that component, which is being revised against the
-            market-matched control and should be read as provisional.
+            otherwise produce. The figures below add a behavioral-deterrent estimate
+            that we are revising against the market-matched control; treat them as provisional.
           </p>
           <DataTable
             headers={["District", "TOC Yield (no MIN)", "MIN Loss*", "Net Yield"]}
@@ -338,9 +372,8 @@ export default function MemoPage() {
             ]}
           />
           <p className="text-xs text-gray-500 mt-2">
-            *Includes the 1,364-unit statutory FAR-bonus block (a hard floor) plus a
-            provisional behavioral-deterrent estimate under revision against the
-            matched control.
+            *The 1,364-unit statutory FAR-bonus block (a hard floor) plus a provisional
+            behavioral-deterrent estimate that we are revising against the matched control.
           </p>
         </div>
       </PageSection>
@@ -399,8 +432,8 @@ export default function MemoPage() {
             <div className="flex gap-3">
               <span className="font-(family-name:--font-display) font-black text-xl text-bpn-green">4.</span>
               <div>
-                <strong>Require calibration studies.</strong> Biennial reviews tied
-                to construction costs and market rents, as Oregon now requires.
+                <strong>Require calibration studies.</strong> Review the program every
+                two years against construction costs and market rents, as Oregon now requires.
               </div>
             </div>
           </div>
@@ -411,9 +444,9 @@ export default function MemoPage() {
       <PageSection background="cream">
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-gray-700 text-lg">
-            The goal of mixed-income neighborhoods is sound. The mechanism needs to
-            change. Portland found a better way. Oregon made it the law.
-            Philadelphia can do the same.
+            Mixed-income neighborhoods are a sound goal, and the mechanism needs to
+            change. Portland funded its program and construction restarted. Oregon
+            then barred the unfunded version. Philadelphia can follow either step.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3 print:hidden">
             <a href="/#q2" className="px-4 py-2 bg-bpn-dark text-white rounded text-sm font-medium hover:bg-gray-800">
