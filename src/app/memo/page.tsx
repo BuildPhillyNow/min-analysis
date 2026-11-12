@@ -41,6 +41,7 @@ const districtRows = (["3", "7"] as const).flatMap((d) =>
       `${fmt(x.preRate)}/yr`,
       `${fmt(x.postRate)}/yr`,
       pctStr(x.changePct),
+      pctStr(x.changePctExRush),
       `${x.preProjects} → ${x.postProjects}`,
     ];
   }),
@@ -189,21 +190,24 @@ export default function MemoPage() {
           </p>
 
           <h3 className="font-(family-name:--font-display) text-lg font-black mt-8 mb-3">
-            By council district: the damage concentrates in District 3
+            By council district
           </h3>
           <DataTable
             caption="Large projects (10+ units), permitted units per year, before and after July 18, 2022"
-            headers={["District", "Area", "Before", "After", "Change", "Projects (before → after)"]}
+            headers={["District", "Area", "Before", "After", "Change", "Change excl. rush", "Projects (before → after)"]}
             rows={districtRows}
           />
           <p className="text-sm text-gray-600 mt-3">
-            MIN covers parts of Council Districts 3 (Gauthier) and 7 (Lozada). In District 3, permitted
-            units inside the overlay fell {pctStr(D3.inside.changePct).slice(1)} while the rest of the district
-            fell {pctStr(D3.outside.changePct).slice(1)}. In District 7, units inside the overlay fell{" "}
-            {pctStr(D7.inside.changePct).slice(1)} and the rest of the district fell{" "}
-            {pctStr(D7.outside.changePct).slice(1)}, so the District 7 overlay fell in line with its
-            surroundings. The District 7 comparison rests on {D7.outside.postProjects} projects outside the overlay
-            after July 2022, so read it as a direction, not a precise rate.
+            MIN covers parts of Council Districts 3 (Gauthier) and 7 (Lozada). The split by district
+            depends on how the pre-MIN entitlement rush (Q4 2021 and Q1 2022) is treated. With the rush
+            included, District 3 units inside the overlay fell {pctStr(D3.inside.changePct).slice(1)} against{" "}
+            {pctStr(D3.outside.changePct).slice(1)} outside, and District 7 fell{" "}
+            {pctStr(D7.inside.changePct).slice(1)} against {pctStr(D7.outside.changePct).slice(1)}. Excluding the
+            rush, District 3 fell {pctStr(D3.inside.changePctExRush).slice(1)} against{" "}
+            {pctStr(D3.outside.changePctExRush).slice(1)}, and District 7 fell{" "}
+            {pctStr(D7.inside.changePctExRush).slice(1)} against {pctStr(D7.outside.changePctExRush).slice(1)}.
+            Only {D7.outside.postProjects} to {D3.outside.postProjects} projects sit outside the overlay in each
+            district after July 2022, so read the split as a direction, not a precise rate.
           </p>
 
           <div className="bg-white rounded-xl p-4 shadow-sm">

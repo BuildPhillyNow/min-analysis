@@ -125,7 +125,7 @@ export default function HomePage() {
         </h3>
         <DataTable
           caption="Large projects (10+ units), permitted units per year, before and after July 18, 2022"
-          headers={["District", "Area", "Before", "After", "Change"]}
+          headers={["District", "Area", "Before", "After", "Change", "Change excl. rush"]}
           rows={(["3", "7"] as const).flatMap((d) =>
             (["inside", "outside"] as const).map((area) => {
               const x = districtBreakout.districts[d][area];
@@ -135,16 +135,15 @@ export default function HomePage() {
                 `${fmt(x.preRate)}/yr`,
                 `${fmt(x.postRate)}/yr`,
                 `−${Math.abs(Math.round(x.changePct))}%`,
+                `−${Math.abs(Math.round(x.changePctExRush))}%`,
               ];
             }),
           )}
         />
         <p className="text-sm text-gray-500 mt-3 mb-6">
-          MIN covers parts of Council Districts 3 and 7. In District 3, units inside the overlay fell{" "}
-          {Math.abs(Math.round(districtBreakout.districts["3"].inside.changePct))}% while the rest of the district
-          fell {Math.abs(Math.round(districtBreakout.districts["3"].outside.changePct))}%. In District 7, the overlay
-          and its surroundings fell by similar amounts ({Math.abs(Math.round(districtBreakout.districts["7"].inside.changePct))}%
-          and {Math.abs(Math.round(districtBreakout.districts["7"].outside.changePct))}%), so the clearest gap sits in District 3.
+          MIN covers parts of Council Districts 3 and 7. The split by district depends on how the pre-MIN
+          entitlement rush (Q4 2021 and Q1 2022) is treated, and only a handful of projects sit outside the overlay
+          in each district after July 2022. Read it as a direction, not a precise rate.
         </p>
 
         <Callout variant="warning" title="Roughly as much deterred as built">

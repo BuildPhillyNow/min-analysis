@@ -13,6 +13,7 @@ OUT = os.path.join(HERE, "..", "src", "data", "generated", "district-breakout.js
 PRE_Y, POST_Y = 3.54, 3.45
 
 units = collections.defaultdict(float)
+units_x = collections.defaultdict(float)   # excludes the Q4 2021 - Q1 2022 pre-MIN entitlement rush
 projects = collections.defaultdict(int)
 for r in csv.DictReader(open(SRC)):
     if r["is_large"] != "True" or r["has_units"] != "True":
@@ -24,6 +25,8 @@ for r in csv.DictReader(open(SRC)):
     k = (r["council_district"], "inside" if r["in_min"] == "Y" else "outside", r["period"])
     units[k] += u
     projects[k] += 1
+    if not (r["period"] == "pre" and r["quarter"] in ("2021Q4", "2022Q1")):
+        units_x[k] += u
 
 out = {"preYears": PRE_Y, "postYears": POST_Y, "districts": {}}
 for d in ("3", "7"):
@@ -34,6 +37,7 @@ for d in ("3", "7"):
         out["districts"][d][area] = {
             "preRate": round(pre_rate), "postRate": round(post_rate),
             "changePct": round(100 * (post_rate / pre_rate - 1), 1),
+            "changePctExRush": round(100 * ((units_x[(d, area, "post")] / POST_Y) / (units_x[(d, area, "pre")] / (PRE_Y - 0.5)) - 1), 1),
             "preProjects": projects[(d, area, "pre")], "postProjects": projects[(d, area, "post")],
         }
 json.dump(out, open(OUT, "w"), indent=2)
