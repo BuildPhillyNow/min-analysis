@@ -108,7 +108,9 @@ export default function MemoPage() {
             20% affordable housing requirement at 40% of Area Median Income (AMI),
             with no public subsidy,
             on residential developments of 10 or more units in portions of Council
-            Districts 3 and 7. It took effect July 18, 2022.
+            Districts 3 and 7. It took effect July 18, 2022. Under the current council
+            district map, about 1,340 of the overlay&rsquo;s roughly 38,500 parcels sit in
+            District 4 and about 260 in District 8.
           </p>
           <p className="text-gray-700 mb-3">
             This analysis examines {fmt(DID.totalPermits)} building permits (January
@@ -308,7 +310,7 @@ export default function MemoPage() {
               ["In pipeline (approved)", fmt(CUMULATIVE_COMPARISON.mihb.affordableInPipeline), fmt(CUMULATIVE_COMPARISON.min.affordableInPipeline)],
               ["Revenue to city", CUMULATIVE_COMPARISON.mihb.revenueLabel, CUMULATIVE_COMPARISON.min.revenueLabel],
               ["Effect on production", "Incentivizes density", "Deters construction"],
-              ["Geography", "Citywide", "CD3 + CD7 only"],
+              ["Geography", "Citywide", "Parts of Districts 3 and 7; about 1,600 parcels now in Districts 4 and 8"],
             ]}
           />
           <p className="text-gray-700 mt-4">

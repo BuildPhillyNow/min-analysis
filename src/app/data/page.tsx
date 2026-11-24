@@ -205,6 +205,13 @@ export default function DataPage() {
               CD3+CD7 is smaller than the treatment group (37 vs 125 large permits
               pre-MIN), which increases variance in the DiD estimate.
             </li>
+            <li>
+              <strong>Districts 4 and 8:</strong> The permit dataset covers Council
+              Districts 3 and 7. Under the current council map, about 1,340 of the
+              overlay&rsquo;s roughly 38,500 parcels sit in District 4 and about 260
+              in District 8 (about 4% of the overlay, per BPN parcel data, October
+              2026). Permits on those parcels are not in the dataset.
+            </li>
           </ul>
         </div>
       </PageSection>

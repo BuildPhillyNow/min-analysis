@@ -143,7 +143,9 @@ export default function HomePage() {
           )}
         />
         <p className="text-sm text-gray-500 mt-3 mb-6">
-          MIN covers parts of Council Districts 3 and 7. The split by district depends on how the pre-MIN
+          MIN covers parts of Council Districts 3 and 7. Under the current council map, about 1,340 of its roughly
+          38,500 parcels sit in District 4 and about 260 in District 8; the permit data here covers Districts 3 and 7
+          only. The split by district depends on how the pre-MIN
           entitlement rush (Q4 2021 and Q1 2022) is treated, and only a handful of projects sit outside the overlay
           in each district after July 2022. Read it as a direction, not a precise rate.
         </p>

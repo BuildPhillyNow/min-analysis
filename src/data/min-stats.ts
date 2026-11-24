@@ -309,6 +309,19 @@ export const DATA_FILES = [
   { name: "quarterly-permits.json", rows: 28, cols: null, description: "Quarterly permit counts by inside/outside MIN, for charts" },
 ];
 
+// ===== MIN parcels by current council district =====
+// Count of parcels carrying the /MIN overlay tag, by 2024 council district.
+// Source: BPN parcel cache (PWD parcels joined to the City's zoning-overlay and
+// council-district layers), written 2026-10-08. 38,507 parcels in all.
+export const MIN_PARCELS_BY_DISTRICT = {
+  asOf: "October 2026",
+  total: 38507,
+  d7: 20810,
+  d3: 16098,
+  d4: 1339,
+  d8: 260,
+};
+
 // ===== Methodology =====
 
 export const METHODOLOGY = {
