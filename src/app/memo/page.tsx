@@ -267,19 +267,17 @@ export default function MemoPage() {
         </div>
       </PageSection>
 
-      {/* Section 3: Transit-Oriented Zoning Hit Hardest */}
+      {/* Section 3: Permits by zoning district */}
       <PageSection background="cream">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
-            3. Transit-Oriented Zoning Categories Hit Hardest
+            3. Large Permits Inside MIN by Zoning District
           </h2>
           <p className="text-gray-700 mb-4">
-            52% of all lost housing units inside MIN were in Floor Area Ratio
-            (FAR) bonus zones
-            (CMX-3/4/5, RMX-3, IRMX, ICMX), the commercial and mixed-use
-            categories the City mapped along transit corridors. Permits in these zones
-            fell 68%. RM-1 (small multi-family) was flat (+1%)
-            because most projects stay under MIN&rsquo;s 10-unit trigger.
+            The table counts large permits and their units inside MIN before and
+            after the overlay took effect, by zoning district. These are raw counts,
+            not estimates of MIN&rsquo;s effect: they do not adjust for the market-wide
+            slowdown.
           </p>
           <DataTable
             caption="Large permits inside MIN by zoning category"
