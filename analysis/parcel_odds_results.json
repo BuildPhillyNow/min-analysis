@@ -1,0 +1,161 @@
+{
+ "parcels_citywide": 546044,
+ "sites_with_10plus_capacity": 11930,
+ "sites_inside_min": 1216,
+ "project_placement": {
+  "projects_in_periods": 674,
+  "on_a_10plus_capacity_private_parcel": 358,
+  "inside_min_share_placed": 0.609,
+  "outside_share_placed": 0.519,
+  "placed_by_period_inside": {
+   "0": 0.64,
+   "1": 0.517
+  },
+  "placed_by_period_outside": {
+   "0": 0.559,
+   "1": 0.46
+  }
+ },
+ "models": [
+  {
+   "sample": "citywide",
+   "sites": 11930,
+   "sites_inside": 1216,
+   "starts": {
+    "min0_post0": 162,
+    "min0_post1": 100,
+    "min1_post0": 47,
+    "min1_post1": 15
+   },
+   "starts_per_1000_sites": {
+    "min0_post0": 15.12,
+    "min0_post1": 9.33,
+    "min1_post0": 38.65,
+    "min1_post1": 12.34
+   },
+   "no controls": {
+    "odds_ratio": 0.51,
+    "ci95": [
+     0.29,
+     0.88
+    ],
+    "p": 0.016,
+    "post_odds_ratio_outside": 0.61
+   },
+   "with controls": {
+    "odds_ratio": 0.48,
+    "ci95": [
+     0.26,
+     0.88
+    ],
+    "p": 0.018,
+    "post_odds_ratio_outside": 2.7
+   }
+  },
+  {
+   "sample": "price-matched tracts (5-95 band)",
+   "sites": 9097,
+   "sites_inside": 1216,
+   "starts": {
+    "min0_post0": 125,
+    "min0_post1": 67,
+    "min1_post0": 47,
+    "min1_post1": 15
+   },
+   "starts_per_1000_sites": {
+    "min0_post0": 15.86,
+    "min0_post1": 8.5,
+    "min1_post0": 38.65,
+    "min1_post1": 12.34
+   },
+   "no controls": {
+    "odds_ratio": 0.58,
+    "ci95": [
+     0.33,
+     1.03
+    ],
+    "p": 0.064,
+    "post_odds_ratio_outside": 0.53
+   },
+   "with controls": {
+    "odds_ratio": 0.61,
+    "ci95": [
+     0.33,
+     1.15
+    ],
+    "p": 0.127,
+    "post_odds_ratio_outside": 7.48
+   }
+  },
+  {
+   "sample": "within 2,500 ft of the MIN boundary",
+   "sites": 3089,
+   "sites_inside": 997,
+   "starts": {
+    "min0_post0": 53,
+    "min0_post1": 23,
+    "min1_post0": 39,
+    "min1_post1": 13
+   },
+   "starts_per_1000_sites": {
+    "min0_post0": 25.33,
+    "min0_post1": 10.99,
+    "min1_post0": 39.12,
+    "min1_post1": 13.04
+   },
+   "no controls": {
+    "odds_ratio": 0.76,
+    "ci95": [
+     0.36,
+     1.6
+    ],
+    "p": 0.47,
+    "post_odds_ratio_outside": 0.43
+   },
+   "with controls": {
+    "odds_ratio": 0.76,
+    "ci95": [
+     0.34,
+     1.73
+    ],
+    "p": 0.519,
+    "post_odds_ratio_outside": 7.66
+   }
+  },
+  {
+   "sample": "within 1,500 ft of the MIN boundary",
+   "sites": 1980,
+   "sites_inside": 716,
+   "starts": {
+    "min0_post0": 33,
+    "min0_post1": 11,
+    "min1_post0": 27,
+    "min1_post1": 10
+   },
+   "starts_per_1000_sites": {
+    "min0_post0": 26.11,
+    "min0_post1": 8.7,
+    "min1_post0": 37.71,
+    "min1_post1": 13.97
+   },
+   "no controls": {
+    "odds_ratio": 1.1,
+    "ci95": [
+     0.45,
+     2.68
+    ],
+    "p": 0.828,
+    "post_odds_ratio_outside": 0.33
+   },
+   "with controls": {
+    "odds_ratio": 1.14,
+    "ci95": [
+     0.39,
+     3.3
+    ],
+    "p": 0.815,
+    "post_odds_ratio_outside": 0.41
+   }
+  }
+ ]
+}
