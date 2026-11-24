@@ -149,7 +149,7 @@ export const POLICY_COMPARISON = {
     ["Trigger", "20+ units", "20+ units", "All multifamily", "10+ units", "Any size (voluntary)"],
     ["Duration", "99 years", "30 years", "99 years", "50 years", "50 years"],
     ["Threshold gaming", "Was 50%, now normal", "N/A", "N/A", "None (freeze)", "N/A"],
-    ["Revenue to city", "Tax revenue forgone", "Tax revenue forgone", "Tax revenue forgone", "$0", "$36.3M to HTF"],
+    ["Revenue to city", "Tax revenue forgone", "Tax revenue forgone", "Tax revenue forgone", "$0", "$37.0M to HTF"],
     ["Housing effect", "Production restarted", "Too early to tell", "Building near rail", "−37 pp DiD collapse", "Incentivizes density"],
   ],
 };

@@ -304,7 +304,7 @@ export const ZONING_COLLAPSE = [
 // ===== Data Files =====
 
 export const DATA_FILES = [
-  { name: "min_permits_enriched_2025.csv", rows: 11431, cols: 22, description: "All permits in CD3+CD7 (2019–2025) with MIN classification, OPA data, and unit counts" },
+  { name: "min_permits_enriched_2025.csv", rows: 11431, cols: 18, description: "All permits in CD3+CD7 (2019–2025) with MIN classification, OPA data, and unit counts" },
   { name: "frozen_parcels_inside_min.csv", rows: 1741, cols: null, description: "Addresses inside MIN with no post-MIN development activity" },
   { name: "quarterly-permits.json", rows: 28, cols: null, description: "Quarterly permit counts by inside/outside MIN, for charts" },
 ];

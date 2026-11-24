@@ -86,8 +86,8 @@ export const MIHB_CUMULATIVE = {
   /** Deprecated created+under-construction figure (300) from the 2024 report — do not present as "built" */
   totalAffordableUnderConstruction: 159,
   totalAffordableCombined: 300,
-  totalContributions: 36885767, // $36.3M through 2024 + $585,767 in 2025
-  contributionsLabel: "$36.9M",
+  totalContributions: 36963133, // sum of MIHB_ANNUAL payments 2019–2025 (2024 = $1,458,073 per the 2024 report)
+  contributionsLabel: "$37.0M",
   /** From 2021 data: ~77% chose fee-in-lieu, ~23% built units on-site */
   feeInLieuPct: 77,
   onSitePct: 23,
@@ -196,8 +196,8 @@ export const CUMULATIVE_COMPARISON = {
     affordableInPipeline: 102, // approved, not yet built
     affordableUnderConstruction: 102,
     affordableTotal: 194, // built only — the honest "delivered" number
-    totalRevenue: 36885767,
-    revenueLabel: "$36.9M",
+    totalRevenue: 36963133,
+    revenueLabel: "$37.0M",
     marketRateBonusUnits: "1,000+",
     programYears: "2019–2025 (7 years)",
   },
@@ -225,8 +225,8 @@ export const MIN_VS_MIHB = {
     affordableDelivered: 194, // built (CO'd), 2025 MIR
     affordableUnderConstruction: 102, // approved pipeline
     affordableCombined: 194, // built only
-    revenueToCity: 36885767,
-    revenueLabel: "$36.9M",
+    revenueToCity: 36963133,
+    revenueLabel: "$37.0M",
     feeInLieuAvailable: true,
     effectOnProduction: "Incentivizes additional density — developers build MORE because of the program",
     affordabilityLevel: "50% or 60% AMI (developer chooses)",

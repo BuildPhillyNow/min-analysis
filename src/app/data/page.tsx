@@ -54,8 +54,7 @@ export default function DataPage() {
           </div>
 
           <p className="text-sm text-gray-500 mt-4">
-            The download links above are not active yet. To request the files,
-            contact{" "}
+            Questions about the files? Contact{" "}
             <a href="mailto:jon@buildphillynow.org" className="underline">
               jon@buildphillynow.org
             </a>.
