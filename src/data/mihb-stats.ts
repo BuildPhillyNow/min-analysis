@@ -242,7 +242,8 @@ export const MIN_VS_MIHB = {
     affordablePaperOnly: 112,
     revenueToCity: 0,
     revenueLabel: "$0",
-    feeInLieuAvailable: false,
+    /** Narrow: waiver only, last 5 of 20 points (§14-533(3)(b)(.1)). Not rendered. */
+    feeInLieuAvailable: true,
     effectOnProduction: "Deters construction — developers build LESS or not at all",
     affordabilityLevel: "40% AMI (no choice)",
     setAsidePct: 20,
@@ -250,7 +251,9 @@ export const MIN_VS_MIHB = {
 };
 
 // ===== Lost MIHB Revenue Estimate =====
-// MIN banned the fee-in-lieu option in CD3+CD7.
+// MIN allows a payment in lieu only by waiver, for the last 5 of its 20 points
+// (§14-533(3)(b)(.1)); the City reports $0 collected. This block prices foregone
+// MIHB fees on units that were never built.
 // If lost projects had been built under MIHB instead:
 
 export const LOST_REVENUE = {
@@ -287,7 +290,7 @@ export const LOST_REVENUE = {
  * This is NOT the citywide MIHB revenue — MIN only applies in CD3+CD7.
  * We can't blame MIN for the citywide MIHB revenue drop (which was driven
  * by the tax abatement phaseout). But we CAN estimate what CD3+CD7 would
- * have contributed to the HTF if MIN hadn't banned the fee-in-lieu option.
+ * have contributed to the HTF if the deterred projects had been built under MIHB.
  *
  * The HOME bond (Neighborhood Preservation Initiative, 2023) borrowed
  * $400M+ for housing programs. MIHB revenue comes to the city for free.
@@ -332,9 +335,8 @@ export const BANNED_BONUSES = {
     { name: "Underground Parking", section: "§14-702(9)", note: "Only available if Mixed Income Housing bonus is also earned" },
     { name: "Green Building", section: "§14-702(10)", note: "Only available if Mixed Income Housing bonus is also earned" },
   ],
-  /** The 30% FAR bonus from TOC is also blocked per §14-513(5)(a)(.2) */
-  tocFarBonusBlocked: true,
-  /** From our TOC analysis: 1,364 units lost to FAR bonus blocking alone */
-  tocUnitsBlockedByFar: 1364,
+  // RETIRED Nov 2026: tocFarBonusBlocked / tocUnitsBlockedByFar (1,364). §14-513(5)(a)(.2)
+  // leaves MIN lots out of the 30% /TOC FAR increase, but Table 14-533-4 gives them
+  // higher limits (CMX-3 in /TOC 800% vs 650%), so there is no net FAR loss.
   explanation: "MIN does not just impose an affordability mandate — it also blocks access to the floor area bonuses that are the primary mechanism for MIHB revenue generation. In CMX-3/4/5/RMX-3 zones, developers cannot earn any bonus except Mixed Income Housing, and only if they meet MIN's 20% at 40% AMI threshold first. This creates a catch-22: the bonus that would make the project economically viable is conditioned on meeting an affordability requirement that makes the project economically unviable.",
 };

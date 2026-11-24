@@ -146,9 +146,9 @@ export default function MemoPage() {
           </div>
 
           <p className="text-gray-700">
-            The existing TOD overlay does not offset MIN&rsquo;s drag on permits. The Mayor&rsquo;s Transit-Oriented Communities bill
-            would lose at least 1,364 units where MIN blocks its FAR bonus by
-            statute. Meanwhile, the city&rsquo;s voluntary Mixed Income Housing Bonus
+            Near transit, the larger buildings the zoning code allows inside MIN come
+            only with the 20% requirement, so transit-oriented zoning adds homes there
+            only where a project can carry the mandate. Meanwhile, the city&rsquo;s voluntary Mixed Income Housing Bonus
             (MIHB) has built {MIHB_CUMULATIVE.totalAffordableCreated} affordable
             units and {MIHB_CUMULATIVE.contributionsLabel} in Housing
             Trust Fund revenue using the incentive-based approach MIN rejected.
@@ -185,8 +185,9 @@ export default function MemoPage() {
 
           <p className="text-sm text-gray-600 mt-3 mb-4">
             The {DID.newConstruction.outsideDeclinePct}% decline outside MIN reflects
-            market-wide headwinds. The additional {DID.newConstruction.didEffect}{" "}
-            points inside MIN are the policy&rsquo;s estimated impact.
+            market-wide headwinds and the weaker markets left outside the overlay. The
+            additional {DID.newConstruction.didEffect} points inside MIN are an upper
+            bound on the policy&rsquo;s effect, not the estimate.
           </p>
 
           <h3 className="font-(family-name:--font-display) text-lg font-black mt-8 mb-3">
@@ -314,8 +315,10 @@ export default function MemoPage() {
           />
           <p className="text-gray-700 mt-4">
             MIN lets a developer pay a fee for only the last 5 of its 20 points, and only
-            with a Planning and Development waiver (&sect;14-533(3)(b)(.1), at $9/sqft
-            or $10,900 per unit). The first 15% requires on-site units with no buyout.
+            with a Planning and Development waiver (&sect;14-533(3)(b)(.1)). The fee is
+            $9 per square foot of the maximum floor area allowed in RM-2/3/4, RMX, IRMX
+            and CMX-3/4/5 districts, and $10,900 per allowed unit in RM-1 and
+            CMX-1/2/2.5. The first 15% requires on-site units with no buyout.
             In three years the option has raised{" "}
             {CUMULATIVE_COMPARISON.min.revenueLabel}, because the projects that would
             pay it are not getting built. If the
@@ -356,28 +359,31 @@ export default function MemoPage() {
       <PageSection>
         <div className="max-w-4xl mx-auto">
           <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
-            6. Threat to the Transit-Oriented Communities Bill
+            6. MIN and Transit-Oriented Zoning
           </h2>
           <p className="text-gray-700 mb-3">
-            Mayor Parker&rsquo;s TOC bill expands the TOD overlay from 500 feet to a
-            quarter mile. But §14-513(5)(a)(.2) explicitly blocks the 30% FAR bonus
-            for CMX-3/4/5/RMX-3 parcels inside MIN — a 1,364-unit loss that follows
-            directly from the statute, about 9% of the 14,527 units TOC would
-            otherwise produce. The figures below add a behavioral-deterrent estimate
-            that we are revising against the market-matched control; treat them as provisional.
+            The Transit-Oriented Communities (/TOC) overlay, amended in June 2026, covers
+            lots within a quarter mile of 13 Market-Frankford Line stations. It overlaps
+            MIN in West Philadelphia and Kensington, and every /TOC lot in the 7th
+            Council District is now inside MIN (&sect;14-533(1)(b)).
           </p>
-          <DataTable
-            headers={["District", "TOC Yield (no MIN)", "MIN Loss*", "Net Yield"]}
-            rows={[
-              ["D3 (Gauthier)", "5,880", "−1,779 (30%)", "4,101"],
-              ["D7 (Lozada)", "6,076", "−1,253 (21%)", "4,823"],
-              ["D1 (Squilla)", "2,571", "0", "2,571"],
-              ["Total", "14,527", "−3,032 (20.9%)", "11,495"],
-            ]}
-          />
-          <p className="text-xs text-gray-500 mt-2">
-            *The 1,364-unit statutory FAR-bonus block (a hard floor) plus a provisional
-            behavioral-deterrent estimate that we are revising against the matched control.
+          <p className="text-gray-700 mb-3">
+            MIN does not take density away near transit. &sect;14-513(5)(a)(.2) leaves MIN
+            lots out of the 30% floor-area increase that /TOC gives CMX-3, CMX-4 and CMX-5
+            lots, but MIN&rsquo;s own table sets higher limits: 800% of lot area for
+            CMX-3 inside /TOC, against 650% with the /TOC increase alone, 750% against
+            650% for CMX-4, and 1,600% against 1,560% for CMX-5 (Table 14-533-4). Those
+            limits apply to projects that are subject to the 20% requirement. The added
+            homes near transit therefore depend on whether projects can carry the mandate
+            without subsidy.
+          </p>
+          <p className="text-sm text-gray-600 mt-3">
+            Earlier versions of this memo reported a 1,364-unit loss from a statutory block
+            on the transit floor-area bonus, and a district table built on it. We have
+            withdrawn those figures. They treated the exclusion in &sect;14-513(5)(a)(.2) as
+            a net loss of floor area, which it is not, and added a deterrent rate taken
+            from the within-district comparison. We have not published a replacement
+            estimate for transit zones. The MIN-wide estimate in section 2 stands.
           </p>
         </div>
       </PageSection>

@@ -54,8 +54,8 @@ export default function DataPage() {
           </div>
 
           <p className="text-sm text-gray-500 mt-4">
-            Data files will be hosted at the download links above once the site is
-            deployed. For immediate access, contact{" "}
+            The download links above are not active yet. To request the files,
+            contact{" "}
             <a href="mailto:jon@buildphillynow.org" className="underline">
               jon@buildphillynow.org
             </a>.
@@ -90,9 +90,10 @@ export default function DataPage() {
           <p className="text-gray-700 mb-3">
             The analysis compares building permits inside the MIN overlay to permits
             outside MIN but within the same council districts (CD3 and CD7). This
-            within-district design controls for neighborhood-level trends, political
-            attention, demographics, and market cycles. The only systematic
-            difference between the two groups is MIN exposure.
+            within-district design holds the council district constant. It does not
+            hold market strength constant: the parcels left outside MIN sit in weaker
+            markets, so the within-district gap is an upper bound on MIN&rsquo;s
+            effect. The matched-control estimate below is the headline.
           </p>
           <p className="text-gray-700 mb-3">
             Because the pre-MIN period (3.54 years) and post-MIN period (3.45 years)
@@ -143,31 +144,18 @@ export default function DataPage() {
           </p>
 
           <h3 className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">
-            TOC Yield Analysis
+            Transit Zones
           </h3>
           <p className="text-gray-700 mb-3">
-            The forward-looking TOC impact uses a hybrid methodology:
-          </p>
-          <ul className="list-disc pl-5 text-gray-700 text-sm space-y-1 mb-3">
-            <li>
-              <strong>FAR-bonus zones (CMX-3/4/5/RMX-3) in MIN:</strong> 30% FAR
-              bonus blocked by law per §14-513(5)(a)(.2). Zero additional units.
-            </li>
-            <li>
-              <strong>Density-bonus zones (RM-1/CMX-1/CMX-2/CMX-2.5) in MIN:</strong>{" "}
-              50% density bonus is legally available, but a behavioral deterrent is
-              applied to projects with 10+ unit capacity. The rate used here (0.44)
-              derives from the within-district comparison (expected 28.7/yr, actual
-              16.0/yr) and is therefore an upper bound: the matched-control deterrent
-              is smaller (~450 units citywide). This component is under revision
-              against the matched control, so the behavioral share of the TOC
-              estimate below should be read as provisional.
-            </li>
-          </ul>
-          <p className="text-gray-700 mb-3">
-            Parcel-level capacity uses the BPN zoning rules engine with Philadelphia
-            Zoning Code dimensional standards and Eriksen &amp; Orlando (2022)
-            construction cost thresholds for the cost cliff adjustment.
+            Earlier versions of this site estimated how many homes MIN would cost the
+            Transit-Oriented Communities (/TOC) overlay, including a 1,364-unit loss
+            from a statutory block on the transit floor-area bonus. We have withdrawn
+            that estimate. &sect;14-513(5)(a)(.2) does leave MIN lots out of the 30%
+            floor-area increase, but Table 14-533-4 gives those lots higher limits
+            (for CMX-3 inside /TOC, 800% of lot area against 650%), available to
+            projects subject to the 20% requirement. The second component applied a
+            deterrent rate from the within-district comparison, which is an upper
+            bound. The site now makes no unit estimate specific to transit zones.
           </p>
 
           <h3 className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">

@@ -200,15 +200,17 @@ export default function HomePage() {
             ["Affordable units built, since 2017", fmt(CUMULATIVE_COMPARISON.mihb.affordableCreated), fmt(CUMULATIVE_COMPARISON.min.affordableDelivered)],
             ["Contributed to the Housing Trust Fund", CUMULATIVE_COMPARISON.mihb.revenueLabel, CUMULATIVE_COMPARISON.min.revenueLabel],
             ["Mechanism", "Incentivizes added density", "20% at 40% AMI required, no subsidy"],
-            ["Fee-in-lieu option", "Available by right", "Last 5 of 20 points only, at DPD discretion"],
+            ["Fee-in-lieu option", "Available by right", "Last 5 of 20 points only, by waiver"],
           ]}
         />
         <p className="text-gray-700 mt-4">
           The incentive has produced roughly ten times the affordable units of the mandate, and funds the trust fund
-          the mandate does not. MIN is not barred from collecting a fee &mdash; &sect;14-533(3)(b)(.1) lets a developer
-          buy out the last 5 of its 20 points at $9/sqft or $10,900 per unit, subject to a Planning and Development
-          waiver. The first 15% must still be built on site, with no buyout available. In three years that option has
-          raised nothing, because the projects that would pay it are not being built.
+          the mandate does not. MIN does allow a payment in lieu, but only for part of the requirement. Under
+          &sect;14-533(3)(b)(.1), a developer can ask the Department of Planning and Development for a waiver to pay a
+          fee, or to build the units off site within half a mile, for the last 5 of the 20 points. The fee is $9 per
+          square foot of the maximum floor area allowed in RM-2/3/4, RMX, IRMX and CMX-3/4/5 districts, and $10,900
+          per allowed unit in RM-1 and CMX-1/2/2.5. The first 15% must be built on site, with no buyout. In three
+          years that option has raised nothing, because the projects that would pay it are not being built.
         </p>
         <p className="text-gray-600 mt-6">
           The comparison matters now, because MIN&rsquo;s record bears on the City&rsquo;s largest housing commitment.
