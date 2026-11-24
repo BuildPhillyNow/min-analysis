@@ -1,27 +1,23 @@
-import { UNIT_PRODUCTION } from "@/data/min-stats";
+import { E } from "@/data/evidence";
 
 /**
- * Indexed decline chart. Each bar is annual production AFTER MIN as a share of
- * that area's OWN pre-MIN rate (=100%). Indexing solves the ~7:1 scale gap
- * between inside (2,133/yr) and the comparison (289/yr) so both declines are
- * readable; the gap between the bars is the difference-in-differences — the
- * within-district gap (an upper bound on MIN's effect; see METHODOLOGY §2). Built in plain HTML/CSS (a cumulative line, or a
- * raw grouped bar, can't show a rate decline legibly).
+ * Indexed decline chart. Each bar is yearly project starts under MIN as a share of
+ * the same area's own 2016-2020 rate (=100%). Indexing lets two areas of very
+ * different size be read on one scale. Plain HTML/CSS.
  */
 
-const fmt = (n: number) => n.toLocaleString();
-
+const p = E.main.projects;
 const rows = [
   {
     label: "Inside MIN",
-    pct: Math.round(100 - UNIT_PRODUCTION.inside.declinePct),
-    sub: `${fmt(UNIT_PRODUCTION.inside.preRate)} → ${fmt(UNIT_PRODUCTION.inside.postRate)} units/yr`,
+    pct: 100 + p.insideChg,
+    sub: `${p.insideBase} → ${p.insidePost} projects a year`,
     color: "#c0392b",
   },
   {
-    label: "Rest of Districts 3 and 7",
-    pct: Math.round(100 - UNIT_PRODUCTION.outside.declinePct),
-    sub: `${fmt(UNIT_PRODUCTION.outside.preRate)} → ${fmt(UNIT_PRODUCTION.outside.postRate)} units/yr`,
+    label: "Comparable areas outside MIN",
+    pct: 100 + p.controlChg,
+    sub: `${p.controlBase} → ${p.controlPost} projects a year`,
     color: "#94a3b8",
   },
 ];
@@ -29,7 +25,7 @@ const rows = [
 export const ProductionDeclineChart = () => (
   <div className="bg-white rounded-xl p-5 shadow-sm">
     <div className="text-sm font-semibold text-gray-700 mb-5">
-      Annual housing production after MIN, vs. each area&rsquo;s own pre-MIN rate
+      Housing projects of 10+ homes starting each year, as a share of the same area&rsquo;s 2016&ndash;2020 rate
     </div>
 
     <div className="space-y-5">
@@ -40,7 +36,6 @@ export const ProductionDeclineChart = () => (
             <span className="text-xs text-gray-400">{r.sub}</span>
           </div>
           <div className="relative h-9 rounded bg-gray-100">
-            {/* full width = the area's own pre-MIN rate (100%) */}
             <div className="absolute inset-y-0 right-0 border-r-2 border-dashed border-gray-400" />
             <div className="h-full rounded flex items-center justify-end pr-2 min-w-[2.5rem]"
               style={{ width: `${r.pct}%`, background: r.color }}>
@@ -53,7 +48,7 @@ export const ProductionDeclineChart = () => (
 
     <div className="flex justify-between text-[11px] text-gray-400 mt-2">
       <span>0</span>
-      <span>100% = each area&rsquo;s pre-MIN annual rate</span>
+      <span>100% = each area&rsquo;s 2016&ndash;2020 yearly rate</span>
     </div>
   </div>
 );

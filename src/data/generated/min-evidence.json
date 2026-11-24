@@ -1,0 +1,590 @@
+{
+ "asOf": "November 2026",
+ "baseline": "July 2016 to July 2020",
+ "post": "July 2022 to July 2026",
+ "cohortProjects": 1408,
+ "main": {
+  "nInside": 236,
+  "nControl": 696,
+  "projects": {
+   "insideBase": 21.5,
+   "insidePost": 6.8,
+   "controlBase": 55.0,
+   "controlPost": 30.8,
+   "insideChg": -69,
+   "controlChg": -44,
+   "gap": 24,
+   "gapLow": 1,
+   "gapHigh": 49,
+   "shortfall": 21,
+   "shortfallLow": 0,
+   "shortfallHigh": 53,
+   "sharePositive": 0.982
+  },
+  "units": {
+   "insideBase": 1221.8,
+   "insidePost": 297.5,
+   "controlBase": 2451.5,
+   "controlPost": 1553.2,
+   "insideChg": -76,
+   "controlChg": -37,
+   "gap": 39,
+   "gapLow": 10,
+   "gapHigh": 71,
+   "shortfall": 1900,
+   "shortfallLow": 308,
+   "shortfallHigh": 4300,
+   "sharePositive": 0.994
+  }
+ },
+ "gapRangeAcrossControls": {
+  "projects": [
+   23,
+   36
+  ],
+  "units": [
+   39,
+   48
+  ]
+ },
+ "excludeFirstThreeMonths": {
+  "nInside": 231,
+  "nControl": 680,
+  "projects": {
+   "insideBase": 21.5,
+   "insidePost": 5.5,
+   "controlBase": 55.0,
+   "controlPost": 26.8,
+   "insideChg": -74,
+   "controlChg": -51,
+   "gap": 23,
+   "gapLow": 1,
+   "gapHigh": 45,
+   "shortfall": 20,
+   "shortfallLow": 0,
+   "shortfallHigh": 49,
+   "sharePositive": 0.981
+  },
+  "units": {
+   "insideBase": 1221.8,
+   "insidePost": 257.5,
+   "controlBase": 2451.5,
+   "controlPost": 1337.2,
+   "insideChg": -79,
+   "controlChg": -46,
+   "gap": 34,
+   "gapLow": 6,
+   "gapHigh": 65,
+   "shortfall": 1600,
+   "shortfallLow": 184,
+   "shortfallHigh": 3800,
+   "sharePositive": 0.988
+  }
+ },
+ "newResidential": {
+  "nInside": 173,
+  "nControl": 446,
+  "projects": {
+   "insideBase": 17.8,
+   "insidePost": 4.2,
+   "controlBase": 39.0,
+   "controlPost": 14.8,
+   "insideChg": -76,
+   "controlChg": -62,
+   "gap": 14,
+   "gapLow": -3,
+   "gapHigh": 34,
+   "shortfall": 10,
+   "shortfallLow": -1,
+   "shortfallHigh": 28,
+   "sharePositive": 0.953
+  },
+  "units": {
+   "insideBase": 960.5,
+   "insidePost": 184.5,
+   "controlBase": 1644.2,
+   "controlPost": 733.0,
+   "insideChg": -81,
+   "controlChg": -55,
+   "gap": 25,
+   "gapLow": -3,
+   "gapHigh": 58,
+   "shortfall": 975,
+   "shortfallLow": -68,
+   "shortfallHigh": 2700,
+   "sharePositive": 0.965
+  }
+ },
+ "district3": {
+  "nInside": 114,
+  "nControl": 522,
+  "projects": {
+   "insideBase": 9.8,
+   "insidePost": 2.2,
+   "controlBase": 40.5,
+   "controlPost": 24.0,
+   "insideChg": -77,
+   "controlChg": -41,
+   "gap": 36,
+   "gapLow": 11,
+   "gapHigh": 74,
+   "shortfall": 14,
+   "shortfallLow": 4,
+   "shortfallHigh": 30,
+   "sharePositive": 0.999
+  },
+  "units": {
+   "insideBase": 734.8,
+   "insidePost": 130.8,
+   "controlBase": 1765.2,
+   "controlPost": 1155.2,
+   "insideChg": -82,
+   "controlChg": -35,
+   "gap": 48,
+   "gapLow": 14,
+   "gapHigh": 87,
+   "shortfall": 1400,
+   "shortfallLow": 255,
+   "shortfallHigh": 3400,
+   "sharePositive": 0.996
+  }
+ },
+ "district7": {
+  "nInside": 112,
+  "nControl": 538,
+  "projects": {
+   "insideBase": 11.5,
+   "insidePost": 3.5,
+   "controlBase": 40.2,
+   "controlPost": 25.8,
+   "insideChg": -70,
+   "controlChg": -36,
+   "gap": 34,
+   "gapLow": -12,
+   "gapHigh": 64,
+   "shortfall": 15,
+   "shortfallLow": -2,
+   "shortfallHigh": 46,
+   "sharePositive": 0.944
+  },
+  "units": {
+   "insideBase": 484.5,
+   "insidePost": 133.5,
+   "controlBase": 1701.2,
+   "controlPost": 1304.2,
+   "insideChg": -72,
+   "controlChg": -23,
+   "gap": 49,
+   "gapLow": -19,
+   "gapHigh": 96,
+   "shortfall": 952,
+   "shortfallLow": -140,
+   "shortfallHigh": 2800,
+   "sharePositive": 0.95
+  }
+ },
+ "ucVsCore": {
+  "nInside": 114,
+  "nControl": 142,
+  "projects": {
+   "insideBase": 9.8,
+   "insidePost": 2.2,
+   "controlBase": 8.8,
+   "controlPost": 7.8,
+   "insideChg": -77,
+   "controlChg": -11,
+   "gap": 66,
+   "gapLow": 31,
+   "gapHigh": 114,
+   "shortfall": 26,
+   "shortfallLow": 9,
+   "shortfallHigh": 49,
+   "sharePositive": 1.0
+  },
+  "units": {
+   "insideBase": 734.8,
+   "insidePost": 130.8,
+   "controlBase": 1051.0,
+   "controlPost": 1005.8,
+   "insideChg": -82,
+   "controlChg": -4,
+   "gap": 78,
+   "gapLow": 20,
+   "gapHigh": 192,
+   "shortfall": 2300,
+   "shortfallLow": 362,
+   "shortfallHigh": 6700,
+   "sharePositive": 0.997
+  }
+ },
+ "ucVsGreater": {
+  "nInside": 114,
+  "nControl": 405,
+  "projects": {
+   "insideBase": 9.8,
+   "insidePost": 2.2,
+   "controlBase": 29.2,
+   "controlPost": 17.5,
+   "insideChg": -77,
+   "controlChg": -40,
+   "gap": 37,
+   "gapLow": 15,
+   "gapHigh": 63,
+   "shortfall": 14,
+   "shortfallLow": 5,
+   "shortfallHigh": 25,
+   "sharePositive": 1.0
+  },
+  "units": {
+   "insideBase": 734.8,
+   "insidePost": 130.8,
+   "controlBase": 2955.0,
+   "controlPost": 1618.8,
+   "insideChg": -82,
+   "controlChg": -45,
+   "gap": 37,
+   "gapLow": 3,
+   "gapHigh": 75,
+   "shortfall": 1100,
+   "shortfallLow": 49,
+   "shortfallHigh": 2700,
+   "sharePositive": 0.981
+  }
+ },
+ "boundary1500": {
+  "nInside": 157,
+  "nControl": 171,
+  "projects": {
+   "insideBase": 15.2,
+   "insidePost": 4.5,
+   "controlBase": 15.8,
+   "controlPost": 5.8,
+   "insideChg": -70,
+   "controlChg": -64,
+   "gap": 7,
+   "gapLow": -23,
+   "gapHigh": 36,
+   "shortfall": 4,
+   "shortfallLow": -8,
+   "shortfallHigh": 27,
+   "sharePositive": 0.698
+  },
+  "units": {
+   "insideBase": 561.2,
+   "insidePost": 190.0,
+   "controlBase": 667.8,
+   "controlPost": 401.8,
+   "insideChg": -66,
+   "controlChg": -40,
+   "gap": 26,
+   "gapLow": -40,
+   "gapHigh": 105,
+   "shortfall": 591,
+   "shortfallLow": -449,
+   "shortfallHigh": 3000,
+   "sharePositive": 0.81
+  }
+ },
+ "yearlyShare": [
+  {
+   "label": "2012\u201313",
+   "underMin": false,
+   "inside": 11,
+   "control": 36,
+   "share": 23
+  },
+  {
+   "label": "2013\u201314",
+   "underMin": false,
+   "inside": 20,
+   "control": 68,
+   "share": 23
+  },
+  {
+   "label": "2014\u201315",
+   "underMin": false,
+   "inside": 10,
+   "control": 37,
+   "share": 21
+  },
+  {
+   "label": "2015\u201316",
+   "underMin": false,
+   "inside": 10,
+   "control": 38,
+   "share": 21
+  },
+  {
+   "label": "2016\u201317",
+   "underMin": false,
+   "inside": 15,
+   "control": 50,
+   "share": 23
+  },
+  {
+   "label": "2017\u201318",
+   "underMin": false,
+   "inside": 13,
+   "control": 37,
+   "share": 26
+  },
+  {
+   "label": "2018\u201319",
+   "underMin": false,
+   "inside": 23,
+   "control": 52,
+   "share": 31
+  },
+  {
+   "label": "2019\u201320",
+   "underMin": false,
+   "inside": 35,
+   "control": 81,
+   "share": 30
+  },
+  {
+   "label": "2020\u201321",
+   "underMin": false,
+   "inside": 43,
+   "control": 113,
+   "share": 28
+  },
+  {
+   "label": "2021\u201322",
+   "underMin": false,
+   "inside": 29,
+   "control": 61,
+   "share": 32
+  },
+  {
+   "label": "2022\u201323",
+   "underMin": true,
+   "inside": 14,
+   "control": 51,
+   "share": 22
+  },
+  {
+   "label": "2023\u201324",
+   "underMin": true,
+   "inside": 8,
+   "control": 39,
+   "share": 17
+  },
+  {
+   "label": "2024\u201325",
+   "underMin": true,
+   "inside": 3,
+   "control": 20,
+   "share": 13
+  },
+  {
+   "label": "2025\u201326",
+   "underMin": true,
+   "inside": 2,
+   "control": 13,
+   "share": 13
+  }
+ ],
+ "ucShare": {
+  "p2012_16": {
+   "uc": 33,
+   "cc": 127,
+   "share": 21
+  },
+  "p2016_20": {
+   "uc": 39,
+   "cc": 117,
+   "share": 25
+  },
+  "p2020_22": {
+   "uc": 33,
+   "cc": 91,
+   "share": 27
+  },
+  "underMin": {
+   "uc": 9,
+   "cc": 70,
+   "share": 11
+  },
+  "years": [
+   {
+    "label": "2012\u201313",
+    "underMin": false,
+    "uc": 9,
+    "cc": 34,
+    "share": 21,
+    "core": 16
+   },
+   {
+    "label": "2013\u201314",
+    "underMin": false,
+    "uc": 13,
+    "cc": 44,
+    "share": 23,
+    "core": 16
+   },
+   {
+    "label": "2014\u201315",
+    "underMin": false,
+    "uc": 8,
+    "cc": 25,
+    "share": 24,
+    "core": 11
+   },
+   {
+    "label": "2015\u201316",
+    "underMin": false,
+    "uc": 3,
+    "cc": 24,
+    "share": 11,
+    "core": 7
+   },
+   {
+    "label": "2016\u201317",
+    "underMin": false,
+    "uc": 9,
+    "cc": 33,
+    "share": 21,
+    "core": 12
+   },
+   {
+    "label": "2017\u201318",
+    "underMin": false,
+    "uc": 8,
+    "cc": 20,
+    "share": 29,
+    "core": 10
+   },
+   {
+    "label": "2018\u201319",
+    "underMin": false,
+    "uc": 9,
+    "cc": 32,
+    "share": 22,
+    "core": 7
+   },
+   {
+    "label": "2019\u201320",
+    "underMin": false,
+    "uc": 13,
+    "cc": 32,
+    "share": 29,
+    "core": 6
+   },
+   {
+    "label": "2020\u201321",
+    "underMin": false,
+    "uc": 18,
+    "cc": 60,
+    "share": 23,
+    "core": 15
+   },
+   {
+    "label": "2021\u201322",
+    "underMin": false,
+    "uc": 15,
+    "cc": 31,
+    "share": 33,
+    "core": 11
+   },
+   {
+    "label": "2022\u201323",
+    "underMin": true,
+    "uc": 4,
+    "cc": 30,
+    "share": 12,
+    "core": 12
+   },
+   {
+    "label": "2023\u201324",
+    "underMin": true,
+    "uc": 2,
+    "cc": 17,
+    "share": 11,
+    "core": 5
+   },
+   {
+    "label": "2024\u201325",
+    "underMin": true,
+    "uc": 1,
+    "cc": 11,
+    "share": 8,
+    "core": 7
+   },
+   {
+    "label": "2025\u201326",
+    "underMin": true,
+    "uc": 2,
+    "cc": 12,
+    "share": 14,
+    "core": 7
+   }
+  ],
+  "ccProjectsUnderMin": 70,
+  "expectedAtUsualShare": 25,
+  "usualShare": 26
+ },
+ "conversion": {
+  "insideUnderMin": {
+   "projects": 48,
+   "units": 2330,
+   "ever": 62,
+   "m12": 29,
+   "m18": 42,
+   "m24": 49
+  },
+  "controlUnderMin": {
+   "projects": 166,
+   "units": 9184,
+   "ever": 63,
+   "m12": 38,
+   "m18": 49,
+   "m24": 51
+  },
+  "insideBefore": {
+   "projects": 97,
+   "units": 5820,
+   "ever": 90,
+   "m12": 69,
+   "m18": 76,
+   "m24": 81
+  },
+  "controlBefore": {
+   "projects": 257,
+   "units": 14062,
+   "ever": 88,
+   "m12": 65,
+   "m18": 74,
+   "m24": 78
+  }
+ },
+ "parcelOdds": {
+  "sites": 11930,
+  "sitesInside": 1216,
+  "citywide": {
+   "or": 0.51,
+   "low": 0.29,
+   "high": 0.88
+  },
+  "citywideControls": {
+   "or": 0.48,
+   "low": 0.26,
+   "high": 0.88
+  },
+  "matched": {
+   "or": 0.58,
+   "low": 0.33,
+   "high": 1.03
+  },
+  "near2500": {
+   "or": 0.76,
+   "low": 0.36,
+   "high": 1.6
+  },
+  "near1500": {
+   "or": 1.1,
+   "low": 0.45,
+   "high": 2.68
+  }
+ }
+}

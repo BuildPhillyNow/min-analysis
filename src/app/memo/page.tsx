@@ -2,54 +2,11 @@
 
 import { PageSection } from "@/components/layout/PageSection";
 import { DataTable } from "@/components/ui/DataTable";
-import { DID, UNIT_LOSS, UNIT_PRODUCTION, MIN_PIPELINE } from "@/data/min-stats";
-import { MIHB_CUMULATIVE, CUMULATIVE_COMPARISON, LOST_REVENUE } from "@/data/mihb-stats";
-import { OREGON_SB1521, POLICY_COMPARISON } from "@/data/peer-cities";
-import quarterlyData from "@/data/generated/quarterly-permits.json";
-import districtBreakout from "@/data/generated/district-breakout.json";
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-  ReferenceLine,
-  ReferenceArea,
-  BarChart,
-  Bar,
-} from "recharts";
+import { UNIT_LOSS, MIN_PIPELINE } from "@/data/min-stats";
+import { MIHB_CUMULATIVE, CUMULATIVE_COMPARISON } from "@/data/mihb-stats";
+import { E, drop } from "@/data/evidence";
 
 const fmt = (n: number) => n.toLocaleString();
-
-const chartData = quarterlyData.map((d) => ({
-  ...d,
-  label: `${d.quarter.slice(0, 4)} ${d.quarter.slice(4)}`,
-}));
-
-const D3 = districtBreakout.districts["3"];
-const D7 = districtBreakout.districts["7"];
-const pctStr = (n: number) => `${n < 0 ? "−" : "+"}${Math.abs(Math.round(n))}%`;
-const districtRows = (["3", "7"] as const).flatMap((d) =>
-  (["inside", "outside"] as const).map((area) => {
-    const x = districtBreakout.districts[d][area];
-    return [
-      `District ${d}`,
-      area === "inside" ? "Inside MIN" : "Outside MIN",
-      `${fmt(x.preRate)}/yr`,
-      `${fmt(x.postRate)}/yr`,
-      pctStr(x.changePct),
-      pctStr(x.changePctExRush),
-      `${x.preProjects} → ${x.postProjects}`,
-    ];
-  }),
-);
-
-const minIdx = chartData.findIndex((d) => d.quarter === "2022Q3");
-const rushStart = chartData.findIndex((d) => d.quarter === "2021Q4");
-const rushEnd = chartData.findIndex((d) => d.quarter === "2022Q1");
 
 export default function MemoPage() {
   return (
@@ -113,37 +70,37 @@ export default function MemoPage() {
             District 4 and about 260 in District 8.
           </p>
           <p className="text-gray-700 mb-3">
-            This analysis examines {fmt(DID.totalPermits)} building permits (January
-            2019 – December 2025) using a difference-in-differences design that
-            compares development inside the MIN overlay to development outside MIN
-            but within the same council districts. The sections below report both the
-            raw within-district gap and the lower matched-control estimate.
+            This memo compares housing projects of 10 or more homes that started inside
+            the overlay with projects in comparable parts of the city, before and after
+            MIN took effect. It draws on {fmt(E.cohortProjects)} projects that started
+            between 2012 and 2026. The analysis was rebuilt from City permit data in
+            November 2026 and replaces the estimates in earlier versions of this memo.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 my-6">
             <div className="bg-min-red-light rounded-lg p-3 text-center border border-red-200">
               <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">
-                −{DID.newConstruction.didEffect}
+                −{drop(E.main.projects.insideChg)}
               </div>
-              <div className="text-xs text-gray-600">pp new-construction gap inside MIN vs. surrounding districts (raw within-district)</div>
+              <div className="text-xs text-gray-600">housing projects starting inside MIN, against 2016&ndash;2020</div>
             </div>
-            <div className="bg-min-red-light rounded-lg p-3 text-center border border-red-200">
-              <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">
-                {UNIT_LOSS.headlineLabel}
+            <div className="bg-gray-100 rounded-lg p-3 text-center">
+              <div className="font-(family-name:--font-display) font-black text-2xl">
+                −{drop(E.main.projects.controlChg)}
               </div>
-              <div className="text-xs text-gray-600">housing units deterred (matched control, incl. conversions)</div>
-            </div>
-            <div className="bg-min-red-light rounded-lg p-3 text-center border border-red-200">
-              <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">
-                {UNIT_LOSS.affordableUnitsLostLabel}
-              </div>
-              <div className="text-xs text-gray-600">affordable units lost (20% set-aside)</div>
+              <div className="text-xs text-gray-600">the same measure in comparable areas outside MIN</div>
             </div>
             <div className="bg-gray-100 rounded-lg p-3 text-center">
               <div className="font-(family-name:--font-display) font-black text-2xl">
                 {UNIT_LOSS.affordableUnitsProduced}
               </div>
               <div className="text-xs text-gray-600">affordable units delivered</div>
+            </div>
+            <div className="bg-gray-100 rounded-lg p-3 text-center">
+              <div className="font-(family-name:--font-display) font-black text-2xl">
+                {CUMULATIVE_COMPARISON.min.revenueLabel}
+              </div>
+              <div className="text-xs text-gray-600">paid to the Housing Trust Fund under MIN</div>
             </div>
           </div>
 
@@ -161,139 +118,174 @@ export default function MemoPage() {
         </div>
       </PageSection>
 
-      {/* Section 1: The Core Finding */}
+      {/* Section 1: Project starts */}
       <PageSection background="cream">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
-            1. The Core Finding: New Construction Fell {DID.newConstruction.insideDeclinePct}% Inside MIN
+            1. Fewer Projects Are Starting Inside MIN
           </h2>
-
           <DataTable
-            caption="New construction permits with ≥10 confirmed units, annualized"
-            headers={["", "Pre-MIN", "Post-MIN", "Change"]}
+            caption="Housing projects of 10+ homes, by the year of each project's first permit. Before = July 2016 to July 2020; under MIN = July 2022 to July 2026."
+            headers={["", "Before, per year", "Under MIN, per year", "Change"]}
             rows={[
-              ["Inside MIN", `${DID.newConstruction.insidePreRate}/yr`, `${DID.newConstruction.insidePostRate}/yr`, `−${DID.newConstruction.insideDeclinePct}%`],
-              ["Outside MIN (within-district)", `${DID.newConstruction.outsidePreRate}/yr`, `${DID.newConstruction.outsidePostRate}/yr`, `−${DID.newConstruction.outsideDeclinePct}%`],
-              ["Within-district gap (upper bound)", "", "", `−${DID.newConstruction.didEffect} percentage points`],
+              ["Projects inside MIN", String(E.main.projects.insideBase), String(E.main.projects.insidePost), `−${drop(E.main.projects.insideChg)}`],
+              ["Projects in comparable areas", String(E.main.projects.controlBase), String(E.main.projects.controlPost), `−${drop(E.main.projects.controlChg)}`],
+              ["Homes inside MIN", fmt(Math.round(E.main.units.insideBase)), fmt(Math.round(E.main.units.insidePost)), `−${drop(E.main.units.insideChg)}`],
+              ["Homes in comparable areas", fmt(Math.round(E.main.units.controlBase)), fmt(Math.round(E.main.units.controlPost)), `−${drop(E.main.units.controlChg)}`],
             ]}
           />
           <p className="text-sm text-gray-600 mt-3">
-            That within-district gap compares MIN&rsquo;s strong-market submarkets to the
-            weaker-market parcels left outside it, so it overstates MIN&rsquo;s effect.
-            Against a control matched on market strength, MIN&rsquo;s isolated effect is{" "}
-            {UNIT_LOSS.matchedControlDid.label} — about {UNIT_LOSS.newConstructionLabel} deterred
-            new-construction units, and roughly {UNIT_LOSS.headlineLabel} when conversions count.
+            Comparable areas are census tracts outside MIN whose home sale prices before
+            2020 fall in the same range as the tracts inside it. The baseline ends in
+            July 2020 because the two years after it were distorted by the deadlines for
+            the 10-year tax abatement, which pulled projects forward across the city.
           </p>
-
-          <p className="text-sm text-gray-600 mt-3 mb-4">
-            The {DID.newConstruction.outsideDeclinePct}% decline outside MIN reflects
-            market-wide headwinds and the weaker markets left outside the overlay. The
-            additional {DID.newConstruction.didEffect} points inside MIN are an upper
-            bound on the policy&rsquo;s effect, not the estimate.
+          <p className="text-sm text-gray-600 mt-3">
+            The gap is {E.main.projects.gap} percentage points in projects and{" "}
+            {E.main.units.gap} in homes. Large projects are few and uneven from year to
+            year, so the estimates are imprecise. The 95% range is{" "}
+            {E.main.projects.gapLow} to {E.main.projects.gapHigh} points for projects
+            and {E.main.units.gapLow} to {E.main.units.gapHigh} for homes. Four other
+            ways of choosing comparable areas give gaps of{" "}
+            {E.gapRangeAcrossControls.projects[0]} to {E.gapRangeAcrossControls.projects[1]}{" "}
+            points for projects and {E.gapRangeAcrossControls.units[0]} to{" "}
+            {E.gapRangeAcrossControls.units[1]} for homes. Leaving out the first three
+            months under MIN, when most permits had been filed before it took effect,
+            gives {E.excludeFirstThreeMonths.projects.gap} and{" "}
+            {E.excludeFirstThreeMonths.units.gap}.
+          </p>
+          <p className="text-sm text-gray-600 mt-3">
+            If project starts inside MIN had fallen only as much as in comparable areas,
+            about {fmt(E.main.units.shortfall)} more homes would have started in the four
+            years. The range on that figure is wide: {fmt(E.main.units.shortfallLow)} to{" "}
+            {fmt(E.main.units.shortfallHigh)}.
           </p>
 
           <h3 className="font-(family-name:--font-display) text-lg font-black mt-8 mb-3">
             By council district
           </h3>
           <DataTable
-            caption="Large projects (10+ units), permitted units per year, before and after July 18, 2022"
-            headers={["District", "Area", "Before", "After", "Change", "Change excl. rush", "Projects (before → after)"]}
-            rows={districtRows}
+            headers={["Part of MIN", "Before", "Under MIN", "Change", "Comparable areas", "Gap (95% range)"]}
+            rows={[
+              ["District 3", `${E.district3.projects.insideBase}/yr`, `${E.district3.projects.insidePost}/yr`,
+                `−${drop(E.district3.projects.insideChg)}`, `−${drop(E.district3.projects.controlChg)}`,
+                `${E.district3.projects.gap} points (${E.district3.projects.gapLow} to ${E.district3.projects.gapHigh})`],
+              ["District 7", `${E.district7.projects.insideBase}/yr`, `${E.district7.projects.insidePost}/yr`,
+                `−${drop(E.district7.projects.insideChg)}`, `−${drop(E.district7.projects.controlChg)}`,
+                `${E.district7.projects.gap} points (${E.district7.projects.gapLow} to ${E.district7.projects.gapHigh})`],
+            ]}
           />
           <p className="text-sm text-gray-600 mt-3">
-            MIN covers parts of Council Districts 3 (Gauthier) and 7 (Lozada). The split by district
-            depends on how the pre-MIN entitlement rush (Q4 2021 and Q1 2022) is treated. With the rush
-            included, District 3 units inside the overlay fell {pctStr(D3.inside.changePct).slice(1)} against{" "}
-            {pctStr(D3.outside.changePct).slice(1)} outside, and District 7 fell{" "}
-            {pctStr(D7.inside.changePct).slice(1)} against {pctStr(D7.outside.changePct).slice(1)}. Excluding the
-            rush, District 3 fell {pctStr(D3.inside.changePctExRush).slice(1)} against{" "}
-            {pctStr(D3.outside.changePctExRush).slice(1)}, and District 7 fell{" "}
-            {pctStr(D7.inside.changePctExRush).slice(1)} against {pctStr(D7.outside.changePctExRush).slice(1)}.
-            Only {D7.outside.postProjects} to {D3.outside.postProjects} projects sit outside the overlay in each
-            district after July 2022, so read the split as a direction, not a precise rate.
+            The District 7 range includes zero, so the gap there could be chance.
           </p>
-
-          <div className="bg-white rounded-xl p-4 shadow-sm">
-            <div className="text-sm font-semibold text-gray-700 mb-2">
-              Large Permits (10+ units) by Quarter — Inside vs. Outside MIN
-            </div>
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={chartData} margin={{ top: 10, right: 20, left: 0, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                <XAxis dataKey="label" tick={{ fontSize: 10 }} interval={3} />
-                <YAxis tick={{ fontSize: 10 }} />
-                <Tooltip contentStyle={{ fontSize: 11 }} />
-                <Legend wrapperStyle={{ fontSize: 11 }} formatter={(v) => v === "largeInside" ? "Inside MIN" : "Outside MIN"} />
-                {rushStart >= 0 && rushEnd >= 0 && (
-                  <ReferenceArea x1={chartData[rushStart]?.label} x2={chartData[rushEnd]?.label} fill="#fef3c7" fillOpacity={0.5} />
-                )}
-                {minIdx >= 0 && (
-                  <ReferenceLine x={chartData[minIdx]?.label} stroke="#c0392b" strokeWidth={2} strokeDasharray="5 5" label={{ value: "MIN", position: "top", fontSize: 10, fill: "#c0392b" }} />
-                )}
-                <Line type="monotone" dataKey="largeInside" stroke="#c0392b" strokeWidth={2} dot={{ r: 2 }} name="largeInside" />
-                <Line type="monotone" dataKey="largeOutside" stroke="#3b82f6" strokeWidth={2} dot={{ r: 2 }} name="largeOutside" />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
         </div>
       </PageSection>
 
-      {/* Section 2: Unit Loss */}
+      {/* Section 2: University City */}
       <PageSection>
         <div className="max-w-4xl mx-auto">
           <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
-            2. Estimated Housing Units Lost
+            2. University City Stopped Tracking Center City
           </h2>
           <p className="text-gray-700 mb-4">
-            Builders filed {UNIT_LOSS.lostPermits} fewer large permits inside MIN than
-            a flat (0% growth) pre-MIN rate predicts. Multiplying that by average
-            project size gives a within-district estimate. The table shows it for
-            transparency, but the matched estimate replaces it: the within-district
-            estimate compares MIN to the weaker-market parcels outside it, so it runs high.
+            The West Philadelphia part of the overlay, in Council District 3, includes
+            University City, the one place outside Center City where high-rise housing
+            has been built in volume. For a decade it accounted for about a quarter of
+            the project starts in University City and greater Center City combined.
+            Under MIN it has accounted for about half that.
           </p>
-
           <DataTable
-            headers={["Estimator", "Avg Units/Permit", "Lost Units", "Lost Affordable (20%)"]}
+            caption="Project starts of 10+ homes"
+            headers={["Period", "University City area", "Greater Center City", "University City share"]}
             rows={[
-              [UNIT_LOSS.estimators.mean.label, UNIT_LOSS.estimators.mean.avgUnits.toFixed(1), fmt(UNIT_LOSS.estimators.mean.lostUnits), fmt(Math.round(UNIT_LOSS.estimators.mean.lostUnits * 0.2))],
-              [UNIT_LOSS.estimators.trimmedMean.label, UNIT_LOSS.estimators.trimmedMean.avgUnits.toFixed(1), fmt(UNIT_LOSS.estimators.trimmedMean.lostUnits), fmt(Math.round(UNIT_LOSS.estimators.trimmedMean.lostUnits * 0.2))],
-              [UNIT_LOSS.estimators.median.label, UNIT_LOSS.estimators.median.avgUnits.toFixed(1), fmt(UNIT_LOSS.estimators.median.lostUnits), fmt(Math.round(UNIT_LOSS.estimators.median.lostUnits * 0.2))],
+              ["2012–2016", String(E.ucShare.p2012_16.uc), String(E.ucShare.p2012_16.cc), `${E.ucShare.p2012_16.share}%`],
+              ["2016–2020", String(E.ucShare.p2016_20.uc), String(E.ucShare.p2016_20.cc), `${E.ucShare.p2016_20.share}%`],
+              ["2020–2022 (abatement rush)", String(E.ucShare.p2020_22.uc), String(E.ucShare.p2020_22.cc), `${E.ucShare.p2020_22.share}%`],
+              ["Under MIN, 2022–2026", String(E.ucShare.underMin.uc), String(E.ucShare.underMin.cc), `${E.ucShare.underMin.share}%`],
             ]}
+            highlightRow={3}
           />
-          <p className="text-xs text-gray-500 mt-2">
-            The headline estimate uses a market-matched control: MIN deterred about{" "}
-            <strong>{UNIT_LOSS.headlineLabel} housing units</strong> ({UNIT_LOSS.deterredTotalRange.label}
-            counting conversions). The stable new-construction core is {UNIT_LOSS.newConstructionLabel}.
-            Both sit below the within-district figures above.
+          <p className="text-sm text-gray-600 mt-3">
+            At its {E.ucShare.usualShare}% share from 2016 to 2022, the University City
+            area would have had about {E.ucShare.expectedAtUsualShare} project starts
+            under MIN. It had {E.ucShare.underMin.uc}. Against the Center City core
+            alone, project starts fell {drop(E.ucVsCore.projects.insideChg)} in the
+            University City area and {drop(E.ucVsCore.projects.controlChg)} in the core.
+          </p>
+          <p className="text-sm text-gray-600 mt-3">
+            Counted in homes the comparison is too uneven from year to year to use; a
+            single tower moves it. Other explanations for the same pattern, such as the
+            wave of laboratory construction in University City after 2021, have not
+            been tested here.
           </p>
         </div>
       </PageSection>
 
-      {/* Section 3: Permits by zoning district */}
+      {/* Section 3: Limits */}
       <PageSection background="cream">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
-            3. Large Permits Inside MIN by Zoning District
+            3. What the Evidence Does Not Show
           </h2>
           <p className="text-gray-700 mb-4">
-            The table counts large permits and their units inside MIN before and
-            after the overlay took effect, by zoning district. These are raw counts,
-            not estimates of MIN&rsquo;s effect: they do not adjust for the market-wide
-            slowdown.
+            These comparisons cannot prove MIN caused the decline. Four findings limit
+            what can be claimed.
+          </p>
+          <p className="text-gray-700 mb-3">
+            <strong>Close to the MIN line the gap nearly disappears.</strong> Within
+            1,500 feet of the boundary, project starts fell{" "}
+            {drop(E.boundary1500.projects.insideChg)} just inside it and{" "}
+            {drop(E.boundary1500.projects.controlChg)} just outside. A site-by-site model
+            of {fmt(E.parcelOdds.sites)} parcels zoned for 10 or more homes finds the
+            same thing: against the city as a whole, a MIN site&rsquo;s odds of getting
+            a project fell by about half (odds ratio {E.parcelOdds.citywide.or}, 95%
+            range {E.parcelOdds.citywide.low} to {E.parcelOdds.citywide.high}), but
+            among sites within 1,500 feet of the line there is no difference (
+            {E.parcelOdds.near1500.or}, range {E.parcelOdds.near1500.low} to{" "}
+            {E.parcelOdds.near1500.high}). Neighborhoods next to MIN, such as Fishtown,
+            had their own slump.
+          </p>
+          <p className="text-gray-700 mb-3">
+            <strong>Projects that get zoning permits under MIN go on to building
+            permits at the same rate as elsewhere.</strong>
           </p>
           <DataTable
-            caption="Large permits inside MIN by zoning category"
-            headers={["Zone", "Pre", "Post", "Change", "Pre Units", "Post Units"]}
+            caption="Projects of 10+ homes that received a zoning permit after July 18, 2022: share with a building permit"
+            headers={["", "Projects", "Within 12 months", "Within 18 months", "Within 24 months", "To date"]}
             rows={[
-              ["CMX-5", "3", "0", "−100%", "886", "0"],
-              ["CMX-2.5", "19", "3", "−82%", "853", "68"],
-              ["CMX-3", "8", "2", "−72%", "539", "70"],
-              ["IRMX", "15", "5", "−63%", "1,026", "346"],
-              ["CMX-4", "10", "4", "−55%", "1,303", "1,059"],
-              ["CMX-2", "22", "7", "−65%", "538", "154"],
-              ["RM-1", "22", "20", "+1%", "660", "599"],
+              ["Inside MIN", String(E.conversion.insideUnderMin.projects), `${E.conversion.insideUnderMin.m12}%`, `${E.conversion.insideUnderMin.m18}%`, `${E.conversion.insideUnderMin.m24}%`, `${E.conversion.insideUnderMin.ever}%`],
+              ["Comparable areas", String(E.conversion.controlUnderMin.projects), `${E.conversion.controlUnderMin.m12}%`, `${E.conversion.controlUnderMin.m18}%`, `${E.conversion.controlUnderMin.m24}%`, `${E.conversion.controlUnderMin.ever}%`],
             ]}
           />
+          <p className="text-sm text-gray-600 mt-3 mb-3">
+            For zoning permits issued in 2020 to 2022, about{" "}
+            {E.conversion.insideBefore.m24}% inside MIN and {E.conversion.controlBefore.m24}%
+            in comparable areas reached a building permit within two years. Conversion
+            has slowed everywhere. The difference under MIN is in how many projects are
+            proposed, not in how many of those proposed get built.
+          </p>
+          <p className="text-gray-700 mb-3">
+            <strong>MIN areas were growing faster than comparable areas before
+            2020.</strong> Some cooling was possible without MIN. The share of project
+            starts in MIN areas is now below its level in 2012 to 2016, before that
+            growth.
+          </p>
+          <p className="text-gray-700 mb-3">
+            <strong>New construction alone is less clear.</strong> For projects that
+            include new residential construction, the gap is{" "}
+            {E.newResidential.projects.gap} points in projects (range{" "}
+            {E.newResidential.projects.gapLow} to {E.newResidential.projects.gapHigh}).
+            The firmer result counts renovations and conversions, which MIN also
+            regulates.
+          </p>
+          <p className="text-sm text-gray-600 mt-4">
+            Earlier versions of this memo estimated that MIN deterred about 450
+            new-construction homes, or 1,000 to 1,400 homes counting conversions, and
+            showed larger figures from a comparison within Districts 3 and 7. We have
+            withdrawn those estimates. The code that produced them was not preserved,
+            they could not be reproduced as stable results, and they relied on City
+            unit counts that are incomplete before 2020.
+          </p>
         </div>
       </PageSection>
 
@@ -321,12 +313,7 @@ export default function MemoPage() {
             CMX-1/2/2.5. The first 15% requires on-site units with no buyout.
             The option has raised {CUMULATIVE_COMPARISON.min.revenueLabel}. The
             City&rsquo;s 2024 program report says no MIN project had been granted a
-            waiver, and its 2025 report lists no MIN payment. If the
-            ~{fmt(LOST_REVENUE.lostUnits)} deterred units had instead been built under
-            MIHB, the city would have collected an estimated{" "}
-            {LOST_REVENUE.estimatedLostRevenueLabel} for the Housing Trust Fund —
-            enough for ~{fmt(LOST_REVENUE.householdsHelped)} Basic Systems Repair
-            grants for low-income homeowners.
+            waiver, and its 2025 report lists no MIN payment.
           </p>
         </div>
       </PageSection>
@@ -335,7 +322,7 @@ export default function MemoPage() {
       <PageSection background="cream">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
-            5. MIN&rsquo;s Pipeline: Mostly Paper
+            5. MIN&rsquo;s Pipeline
           </h2>
           <DataTable
             headers={["Status", "Projects", "Total Units", "Affordable"]}
@@ -383,7 +370,7 @@ export default function MemoPage() {
             withdrawn those figures. They treated the exclusion in &sect;14-513(5)(a)(.2) as
             a net loss of floor area, which it is not, and added a deterrent rate taken
             from the within-district comparison. We have not published a replacement
-            estimate for transit zones. The MIN-wide estimate in section 2 stands.
+            estimate for transit zones.
           </p>
         </div>
       </PageSection>

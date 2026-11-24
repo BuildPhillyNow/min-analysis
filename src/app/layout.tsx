@@ -19,7 +19,7 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: "The MIN Overlay: A Parcel-Level Impact Analysis | Build Philly Now",
   description:
-    "Philadelphia's Mixed-Income Neighborhoods overlay has produced 19 affordable units in four years while deterring an estimated 1,000–1,400 housing units — roughly 240 of them affordable — against a market-matched control. A data-driven analysis by Build Philly Now.",
+    "Philadelphia's Mixed-Income Neighborhoods overlay has produced 19 affordable units in four years. Over the same period, housing project starts inside it fell 69%, against 44% in comparable parts of the city. An analysis by Build Philly Now.",
 };
 
 export default function RootLayout({

@@ -1,7 +1,10 @@
 import { PageHero } from "@/components/layout/PageHero";
 import { PageSection } from "@/components/layout/PageSection";
 import { DataTable } from "@/components/ui/DataTable";
-import { METHODOLOGY, DATA_FILES } from "@/data/min-stats";
+import { DATA_FILES } from "@/data/min-stats";
+import { E, drop } from "@/data/evidence";
+
+const fmt = (n: number) => n.toLocaleString();
 
 export default function DataPage() {
   return (
@@ -18,10 +21,10 @@ export default function DataPage() {
             Data Downloads
           </h2>
           <p className="text-gray-700 mb-6">
-            All datasets used in this analysis are available for download. The
-            enriched permit CSV is the primary dataset — it contains every building
-            permit in Council Districts 3 and 7 from January 2019 through December
-            2025, with MIN classification, OPA parcel data, and unit counts.
+            The datasets behind the comparisons on this site are available for
+            download. The first two were built in November 2026 from City permit
+            records and are the basis of the current findings. The last three belong
+            to the earlier version of the analysis and are kept for reference.
           </p>
 
           <div className="space-y-4">
@@ -68,79 +71,98 @@ export default function DataPage() {
           <h2 className="font-(family-name:--font-display) text-2xl font-black mb-4">
             Methodology
           </h2>
+          <p className="text-gray-700 mb-4">
+            The analysis was rebuilt in November 2026. It asks one question: after MIN
+            took effect, did housing projects of 10 or more homes become scarcer inside
+            the overlay than in comparable parts of the city?
+          </p>
 
           <DataTable
             headers={["Element", "Detail"]}
             rows={[
-              ["Study period", METHODOLOGY.studyPeriod],
-              ["Data source", METHODOLOGY.dataSource],
-              ["Treatment group", METHODOLOGY.treatment],
-              ["Control group", METHODOLOGY.control],
-              ["Treatment date", METHODOLOGY.treatmentDate],
-              ["Large project threshold", METHODOLOGY.largeProjectThreshold],
-              ["Unit count coverage", METHODOLOGY.unitCountCoverage],
-              ["Counterfactual", METHODOLOGY.counterfactual],
+              ["Projects", `${fmt(E.cohortProjects)} housing and mixed-use projects of 10+ homes citywide that started between July 2012 and July 2026`],
+              ["What a project is", "Build Philly Now's grouping of City permits into one development per parcel or permit job. A project starts on the date of its first permit, usually the zoning permit."],
+              ["Homes per project", "The largest unit count on the project's permits, from City unit fields and permit text. Coverage is 76% to 82% of housing projects in every year since 2012."],
+              ["Before", `${E.baseline}: the four years before the tax-abatement deadlines of 2020 and 2021 pulled projects forward`],
+              ["Under MIN", `${E.post}`],
+              ["Inside MIN", "The project's parcel is inside the MIN boundary in force when the project started (the original 2022 boundary; plus the 54th to 63rd Street corridor from April 25, 2023)"],
+              ["Comparable areas", "Projects outside MIN in census tracts whose median home sale price per square foot, July 2016 to July 2020, falls between the 5th and 95th percentile of the tracts where MIN projects sit"],
+              ["Uncertainty", "95% ranges from resampling census tracts 3,000 times"],
             ]}
           />
 
           <h3 className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">
-            Difference-in-Differences Design
+            Results, including the ones that cut the other way
           </h3>
-          <p className="text-gray-700 mb-3">
-            The analysis compares building permits inside the MIN overlay to permits
-            outside MIN but within the same council districts (CD3 and CD7). This
-            within-district design holds the council district constant. It does not
-            hold market strength constant: the parcels left outside MIN sit in weaker
-            markets, so the within-district gap is an upper bound on MIN&rsquo;s
-            effect. The matched-control estimate below is the headline.
-          </p>
-          <p className="text-gray-700 mb-3">
-            Because the pre-MIN period (3.54 years) and post-MIN period (3.45 years)
-            differ slightly in length, annualized rates provide a fairer comparison
-            than raw counts. Only permits with confirmed unit counts of 10 or more
-            are included in the primary causal analysis — these are the projects MIN
-            legally regulates.
+          <DataTable
+            headers={["Test", "Result"]}
+            rows={[
+              ["Project starts, MIN against comparable areas", `−${drop(E.main.projects.insideChg)} against −${drop(E.main.projects.controlChg)}; gap ${E.main.projects.gap} points (${E.main.projects.gapLow} to ${E.main.projects.gapHigh})`],
+              ["Homes in those projects", `−${drop(E.main.units.insideChg)} against −${drop(E.main.units.controlChg)}; gap ${E.main.units.gap} points (${E.main.units.gapLow} to ${E.main.units.gapHigh})`],
+              ["Four other definitions of comparable areas", `Gaps of ${E.gapRangeAcrossControls.projects[0]} to ${E.gapRangeAcrossControls.projects[1]} points (projects) and ${E.gapRangeAcrossControls.units[0]} to ${E.gapRangeAcrossControls.units[1]} (homes)`],
+              ["Leaving out the first three months under MIN", `Gaps of ${E.excludeFirstThreeMonths.projects.gap} points (projects) and ${E.excludeFirstThreeMonths.units.gap} (homes)`],
+              ["District 3", `Gap ${E.district3.projects.gap} points (${E.district3.projects.gapLow} to ${E.district3.projects.gapHigh})`],
+              ["District 7", `Gap ${E.district7.projects.gap} points (${E.district7.projects.gapLow} to ${E.district7.projects.gapHigh}); the range includes zero`],
+              ["University City area against the Center City core", `−${drop(E.ucVsCore.projects.insideChg)} against −${drop(E.ucVsCore.projects.controlChg)}; gap ${E.ucVsCore.projects.gap} points (${E.ucVsCore.projects.gapLow} to ${E.ucVsCore.projects.gapHigh})`],
+              ["University City area against greater Center City", `Gap ${E.ucVsGreater.projects.gap} points (${E.ucVsGreater.projects.gapLow} to ${E.ucVsGreater.projects.gapHigh})`],
+              ["Projects that include new residential construction only", `Gap ${E.newResidential.projects.gap} points (${E.newResidential.projects.gapLow} to ${E.newResidential.projects.gapHigh}); the range includes zero`],
+              ["Within 1,500 feet of the MIN boundary, inside against outside", `−${drop(E.boundary1500.projects.insideChg)} against −${drop(E.boundary1500.projects.controlChg)}; gap ${E.boundary1500.projects.gap} points (${E.boundary1500.projects.gapLow} to ${E.boundary1500.projects.gapHigh}); no clear difference`],
+              ["Site-by-site model, citywide", `A MIN site's odds of getting a project, relative to other sites: ${E.parcelOdds.citywide.or} (${E.parcelOdds.citywide.low} to ${E.parcelOdds.citywide.high})`],
+              ["Site-by-site model, within 1,500 feet of the boundary", `${E.parcelOdds.near1500.or} (${E.parcelOdds.near1500.low} to ${E.parcelOdds.near1500.high}); no difference`],
+              ["Zoning permit to building permit within 24 months, under MIN", `${E.conversion.insideUnderMin.m24}% inside MIN, ${E.conversion.controlUnderMin.m24}% in comparable areas; no difference`],
+            ]}
+          />
+          <p className="text-sm text-gray-600 mt-3">
+            The site-by-site model covers {fmt(E.parcelOdds.sites)} privately owned
+            parcels whose zoning allows 10 or more homes by right,{" "}
+            {fmt(E.parcelOdds.sitesInside)} of them inside MIN. It uses Build Philly
+            Now&rsquo;s zoning capacity data, which is not part of the downloads.
           </p>
 
           <h3 className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">
-            Deterrent Estimation (units, matched control)
+            Limitations
           </h3>
-          <p className="text-gray-700 mb-3">
-            Housing supply is counted in units, and against a control matched on
-            market strength — not just geography. MIN covers the stronger-market
-            submarkets of CD3 and CD7, so the parcels left outside MIN within those
-            districts are the weaker-market leftovers. Comparing the two (a naive
-            within-district difference) books the whole strong-versus-weak gap as
-            &ldquo;MIN&rdquo; and overstates the effect.
-          </p>
-          <p className="text-gray-700 mb-3">
-            The headline restricts the non-MIN control to citywide parcels whose land
-            value per square foot falls inside the inside-MIN band. Against that
-            matched control, new construction of 10+ unit buildings was deterred by{" "}
-            <strong>~450 units</strong> (a DiD of +16 to +23 percentage points), stable
-            across the 10-, 20-, and 50-unit cutoffs and across outlier trimming.
-            Counting conversions — which MIN also regulates — raises the total to a{" "}
-            <strong>~1,000–1,400</strong> unit range, our headline for all housing
-            deterred; that conversion channel is directionally clear but spikier
-            (dominated by a couple of mega-conversions), so we cite it as a range.
-          </p>
-          <p className="text-gray-700 mb-3">
-            The older within-district permit×size method — 64 lost permits times
-            average project size — runs to ~1,900–3,900 units. We retain it only for
-            transparency, as an upper bound: its control is the weaker-market parcels
-            left outside MIN, so it overstates.
-          </p>
-
-          <h3 className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">
-            MIN Spatial Classification
-          </h3>
-          <p className="text-gray-700 mb-3">
-            Permits are classified as inside or outside MIN using a spatial join
-            against the Philadelphia City Planning Commission&rsquo;s
-            Zoning_Overlays shapefile (downloaded from OpenDataPhilly). Each
-            permit&rsquo;s geocoded location is tested for containment within the
-            /MIN overlay polygon.
-          </p>
+          <ul className="list-disc pl-5 text-gray-700 text-sm space-y-2">
+            <li>
+              <strong>This is a comparison, not an experiment.</strong> MIN areas and
+              comparable areas differ in ways that sale prices do not capture. The
+              boundary results above suggest that neighborhoods next to MIN had a
+              slump of their own.
+            </li>
+            <li>
+              <strong>Trends before MIN were not parallel.</strong> Project starts in
+              MIN areas were growing faster than in comparable areas from 2018 to 2020.
+            </li>
+            <li>
+              <strong>Small numbers.</strong> About {Math.round(E.main.projects.insidePost * 4)}{" "}
+              projects of 10+ homes have started inside MIN since July 2022. A few
+              projects either way move every figure, which is why ranges are shown.
+            </li>
+            <li>
+              <strong>Unit counts.</strong> About one in five housing projects has no
+              unit count and cannot be classified as 10+ homes. Projects still at the
+              zoning stage are the most likely to be missing.
+            </li>
+            <li>
+              <strong>The abatement rush.</strong> Using a baseline that includes
+              2020 to 2022 shrinks the gap, because comparable areas had a larger
+              rush than MIN areas did. The baseline here excludes those years for that
+              reason.
+            </li>
+            <li>
+              <strong>Districts 4 and 8.</strong> Under the current council map, about
+              1,340 of the overlay&rsquo;s roughly 38,500 parcels sit in District 4 and
+              about 260 in District 8 (Build Philly Now parcel data, October 2026).
+              They are counted as inside MIN.
+            </li>
+            <li>
+              <strong>Earlier estimates withdrawn.</strong> Earlier versions of this
+              site estimated that MIN deterred about 450 new-construction homes, or
+              1,000 to 1,400 counting conversions, and an estimate of lost Housing
+              Trust Fund revenue built on those. The code behind them was not
+              preserved and they could not be reproduced as stable results.
+            </li>
+          </ul>
 
           <h3 className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">
             Transit Zones
@@ -152,67 +174,9 @@ export default function DataPage() {
             that estimate. &sect;14-513(5)(a)(.2) does leave MIN lots out of the 30%
             floor-area increase, but Table 14-533-4 gives those lots higher limits
             (for CMX-3 inside /TOC, 800% of lot area against 650%), available to
-            projects subject to the 20% requirement. The second component applied a
-            deterrent rate from the within-district comparison, which is an upper
-            bound. The site now makes no unit estimate specific to transit zones.
+            projects subject to the 20% requirement. The site now makes no unit
+            estimate specific to transit zones.
           </p>
-
-          <h3 className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">
-            MIHB Revenue Comparison
-          </h3>
-          <p className="text-gray-700 mb-3">
-            Lost Housing Trust Fund revenue takes only the conservative
-            new-construction deterrent (~450 units) — not the full conversion-inclusive
-            total — applies the ~77% fee-in-lieu share seen in citywide MIHB behavior
-            (~347 units), and multiplies by the MIN fee rate ($10,900/DU for density
-            zones), giving ~$3.8M. This is conservative — at the MIHB Low Income rate
-            ($17,700/DU) it is ~$6.1M. The Basic Systems Repair
-            Program comparison uses an average grant of ~$15,000 per household
-            (program maximum: $20,000).
-          </p>
-
-          <h3 className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">
-            Limitations
-          </h3>
-          <ul className="list-disc pl-5 text-gray-700 text-sm space-y-2">
-            <li>
-              <strong>Causal identification:</strong> The DiD design assumes parallel
-              trends would have continued absent MIN. The 0% growth counterfactual
-              is conservative but may understate losses if the inside-MIN areas
-              would have grown faster than the control group.
-            </li>
-            <li>
-              <strong>Unit count coverage:</strong> 39% of permits have confirmed
-              unit counts. The primary analysis uses only permits with ≥10 confirmed
-              units. Permits without unit counts are excluded from the causal
-              analysis but included in the broader context.
-            </li>
-            <li>
-              <strong>OPA match rate:</strong> 98.9% of permit addresses matched to
-              OPA records. The 1.1% unmatched are excluded from parcel-level
-              analyses (zoning classification, lot size, market value).
-            </li>
-            <li>
-              <strong>Confounding with tax abatement changes:</strong> The 10-year
-              tax abatement was reduced effective January 1, 2022, and a 1%
-              construction tax was imposed — six months before MIN took effect.
-              The DiD design controls for this because both treatment and control
-              groups face the same abatement rules. However, the interaction between
-              abatement reduction and MIN is not separately identified.
-            </li>
-            <li>
-              <strong>Small control group:</strong> The outside-MIN control within
-              CD3+CD7 is smaller than the treatment group (37 vs 125 large permits
-              pre-MIN), which increases variance in the DiD estimate.
-            </li>
-            <li>
-              <strong>Districts 4 and 8:</strong> The permit dataset covers Council
-              Districts 3 and 7. Under the current council map, about 1,340 of the
-              overlay&rsquo;s roughly 38,500 parcels sit in District 4 and about 260
-              in District 8 (about 4% of the overlay, per BPN parcel data, October
-              2026). Permits on those parcels are not in the dataset.
-            </li>
-          </ul>
         </div>
       </PageSection>
 

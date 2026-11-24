@@ -1,3 +1,24 @@
+> **Status, November 2026: sections 2 and 3 below are superseded.**
+> The matched-control estimate described in section 2 (about 400 to 500 new-construction units; 1,000 to 1,400 with
+> conversions) could not be reproduced. The script that produced it was never saved, the two stored citywide files
+> disagree with each other, and the result changes sign with the outlier trim. City unit counts on alterations are
+> also missing before the March 2020 permit-system change, so conversion comparisons that reach back past 2020 are unreliable.
+>
+> The current analysis is in four scripts, each of which states its method at the top and writes every result:
+>
+> | Script | Question | Headline |
+> |---|---|---|
+> | `project_starts.py` | Did 10+ unit project starts fall more inside MIN than in comparable areas? | −69% vs −44% in projects (gap 24 points, 95% range 1 to 49); −76% vs −37% in homes (gap 39, range 10 to 71) |
+> | `zoning_conversion.py` | Do zoning permits under MIN convert to building permits less often? | No: 49% vs 51% within 24 months |
+> | `parcel_odds.py` | Site by site, did MIN parcels become less likely to be developed? | Odds ratio 0.51 citywide (0.29 to 0.88); 1.10 within 1,500 ft of the boundary (0.45 to 2.68) |
+> | `matched_control.py` | The building-permit version, by period and project type | New construction −40% vs −21% from a 2016–2020 baseline; range includes zero |
+>
+> `export_site_data.py` collects the figures the site shows into `src/data/generated/min-evidence.json`.
+> `project_starts.py` uses BPN project groupings (a derived cohort file is committed); `parcel_odds.py` needs the BPN parcel cache.
+>
+> Known weak points, all shown on the site: near the MIN boundary the gap disappears; pre-2020 trends were not parallel;
+> the District 7 range includes zero; projects that include new construction alone give a smaller, less certain gap.
+
 # MIN Overlay Impact Analysis — Methodology & Robustness
 
 **Build Philly Now — draft for internal review. Numbers are provisional (symmetric-window rebuild, data through early July 2026); finalized at the July 18 anniversary re-pull and reconciled against the city's 2025 Inclusionary Housing Programs report.**

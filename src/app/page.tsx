@@ -8,10 +8,11 @@ import { DataTable } from "@/components/ui/DataTable";
 import { SubsidyDial } from "@/components/SubsidyDial";
 import { RentGapChart } from "@/components/RentGapChart";
 import { ProductionDeclineChart } from "@/components/ProductionDeclineChart";
-import { DID, UNIT_LOSS, UNIT_PRODUCTION, MIN_PIPELINE, INSIDE_MIN_BUILT } from "@/data/min-stats";
+import { UNIT_LOSS, MIN_PIPELINE, INSIDE_MIN_BUILT } from "@/data/min-stats";
 import { MIH_2025_REPORT, CUMULATIVE_COMPARISON } from "@/data/mihb-stats";
 import { RENT_GAP_ZIPS, MIN_RENTS } from "@/data/rent-gap";
-import districtBreakout from "@/data/generated/district-breakout.json";
+import { ShareChart } from "@/components/ShareChart";
+import { E, drop } from "@/data/evidence";
 
 const fmt = (n: number) => n.toLocaleString();
 const usd = (n: number) => `$${Math.round(n).toLocaleString()}`;
@@ -61,15 +62,15 @@ export default function HomePage() {
           </h1>
           <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-10">
             MIN was meant to produce affordable housing through private development. In four years it has
-            produced {UNIT_LOSS.affordableUnitsProduced} affordable units. Over the same period, against a
-            market-matched control, an estimated {UNIT_LOSS.deterredTotalRange.label} fewer homes were built
-            inside the overlay. The record, in five questions.
+            produced {UNIT_LOSS.affordableUnitsProduced} affordable units. Over the same period, the number of
+            housing projects starting inside the overlay fell {drop(E.main.projects.insideChg)}, against{" "}
+            {drop(E.main.projects.controlChg)} in comparable parts of the city. The record, in five questions.
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
             <HeroStat value={String(UNIT_LOSS.affordableUnitsProduced)} label="affordable units produced, four years" red={false} />
-            <HeroStat value={UNIT_LOSS.headlineLabel} label="housing units deterred" />
+            <HeroStat value={`−${drop(E.main.projects.insideChg)}`} label="housing projects starting inside MIN" />
+            <HeroStat value={`−${drop(E.main.projects.controlChg)}`} label="the same measure in comparable areas" red={false} />
             <HeroStat value="$0" label="to the Housing Trust Fund" />
-            <HeroStat value={`−${UNIT_PRODUCTION.inside.declinePct}%`} label="housing production inside MIN" />
           </div>
         </div>
       </section>
@@ -100,61 +101,89 @@ export default function HomePage() {
       {/* 2 — Q2 */}
       <PageSection id="q2" background="cream" heading="2. Is it costing us housing overall?">
         <p className="text-gray-700 mb-6">
-          Development inside the overlay fell by more than it did in the rest of the same two council districts.
-          Housing production from large projects dropped <strong>{UNIT_PRODUCTION.inside.declinePct}%</strong>,
-          from about {fmt(UNIT_PRODUCTION.inside.preRate)} units a year to {fmt(UNIT_PRODUCTION.inside.postRate)}.
-          New construction of 10+ unit buildings fell from {DID.newConstruction.insidePreRate} permits a year to{" "}
-          {DID.newConstruction.insidePostRate}. That within-district gap overstates MIN&rsquo;s effect, because the
-          parcels left outside the overlay sit in weaker markets. Against a separate control matched on market
-          strength, the estimated housing deterred is about {UNIT_LOSS.newConstructionLabel.replace("~", "")}{" "}
-          new-construction homes, or <strong>{UNIT_LOSS.deterredTotalRange.label} units</strong> counting conversions.
+          Fewer housing projects are starting inside the overlay, and the drop is steeper than in comparable parts
+          of the city. In the four years before the 2021 tax-abatement rush, about{" "}
+          {Math.round(E.main.projects.insideBase)} projects of 10 or more homes started inside MIN&rsquo;s boundaries
+          each year. Since MIN took effect in July 2022, about {Math.round(E.main.projects.insidePost)} a year have.
+          That is a <strong>{drop(E.main.projects.insideChg)} decline</strong>. In areas outside MIN with similar
+          home prices, starts fell {drop(E.main.projects.controlChg)}. Counted in homes, the declines are{" "}
+          {drop(E.main.units.insideChg)} and {drop(E.main.units.controlChg)}.
         </p>
 
         <div className="mb-3">
           <ProductionDeclineChart />
         </div>
         <p className="text-sm text-gray-500 mb-6">
-          Each bar is annual production after MIN as a share of that area&rsquo;s own pre-MIN rate. Inside the overlay
-          it fell to <strong>{Math.round(100 - UNIT_PRODUCTION.inside.declinePct)}%</strong>{" "}
-          ({fmt(UNIT_PRODUCTION.inside.preRate)} → {fmt(UNIT_PRODUCTION.inside.postRate)} units/yr); in the rest of
-          Districts 3 and 7 only to {Math.round(100 - UNIT_PRODUCTION.outside.declinePct)}%{" "}
-          ({fmt(UNIT_PRODUCTION.outside.preRate)} → {fmt(UNIT_PRODUCTION.outside.postRate)}). This within-district
-          comparison is an upper bound on MIN&rsquo;s effect. The matched-control estimate above is lower.
+          A project is counted in the year of its first permit, usually the zoning permit. Comparable areas are
+          census tracts outside MIN whose home sale prices before 2020 fall in the same range as the tracts inside
+          it. The gap between the two bars is {E.main.projects.gap} percentage points. Large projects are few and
+          uneven from year to year, so the estimate is imprecise: its 95% range is {E.main.projects.gapLow} to{" "}
+          {E.main.projects.gapHigh} points for projects and {E.main.units.gapLow} to {E.main.units.gapHigh} for
+          homes. Other ways of choosing comparable areas give gaps of {E.gapRangeAcrossControls.projects[0]} to{" "}
+          {E.gapRangeAcrossControls.projects[1]} points for projects and {E.gapRangeAcrossControls.units[0]} to{" "}
+          {E.gapRangeAcrossControls.units[1]} for homes.
+        </p>
+
+        <h3 className="font-(family-name:--font-display) text-lg font-black mb-3">
+          University City stopped tracking Center City
+        </h3>
+        <p className="text-gray-700 mb-4">
+          The clearest case is the West Philadelphia part of the overlay, in Council District 3, which includes
+          University City. For a decade it accounted for about a quarter of the project starts in University City
+          and greater Center City combined, through the abatement rush as well as before it. In each of the four
+          years under MIN its share has been between{" "}
+          {Math.min(...E.ucShare.years.filter((y) => y.underMin).map((y) => y.share))}% and{" "}
+          {Math.max(...E.ucShare.years.filter((y) => y.underMin).map((y) => y.share))}%.
+        </p>
+        <div className="mb-3">
+          <ShareChart
+            title="University City area's share of project starts in University City and greater Center City combined"
+            years={E.ucShare.years}
+            note="Years run July 18 to July 17."
+          />
+        </div>
+        <p className="text-sm text-gray-500 mb-6">
+          Greater Center City had {E.ucShare.ccProjectsUnderMin} project starts of 10+ homes in the four years under
+          MIN. At its {E.ucShare.usualShare}% share from 2016 to 2022, the University City area would have had about{" "}
+          {E.ucShare.expectedAtUsualShare}. It had {E.ucShare.underMin.uc}.
         </p>
 
         <h3 className="font-(family-name:--font-display) text-lg font-black mb-3">
           By council district
         </h3>
         <DataTable
-          caption="Large projects (10+ units), permitted units per year, before and after July 18, 2022"
-          headers={["District", "Area", "Before", "After", "Change", "Change excl. rush"]}
-          rows={(["3", "7"] as const).flatMap((d) =>
-            (["inside", "outside"] as const).map((area) => {
-              const x = districtBreakout.districts[d][area];
-              return [
-                `District ${d}`,
-                area === "inside" ? "Inside MIN" : "Outside MIN",
-                `${fmt(x.preRate)}/yr`,
-                `${fmt(x.postRate)}/yr`,
-                `−${Math.abs(Math.round(x.changePct))}%`,
-                `−${Math.abs(Math.round(x.changePctExRush))}%`,
-              ];
-            }),
-          )}
+          caption="Project starts of 10+ homes a year, 2016–2020 against July 2022–July 2026, and the gap against comparable areas"
+          headers={["Part of MIN", "Before", "Under MIN", "Change", "Comparable areas", "Gap (95% range)"]}
+          rows={[
+            ["District 3", `${E.district3.projects.insideBase}/yr`, `${E.district3.projects.insidePost}/yr`,
+              `−${drop(E.district3.projects.insideChg)}`, `−${drop(E.district3.projects.controlChg)}`,
+              `${E.district3.projects.gap} points (${E.district3.projects.gapLow} to ${E.district3.projects.gapHigh})`],
+            ["District 7", `${E.district7.projects.insideBase}/yr`, `${E.district7.projects.insidePost}/yr`,
+              `−${drop(E.district7.projects.insideChg)}`, `−${drop(E.district7.projects.controlChg)}`,
+              `${E.district7.projects.gap} points (${E.district7.projects.gapLow} to ${E.district7.projects.gapHigh})`],
+          ]}
         />
         <p className="text-sm text-gray-500 mt-3 mb-6">
           MIN covers parts of Council Districts 3 and 7. Under the current council map, about 1,340 of its roughly
-          38,500 parcels sit in District 4 and about 260 in District 8; the permit data here covers Districts 3 and 7
-          only. The split by district depends on how the pre-MIN
-          entitlement rush (Q4 2021 and Q1 2022) is treated, and only a handful of projects sit outside the overlay
-          in each district after July 2022. Read it as a direction, not a precise rate.
+          38,500 parcels sit in District 4 and about 260 in District 8. The District 7 range includes zero, so the
+          gap there could be chance.
         </p>
 
-        <Callout variant="warning" title="Roughly as much deterred as built">
+        <Callout variant="info" title="What the evidence does not show">
+          <p className="mb-2">
+            These comparisons cannot prove MIN caused the decline. Interest rates, construction costs and the end of
+            the full tax abatement hit the whole city. The question is why they hit MIN areas harder, and two
+            findings cut against a simple answer.
+          </p>
+          <p className="mb-2">
+            Close to the MIN line the gap nearly disappears. Within 1,500 feet of the boundary, project starts fell{" "}
+            {drop(E.boundary1500.projects.insideChg)} just inside it and {drop(E.boundary1500.projects.controlChg)}{" "}
+            just outside. The neighborhoods next to MIN, such as Fishtown, had their own slump.
+          </p>
           <p>
-            Inside the overlay since July 2022, large projects account for <strong>{fmt(INSIDE_MIN_BUILT.unitsPermitted)} units
-            permitted</strong> and <strong>{fmt(INSIDE_MIN_BUILT.unitsCompleted)} completed</strong>. The estimated
-            {" "}{UNIT_LOSS.deterredTotalRange.label} deterred is of the same order as what was actually built.
+            Projects that did get zoning permits under MIN went on to building permits at the same rate as
+            comparable projects elsewhere: about {Math.round(E.conversion.insideUnderMin.ever / 10)} in 10 in both.
+            The difference is in how many projects are proposed, not in how many of those proposed get built.
           </p>
         </Callout>
         <p className="text-gray-600 mt-6">
@@ -229,7 +258,7 @@ export default function HomePage() {
         </p>
         <div className="grid md:grid-cols-3 gap-4">
           <Callout variant="warning" title="Supply">
-            <p>The {UNIT_LOSS.deterredTotalRange.label} units deterred equal about 9% of the {HOME.newUnits}-unit new-construction target, from two council districts.</p>
+            <p>The plan counts on {HOME.newUnits} new homes. Project starts inside MIN are down {drop(E.main.projects.insideChg)} from their pace before 2020, against {drop(E.main.projects.controlChg)} in comparable areas.</p>
           </Callout>
           <Callout variant="warning" title="Money">
             <p>The plan borrows an {HOME.bond} bond to fund affordable housing. MIN&rsquo;s narrow fee-in-lieu option has raised {CUMULATIVE_COMPARISON.min.revenueLabel} since 2022, against MIHB&rsquo;s {CUMULATIVE_COMPARISON.mihb.revenueLabel} &mdash; trust-fund revenue that costs nothing to borrow.</p>
