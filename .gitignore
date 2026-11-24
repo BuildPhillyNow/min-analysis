@@ -30,3 +30,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# BPN database export (92 MB, not for publication)
+analysis/data/bpn_parcel_project.csv
