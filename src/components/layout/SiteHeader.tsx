@@ -35,7 +35,7 @@ export const SiteHeader = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b-2 border-bpn-green shadow-sm">
+    <header className="print:hidden sticky top-0 z-50 bg-white border-b-2 border-bpn-green shadow-sm">
       <div className="max-w-6xl mx-auto px-4 flex items-center justify-between h-16">
         <Link href="/" className="flex items-center gap-2">
           <img

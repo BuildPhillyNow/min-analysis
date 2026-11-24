@@ -72,7 +72,7 @@ export default function MemoPage() {
             <span className="font-bold">FROM:</span>
             <span>Jon Geeting, Build Philly Now</span>
             <span className="font-bold">DATE:</span>
-            <span>March 2026</span>
+            <span>March 2026, revised November 2026</span>
             <span className="font-bold">RE:</span>
             <span>
               The Mixed-Income Neighborhoods Overlay: A Parcel-Level Impact
@@ -319,9 +319,9 @@ export default function MemoPage() {
             $9 per square foot of the maximum floor area allowed in RM-2/3/4, RMX, IRMX
             and CMX-3/4/5 districts, and $10,900 per allowed unit in RM-1 and
             CMX-1/2/2.5. The first 15% requires on-site units with no buyout.
-            In three years the option has raised{" "}
-            {CUMULATIVE_COMPARISON.min.revenueLabel}, because the projects that would
-            pay it are not getting built. If the
+            The option has raised {CUMULATIVE_COMPARISON.min.revenueLabel}. The
+            City&rsquo;s 2024 program report says no MIN project had been granted a
+            waiver, and its 2025 report lists no MIN payment. If the
             ~{fmt(LOST_REVENUE.lostUnits)} deterred units had instead been built under
             MIHB, the city would have collected an estimated{" "}
             {LOST_REVENUE.estimatedLostRevenueLabel} for the Housing Trust Fund —

@@ -59,7 +59,7 @@ export const MIHB_ANNUAL = [
   {
     year: 2024,
     projects: null,
-    payments: 1500000, // estimated from $36.3M cumulative − $34.9M through 2023
+    payments: 1458073, // "Total Payments Received in 2024", 2024 report p. 14
     affordableUnitsStarted: 136,
     bonusMarketUnits: 1060,
     note: "20 projects got CO. 61 aff units created. First MIN CO (1615 Foulkrod).",

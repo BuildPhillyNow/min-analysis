@@ -1,5 +1,5 @@
 export const SiteFooter = () => (
-  <footer className="bg-bpn-dark text-white">
+  <footer className="print:hidden bg-bpn-dark text-white">
     <div className="max-w-6xl mx-auto px-4 py-12">
       <div className="flex flex-col md:flex-row items-start justify-between gap-8">
         <div>

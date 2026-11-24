@@ -209,8 +209,9 @@ export default function HomePage() {
           &sect;14-533(3)(b)(.1), a developer can ask the Department of Planning and Development for a waiver to pay a
           fee, or to build the units off site within half a mile, for the last 5 of the 20 points. The fee is $9 per
           square foot of the maximum floor area allowed in RM-2/3/4, RMX, IRMX and CMX-3/4/5 districts, and $10,900
-          per allowed unit in RM-1 and CMX-1/2/2.5. The first 15% must be built on site, with no buyout. In three
-          years that option has raised nothing, because the projects that would pay it are not being built.
+          per allowed unit in RM-1 and CMX-1/2/2.5. The first 15% must be built on site, with no buyout. The option
+          has raised nothing. The City&rsquo;s 2024 program report says no MIN project had been granted a waiver, and
+          its 2025 report lists no MIN payment.
         </p>
         <p className="text-gray-600 mt-6">
           The comparison matters now, because MIN&rsquo;s record bears on the City&rsquo;s largest housing commitment.
@@ -229,7 +230,7 @@ export default function HomePage() {
             <p>The {UNIT_LOSS.deterredTotalRange.label} units deterred equal about 9% of the {HOME.newUnits}-unit new-construction target, from two council districts.</p>
           </Callout>
           <Callout variant="warning" title="Money">
-            <p>The plan borrows an {HOME.bond} bond to fund affordable housing. MIN&rsquo;s narrow fee-in-lieu option has raised {CUMULATIVE_COMPARISON.min.revenueLabel} in three years, against MIHB&rsquo;s {CUMULATIVE_COMPARISON.mihb.revenueLabel} &mdash; trust-fund revenue that costs nothing to borrow.</p>
+            <p>The plan borrows an {HOME.bond} bond to fund affordable housing. MIN&rsquo;s narrow fee-in-lieu option has raised {CUMULATIVE_COMPARISON.min.revenueLabel} since 2022, against MIHB&rsquo;s {CUMULATIVE_COMPARISON.mihb.revenueLabel} &mdash; trust-fund revenue that costs nothing to borrow.</p>
           </Callout>
           <Callout variant="warning" title="Transit">
             <p>Inside the overlay, the larger buildings the zoning code allows near transit (Table 14-533-4) come only with the 20% requirement. Transit-oriented zoning adds homes there only where a project can carry the mandate.</p>
