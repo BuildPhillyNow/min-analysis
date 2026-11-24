@@ -4,7 +4,7 @@ import { PageSection } from "@/components/layout/PageSection";
 import { DataTable } from "@/components/ui/DataTable";
 import { UNIT_LOSS, MIN_PIPELINE } from "@/data/min-stats";
 import { MIHB_CUMULATIVE, CUMULATIVE_COMPARISON } from "@/data/mihb-stats";
-import { E, drop } from "@/data/evidence";
+import { E, drop, sg, r100 } from "@/data/evidence";
 
 const fmt = (n: number) => n.toLocaleString();
 
@@ -75,6 +75,9 @@ export default function MemoPage() {
             MIN took effect. It draws on {fmt(E.cohortProjects)} projects that started
             between 2012 and 2026. The analysis was rebuilt from City permit data in
             November 2026 and replaces the estimates in earlier versions of this memo.
+            The decline is steeper inside MIN than outside it. The difference is clear in
+            the West Philadelphia half of the overlay and in University City; for the
+            overlay as a whole it is within the range chance could produce.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 my-6">
@@ -144,8 +147,10 @@ export default function MemoPage() {
             The gap is {E.main.projects.gap} percentage points in projects and{" "}
             {E.main.units.gap} in homes. Large projects are few and uneven from year to
             year, so the estimates are imprecise. The 95% range is{" "}
-            {E.main.projects.gapLow} to {E.main.projects.gapHigh} points for projects
-            and {E.main.units.gapLow} to {E.main.units.gapHigh} for homes. Four other
+            {sg(E.main.projects.gapLow)} to {E.main.projects.gapHigh} points for projects
+            and {sg(E.main.units.gapLow)} to {E.main.units.gapHigh} for homes. Both ranges
+            include zero, so for the overlay as a whole a gap of this size could be
+            chance. Four other
             ways of choosing comparable areas give gaps of{" "}
             {E.gapRangeAcrossControls.projects[0]} to {E.gapRangeAcrossControls.projects[1]}{" "}
             points for projects and {E.gapRangeAcrossControls.units[0]} to{" "}
@@ -156,9 +161,18 @@ export default function MemoPage() {
           </p>
           <p className="text-sm text-gray-600 mt-3">
             If project starts inside MIN had fallen only as much as in comparable areas,
-            about {fmt(E.main.units.shortfall)} more homes would have started in the four
-            years. The range on that figure is wide: {fmt(E.main.units.shortfallLow)} to{" "}
-            {fmt(E.main.units.shortfallHigh)}.
+            about {r100(E.main.units.shortfall)} more homes would have started in the four
+            years. The range on that figure runs from no shortfall to{" "}
+            {r100(E.main.units.shortfallHigh)}. For District 3&rsquo;s part of the overlay
+            alone the figure is about {r100(E.district3.units.shortfall)}, with a range of{" "}
+            {r100(E.district3.units.shortfallLow)} to {r100(E.district3.units.shortfallHigh)}.
+          </p>
+          <p className="text-sm text-gray-600 mt-3">
+            A second test looks at sites instead of projects. Among{" "}
+            {fmt(E.parcelOdds.sites)} privately owned parcels zoned for 10 or more homes,
+            a site inside MIN became about half as likely to get a project as a site in
+            a tract with similar prices outside it (odds ratio {E.parcelOdds.matched.or},
+            95% range {E.parcelOdds.matched.low} to {E.parcelOdds.matched.high}).
           </p>
 
           <h3 className="font-(family-name:--font-display) text-lg font-black mt-8 mb-3">
@@ -169,10 +183,10 @@ export default function MemoPage() {
             rows={[
               ["District 3", `${E.district3.projects.insideBase}/yr`, `${E.district3.projects.insidePost}/yr`,
                 `−${drop(E.district3.projects.insideChg)}`, `−${drop(E.district3.projects.controlChg)}`,
-                `${E.district3.projects.gap} points (${E.district3.projects.gapLow} to ${E.district3.projects.gapHigh})`],
+                `${E.district3.projects.gap} points (${sg(E.district3.projects.gapLow)} to ${E.district3.projects.gapHigh})`],
               ["District 7", `${E.district7.projects.insideBase}/yr`, `${E.district7.projects.insidePost}/yr`,
                 `−${drop(E.district7.projects.insideChg)}`, `−${drop(E.district7.projects.controlChg)}`,
-                `${E.district7.projects.gap} points (${E.district7.projects.gapLow} to ${E.district7.projects.gapHigh})`],
+                `${E.district7.projects.gap} points (${sg(E.district7.projects.gapLow)} to ${E.district7.projects.gapHigh})`],
             ]}
           />
           <p className="text-sm text-gray-600 mt-3">
@@ -188,35 +202,48 @@ export default function MemoPage() {
             2. University City Stopped Tracking Center City
           </h2>
           <p className="text-gray-700 mb-4">
-            The West Philadelphia part of the overlay, in Council District 3, includes
-            University City, the one place outside Center City where high-rise housing
-            has been built in volume. For a decade it accounted for about a quarter of
-            the project starts in University City and greater Center City combined.
-            Under MIN it has accounted for about half that.
+            University City is the one place outside Center City where high-rise
+            housing has been built in volume. Here it means the part of the overlay
+            inside the University City District&rsquo;s boundary, from the Schuylkill
+            River west to 50th Street. In the four years before the abatement rush,{" "}
+            {E.ucSize.uc.before.projects} projects of 10 or more homes started there,
+            with {fmt(E.ucSize.uc.before.homes)} homes. In four years under MIN,{" "}
+            {E.ucSize.uc.underMin.projects} have, with {fmt(E.ucSize.uc.underMin.homes)}{" "}
+            homes. The Center City core kept most of its pace.
           </p>
           <DataTable
-            caption="Project starts of 10+ homes"
-            headers={["Period", "University City area", "Greater Center City", "University City share"]}
-            rows={[
-              ["2012–2016", String(E.ucShare.p2012_16.uc), String(E.ucShare.p2012_16.cc), `${E.ucShare.p2012_16.share}%`],
-              ["2016–2020", String(E.ucShare.p2016_20.uc), String(E.ucShare.p2016_20.cc), `${E.ucShare.p2016_20.share}%`],
-              ["2020–2022 (abatement rush)", String(E.ucShare.p2020_22.uc), String(E.ucShare.p2020_22.cc), `${E.ucShare.p2020_22.share}%`],
-              ["Under MIN, 2022–2026", String(E.ucShare.underMin.uc), String(E.ucShare.underMin.cc), `${E.ucShare.underMin.share}%`],
-            ]}
-            highlightRow={3}
+            caption="Housing projects of 10+ homes started, July 2016–July 2020 against July 2022–July 2026"
+            headers={["", "Projects before", "Under MIN", "Homes before", "Under MIN", "100+ home projects before", "Under MIN"]}
+            rows={(
+            [["University City (inside MIN)", E.ucSize.uc], ["Center City core", E.ucSize.core], ["Greater Center City", E.ucSize.greater]] as const
+          ).map(([name, x]) => [
+            name, String(x.before.projects), String(x.underMin.projects), x.before.homes.toLocaleString(),
+            x.underMin.homes.toLocaleString(), String(x.before.big), String(x.underMin.big),
+          ])}
+            highlightRow={0}
           />
           <p className="text-sm text-gray-600 mt-3">
-            At its {E.ucShare.usualShare}% share from 2016 to 2022, the University City
-            area would have had about {E.ucShare.expectedAtUsualShare} project starts
-            under MIN. It had {E.ucShare.underMin.uc}. Against the Center City core
-            alone, project starts fell {drop(E.ucVsCore.projects.insideChg)} in the
-            University City area and {drop(E.ucVsCore.projects.controlChg)} in the core.
+            The largest University City project started before MIN had{" "}
+            {E.ucSize.uc.before.largest} homes; the largest started under it has{" "}
+            {E.ucSize.uc.underMin.largest}. Of the earlier projects,
+            {E.ucSize.ucBeforeEastOf40th} were east of 40th Street, beside the universities and hospitals.
+            Of the projects started under MIN,{" "}
+            {E.ucSize.ucUnderMinEastOf40th === 0 ? "none is" : `${E.ucSize.ucUnderMinEastOf40th} are`}.
           </p>
           <p className="text-sm text-gray-600 mt-3">
-            Counted in homes the comparison is too uneven from year to year to use; a
-            single tower moves it. Other explanations for the same pattern, such as the
-            wave of laboratory construction in University City after 2021, have not
-            been tested here.
+            Project starts fell {drop(E.ucVsCore.projects.insideChg)} in University City,{" "}
+            {drop(E.ucVsCore.projects.controlChg)} in the Center City core and{" "}
+            {drop(E.ucVsGreater.projects.controlChg)} in greater Center City. The gap is{" "}
+            {E.ucVsCore.projects.gap} points against the core (95% range{" "}
+            {sg(E.ucVsCore.projects.gapLow)} to {E.ucVsCore.projects.gapHigh}) and{" "}
+            {E.ucVsGreater.projects.gap} against greater Center City (
+            {sg(E.ucVsGreater.projects.gapLow)} to {E.ucVsGreater.projects.gapHigh}). Had homes
+            started in University City at greater Center City&rsquo;s pace, about{" "}
+            {r100(E.ucVsGreater.units.shortfall)} more would have started there in four
+            years (range {r100(E.ucVsGreater.units.shortfallLow)} to{" "}
+            {r100(E.ucVsGreater.units.shortfallHigh)}). The counts are small. Other
+            explanations, such as the wave of laboratory construction in University City
+            after 2021, have not been tested here.
           </p>
         </div>
       </PageSection>
@@ -228,8 +255,13 @@ export default function MemoPage() {
             3. What the Evidence Does Not Show
           </h2>
           <p className="text-gray-700 mb-4">
-            These comparisons cannot prove MIN caused the decline. Four findings limit
+            These comparisons cannot prove MIN caused the decline. Five findings limit
             what can be claimed.
+          </p>
+          <p className="text-gray-700 mb-3">
+            <strong>For the overlay as a whole, the gap could be chance.</strong> The
+            range on the overlay-wide gap in project starts includes zero. The gap is
+            clear in District 3 and in University City, and not in District 7.
           </p>
           <p className="text-gray-700 mb-3">
             <strong>Close to the MIN line the gap nearly disappears.</strong> Within
@@ -238,7 +270,7 @@ export default function MemoPage() {
             {drop(E.boundary1500.projects.controlChg)} just outside. A site-by-site model
             of {fmt(E.parcelOdds.sites)} parcels zoned for 10 or more homes finds the
             same thing: against the city as a whole, a MIN site&rsquo;s odds of getting
-            a project fell by about half (odds ratio {E.parcelOdds.citywide.or}, 95%
+            a project fell by more than half (odds ratio {E.parcelOdds.citywide.or}, 95%
             range {E.parcelOdds.citywide.low} to {E.parcelOdds.citywide.high}), but
             among sites within 1,500 feet of the line there is no difference (
             {E.parcelOdds.near1500.or}, range {E.parcelOdds.near1500.low} to{" "}
@@ -266,16 +298,16 @@ export default function MemoPage() {
           </p>
           <p className="text-gray-700 mb-3">
             <strong>MIN areas were growing faster than comparable areas before
-            2020.</strong> Some cooling was possible without MIN. The share of project
-            starts in MIN areas is now below its level in 2012 to 2016, before that
-            growth.
+            2020.</strong> Some cooling was possible without MIN. In the last two years
+            the share of project starts in MIN areas has been below its level in 2012 to
+            2016, before that growth.
           </p>
           <p className="text-gray-700 mb-3">
             <strong>New construction alone is less clear.</strong> For projects that
             include new residential construction, the gap is{" "}
             {E.newResidential.projects.gap} points in projects (range{" "}
-            {E.newResidential.projects.gapLow} to {E.newResidential.projects.gapHigh}).
-            The firmer result counts renovations and conversions, which MIN also
+            {sg(E.newResidential.projects.gapLow)} to {E.newResidential.projects.gapHigh}).
+            The main comparison counts renovations and conversions, which MIN also
             regulates.
           </p>
           <p className="text-sm text-gray-600 mt-4">

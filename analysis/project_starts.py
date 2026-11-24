@@ -1,9 +1,13 @@
 """
 Project starts inside /MIN versus comparable areas.
 
-A "project" is BPN's grouping of City permits into one development per parcel or
-permit job (see the BPN repo, pipeline/events/project_builder.py). A project "starts"
-on the date of its first permit event, usually the zoning permit. Units are BPN's
+A "project" starts from BPN's grouping of City permits into one record per parcel or
+permit job (see the BPN repo, pipeline/events/project_builder.py). One development can
+have several such records: a zoning-stage record and a building-stage record, or one
+record per building permit. That is more common before 2020, in the City's old permit
+system. Records on the same parcel account or address that start within three years of
+each other are therefore merged into one project (collapse(), GAP_YEARS). A project
+"starts" on the date of its first permit event, usually the zoning permit. Units are BPN's
 max_unit_count, taken from permit unit fields and permit text; coverage is steady at
 76-82% of housing projects in every year since 2012, which City unit fields alone are not.
 
@@ -52,6 +56,7 @@ END = pd.Timestamp("2026-07-18")
 RNG = np.random.default_rng(20261124)
 FT_PER_DEG_LAT = 364_000.0
 FT_PER_DEG_LNG = 279_000.0  # at 40 N
+GAP_YEARS = 3  # repeat filings on one site within this many years are one development
 
 
 def geom(name):
@@ -79,7 +84,25 @@ def opa_attrs(keys):
     return have
 
 
-def load():
+def collapse(d, key, years):
+    """One row per development: rows that share `key` (the parcel account, then the
+    address) and start within `years` of the previous row are the same development
+    filed more than once (a zoning-stage record and a building-stage record, or one
+    record per building permit). Keep the earliest start and the largest unit count."""
+    d = d.sort_values([key, "first_event_date"]).copy()
+    gap = d.groupby(key).first_event_date.diff().dt.days
+    d["_ep"] = (gap.isna() | (gap > years * 365.25)).cumsum()
+    last = d.groupby("_ep").tail(1).set_index("_ep")
+    g = d.groupby("_ep")
+    out = g.head(1).set_index("_ep").copy()
+    out["max_unit_count"] = g.max_unit_count.max()
+    out["work_types"] = g.work_types.agg(lambda v: ", ".join(sorted({w.strip() for x in v.dropna() for w in x.split(",")})))
+    out["stage"] = last.stage
+    out["records"] = g.records.sum()
+    return out.reset_index(drop=True)
+
+
+def load(gap_years=GAP_YEARS):
     cohort = DATA / "project_starts_cohort.csv"
     src = DATA / "bpn_parcel_project.csv"
     if not src.exists():
@@ -89,6 +112,9 @@ def load():
           & (d.first_event_date >= T0) & (d.first_event_date < END)].copy()
     d["opa"] = d.opa_number.astype(str).str.zfill(9)
     d = d[d.opa.str.fullmatch(r"\d{9}")]
+    d["records"] = 1
+    if gap_years is not None:
+        d = collapse(collapse(d, "opa", gap_years), "address", gap_years)
     o = opa_attrs(d.opa.unique())
     d = d.merge(o, left_on="opa", right_on="parcel_number", how="left").dropna(subset=["lng", "lat"])
     d["census_tract"] = pd.to_numeric(d.census_tract, errors="coerce")
@@ -98,12 +124,14 @@ def load():
     orig, cur, corr = geom("min_boundary_2022_original.geojson"), geom("min_boundary_post230007.geojson"), geom("min_corridor_230007.geojson")
     core, greater = geom("cc_core_boundary.geojson"), geom("cc_greater_boundary.geojson")
     po, pc, pk, pcore, pgr = prep(orig), prep(cur), prep(corr), prep(core), prep(greater)
+    pucd = prep(geom("ucd_boundary.geojson"))
     pts = [Point(x, y) for x, y in zip(d.lng, d.lat)]
     d["in_min_current"] = [pc.contains(p) for p in pts]
     d["in_min_original"] = [po.contains(p) for p in pts]
     d["in_corridor_2023"] = [pk.contains(p) for p in pts]
     d["in_cc_core"] = [pcore.contains(p) for p in pts]
     d["in_cc_greater"] = [pgr.contains(p) for p in pts]
+    d["in_ucd"] = [pucd.contains(p) for p in pts]
     # distance to the current MIN boundary, feet (scaled degrees; fine at this extent)
     from shapely.affinity import scale
     b = scale(cur.boundary, xfact=FT_PER_DEG_LNG, yfact=FT_PER_DEG_LAT, origin=(0, 0))
@@ -113,8 +141,9 @@ def load():
     d["new_res"] = d.work_types.fillna("").str.contains("New Residential")
     keep = ["project_id", "opa", "address", "start", "units", "stage", "origin_stage", "is_stalled", "work_types",
             "new_res", "council_district", "zoning", "lng", "lat", "census_tract", "tract_ppsf", "in_min_current",
-            "in_min_original", "in_corridor_2023", "in_cc_core", "in_cc_greater", "dist_boundary_ft"]
-    d[keep].to_csv(cohort, index=False)
+            "in_min_original", "in_corridor_2023", "in_cc_core", "in_cc_greater", "in_ucd", "dist_boundary_ft", "records"]
+    if gap_years == GAP_YEARS:
+        d[keep].to_csv(cohort, index=False)
     return d[keep]
 
 
@@ -249,11 +278,25 @@ def main():
     run("District 3 inside MIN", ins_all[ins_all.council_district == 3], out_all)
     run("District 7 inside MIN", ins_all[ins_all.council_district == 7], out_all)
 
+    if (DATA / "bpn_parcel_project.csv").exists():
+        print("\n== how repeat filings for one development are merged (main comparison, control: band 5-95)")
+        for lab, gy in [("not merged", None), ("merged within 2 years", 2), ("merged within 5 years", 5)]:
+            e = load(gy)
+            e["start"] = pd.to_datetime(e.start)
+            e = e[e.tract_ppsf.notna()].copy()
+            e["in_min"] = np.where(e.start >= B230007, e.in_min_current, e.in_min_original)
+            run(f"repeat filings {lab}", e[e.in_min], e[~e.in_min_current])
+
     print("\n== named comparisons")
-    uc = ins_all[ins_all.council_district == 3]
-    for lab, ctl in [("University City (MIN, D3) vs Center City core", out_all[out_all.in_cc_core]),
-                     ("University City (MIN, D3) vs greater Center City", out_all[out_all.in_cc_greater])]:
-        r = line(lab, uc, ctl)
+    # University City = the part of MIN inside the University City District's boundary
+    # (analysis/data/ucd_boundary.geojson). The rest of MIN in District 3 (Mantua, Belmont,
+    # blocks further west) is reported separately.
+    uc = ins_all[ins_all.in_ucd]
+    for lab, ins_, ctl in [("University City (MIN in UCD) vs Center City core", uc, out_all[out_all.in_cc_core]),
+                           ("University City (MIN in UCD) vs greater Center City", uc, out_all[out_all.in_cc_greater]),
+                           ("District 3 MIN outside UCD vs greater Center City",
+                            ins_all[(ins_all.council_district == 3) & ~ins_all.in_ucd], out_all[out_all.in_cc_greater])]:
+        r = line(lab, ins_, ctl)
         results["rows"].append(r); show(r)
     for lab, ctl in [("University City 50+ units vs greater Center City 50+", out_all[out_all.in_cc_greater & (out_all.units >= 50)])]:
         r = line(lab, uc[uc.units >= 50], ctl)

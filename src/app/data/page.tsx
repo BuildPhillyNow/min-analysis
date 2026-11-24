@@ -2,7 +2,7 @@ import { PageHero } from "@/components/layout/PageHero";
 import { PageSection } from "@/components/layout/PageSection";
 import { DataTable } from "@/components/ui/DataTable";
 import { DATA_FILES } from "@/data/min-stats";
-import { E, drop } from "@/data/evidence";
+import { E, drop, sg } from "@/data/evidence";
 
 const fmt = (n: number) => n.toLocaleString();
 
@@ -81,7 +81,7 @@ export default function DataPage() {
             headers={["Element", "Detail"]}
             rows={[
               ["Projects", `${fmt(E.cohortProjects)} housing and mixed-use projects of 10+ homes citywide that started between July 2012 and July 2026`],
-              ["What a project is", "Build Philly Now's grouping of City permits into one development per parcel or permit job. A project starts on the date of its first permit, usually the zoning permit."],
+              ["What a project is", "Build Philly Now's grouping of City permits into developments. The City's records can show one development several times: once at the zoning stage and again at the building stage, or once per building permit, most often before 2020. Records on the same parcel or address that start within three years of each other are merged into one project. A project starts on the date of its first permit, usually the zoning permit."],
               ["Homes per project", "The largest unit count on the project's permits, from City unit fields and permit text. Coverage is 76% to 82% of housing projects in every year since 2012."],
               ["Before", `${E.baseline}: the four years before the tax-abatement deadlines of 2020 and 2021 pulled projects forward`],
               ["Under MIN", `${E.post}`],
@@ -97,16 +97,20 @@ export default function DataPage() {
           <DataTable
             headers={["Test", "Result"]}
             rows={[
-              ["Project starts, MIN against comparable areas", `−${drop(E.main.projects.insideChg)} against −${drop(E.main.projects.controlChg)}; gap ${E.main.projects.gap} points (${E.main.projects.gapLow} to ${E.main.projects.gapHigh})`],
-              ["Homes in those projects", `−${drop(E.main.units.insideChg)} against −${drop(E.main.units.controlChg)}; gap ${E.main.units.gap} points (${E.main.units.gapLow} to ${E.main.units.gapHigh})`],
+              ["Project starts, MIN against comparable areas", `−${drop(E.main.projects.insideChg)} against −${drop(E.main.projects.controlChg)}; gap ${E.main.projects.gap} points (${sg(E.main.projects.gapLow)} to ${E.main.projects.gapHigh}); the range includes zero`],
+              ["Homes in those projects", `−${drop(E.main.units.insideChg)} against −${drop(E.main.units.controlChg)}; gap ${E.main.units.gap} points (${sg(E.main.units.gapLow)} to ${E.main.units.gapHigh})`],
               ["Four other definitions of comparable areas", `Gaps of ${E.gapRangeAcrossControls.projects[0]} to ${E.gapRangeAcrossControls.projects[1]} points (projects) and ${E.gapRangeAcrossControls.units[0]} to ${E.gapRangeAcrossControls.units[1]} (homes)`],
               ["Leaving out the first three months under MIN", `Gaps of ${E.excludeFirstThreeMonths.projects.gap} points (projects) and ${E.excludeFirstThreeMonths.units.gap} (homes)`],
-              ["District 3", `Gap ${E.district3.projects.gap} points (${E.district3.projects.gapLow} to ${E.district3.projects.gapHigh})`],
-              ["District 7", `Gap ${E.district7.projects.gap} points (${E.district7.projects.gapLow} to ${E.district7.projects.gapHigh}); the range includes zero`],
-              ["University City area against the Center City core", `−${drop(E.ucVsCore.projects.insideChg)} against −${drop(E.ucVsCore.projects.controlChg)}; gap ${E.ucVsCore.projects.gap} points (${E.ucVsCore.projects.gapLow} to ${E.ucVsCore.projects.gapHigh})`],
-              ["University City area against greater Center City", `Gap ${E.ucVsGreater.projects.gap} points (${E.ucVsGreater.projects.gapLow} to ${E.ucVsGreater.projects.gapHigh})`],
-              ["Projects that include new residential construction only", `Gap ${E.newResidential.projects.gap} points (${E.newResidential.projects.gapLow} to ${E.newResidential.projects.gapHigh}); the range includes zero`],
-              ["Within 1,500 feet of the MIN boundary, inside against outside", `−${drop(E.boundary1500.projects.insideChg)} against −${drop(E.boundary1500.projects.controlChg)}; gap ${E.boundary1500.projects.gap} points (${E.boundary1500.projects.gapLow} to ${E.boundary1500.projects.gapHigh}); no clear difference`],
+              ["District 3", `Gap ${E.district3.projects.gap} points (${sg(E.district3.projects.gapLow)} to ${E.district3.projects.gapHigh})`],
+              ["District 7", `Gap ${E.district7.projects.gap} points (${sg(E.district7.projects.gapLow)} to ${E.district7.projects.gapHigh}); the range includes zero`],
+              ["If repeat records are merged within two years, or within five", `Gaps of ${E.repeatFilings.within2.projects.gap} and ${E.repeatFilings.within5.projects.gap} points (projects); ${E.repeatFilings.within2.units.gap} and ${E.repeatFilings.within5.units.gap} (homes)`],
+              ["If repeat records are not merged", `Gap ${E.repeatFilings.notMerged.projects.gap} points (${E.repeatFilings.notMerged.projects.gapLow} to ${E.repeatFilings.notMerged.projects.gapHigh}). This overstates the gap: repeat records are more common before 2020 and inside MIN.`],
+              ["University City (MIN inside the University City District) against the Center City core", `−${drop(E.ucVsCore.projects.insideChg)} against −${drop(E.ucVsCore.projects.controlChg)}; gap ${E.ucVsCore.projects.gap} points (${sg(E.ucVsCore.projects.gapLow)} to ${E.ucVsCore.projects.gapHigh})`],
+              ["University City against greater Center City", `Gap ${E.ucVsGreater.projects.gap} points (${sg(E.ucVsGreater.projects.gapLow)} to ${E.ucVsGreater.projects.gapHigh})`],
+              ["Projects that include new residential construction only", `Gap ${E.newResidential.projects.gap} points (${sg(E.newResidential.projects.gapLow)} to ${E.newResidential.projects.gapHigh}); the range includes zero`],
+              ["Within 1,500 feet of the MIN boundary, inside against outside", `−${drop(E.boundary1500.projects.insideChg)} against −${drop(E.boundary1500.projects.controlChg)}; gap ${E.boundary1500.projects.gap} points (${sg(E.boundary1500.projects.gapLow)} to ${E.boundary1500.projects.gapHigh}); no clear difference`],
+              ["District 3 outside University City against greater Center City", `Gap ${E.d3OutsideUc.projects.gap} points (${sg(E.d3OutsideUc.projects.gapLow)} to ${E.d3OutsideUc.projects.gapHigh})`],
+              ["Site-by-site model, tracts with similar prices", `A MIN site's odds of getting a project, relative to other sites: ${E.parcelOdds.matched.or} (${E.parcelOdds.matched.low} to ${E.parcelOdds.matched.high})`],
               ["Site-by-site model, citywide", `A MIN site's odds of getting a project, relative to other sites: ${E.parcelOdds.citywide.or} (${E.parcelOdds.citywide.low} to ${E.parcelOdds.citywide.high})`],
               ["Site-by-site model, within 1,500 feet of the boundary", `${E.parcelOdds.near1500.or} (${E.parcelOdds.near1500.low} to ${E.parcelOdds.near1500.high}); no difference`],
               ["Zoning permit to building permit within 24 months, under MIN", `${E.conversion.insideUnderMin.m24}% inside MIN, ${E.conversion.controlUnderMin.m24}% in comparable areas; no difference`],
@@ -137,6 +141,22 @@ export default function DataPage() {
               <strong>Small numbers.</strong> About {Math.round(E.main.projects.insidePost * 4)}{" "}
               projects of 10+ homes have started inside MIN since July 2022. A few
               projects either way move every figure, which is why ranges are shown.
+            </li>
+            <li>
+              <strong>Renovations.</strong> A renovation of an existing apartment
+              building is counted as a project with that building&rsquo;s homes, though
+              it adds none. The records do not separate these from conversions of
+              other buildings into housing.
+            </li>
+            <li>
+              <strong>Repeat records.</strong> Merging repeat records for one
+              development depends on a rule, here three years on the same parcel or
+              address. The results table shows the gap under other rules.
+            </li>
+            <li>
+              <strong>University City.</strong> University City is drawn with the
+              University City District&rsquo;s boundary. The MIN blocks of District 3
+              outside it, such as Mantua and Belmont, are reported separately.
             </li>
             <li>
               <strong>Unit counts.</strong> About one in five housing projects has no

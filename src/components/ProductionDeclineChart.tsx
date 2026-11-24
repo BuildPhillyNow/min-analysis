@@ -15,6 +15,18 @@ const rows = [
     color: "#c0392b",
   },
   {
+    label: "MIN in District 3 (West Philadelphia)",
+    pct: 100 + E.district3.projects.insideChg,
+    sub: `${E.district3.projects.insideBase} → ${E.district3.projects.insidePost} projects a year`,
+    color: "#922b21",
+  },
+  {
+    label: "MIN in District 7 (Kensington to Frankford)",
+    pct: 100 + E.district7.projects.insideChg,
+    sub: `${E.district7.projects.insideBase} → ${E.district7.projects.insidePost} projects a year`,
+    color: "#d98880",
+  },
+  {
     label: "Comparable areas outside MIN",
     pct: 100 + p.controlChg,
     sub: `${p.controlBase} → ${p.controlPost} projects a year`,

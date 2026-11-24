@@ -46,7 +46,7 @@ def main():
     c = pd.read_csv(HERE / "data" / "project_starts_cohort.csv", parse_dates=["start"])
     c = c[c.tract_ppsf.notna()]
     c["py"] = np.floor((c.start - MIN).dt.days / 365.25).astype(int)
-    uc = c[c.in_min_original & (c.council_district == 3)]
+    uc = c[c.in_min_original & c.in_ucd]
     gr = c[~c.in_min_current & c.in_cc_greater]
     core = c[~c.in_min_current & c.in_cc_core]
 
@@ -59,6 +59,16 @@ def main():
         s = share(k, k + 1)
         uc_years.append({"label": f"{2022 + k}–{(23 + k) % 100:02d}", "underMin": k >= 0, **s,
                          "core": int((core.py == k).sum())})
+    def size(df, lo, hi):
+        x = df[(df.py >= lo) & (df.py < hi)]
+        return {"projects": int(len(x)), "homes": int(x.units.sum()), "big": int((x.units >= 100).sum()),
+                "largest": int(x.units.max()) if len(x) else 0}
+    uc_size = {k: {"before": size(df, -6, -2), "underMin": size(df, 0, 4)}
+               for k, df in (("uc", uc), ("core", core), ("greater", gr))}
+    uc_post = uc[uc.py >= 0]
+    uc_size["ucUnderMinEastOf40th"] = int((uc_post.lng > -75.2025).sum())
+    uc_size["ucBeforeEastOf40th"] = int((uc[(uc.py >= -6) & (uc.py < -2)].lng > -75.2025).sum())
+    uc_size["ucUnderMinNewConstruction"] = int(uc_post.new_res.sum())
     cc_post = int((gr.py >= 0).sum())
     usual = share(-6, 0)["share"] / 100
     yearly = [{"label": f"{2022 + int(k)}–{(23 + int(k)) % 100:02d}", "underMin": int(k) >= 0, "inside": v[0], "control": v[2],
@@ -89,9 +99,17 @@ def main():
         "newResidential": pack(row(rows, "includes new residential")),
         "district3": pack(row(rows, "District 3 inside MIN")),
         "district7": pack(row(rows, "District 7 inside MIN")),
-        "ucVsCore": pack(row(rows, "University City (MIN, D3) vs Center City core")),
-        "ucVsGreater": pack(row(rows, "University City (MIN, D3) vs greater Center City")),
+        "ucVsCore": pack(row(rows, "University City (MIN in UCD) vs Center City core")),
+        "ucVsGreater": pack(row(rows, "University City (MIN in UCD) vs greater Center City")),
         "boundary1500": pack(row(rows, "within 1500 ft")),
+        "allOutside": pack(row(rows, "all 10+ unit projects | control: all outside")),
+        "reweighted": pack(row(rows, "all 10+ unit projects | control: reweighted")),
+        "repeatFilings": {"notMerged": pack(row(rows, "repeat filings not merged")),
+                          "within2": pack(row(rows, "repeat filings merged within 2 years")),
+                          "within5": pack(row(rows, "repeat filings merged within 5 years"))},
+        "d3OutsideUc": pack(row(rows, "District 3 MIN outside UCD")),
+        "uc50": pack(row(rows, "University City 50+ units")),
+        "ucSize": uc_size,
         "yearlyShare": yearly,
         "ucShare": {"p2012_16": share(-10, -6), "p2016_20": share(-6, -2), "p2020_22": share(-2, 0), "underMin": share(0, 4),
                     "years": uc_years, "ccProjectsUnderMin": cc_post,

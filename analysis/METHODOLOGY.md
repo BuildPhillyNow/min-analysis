@@ -8,16 +8,29 @@
 >
 > | Script | Question | Headline |
 > |---|---|---|
-> | `project_starts.py` | Did 10+ unit project starts fall more inside MIN than in comparable areas? | −69% vs −44% in projects (gap 24 points, 95% range 1 to 49); −76% vs −37% in homes (gap 39, range 10 to 71) |
+> | `project_starts.py` | Did 10+ unit project starts fall more inside MIN than in comparable areas? | Overlay-wide: −61% vs −47% in projects (gap 14 points, 95% range −5 to 35); −72% vs −46% in homes (gap 27, range −4 to 53). District 3: gap 31 (12 to 56). University City vs Center City core: −67% vs −18% (gap 48, range 15 to 94) |
 > | `zoning_conversion.py` | Do zoning permits under MIN convert to building permits less often? | No: 49% vs 51% within 24 months |
-> | `parcel_odds.py` | Site by site, did MIN parcels become less likely to be developed? | Odds ratio 0.51 citywide (0.29 to 0.88); 1.10 within 1,500 ft of the boundary (0.45 to 2.68) |
+> | `parcel_odds.py` | Site by site, did MIN parcels become less likely to be developed? | Odds ratio 0.48 in price-matched tracts (0.24 to 0.93); 0.42 citywide (0.22 to 0.81); 0.92 within 1,500 ft of the boundary (0.38 to 2.22) |
 > | `matched_control.py` | The building-permit version, by period and project type | New construction −40% vs −21% from a 2016–2020 baseline; range includes zero |
 >
 > `export_site_data.py` collects the figures the site shows into `src/data/generated/min-evidence.json`.
 > `project_starts.py` uses BPN project groupings (a derived cohort file is committed); `parcel_odds.py` needs the BPN parcel cache.
 >
-> Known weak points, all shown on the site: near the MIN boundary the gap disappears; pre-2020 trends were not parallel;
-> the District 7 range includes zero; projects that include new construction alone give a smaller, less certain gap.
+> Two corrections made on November 24, 2026:
+>
+> 1. **Repeat records merged.** BPN's groupings can hold several records for one development (a zoning-stage record and a
+>    building-stage record, or one per building permit), mostly before 2020 and more often inside MIN. Counting each as a
+>    project inflated the "before" rate inside MIN. Records on the same parcel or address that start within three years of
+>    each other are now one project. Unmerged, the overlay-wide gap was 24 points (4 to 48) and the homes shortfall about
+>    1,900; merged, 14 points (−5 to 35) and about 900 (none to 2,200). Two-year and five-year rules give 13 and 11 points.
+>    `parcel_odds.py` and `zoning_conversion.py` count parcels, not records, and were not affected.
+> 2. **University City redrawn.** "University City" is now the part of MIN inside the University City District boundary
+>    (`data/ucd_boundary.geojson`, City BIDs layer), not all of MIN in District 3. Mantua, Belmont and the blocks further
+>    west are reported separately.
+>
+> Known weak points, all shown on the site: the overlay-wide gap in project starts could be chance; near the MIN boundary
+> the gap disappears; pre-2020 trends were not parallel; the District 7 range includes zero; projects that include new
+> construction alone give a smaller, less certain gap; renovations of existing apartment buildings count as projects.
 
 # MIN Overlay Impact Analysis — Methodology & Robustness
 
