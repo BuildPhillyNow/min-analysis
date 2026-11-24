@@ -12,6 +12,7 @@ import { UNIT_LOSS, MIN_PIPELINE, INSIDE_MIN_BUILT } from "@/data/min-stats";
 import { MIH_2025_REPORT, CUMULATIVE_COMPARISON } from "@/data/mihb-stats";
 import { RENT_GAP_ZIPS, MIN_RENTS } from "@/data/rent-gap";
 import { ShareChart } from "@/components/ShareChart";
+import { MinMap } from "@/components/MinMap";
 import { E, drop } from "@/data/evidence";
 
 const fmt = (n: number) => n.toLocaleString();
@@ -122,6 +123,20 @@ export default function HomePage() {
           homes. Other ways of choosing comparable areas give gaps of {E.gapRangeAcrossControls.projects[0]} to{" "}
           {E.gapRangeAcrossControls.projects[1]} points for projects and {E.gapRangeAcrossControls.units[0]} to{" "}
           {E.gapRangeAcrossControls.units[1]} for homes.
+        </p>
+
+        <h3 className="font-(family-name:--font-display) text-lg font-black mb-3">
+          Where MIN applies and what has been proposed there
+        </h3>
+        <div className="mb-3">
+          <MinMap />
+        </div>
+        <p className="text-sm text-gray-500 mb-6">
+          MIN has been enlarged twice. In April 2023 the 54th to 63rd Street corridor was added. In June 2026 the
+          City widened its transit overlay to a quarter mile around 13 Market-Frankford Line stations, and every
+          transit-overlay lot in Council District 7 is in MIN. The City has not yet redrawn its MIN map for that
+          change, so the 2026 area shown here is approximate. Circles are projects of 10+ homes with a zoning permit
+          issued since July 18, 2022; colors show each project&rsquo;s status today.
         </p>
 
         <h3 className="font-(family-name:--font-display) text-lg font-black mb-3">
