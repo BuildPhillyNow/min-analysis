@@ -5,7 +5,7 @@ import { UNIT_PRODUCTION } from "@/data/min-stats";
  * that area's OWN pre-MIN rate (=100%). Indexing solves the ~7:1 scale gap
  * between inside (2,133/yr) and the comparison (289/yr) so both declines are
  * readable; the gap between the bars is the difference-in-differences — the
- * fall attributable to MIN. Built in plain HTML/CSS (a cumulative line, or a
+ * within-district gap (an upper bound on MIN's effect; see METHODOLOGY §2). Built in plain HTML/CSS (a cumulative line, or a
  * raw grouped bar, can't show a rate decline legibly).
  */
 
@@ -19,7 +19,7 @@ const rows = [
     color: "#c0392b",
   },
   {
-    label: "Matched comparison",
+    label: "Rest of Districts 3 and 7",
     pct: Math.round(100 - UNIT_PRODUCTION.outside.declinePct),
     sub: `${fmt(UNIT_PRODUCTION.outside.preRate)} → ${fmt(UNIT_PRODUCTION.outside.postRate)} units/yr`,
     color: "#94a3b8",

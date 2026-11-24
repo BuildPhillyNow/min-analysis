@@ -9,7 +9,7 @@ import { SubsidyDial } from "@/components/SubsidyDial";
 import { RentGapChart } from "@/components/RentGapChart";
 import { ProductionDeclineChart } from "@/components/ProductionDeclineChart";
 import { DID, UNIT_LOSS, UNIT_PRODUCTION, MIN_PIPELINE, INSIDE_MIN_BUILT } from "@/data/min-stats";
-import { MIH_2025_REPORT, CUMULATIVE_COMPARISON, BANNED_BONUSES } from "@/data/mihb-stats";
+import { MIH_2025_REPORT, CUMULATIVE_COMPARISON } from "@/data/mihb-stats";
 import { RENT_GAP_ZIPS, MIN_RENTS } from "@/data/rent-gap";
 import districtBreakout from "@/data/generated/district-breakout.json";
 
@@ -100,12 +100,14 @@ export default function HomePage() {
       {/* 2 — Q2 */}
       <PageSection id="q2" background="cream" heading="2. Is it costing us housing overall?">
         <p className="text-gray-700 mb-6">
-          Against a market-matched control, development inside the overlay fell by more than citywide conditions
-          explain. Housing production from large projects dropped <strong>{UNIT_PRODUCTION.inside.declinePct}%</strong>,
+          Development inside the overlay fell by more than it did in the rest of the same two council districts.
+          Housing production from large projects dropped <strong>{UNIT_PRODUCTION.inside.declinePct}%</strong>,
           from about {fmt(UNIT_PRODUCTION.inside.preRate)} units a year to {fmt(UNIT_PRODUCTION.inside.postRate)}.
           New construction of 10+ unit buildings fell from {DID.newConstruction.insidePreRate} permits a year to{" "}
-          {DID.newConstruction.insidePostRate}. The estimated housing deterred is{" "}
-          <strong>{UNIT_LOSS.deterredTotalRange.label} units</strong>.
+          {DID.newConstruction.insidePostRate}. That within-district gap overstates MIN&rsquo;s effect, because the
+          parcels left outside the overlay sit in weaker markets. Against a separate control matched on market
+          strength, the estimated housing deterred is about {UNIT_LOSS.newConstructionLabel.replace("~", "")}{" "}
+          new-construction homes, or <strong>{UNIT_LOSS.deterredTotalRange.label} units</strong> counting conversions.
         </p>
 
         <div className="mb-3">
@@ -114,10 +116,10 @@ export default function HomePage() {
         <p className="text-sm text-gray-500 mb-6">
           Each bar is annual production after MIN as a share of that area&rsquo;s own pre-MIN rate. Inside the overlay
           it fell to <strong>{Math.round(100 - UNIT_PRODUCTION.inside.declinePct)}%</strong>{" "}
-          ({fmt(UNIT_PRODUCTION.inside.preRate)} → {fmt(UNIT_PRODUCTION.inside.postRate)} units/yr); in the matched
-          comparison area only to {Math.round(100 - UNIT_PRODUCTION.outside.declinePct)}%{" "}
-          ({fmt(UNIT_PRODUCTION.outside.preRate)} → {fmt(UNIT_PRODUCTION.outside.postRate)}). The gap between the two is
-          the decline attributable to MIN.
+          ({fmt(UNIT_PRODUCTION.inside.preRate)} → {fmt(UNIT_PRODUCTION.inside.postRate)} units/yr); in the rest of
+          Districts 3 and 7 only to {Math.round(100 - UNIT_PRODUCTION.outside.declinePct)}%{" "}
+          ({fmt(UNIT_PRODUCTION.outside.preRate)} → {fmt(UNIT_PRODUCTION.outside.postRate)}). This within-district
+          comparison is an upper bound on MIN&rsquo;s effect. The matched-control estimate above is lower.
         </p>
 
         <h3 className="font-(family-name:--font-display) text-lg font-black mb-3">
@@ -228,7 +230,7 @@ export default function HomePage() {
             <p>The plan borrows an {HOME.bond} bond to fund affordable housing. MIN&rsquo;s narrow fee-in-lieu option has raised {CUMULATIVE_COMPARISON.min.revenueLabel} in three years, against MIHB&rsquo;s {CUMULATIVE_COMPARISON.mihb.revenueLabel} &mdash; trust-fund revenue that costs nothing to borrow.</p>
           </Callout>
           <Callout variant="warning" title="Transit">
-            <p>MIN removes the Transit-Oriented Communities bill&rsquo;s density bonus by statute, about {fmt(BANNED_BONUSES.tocUnitsBlockedByFar)} fewer units near transit.</p>
+            <p>Inside the overlay, the larger buildings the zoning code allows near transit (Table 14-533-4) come only with the 20% requirement. Transit-oriented zoning adds homes there only where a project can carry the mandate.</p>
           </Callout>
         </div>
         <p className="text-gray-600 mt-6">
