@@ -1,0 +1,1236 @@
+{
+ "pulled_from_bpn_build": "2026-11-23",
+ "rows": [
+  {
+   "label": "all 10+ unit projects | control: all outside",
+   "n_inside": 236,
+   "n_control": 1167,
+   "projects": {
+    "inside_per_yr": [
+     21.5,
+     36.0,
+     6.8
+    ],
+    "control_per_yr": [
+     82.2,
+     153.0,
+     55.8
+    ],
+    "inside_chg_pct": -68.6,
+    "control_chg_pct": -32.2,
+    "gap_pp": 36.4,
+    "shortfall": 31,
+    "gap_ci95": [
+     16.0,
+     57.7
+    ],
+    "shortfall_ci95": [
+     10,
+     66
+    ],
+    "share_positive": 1.0
+   },
+   "units": {
+    "inside_per_yr": [
+     1221.8,
+     1676.0,
+     297.5
+    ],
+    "control_per_yr": [
+     4988.0,
+     9173.0,
+     3478.8
+    ],
+    "inside_chg_pct": -75.6,
+    "control_chg_pct": -30.3,
+    "gap_pp": 45.4,
+    "shortfall": 2218,
+    "gap_ci95": [
+     18.0,
+     75.7
+    ],
+    "shortfall_ci95": [
+     583,
+     4800
+    ],
+    "share_positive": 0.997
+   }
+  },
+  {
+   "label": "all 10+ unit projects | control: band 0-100",
+   "n_inside": 236,
+   "n_control": 846,
+   "projects": {
+    "inside_per_yr": [
+     21.5,
+     36.0,
+     6.8
+    ],
+    "control_per_yr": [
+     61.8,
+     117.0,
+     39.0
+    ],
+    "inside_chg_pct": -68.6,
+    "control_chg_pct": -36.8,
+    "gap_pp": 31.8,
+    "shortfall": 27,
+    "gap_ci95": [
+     10.5,
+     56.0
+    ],
+    "shortfall_ci95": [
+     6,
+     62
+    ],
+    "share_positive": 0.998
+   },
+   "units": {
+    "inside_per_yr": [
+     1221.8,
+     1676.0,
+     297.5
+    ],
+    "control_per_yr": [
+     2674.8,
+     5008.5,
+     1831.8
+    ],
+    "inside_chg_pct": -75.6,
+    "control_chg_pct": -31.5,
+    "gap_pp": 44.1,
+    "shortfall": 2157,
+    "gap_ci95": [
+     15.8,
+     76.6
+    ],
+    "shortfall_ci95": [
+     488,
+     4721
+    ],
+    "share_positive": 0.998
+   }
+  },
+  {
+   "label": "all 10+ unit projects | control: band 5-95",
+   "n_inside": 236,
+   "n_control": 696,
+   "projects": {
+    "inside_per_yr": [
+     21.5,
+     36.0,
+     6.8
+    ],
+    "control_per_yr": [
+     55.0,
+     87.0,
+     30.8
+    ],
+    "inside_chg_pct": -68.6,
+    "control_chg_pct": -44.1,
+    "gap_pp": 24.5,
+    "shortfall": 21,
+    "gap_ci95": [
+     1.4,
+     49.1
+    ],
+    "shortfall_ci95": [
+     0,
+     53
+    ],
+    "share_positive": 0.982
+   },
+   "units": {
+    "inside_per_yr": [
+     1221.8,
+     1676.0,
+     297.5
+    ],
+    "control_per_yr": [
+     2451.5,
+     4179.0,
+     1553.2
+    ],
+    "inside_chg_pct": -75.6,
+    "control_chg_pct": -36.6,
+    "gap_pp": 39.0,
+    "shortfall": 1906,
+    "gap_ci95": [
+     10.2,
+     71.3
+    ],
+    "shortfall_ci95": [
+     308,
+     4286
+    ],
+    "share_positive": 0.994
+   }
+  },
+  {
+   "label": "all 10+ unit projects | control: band 10-90",
+   "n_inside": 236,
+   "n_control": 624,
+   "projects": {
+    "inside_per_yr": [
+     21.5,
+     36.0,
+     6.8
+    ],
+    "control_per_yr": [
+     50.5,
+     73.0,
+     27.2
+    ],
+    "inside_chg_pct": -68.6,
+    "control_chg_pct": -46.0,
+    "gap_pp": 22.6,
+    "shortfall": 19,
+    "gap_ci95": [
+     1.0,
+     48.8
+    ],
+    "shortfall_ci95": [
+     0,
+     53
+    ],
+    "share_positive": 0.98
+   },
+   "units": {
+    "inside_per_yr": [
+     1221.8,
+     1676.0,
+     297.5
+    ],
+    "control_per_yr": [
+     2200.0,
+     3574.0,
+     1465.0
+    ],
+    "inside_chg_pct": -75.6,
+    "control_chg_pct": -33.4,
+    "gap_pp": 42.2,
+    "shortfall": 2064,
+    "gap_ci95": [
+     11.2,
+     78.4
+    ],
+    "shortfall_ci95": [
+     355,
+     4774
+    ],
+    "share_positive": 0.994
+   }
+  },
+  {
+   "label": "all 10+ unit projects | control: reweighted",
+   "n_inside": 236,
+   "n_control": 846,
+   "projects": {
+    "inside_per_yr": [
+     21.5,
+     36.0,
+     6.8
+    ],
+    "control_per_yr": [
+     61.7,
+     109.2,
+     40.1
+    ],
+    "inside_chg_pct": -68.6,
+    "control_chg_pct": -35.1,
+    "gap_pp": 33.5,
+    "shortfall": 29,
+    "gap_ci95": [
+     9.9,
+     62.0
+    ],
+    "shortfall_ci95": [
+     6,
+     64
+    ],
+    "share_positive": 0.997
+   },
+   "units": {
+    "inside_per_yr": [
+     1221.8,
+     1676.0,
+     297.5
+    ],
+    "control_per_yr": [
+     2606.7,
+     5108.4,
+     1893.7
+    ],
+    "inside_chg_pct": -75.6,
+    "control_chg_pct": -27.4,
+    "gap_pp": 48.3,
+    "shortfall": 2360,
+    "gap_ci95": [
+     18.8,
+     82.0
+    ],
+    "shortfall_ci95": [
+     583,
+     4943
+    ],
+    "share_positive": 0.998
+   }
+  },
+  {
+   "label": "exclude starts Jul 18 - Oct 17, 2022 (likely filed before MIN)",
+   "n_inside": 231,
+   "n_control": 680,
+   "projects": {
+    "inside_per_yr": [
+     21.5,
+     36.0,
+     5.5
+    ],
+    "control_per_yr": [
+     55.0,
+     87.0,
+     26.8
+    ],
+    "inside_chg_pct": -74.4,
+    "control_chg_pct": -51.4,
+    "gap_pp": 23.1,
+    "shortfall": 20,
+    "gap_ci95": [
+     1.1,
+     45.1
+    ],
+    "shortfall_ci95": [
+     0,
+     49
+    ],
+    "share_positive": 0.981
+   },
+   "units": {
+    "inside_per_yr": [
+     1221.8,
+     1676.0,
+     257.5
+    ],
+    "control_per_yr": [
+     2451.5,
+     4179.0,
+     1337.2
+    ],
+    "inside_chg_pct": -78.9,
+    "control_chg_pct": -45.5,
+    "gap_pp": 33.5,
+    "shortfall": 1636,
+    "gap_ci95": [
+     6.0,
+     64.9
+    ],
+    "shortfall_ci95": [
+     184,
+     3786
+    ],
+    "share_positive": 0.988
+   }
+  },
+  {
+   "label": "projects of 400 units or fewer",
+   "n_inside": 233,
+   "n_control": 690,
+   "projects": {
+    "inside_per_yr": [
+     20.8,
+     36.0,
+     6.8
+    ],
+    "control_per_yr": [
+     54.5,
+     86.5,
+     30.8
+    ],
+    "inside_chg_pct": -67.5,
+    "control_chg_pct": -43.6,
+    "gap_pp": 23.9,
+    "shortfall": 20,
+    "gap_ci95": [
+     0.6,
+     49.0
+    ],
+    "shortfall_ci95": [
+     0,
+     49
+    ],
+    "share_positive": 0.977
+   },
+   "units": {
+    "inside_per_yr": [
+     899.8,
+     1676.0,
+     297.5
+    ],
+    "control_per_yr": [
+     2234.0,
+     3952.5,
+     1553.2
+    ],
+    "inside_chg_pct": -66.9,
+    "control_chg_pct": -30.5,
+    "gap_pp": 36.5,
+    "shortfall": 1312,
+    "gap_ci95": [
+     4.6,
+     69.3
+    ],
+    "shortfall_ci95": [
+     104,
+     3126
+    ],
+    "share_positive": 0.985
+   }
+  },
+  {
+   "label": "20+ units",
+   "n_inside": 151,
+   "n_control": 436,
+   "projects": {
+    "inside_per_yr": [
+     15.5,
+     20.5,
+     4.2
+    ],
+    "control_per_yr": [
+     32.8,
+     55.0,
+     19.2
+    ],
+    "inside_chg_pct": -72.6,
+    "control_chg_pct": -41.2,
+    "gap_pp": 31.4,
+    "shortfall": 19,
+    "gap_ci95": [
+     3.1,
+     58.6
+    ],
+    "shortfall_ci95": [
+     0,
+     49
+    ],
+    "share_positive": 0.982
+   },
+   "units": {
+    "inside_per_yr": [
+     1144.2,
+     1472.0,
+     263.2
+    ],
+    "control_per_yr": [
+     2145.2,
+     3725.5,
+     1379.0
+    ],
+    "inside_chg_pct": -77.0,
+    "control_chg_pct": -35.7,
+    "gap_pp": 41.3,
+    "shortfall": 1889,
+    "gap_ci95": [
+     11.2,
+     79.7
+    ],
+    "shortfall_ci95": [
+     367,
+     4413
+    ],
+    "share_positive": 0.995
+   }
+  },
+  {
+   "label": "50+ units",
+   "n_inside": 59,
+   "n_control": 192,
+   "projects": {
+    "inside_per_yr": [
+     5.2,
+     10.5,
+     2.0
+    ],
+    "control_per_yr": [
+     13.5,
+     25.0,
+     8.0
+    ],
+    "inside_chg_pct": -61.9,
+    "control_chg_pct": -40.7,
+    "gap_pp": 21.2,
+    "shortfall": 4,
+    "gap_ci95": [
+     -19.6,
+     63.7
+    ],
+    "shortfall_ci95": [
+     -2,
+     15
+    ],
+    "share_positive": 0.86
+   },
+   "units": {
+    "inside_per_yr": [
+     845.5,
+     1150.5,
+     195.5
+    ],
+    "control_per_yr": [
+     1546.8,
+     2756.0,
+     1014.0
+    ],
+    "inside_chg_pct": -76.9,
+    "control_chg_pct": -34.4,
+    "gap_pp": 42.4,
+    "shortfall": 1435,
+    "gap_ci95": [
+     1.8,
+     93.5
+    ],
+    "shortfall_ci95": [
+     52,
+     3788
+    ],
+    "share_positive": 0.979
+   }
+  },
+  {
+   "label": "includes new residential construction",
+   "n_inside": 173,
+   "n_control": 446,
+   "projects": {
+    "inside_per_yr": [
+     17.8,
+     26.0,
+     4.2
+    ],
+    "control_per_yr": [
+     39.0,
+     60.0,
+     14.8
+    ],
+    "inside_chg_pct": -76.1,
+    "control_chg_pct": -62.2,
+    "gap_pp": 13.9,
+    "shortfall": 10,
+    "gap_ci95": [
+     -3.1,
+     33.5
+    ],
+    "shortfall_ci95": [
+     -1,
+     28
+    ],
+    "share_positive": 0.953
+   },
+   "units": {
+    "inside_per_yr": [
+     960.5,
+     1245.0,
+     184.5
+    ],
+    "control_per_yr": [
+     1644.2,
+     3037.5,
+     733.0
+    ],
+    "inside_chg_pct": -80.8,
+    "control_chg_pct": -55.4,
+    "gap_pp": 25.4,
+    "shortfall": 975,
+    "gap_ci95": [
+     -2.7,
+     57.9
+    ],
+    "shortfall_ci95": [
+     -68,
+     2741
+    ],
+    "share_positive": 0.965
+   }
+  },
+  {
+   "label": "renovation / conversion only",
+   "n_inside": 63,
+   "n_control": 299,
+   "projects": {
+    "inside_per_yr": [
+     3.8,
+     10.0,
+     2.5
+    ],
+    "control_per_yr": [
+     17.5,
+     36.5,
+     18.8
+    ],
+    "inside_chg_pct": -33.3,
+    "control_chg_pct": 7.1,
+    "gap_pp": 40.5,
+    "shortfall": 6,
+    "gap_ci95": [
+     -31.9,
+     104.2
+    ],
+    "shortfall_ci95": [
+     -3,
+     18
+    ],
+    "share_positive": 0.877
+   },
+   "units": {
+    "inside_per_yr": [
+     261.2,
+     431.0,
+     113.0
+    ],
+    "control_per_yr": [
+     864.5,
+     1370.5,
+     927.8
+    ],
+    "inside_chg_pct": -56.7,
+    "control_chg_pct": 7.3,
+    "gap_pp": 64.1,
+    "shortfall": 669,
+    "gap_ci95": [
+     -26.0,
+     126.3
+    ],
+    "shortfall_ci95": [
+     -117,
+     2082
+    ],
+    "share_positive": 0.929
+   }
+  },
+  {
+   "label": "District 3 inside MIN",
+   "n_inside": 114,
+   "n_control": 522,
+   "projects": {
+    "inside_per_yr": [
+     9.8,
+     16.5,
+     2.2
+    ],
+    "control_per_yr": [
+     40.5,
+     61.5,
+     24.0
+    ],
+    "inside_chg_pct": -76.9,
+    "control_chg_pct": -40.7,
+    "gap_pp": 36.2,
+    "shortfall": 14,
+    "gap_ci95": [
+     11.1,
+     73.7
+    ],
+    "shortfall_ci95": [
+     4,
+     30
+    ],
+    "share_positive": 0.999
+   },
+   "units": {
+    "inside_per_yr": [
+     734.8,
+     531.5,
+     130.8
+    ],
+    "control_per_yr": [
+     1765.2,
+     3168.5,
+     1155.2
+    ],
+    "inside_chg_pct": -82.2,
+    "control_chg_pct": -34.6,
+    "gap_pp": 47.6,
+    "shortfall": 1400,
+    "gap_ci95": [
+     14.2,
+     86.6
+    ],
+    "shortfall_ci95": [
+     255,
+     3392
+    ],
+    "share_positive": 0.996
+   }
+  },
+  {
+   "label": "District 7 inside MIN",
+   "n_inside": 112,
+   "n_control": 538,
+   "projects": {
+    "inside_per_yr": [
+     11.5,
+     18.0,
+     3.5
+    ],
+    "control_per_yr": [
+     40.2,
+     69.0,
+     25.8
+    ],
+    "inside_chg_pct": -69.6,
+    "control_chg_pct": -36.0,
+    "gap_pp": 33.5,
+    "shortfall": 15,
+    "gap_ci95": [
+     -12.0,
+     64.0
+    ],
+    "shortfall_ci95": [
+     -2,
+     46
+    ],
+    "share_positive": 0.944
+   },
+   "units": {
+    "inside_per_yr": [
+     484.5,
+     1074.0,
+     133.5
+    ],
+    "control_per_yr": [
+     1701.2,
+     3282.0,
+     1304.2
+    ],
+    "inside_chg_pct": -72.4,
+    "control_chg_pct": -23.3,
+    "gap_pp": 49.1,
+    "shortfall": 952,
+    "gap_ci95": [
+     -19.2,
+     95.6
+    ],
+    "shortfall_ci95": [
+     -140,
+     2763
+    ],
+    "share_positive": 0.95
+   }
+  },
+  {
+   "label": "University City (MIN, D3) vs Center City core",
+   "n_inside": 114,
+   "n_control": 142,
+   "projects": {
+    "inside_per_yr": [
+     9.8,
+     16.5,
+     2.2
+    ],
+    "control_per_yr": [
+     8.8,
+     13.0,
+     7.8
+    ],
+    "inside_chg_pct": -76.9,
+    "control_chg_pct": -11.4,
+    "gap_pp": 65.5,
+    "shortfall": 26,
+    "gap_ci95": [
+     30.6,
+     113.6
+    ],
+    "shortfall_ci95": [
+     9,
+     49
+    ],
+    "share_positive": 1.0
+   },
+   "units": {
+    "inside_per_yr": [
+     734.8,
+     531.5,
+     130.8
+    ],
+    "control_per_yr": [
+     1051.0,
+     1768.5,
+     1005.8
+    ],
+    "inside_chg_pct": -82.2,
+    "control_chg_pct": -4.3,
+    "gap_pp": 77.9,
+    "shortfall": 2289,
+    "gap_ci95": [
+     20.1,
+     192.2
+    ],
+    "shortfall_ci95": [
+     362,
+     6663
+    ],
+    "share_positive": 0.997
+   }
+  },
+  {
+   "label": "University City (MIN, D3) vs greater Center City",
+   "n_inside": 114,
+   "n_control": 405,
+   "projects": {
+    "inside_per_yr": [
+     9.8,
+     16.5,
+     2.2
+    ],
+    "control_per_yr": [
+     29.2,
+     45.5,
+     17.5
+    ],
+    "inside_chg_pct": -76.9,
+    "control_chg_pct": -40.2,
+    "gap_pp": 36.8,
+    "shortfall": 14,
+    "gap_ci95": [
+     15.2,
+     62.8
+    ],
+    "shortfall_ci95": [
+     5,
+     25
+    ],
+    "share_positive": 1.0
+   },
+   "units": {
+    "inside_per_yr": [
+     734.8,
+     531.5,
+     130.8
+    ],
+    "control_per_yr": [
+     2955.0,
+     4909.0,
+     1618.8
+    ],
+    "inside_chg_pct": -82.2,
+    "control_chg_pct": -45.2,
+    "gap_pp": 37.0,
+    "shortfall": 1087,
+    "gap_ci95": [
+     2.6,
+     74.6
+    ],
+    "shortfall_ci95": [
+     49,
+     2748
+    ],
+    "share_positive": 0.981
+   }
+  },
+  {
+   "label": "University City 50+ units vs greater Center City 50+",
+   "n_inside": 24,
+   "n_control": 149,
+   "projects": {
+    "inside_per_yr": [
+     2.2,
+     4.0,
+     0.8
+    ],
+    "control_per_yr": [
+     9.2,
+     22.0,
+     7.8
+    ],
+    "inside_chg_pct": -66.7,
+    "control_chg_pct": -16.2,
+    "gap_pp": 50.5,
+    "shortfall": 5,
+    "gap_ci95": [
+     -17.8,
+     117.9
+    ],
+    "shortfall_ci95": [
+     0,
+     12
+    ],
+    "share_positive": 0.947
+   },
+   "units": {
+    "inside_per_yr": [
+     555.2,
+     327.5,
+     97.0
+    ],
+    "control_per_yr": [
+     2448.5,
+     4375.0,
+     1386.0
+    ],
+    "inside_chg_pct": -82.5,
+    "control_chg_pct": -43.4,
+    "gap_pp": 39.1,
+    "shortfall": 869,
+    "gap_ci95": [
+     -6.7,
+     89.8
+    ],
+    "shortfall_ci95": [
+     -67,
+     2488
+    ],
+    "share_positive": 0.958
+   }
+  },
+  {
+   "label": "within 1000 ft of boundary: inside vs outside",
+   "n_inside": 131,
+   "n_control": 126,
+   "projects": {
+    "inside_per_yr": [
+     13.5,
+     20.0,
+     4.2
+    ],
+    "control_per_yr": [
+     10.5,
+     19.0,
+     4.0
+    ],
+    "inside_chg_pct": -68.5,
+    "control_chg_pct": -61.9,
+    "gap_pp": 6.6,
+    "shortfall": 4,
+    "gap_ci95": [
+     -30.0,
+     36.9
+    ],
+    "shortfall_ci95": [
+     -10,
+     27
+    ],
+    "share_positive": 0.64
+   },
+   "units": {
+    "inside_per_yr": [
+     472.5,
+     1141.0,
+     184.8
+    ],
+    "control_per_yr": [
+     437.8,
+     685.0,
+     353.2
+    ],
+    "inside_chg_pct": -60.9,
+    "control_chg_pct": -19.3,
+    "gap_pp": 41.6,
+    "shortfall": 786,
+    "gap_ci95": [
+     -50.2,
+     150.0
+    ],
+    "shortfall_ci95": [
+     -439,
+     3449
+    ],
+    "share_positive": 0.84
+   }
+  },
+  {
+   "label": "within 1500 ft of boundary: inside vs outside",
+   "n_inside": 157,
+   "n_control": 171,
+   "projects": {
+    "inside_per_yr": [
+     15.2,
+     26.0,
+     4.5
+    ],
+    "control_per_yr": [
+     15.8,
+     23.0,
+     5.8
+    ],
+    "inside_chg_pct": -70.5,
+    "control_chg_pct": -63.5,
+    "gap_pp": 7.0,
+    "shortfall": 4,
+    "gap_ci95": [
+     -22.8,
+     35.6
+    ],
+    "shortfall_ci95": [
+     -8,
+     27
+    ],
+    "share_positive": 0.698
+   },
+   "units": {
+    "inside_per_yr": [
+     561.2,
+     1309.5,
+     190.0
+    ],
+    "control_per_yr": [
+     667.8,
+     937.5,
+     401.8
+    ],
+    "inside_chg_pct": -66.1,
+    "control_chg_pct": -39.8,
+    "gap_pp": 26.3,
+    "shortfall": 591,
+    "gap_ci95": [
+     -40.0,
+     105.0
+    ],
+    "shortfall_ci95": [
+     -449,
+     2963
+    ],
+    "share_positive": 0.81
+   }
+  },
+  {
+   "label": "within 2500 ft of boundary: inside vs outside",
+   "n_inside": 206,
+   "n_control": 313,
+   "projects": {
+    "inside_per_yr": [
+     19.0,
+     33.5,
+     5.8
+    ],
+    "control_per_yr": [
+     26.5,
+     45.0,
+     12.8
+    ],
+    "inside_chg_pct": -69.7,
+    "control_chg_pct": -51.9,
+    "gap_pp": 17.9,
+    "shortfall": 14,
+    "gap_ci95": [
+     -9.4,
+     53.1
+    ],
+    "shortfall_ci95": [
+     -5,
+     49
+    ],
+    "share_positive": 0.901
+   },
+   "units": {
+    "inside_per_yr": [
+     812.8,
+     1548.5,
+     278.8
+    ],
+    "control_per_yr": [
+     1347.2,
+     2006.5,
+     970.8
+    ],
+    "inside_chg_pct": -65.7,
+    "control_chg_pct": -27.9,
+    "gap_pp": 37.8,
+    "shortfall": 1227,
+    "gap_ci95": [
+     -9.4,
+     102.0
+    ],
+    "shortfall_ci95": [
+     -207,
+     3960
+    ],
+    "share_positive": 0.941
+   }
+  }
+ ],
+ "placebo_2018": {
+  "inside_units_chg": 195.1,
+  "control_units_chg": 61.0,
+  "inside_projects_chg": 107.1,
+  "control_projects_chg": 52.9
+ },
+ "yearly": {
+  "-10": [
+   11,
+   715,
+   36,
+   1645
+  ],
+  "-9": [
+   20,
+   896,
+   68,
+   4905
+  ],
+  "-8": [
+   10,
+   213,
+   37,
+   1523
+  ],
+  "-7": [
+   10,
+   228,
+   38,
+   2742
+  ],
+  "-6": [
+   15,
+   350,
+   50,
+   2367
+  ],
+  "-5": [
+   13,
+   887,
+   37,
+   1390
+  ],
+  "-4": [
+   23,
+   1616,
+   52,
+   2492
+  ],
+  "-3": [
+   35,
+   2034,
+   81,
+   3557
+  ],
+  "-2": [
+   43,
+   2051,
+   113,
+   5722
+  ],
+  "-1": [
+   29,
+   1301,
+   61,
+   2636
+  ],
+  "0": [
+   14,
+   640,
+   51,
+   3217
+  ],
+  "1": [
+   8,
+   244,
+   39,
+   1552
+  ],
+  "2": [
+   3,
+   162,
+   20,
+   883
+  ],
+  "3": [
+   2,
+   144,
+   13,
+   561
+  ]
+ },
+ "deadline_race": {
+  "inside": {
+   "2021-01-18..07-17": [
+    17,
+    908
+   ],
+   "2021-07-18..2022-01-17": [
+    13,
+    781
+   ],
+   "2022-01-18..07-17 (approval to effect)": [
+    16,
+    520
+   ],
+   "2022-07-18..2023-01-17": [
+    9,
+    465
+   ]
+  },
+  "control": {
+   "2021-01-18..07-17": [
+    50,
+    2626
+   ],
+   "2021-07-18..2022-01-17": [
+    38,
+    1313
+   ],
+   "2022-01-18..07-17 (approval to effect)": [
+    23,
+    1323
+   ],
+   "2022-07-18..2023-01-17": [
+    26,
+    1318
+   ]
+  }
+ },
+ "corridor_2023": {
+  "2016-07..2022-07 (6 yrs, not in MIN)": [
+   5,
+   140
+  ],
+  "2022-07..2023-04 (9 mo, not in MIN)": [
+   0,
+   0
+  ],
+  "2023-04..2026-07 (39 mo, in MIN)": [
+   0,
+   0
+  ]
+ },
+ "leave_one_out": [
+  {
+   "dropped": "3700 LANCASTER AVE (463 units, inside, baseline)",
+   "units_gap_pp": 36.5,
+   "units_shortfall": 1613
+  },
+  {
+   "dropped": "1300 FAIRMOUNT AVE (460 units, control, baseline)",
+   "units_gap_pp": 42.1,
+   "units_shortfall": 2058
+  },
+  {
+   "dropped": "2621 FRANKFORD AVE (453 units, control, rush)",
+   "units_gap_pp": 39.0,
+   "units_shortfall": 1906
+  },
+  {
+   "dropped": "3714-22 CHESTNUT ST (420 units, inside, baseline)",
+   "units_gap_pp": 36.7,
+   "units_shortfall": 1640
+  },
+  {
+   "dropped": "510 N BROAD ST (410 units, control, baseline)",
+   "units_gap_pp": 41.8,
+   "units_shortfall": 2041
+  },
+  {
+   "dropped": "3714-22 CHESTNUT ST (405 units, inside, baseline)",
+   "units_gap_pp": 36.8,
+   "units_shortfall": 1649
+  },
+  {
+   "dropped": "435 N BROAD ST (344 units, control, rush)",
+   "units_gap_pp": 39.0,
+   "units_shortfall": 1906
+  },
+  {
+   "dropped": "900-58 N 9TH ST (332 units, control, post)",
+   "units_gap_pp": 35.6,
+   "units_shortfall": 1740
+  }
+ ]
+}
