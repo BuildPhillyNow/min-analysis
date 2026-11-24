@@ -7,14 +7,25 @@ inside the /MIN overlay than in comparable strong-market areas elsewhere in the 
 
 Design
   Universe   Building permits (permittype Building / Residential Building) with
-             10+ units, citywide, four years each side of the effective date
-             (2018-07-18 .. 2022-07-17 vs 2022-07-18 .. 2026-07-17).
+             10+ units, citywide, 2016-07-18 .. 2026-07-17. MIN covers any
+             development of ten or more dwelling units (section 14-533(2)), so
+             conversions count alongside new construction.
+  Periods    Baseline 2016-07-18 .. 2020-07-17 (four years before the rush);
+             rush 2020-07-18 .. 2022-07-17 (the 10-year abatement was due to change
+             at the end of 2020, then at the end of 2021, and permits bunched ahead
+             of both deadlines); post 2022-07-18 .. 2026-07-17.
+             The specification grid uses the symmetric window 2018-07-18 .. 2026-07-17.
+  Systems    The City changed permit systems in March 2020. Before then, new
+             construction is recorded as permittype BP_NEWCNST; both are pulled.
+             The old system almost never recorded unit counts on alterations, so
+             conversions before 2020 are undercounted and any before/after
+             comparison of conversions that reaches back past 2020 is unreliable.
   Unit       One project per parcel (OPA account): the largest-unit permit.
   Treated    Permit point inside the /MIN boundary in force on the permit date
              (original 2022 boundary; plus the 54th-63rd St corridor from 2023-04-25).
   Market     PRE-MIN market strength of the project's census tract: median sale
-             price per sq ft of residential sales recorded 2018-07-18 .. 2022-07-17
-             (OPA last-sale records). Measured before treatment and at tract level,
+             price per sq ft of residential sales recorded 2016-07-18 .. 2020-07-17
+             (OPA last-sale records), before both MIN and the abatement rush. Measured before treatment and at tract level,
              so a parcel's own redevelopment cannot move it.
   Control    Non-MIN projects in tracts whose pre-MIN price falls in the range of
              the tracts where inside-MIN projects sit (several band widths), plus a
@@ -49,7 +60,9 @@ DATA = HERE / "data"
 CARTO = "https://phl.carto.com/api/v2/sql"
 ARC = "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services"
 MIN = pd.Timestamp("2022-07-18", tz="UTC")
-W0 = pd.Timestamp("2018-07-18", tz="UTC")
+W0 = pd.Timestamp("2016-07-18", tz="UTC")      # pull start: six years before
+GRID0 = pd.Timestamp("2018-07-18", tz="UTC")   # symmetric four-year window used by the grid
+RUSH0 = pd.Timestamp("2020-07-18", tz="UTC")   # start of the two tax-abatement deadline years
 W1 = pd.Timestamp("2026-07-18", tz="UTC")
 B230007 = pd.Timestamp("2023-04-25", tz="UTC")
 RNG = np.random.default_rng(20261124)
@@ -73,13 +86,13 @@ def carto_csv(sql):
 
 def pull_projects():
     sql = f"""
-      SELECT p.permitnumber, p.address, p.typeofwork, p.status, p.permitissuedate,
+      SELECT p.permitnumber, p.address, p.permittype, p.typeofwork, p.status, p.permitissuedate,
              p.certificateofoccupancydate, p.numberofunits, p.opa_account_num, p.council_district,
              ST_X(p.the_geom) AS lng, ST_Y(p.the_geom) AS lat,
              o.census_tract, o.zoning, o.owner_1
       FROM permits p
       LEFT JOIN opa_properties_public o ON o.parcel_number = p.opa_account_num
-      WHERE p.permittype IN ('Building','Residential Building')
+      WHERE p.permittype IN ('Building','Residential Building','BP_NEWCNST','BP_ADDITON','BP_ALTER')
         AND p.numberofunits >= 10
         AND p.permitissuedate >= '{W0.date()}' AND p.permitissuedate < '{W1.date()}'"""
     d = carto_csv(sql)
@@ -88,7 +101,7 @@ def pull_projects():
     d["units"] = d.numberofunits.astype(int)
     # one project per parcel: the largest-unit building permit
     d = d.sort_values(["units", "permitissuedate"], ascending=[False, True]).drop_duplicates("opa_account_num")
-    d["nc"] = d.typeofwork.fillna("").str.contains("New Construction", case=False)
+    d["nc"] = d.typeofwork.fillna("").str.contains("New Construction", case=False) | (d.permittype == "BP_NEWCNST")
     o = " " + d.owner_1.fillna("").str.upper() + " "
     d["cls"] = np.where(o.apply(lambda s: any(k in s for k in INSTITUTION)), "institutional",
                         np.where(o.apply(lambda s: any(k in s for k in SUBSIDIZED)), "subsidized", "market-rate"))
@@ -101,7 +114,7 @@ def pull_tract_prices():
              percentile_cont(0.5) WITHIN GROUP (ORDER BY sale_price / total_livable_area) AS ppsf,
              count(*) AS n
       FROM opa_properties_public
-      WHERE sale_date >= '{W0.date()}' AND sale_date < '{MIN.date()}'
+      WHERE sale_date >= '{W0.date()}' AND sale_date < '{RUSH0.date()}'
         AND sale_price BETWEEN 20000 AND 5000000
         AND total_livable_area > 300
         AND category_code_description IN ('SINGLE FAMILY','MULTI FAMILY','MIXED USE')
@@ -265,9 +278,68 @@ def leave_one_out(d, kind, lo, trim, cls, match, k=6):
     return out
 
 
+def periods_table(d, n_boot=2000):
+    """Annualized units by period, inside MIN vs matched control, by project type.
+    Gap = control change minus inside change, baseline -> post. CI by tract bootstrap."""
+    def per(s):
+        return np.where(s < RUSH0, "baseline", np.where(s < MIN, "rush", "post"))
+    years = {"baseline": 4.0, "rush": 2.0, "post": 4.0}
+
+    def rates(df, w=None):
+        u = df.units.values * (1.0 if w is None else w)
+        g = pd.Series(u, index=per(df.permitissuedate)).groupby(level=0).sum()
+        return {k: g.get(k, 0.0) / years[k] for k in years}
+
+    def gap(ins, c, w):
+        a, b = rates(ins), rates(c, w)
+        if a["baseline"] == 0 or b["baseline"] == 0:
+            return None
+        ichg, cchg = a["post"] / a["baseline"] - 1, b["post"] / b["baseline"] - 1
+        return a, b, ichg, cchg, (cchg - ichg), a["baseline"] * (cchg - ichg) * years["post"]
+
+    out = []
+    for kind, mask in [("new_construction", d.nc), ("conversion", ~d.nc), ("all_types", d.nc | ~d.nc)]:
+        for trim in [None, 400]:
+            for match in ["none", "band_5_95", "band_10_90", "reweight_quintile"]:
+                x = d[mask & d.tract_ppsf.notna()]
+                if trim:
+                    x = x[x.units <= trim]
+                ins, o = x[x.in_min], x[~x.in_min_current]
+                c, w = control_for(ins, o, match)
+                r = gap(ins, c, w)
+                if not r:
+                    continue
+                a, b, ichg, cchg, g, det = r
+                c2 = c.assign(_w=1.0 if w is None else w)
+                it, ct = list(ins.census_tract.unique()), list(c2.census_tract.unique())
+                ig, cg = dict(tuple(ins.groupby("census_tract"))), dict(tuple(c2.groupby("census_tract")))
+                bs = []
+                for _ in range(n_boot):
+                    bi = pd.concat([ig[t] for t in RNG.choice(it, len(it))])
+                    bc = pd.concat([cg[t] for t in RNG.choice(ct, len(ct))])
+                    rr = gap(bi, bc, bc._w.values)
+                    if rr:
+                        bs.append((rr[4], rr[5]))
+                bs = np.array(bs)
+                out.append({
+                    "type": kind, "trim": trim, "match": match,
+                    "inside_per_yr": {k: int(round(v)) for k, v in a.items()},
+                    "control_per_yr": {k: int(round(v)) for k, v in b.items()},
+                    "inside_chg_pct": round(ichg * 100, 1), "control_chg_pct": round(cchg * 100, 1),
+                    "gap_pp": round(g * 100, 1), "deterred_units": int(round(det)),
+                    "gap_pp_ci95": [round(float(np.percentile(bs[:, 0], q)) * 100, 1) for q in (2.5, 97.5)],
+                    "deterred_ci95": [int(np.percentile(bs[:, 1], q)) for q in (2.5, 97.5)],
+                    "share_boot_positive": round(float((bs[:, 0] > 0).mean()), 3),
+                    "n_inside": int(len(ins)), "n_control": int(len(c)),
+                })
+    return out
+
+
 def main():
-    d, t = build("--refresh" in sys.argv)
-    d["permitissuedate"] = pd.to_datetime(d.permitissuedate, utc=True)
+    full, t = build("--refresh" in sys.argv)
+    full["permitissuedate"] = pd.to_datetime(full.permitissuedate, utc=True)
+    periods = periods_table(full)
+    d = full[full.permitissuedate >= GRID0].copy()
     print(f"projects: {len(d)} | inside MIN: {int(d.in_min_current.sum())} | no tract price: {int(d.tract_ppsf.isna().sum())}")
     print("inside by district:", d[d.in_min_current].council_district.value_counts().to_dict())
     g = run_grid(d)
@@ -302,9 +374,13 @@ def main():
             "leave_one_out": leave_one_out(d, kind, **base),
         }
     out = {"pulled": pd.Timestamp.now().date().isoformat(), "projects": int(len(d)),
-           "window": [str(W0.date()), str(W1.date())], "summary_matched_specs": summary, "base": detail}
+           "window": [str(W0.date()), str(W1.date())], "periods_baseline_2016_2020": periods,
+           "summary_matched_specs_2018_2026": summary, "base_2018_2026": detail}
     (HERE / "matched_control_results.json").write_text(json.dumps(out, indent=1, default=str))
-    print(json.dumps(out, indent=1, default=str))
+    for r in periods:
+        print(f"{r['type']:17s} trim={str(r['trim']):5s} {r['match']:18s} inside {r['inside_per_yr']} ({r['inside_chg_pct']:+.0f}%) "
+              f"control {r['control_per_yr']} ({r['control_chg_pct']:+.0f}%) gap {r['gap_pp']:+.0f}pp {r['gap_pp_ci95']} "
+              f"deterred {r['deterred_units']} {r['deterred_ci95']} pos {r['share_boot_positive']}")
 
 
 if __name__ == "__main__":
