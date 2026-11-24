@@ -117,7 +117,7 @@ export default function HomePage() {
         <p className="text-sm text-gray-500 mb-6">
           A project is counted in the year of its first permit, usually the zoning permit. Comparable areas are
           census tracts outside MIN whose home sale prices before 2020 fall in the same range as the tracts inside
-          it. The gap between the two bars is {E.main.projects.gap} percentage points. Large projects are few and
+          it. The gap between the top and bottom bars is {E.main.projects.gap} percentage points. Large projects are few and
           uneven from year to year, so the estimate is imprecise: its 95% range is {sg(E.main.projects.gapLow)} to{" "}
           {E.main.projects.gapHigh} points for projects and {sg(E.main.units.gapLow)} to {E.main.units.gapHigh} for
           homes. Both ranges include zero, so for the overlay as a whole a gap of this size could be chance. Other
@@ -171,7 +171,7 @@ export default function HomePage() {
         />
         <p className="text-gray-700 mt-4 mb-4">
           The largest University City project started before MIN had {E.ucSize.uc.before.largest} homes. The
-          largest started under it has {E.ucSize.uc.underMin.largest}. Of the earlier projects,
+          largest started under it has {E.ucSize.uc.underMin.largest}. Of the earlier projects,{" "}
           {E.ucSize.ucBeforeEastOf40th} were east of 40th Street, beside the universities and hospitals. Of the projects started under
           MIN, {E.ucSize.ucUnderMinEastOf40th === 0 ? "none is" : `${E.ucSize.ucUnderMinEastOf40th} are`}.
         </p>

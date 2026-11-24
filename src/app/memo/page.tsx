@@ -225,7 +225,7 @@ export default function MemoPage() {
           <p className="text-sm text-gray-600 mt-3">
             The largest University City project started before MIN had{" "}
             {E.ucSize.uc.before.largest} homes; the largest started under it has{" "}
-            {E.ucSize.uc.underMin.largest}. Of the earlier projects,
+            {E.ucSize.uc.underMin.largest}. Of the earlier projects,{" "}
             {E.ucSize.ucBeforeEastOf40th} were east of 40th Street, beside the universities and hospitals.
             Of the projects started under MIN,{" "}
             {E.ucSize.ucUnderMinEastOf40th === 0 ? "none is" : `${E.ucSize.ucUnderMinEastOf40th} are`}.
