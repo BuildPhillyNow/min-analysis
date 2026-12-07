@@ -5,6 +5,7 @@ import { DataTable } from "@/components/ui/DataTable";
 import { UNIT_LOSS, MIN_PIPELINE } from "@/data/min-stats";
 import { MIHB_CUMULATIVE, CUMULATIVE_COMPARISON } from "@/data/mihb-stats";
 import { E, drop, sg, r100 } from "@/data/evidence";
+import calc from "@/data/generated/min-calculator.json";
 
 const fmt = (n: number) => n.toLocaleString();
 const near = (area: string, label: string) =>
@@ -12,6 +13,26 @@ const near = (area: string, label: string) =>
 const D3_2500 = near("District 3", "Within 2,500 ft").projects;
 const D7_2500 = near("District 7", "Within 2,500 ft").projects;
 const ALL_2500 = near("All of MIN", "Within 2,500 ft").projects;
+
+const usd = (n: number) => `$${Math.round(n).toLocaleString()}`;
+const SET_ASIDE = 0.2;
+const UNIT_SIZES = [
+  { id: "studio", label: "Studio" },
+  { id: "one_br", label: "1-bedroom" },
+  { id: "two_br", label: "2-bedroom" },
+] as const;
+// Rent a new building must reach for the mandate to pay for itself, and what it would take to fund instead.
+const RENT_ROWS = UNIT_SIZES.map(({ id, label }) => {
+  const rents = Object.values(calc.newBuildingRent[id]);
+  const avgNew = Math.round(rents.reduce((sum, v) => sum + v, 0) / rents.length);
+  const aff = Math.round(calc.cityGross40[id] * (1 - calc.utilityAllowance));
+  const need = (be: number) => (be - SET_ASIDE * aff) / (1 - SET_ASIDE);
+  const needLow = need(calc.breakEven[id].low);
+  const needHigh = need(calc.breakEven[id].high);
+  const clear = rents.filter((r) => r >= needLow).length;
+  return { label, avgNew, aff, needLow, needHigh, clear, total: rents.length, subsidy: Math.max(avgNew - aff, 0) };
+});
+const TWO_BR = RENT_ROWS[2];
 
 export default function MemoPage() {
   return (
@@ -373,11 +394,55 @@ export default function MemoPage() {
         </div>
       </PageSection>
 
-      {/* Section 5: MIN Pipeline */}
+      {/* Section 5: Rents */}
       <PageSection background="cream">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
-            5. MIN&rsquo;s Pipeline
+            5. How High Would Rents Have to Go?
+          </h2>
+          <p className="text-gray-700 mb-3">
+            An unfunded mandate has no public money behind it: the market-rate units must
+            carry the discount on the 20% set aside at 40% of area median income. A new
+            building covers its costs only if its blended rent reaches what the building
+            needs. Using the break-even rents from BPN&rsquo;s pro forma, the City&rsquo;s
+            2026 rent limits and Zillow&rsquo;s {calc.zoriMonth} rent index for the eight
+            ZIP codes that cover MIN, the market rents needed are well above what new
+            buildings there would rent for.
+          </p>
+          <DataTable
+            caption={`Rent for a new unit, by size: what MIN needs against the average in the eight MIN ZIP codes (${calc.zoriMonth})`}
+            headers={["Unit", "Affordable rent at 40% AMI", "Market rent needed to self-finance", "Average new-building rent", "ZIP codes that clear it", "Cost to fund per affordable unit"]}
+            rows={RENT_ROWS.map((r) => [
+              r.label,
+              `${usd(r.aff)} a month`,
+              `${usd(r.needLow)} to ${usd(r.needHigh)}`,
+              usd(r.avgNew),
+              `${r.clear} of ${r.total}`,
+              `${usd(r.subsidy)} a month (${usd(r.subsidy * 12)} a year)`,
+            ])}
+          />
+          <p className="text-gray-700 mt-4">
+            At MIN&rsquo;s settings no ZIP code clears the line for any unit size. Funding
+            the affordable units instead would take roughly {usd(TWO_BR.subsidy)} a month
+            ({usd(TWO_BR.subsidy * 12)} a year) for each affordable 2-bedroom, the gap
+            between what a new one rents for and the affordable rent. The interactive
+            calculator on the MIN analysis site shows the same figures for other unit
+            sizes and depths of affordability.
+          </p>
+          <p className="text-sm text-gray-600 mt-3">
+            This is a model estimate for one typical building, and it measures cost
+            break-even, not the return a lender may require. Break-even rents are shown as
+            a range across land costs; affordable rents are the City&rsquo;s 2026 gross
+            limits less a 10% utility allowance.
+          </p>
+        </div>
+      </PageSection>
+
+      {/* Section 6: MIN Pipeline */}
+      <PageSection>
+        <div className="max-w-4xl mx-auto">
+          <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
+            6. MIN&rsquo;s Pipeline
           </h2>
           <DataTable
             headers={["Status", "Projects", "Total Units", "Affordable"]}
@@ -397,11 +462,11 @@ export default function MemoPage() {
         </div>
       </PageSection>
 
-      {/* Section 6: TOC Impact */}
-      <PageSection>
+      {/* Section 7: TOC Impact */}
+      <PageSection background="cream">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
-            6. MIN and Transit-Oriented Zoning
+            7. MIN and Transit-Oriented Zoning
           </h2>
           <p className="text-gray-700 mb-3">
             The Transit-Oriented Communities (/TOC) overlay, amended in June 2026, covers
@@ -430,11 +495,11 @@ export default function MemoPage() {
         </div>
       </PageSection>
 
-      {/* Section 7: Peer Cities */}
-      <PageSection background="cream">
+      {/* Section 8: Peer Cities */}
+      <PageSection>
         <div className="max-w-4xl mx-auto">
           <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
-            7. Other Cities Found a Better Way
+            8. Other Cities Found a Better Way
           </h2>
           <p className="text-gray-700 mb-4">
             Portland enacted an unfunded IZ mandate in 2017. Permits fell 40%.
@@ -447,11 +512,11 @@ export default function MemoPage() {
         </div>
       </PageSection>
 
-      {/* Section 8: Recommendations */}
-      <PageSection>
+      {/* Section 9: Recommendations */}
+      <PageSection background="cream">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
-            8. Recommendations
+            9. Recommendations
           </h2>
           <div className="space-y-4">
             <div className="flex gap-3">
