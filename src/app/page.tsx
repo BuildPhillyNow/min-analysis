@@ -7,6 +7,7 @@ import { Callout } from "@/components/ui/Callout";
 import { DataTable } from "@/components/ui/DataTable";
 import { SubsidyDial } from "@/components/SubsidyDial";
 import { RentGapChart } from "@/components/RentGapChart";
+import { UniversityCityChart } from "@/components/UniversityCityChart";
 import { ProductionDeclineChart } from "@/components/ProductionDeclineChart";
 import { UNIT_LOSS, MIN_PIPELINE, INSIDE_MIN_BUILT } from "@/data/min-stats";
 import { MIH_2025_REPORT, CUMULATIVE_COMPARISON } from "@/data/mihb-stats";
@@ -158,11 +159,14 @@ export default function HomePage() {
           {E.ucSize.uc.underMin.projects} have, with {E.ucSize.uc.underMin.homes.toLocaleString()} homes. The
           Center City core kept most of its pace.
         </p>
+        <div className="mb-4">
+          <UniversityCityChart />
+        </div>
         <DataTable
           caption="Housing projects of 10+ homes started, July 2016–July 2020 against July 2022–July 2026"
-          headers={["", "Projects before", "Under MIN", "Homes before", "Under MIN", "Projects of 100+ homes before", "Under MIN"]}
+          headers={["", "Projects 2016–20", "Projects 2022–26", "Homes 2016–20", "Homes 2022–26", "Projects of 100+ homes 2016–20", "Projects of 100+ homes 2022–26"]}
           rows={(
-            [["University City (inside MIN)", E.ucSize.uc], ["Center City core", E.ucSize.core], ["Greater Center City", E.ucSize.greater]] as const
+            [["University City (MIN)", E.ucSize.uc], ["Center City core (no MIN)", E.ucSize.core], ["Greater Center City (no MIN)", E.ucSize.greater]] as const
           ).map(([name, x]) => [
             name, String(x.before.projects), String(x.underMin.projects), x.before.homes.toLocaleString(),
             x.underMin.homes.toLocaleString(), String(x.before.big), String(x.underMin.big),

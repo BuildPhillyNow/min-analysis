@@ -213,9 +213,9 @@ export default function MemoPage() {
           </p>
           <DataTable
             caption="Housing projects of 10+ homes started, July 2016–July 2020 against July 2022–July 2026"
-            headers={["", "Projects before", "Under MIN", "Homes before", "Under MIN", "100+ home projects before", "Under MIN"]}
+            headers={["", "Projects 2016–20", "Projects 2022–26", "Homes 2016–20", "Homes 2022–26", "100+ home projects 2016–20", "100+ home projects 2022–26"]}
             rows={(
-            [["University City (inside MIN)", E.ucSize.uc], ["Center City core", E.ucSize.core], ["Greater Center City", E.ucSize.greater]] as const
+            [["University City (MIN)", E.ucSize.uc], ["Center City core (no MIN)", E.ucSize.core], ["Greater Center City (no MIN)", E.ucSize.greater]] as const
           ).map(([name, x]) => [
             name, String(x.before.projects), String(x.underMin.projects), x.before.homes.toLocaleString(),
             x.underMin.homes.toLocaleString(), String(x.before.big), String(x.underMin.big),
