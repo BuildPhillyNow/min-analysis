@@ -5,8 +5,34 @@ import { DataTable } from "@/components/ui/DataTable";
 import { UNIT_LOSS, MIN_PIPELINE } from "@/data/min-stats";
 import { MIHB_CUMULATIVE, CUMULATIVE_COMPARISON } from "@/data/mihb-stats";
 import { E, drop, sg, r100 } from "@/data/evidence";
+import calc from "@/data/generated/min-calculator.json";
 
 const fmt = (n: number) => n.toLocaleString();
+const near = (area: string, label: string) =>
+  E.boundaryTable.find((r) => r.area === area && r.label === label)!;
+const D3_2500 = near("District 3", "Within 2,500 ft").projects;
+const D7_2500 = near("District 7", "Within 2,500 ft").projects;
+const ALL_2500 = near("All of MIN", "Within 2,500 ft").projects;
+
+const usd = (n: number) => `$${Math.round(n).toLocaleString()}`;
+const SET_ASIDE = 0.2;
+const UNIT_SIZES = [
+  { id: "studio", label: "Studio" },
+  { id: "one_br", label: "1-bedroom" },
+  { id: "two_br", label: "2-bedroom" },
+] as const;
+// Rent a new building must reach for the mandate to pay for itself, and what it would take to fund instead.
+const RENT_ROWS = UNIT_SIZES.map(({ id, label }) => {
+  const rents = Object.values(calc.newBuildingRent[id]);
+  const avgNew = Math.round(rents.reduce((sum, v) => sum + v, 0) / rents.length);
+  const aff = Math.round(calc.cityGross40[id] * (1 - calc.utilityAllowance));
+  const need = (be: number) => (be - SET_ASIDE * aff) / (1 - SET_ASIDE);
+  const needLow = need(calc.breakEven[id].low);
+  const needHigh = need(calc.breakEven[id].high);
+  const clear = rents.filter((r) => r >= needLow).length;
+  return { label, avgNew, aff, needLow, needHigh, clear, total: rents.length, subsidy: Math.max(avgNew - aff, 0) };
+});
+const TWO_BR = RENT_ROWS[2];
 
 export default function MemoPage() {
   return (
@@ -29,7 +55,7 @@ export default function MemoPage() {
             <span className="font-bold">FROM:</span>
             <span>Jon Geeting, Build Philly Now</span>
             <span className="font-bold">DATE:</span>
-            <span>March 2026, revised November 2026</span>
+            <span>March 2026, revised December 2026</span>
             <span className="font-bold">RE:</span>
             <span>
               The Mixed-Income Neighborhoods Overlay: A Parcel-Level Impact
@@ -213,9 +239,9 @@ export default function MemoPage() {
           </p>
           <DataTable
             caption="Housing projects of 10+ homes started, July 2016–July 2020 against July 2022–July 2026"
-            headers={["", "Projects before", "Under MIN", "Homes before", "Under MIN", "100+ home projects before", "Under MIN"]}
+            headers={["", "Projects 2016–20", "Projects 2022–26", "Homes 2016–20", "Homes 2022–26", "100+ home projects 2016–20", "100+ home projects 2022–26"]}
             rows={(
-            [["University City (inside MIN)", E.ucSize.uc], ["Center City core", E.ucSize.core], ["Greater Center City", E.ucSize.greater]] as const
+            [["University City (MIN)", E.ucSize.uc], ["Center City core (no MIN)", E.ucSize.core], ["Greater Center City (no MIN)", E.ucSize.greater]] as const
           ).map(([name, x]) => [
             name, String(x.before.projects), String(x.underMin.projects), x.before.homes.toLocaleString(),
             x.underMin.homes.toLocaleString(), String(x.before.big), String(x.underMin.big),
@@ -264,18 +290,36 @@ export default function MemoPage() {
             clear in District 3 and in University City, and not in District 7.
           </p>
           <p className="text-gray-700 mb-3">
-            <strong>Close to the MIN line the gap nearly disappears.</strong> Within
-            1,500 feet of the boundary, project starts fell{" "}
-            {drop(E.boundary1500.projects.insideChg)} just inside it and{" "}
-            {drop(E.boundary1500.projects.controlChg)} just outside. A site-by-site model
-            of {fmt(E.parcelOdds.sites)} parcels zoned for 10 or more homes finds the
-            same thing: against the city as a whole, a MIN site&rsquo;s odds of getting
-            a project fell by more than half (odds ratio {E.parcelOdds.citywide.or}, 95%
-            range {E.parcelOdds.citywide.low} to {E.parcelOdds.citywide.high}), but
-            among sites within 1,500 feet of the line there is no difference (
-            {E.parcelOdds.near1500.or}, range {E.parcelOdds.near1500.low} to{" "}
-            {E.parcelOdds.near1500.high}). Neighborhoods next to MIN, such as Fishtown,
-            had their own slump.
+            <strong>Near the MIN line the result depends on the district and on how wide a
+            strip is compared.</strong> In District 7 there is no gap at any distance:
+            project starts fell {drop(D7_2500.insideChg)} inside MIN and{" "}
+            {drop(D7_2500.controlChg)} in the strip within 2,500 feet outside it, so the
+            slump there looks neighborhood-wide, not specific to MIN. In District 3 starts
+            fell {drop(D3_2500.insideChg)} inside MIN and {drop(D3_2500.controlChg)} in the
+            same-width strip outside it, a gap of {D3_2500.gap} points ({sg(D3_2500.gapLow)} to{" "}
+            {D3_2500.gapHigh}) that stays clear at every width beyond 1,500 feet. Overall,
+            within 1,500 feet of the line the gap is {E.boundary1500.projects.gap} points
+            ({drop(E.boundary1500.projects.insideChg)} inside, {drop(E.boundary1500.projects.controlChg)}{" "}
+            outside), and it grows to {ALL_2500.gap} points at 2,500 feet, with ranges that
+            include zero. A narrow strip next to MIN may be affected by MIN itself, if
+            projects moved across the line, and the neighborhoods next to it, such as
+            Fishtown, had their own slump.
+          </p>
+          <DataTable
+            caption="Project starts of 10+ homes, 2016–2020 against July 2022–July 2026, inside MIN against the strip outside it (District 3 and 7 strips are measured from that district's part of the boundary)"
+            headers={["", "Comparison", "Projects (inside, outside)", "Inside", "Outside", "Gap (95% range)"]}
+            rows={E.boundaryTable.map((r) => [
+              r.area, r.label, `${r.nInside}, ${r.nControl}`, `−${drop(r.projects.insideChg)}`, `−${drop(r.projects.controlChg)}`,
+              `${r.projects.gap} points (${sg(r.projects.gapLow)} to ${r.projects.gapHigh})`,
+            ])}
+          />
+          <p className="text-gray-700 mb-3 mt-3">
+            A site-by-site model of {fmt(E.parcelOdds.sites)} parcels zoned for 10 or more
+            homes points the same way: against the city as a whole, a MIN site&rsquo;s odds
+            of getting a project fell by more than half (odds ratio {E.parcelOdds.citywide.or},
+            95% range {E.parcelOdds.citywide.low} to {E.parcelOdds.citywide.high}), but among
+            sites within 1,500 feet of the line there is no difference ({E.parcelOdds.near1500.or},
+            range {E.parcelOdds.near1500.low} to {E.parcelOdds.near1500.high}).
           </p>
           <p className="text-gray-700 mb-3">
             <strong>Projects that get zoning permits under MIN go on to building
@@ -350,11 +394,55 @@ export default function MemoPage() {
         </div>
       </PageSection>
 
-      {/* Section 5: MIN Pipeline */}
+      {/* Section 5: Rents */}
       <PageSection background="cream">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
-            5. MIN&rsquo;s Pipeline
+            5. How High Would Rents Have to Go?
+          </h2>
+          <p className="text-gray-700 mb-3">
+            An unfunded mandate has no public money behind it: the market-rate units must
+            carry the discount on the 20% set aside at 40% of area median income. A new
+            building covers its costs only if its blended rent reaches what the building
+            needs. Using the break-even rents from BPN&rsquo;s pro forma, the City&rsquo;s
+            2026 rent limits and Zillow&rsquo;s {calc.zoriMonth} rent index for the eight
+            ZIP codes that cover MIN, the market rents needed are well above what new
+            buildings there would rent for.
+          </p>
+          <DataTable
+            caption={`Rent for a new unit, by size: what MIN needs against the average in the eight MIN ZIP codes (${calc.zoriMonth})`}
+            headers={["Unit", "Affordable rent at 40% AMI", "Market rent needed to self-finance", "Average new-building rent", "ZIP codes that clear it", "Cost to fund per affordable unit"]}
+            rows={RENT_ROWS.map((r) => [
+              r.label,
+              `${usd(r.aff)} a month`,
+              `${usd(r.needLow)} to ${usd(r.needHigh)}`,
+              usd(r.avgNew),
+              `${r.clear} of ${r.total}`,
+              `${usd(r.subsidy)} a month (${usd(r.subsidy * 12)} a year)`,
+            ])}
+          />
+          <p className="text-gray-700 mt-4">
+            At MIN&rsquo;s settings no ZIP code clears the line for any unit size. Funding
+            the affordable units instead would take roughly {usd(TWO_BR.subsidy)} a month
+            ({usd(TWO_BR.subsidy * 12)} a year) for each affordable 2-bedroom, the gap
+            between what a new one rents for and the affordable rent. The interactive
+            calculator on the MIN analysis site shows the same figures for other unit
+            sizes and depths of affordability.
+          </p>
+          <p className="text-sm text-gray-600 mt-3">
+            This is a model estimate for one typical building, and it measures cost
+            break-even, not the return a lender may require. Break-even rents are shown as
+            a range across land costs; affordable rents are the City&rsquo;s 2026 gross
+            limits less a 10% utility allowance.
+          </p>
+        </div>
+      </PageSection>
+
+      {/* Section 6: MIN Pipeline */}
+      <PageSection>
+        <div className="max-w-4xl mx-auto">
+          <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
+            6. MIN&rsquo;s Pipeline
           </h2>
           <DataTable
             headers={["Status", "Projects", "Total Units", "Affordable"]}
@@ -374,11 +462,11 @@ export default function MemoPage() {
         </div>
       </PageSection>
 
-      {/* Section 6: TOC Impact */}
-      <PageSection>
+      {/* Section 7: TOC Impact */}
+      <PageSection background="cream">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
-            6. MIN and Transit-Oriented Zoning
+            7. MIN and Transit-Oriented Zoning
           </h2>
           <p className="text-gray-700 mb-3">
             The Transit-Oriented Communities (/TOC) overlay, amended in June 2026, covers
@@ -407,11 +495,11 @@ export default function MemoPage() {
         </div>
       </PageSection>
 
-      {/* Section 7: Peer Cities */}
-      <PageSection background="cream">
+      {/* Section 8: Peer Cities */}
+      <PageSection>
         <div className="max-w-4xl mx-auto">
           <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
-            7. Other Cities Found a Better Way
+            8. Other Cities Found a Better Way
           </h2>
           <p className="text-gray-700 mb-4">
             Portland enacted an unfunded IZ mandate in 2017. Permits fell 40%.
@@ -424,11 +512,11 @@ export default function MemoPage() {
         </div>
       </PageSection>
 
-      {/* Section 8: Recommendations */}
-      <PageSection>
+      {/* Section 9: Recommendations */}
+      <PageSection background="cream">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
-            8. Recommendations
+            9. Recommendations
           </h2>
           <div className="space-y-4">
             <div className="flex gap-3">

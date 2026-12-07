@@ -34,7 +34,7 @@
 
 # MIN Overlay Impact Analysis — Methodology & Robustness
 
-**Build Philly Now — draft for internal review. Numbers are provisional (symmetric-window rebuild, data through early July 2026); finalized at the July 18 anniversary re-pull and reconciled against the city's 2025 Inclusionary Housing Programs report.**
+**Build Philly Now. Current analysis: the status note at the top of this file and the four scripts it lists (data through July 2026). Sections 1 to 8 below are the August 2026 methodology, kept as a record of what was tried. Sections 2 and 3 are superseded and their unit estimates are withdrawn; the other sections have not been re-run since August, so check them against the scripts before citing.**
 
 This document records how the analysis was built, every way we stress-tested it, and — just as important — where the evidence is strong and where it is not. It is written so that a hostile, competent analyst could re-run our steps and reach our conclusions, and so that our public claims never outrun what the data supports. Where a number is contestable, we say so and give the range.
 
@@ -58,7 +58,7 @@ This document records how the analysis was built, every way we stress-tested it,
 
 ---
 
-## 2. The deterrent, measured in units against a matched control
+## 2. The deterrent, measured in units against a matched control (SUPERSEDED, withdrawn)
 
 Housing supply is counted in *units*, not permits — a permit is one row whether it holds one home or four hundred. So we measure units, and — decisively — against a control matched on **market strength**, not just geography.
 
@@ -86,7 +86,7 @@ Two honest limits on the magnitude:
 
 ---
 
-## 3. Independent R cross-check
+## 3. Independent R cross-check (SUPERSEDED, withdrawn)
 
 To make sure the effect wasn't an artifact of how we sliced inside/outside, we rebuilt the DiD from a completely different construction — a spatial grid-cell × quarter panel — with formal inference the original lacked. Scripts: `analysis/r/min_did.R`, `min_did_diag.R`, `min_did_rush.R`.
 
