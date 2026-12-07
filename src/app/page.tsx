@@ -87,11 +87,11 @@ export default function HomePage() {
           {MIH_2025_REPORT.minAffordable}. Its last completion was {INSIDE_MIN_BUILT.lastCompletion}, a year
           ago; none has finished since.
         </p>
-        <Callout variant="info" title="The pipeline is not yet housing">
+        <Callout variant="info" title="Approved does not equal built">
           <p>
             The City&rsquo;s 2025 report lists {MIN_PIPELINE.cityPipeline2025.projects} more MIN developments
-            in the pipeline, holding {MIN_PIPELINE.cityPipeline2025.affordableUnits} affordable units. None is
-            built. Approved units are not occupied units.
+            as approved but not built, holding {MIN_PIPELINE.cityPipeline2025.affordableUnits} affordable units.
+            None is built. Approved units are not occupied units.
           </p>
         </Callout>
         <p className="text-gray-600 mt-6">
