@@ -1,6 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import { RENT_GAP_ZIPS, MIN_RENTS } from "@/data/rent-gap";
+import calc from "@/data/generated/min-calculator.json";
 
 /**
  * Rent-gap "dumbbell" — one row per MIN ZIP. MIN's 40%-AMI 2BR cap is a flat
@@ -10,20 +12,16 @@ import { RENT_GAP_ZIPS, MIN_RENTS } from "@/data/rent-gap";
  * chart whose horizontal cap line read as clutter behind 30 bars.
  */
 
-const CAP = MIN_RENTS.br2;
 const usd = (n: number) => `$${Math.round(n).toLocaleString()}`;
 
-const rows = [...RENT_GAP_ZIPS]
-  .map((z) => ({
-    hood: z.hood,
-    voucher: z.safmr.br2,
-    market: z.market_2br_est ?? z.market_allunit ?? 0,
-  }))
-  .filter((r) => r.market > 0)
-  .sort((a, b) => b.market - a.market);
+const SIZES = [
+  { id: "studio", label: "Studio", key: "br0" },
+  { id: "one_br", label: "1-bedroom", key: "br1" },
+  { id: "two_br", label: "2-bedroom", key: "br2" },
+] as const;
 
 const SCALE_MIN = 0;
-const SCALE_MAX = Math.ceil(Math.max(...rows.map((r) => r.market)) / 500) * 500;
+const SCALE_MAX = 3000;
 const pct = (v: number) => ((v - SCALE_MIN) / (SCALE_MAX - SCALE_MIN)) * 100;
 const TICKS = Array.from({ length: SCALE_MAX / 500 + 1 }, (_, i) => i * 500);
 
@@ -36,16 +34,39 @@ const Dot = ({ v, color, title }: { v: number; color: string; title: string }) =
 );
 
 export const RentGapChart = () => {
+  const [sizeId, setSizeId] = useState<(typeof SIZES)[number]["id"]>("two_br");
+  const size = SIZES.find((x) => x.id === sizeId)!;
+  const CAP = MIN_RENTS[size.key];
+  const rows = [...RENT_GAP_ZIPS]
+    .map((z) => ({
+      hood: z.hood,
+      voucher: z.safmr[size.key],
+      market: (calc.newBuildingRent[sizeId] as Record<string, number>)[z.zip] ?? 0,
+    }))
+    .filter((r) => r.market > 0)
+    .sort((a, b) => b.market - a.market);
   const capPct = pct(CAP);
   return (
     <div className="bg-white rounded-xl p-5 border border-gray-200 mb-6">
       <div className="text-sm font-semibold text-gray-700 mb-1">
-        2-bedroom rent by MIN ZIP: how far the voucher and market sit above MIN&rsquo;s cap
+        {size.label} rent by MIN ZIP: how far the voucher and market sit above MIN&rsquo;s cap
+      </div>
+      <div className="flex gap-2 mb-3">
+        {SIZES.map((x) => (
+          <button
+            key={x.id}
+            type="button"
+            onClick={() => setSizeId(x.id)}
+            className={`px-3 py-1 rounded-full text-xs font-semibold border ${x.id === sizeId ? "bg-min-red text-white border-min-red" : "bg-white text-gray-600 border-gray-300"}`}
+          >
+            {x.label}
+          </button>
+        ))}
       </div>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500 mb-4">
         <span className="flex items-center gap-1"><i className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: "#c0392b" }} /> MIN 40%-AMI cap ({usd(CAP)}, citywide)</span>
         <span className="flex items-center gap-1"><i className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: "#16a34a" }} /> Voucher standard (HUD SAFMR)</span>
-        <span className="flex items-center gap-1"><i className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: "#3b82f6" }} /> Market 2BR (Zillow est.)</span>
+        <span className="flex items-center gap-1"><i className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: "#3b82f6" }} /> New-building {size.label.toLowerCase()} rent (Zillow-based est.)</span>
       </div>
 
       {/* rows: grid columns [label | track | value], gap-3. The flat cap guide is
@@ -67,7 +88,7 @@ export const RentGapChart = () => {
                   style={{ left: `${capPct}%`, width: `${Math.max(pct(r.market) - capPct, 0)}%` }} />
                 <Dot v={CAP} color="#c0392b" title="MIN cap" />
                 <Dot v={r.voucher} color="#16a34a" title="Voucher" />
-                <Dot v={r.market} color="#3b82f6" title="Market 2BR" />
+                <Dot v={r.market} color="#3b82f6" title="New-building rent" />
               </div>
               <div className="text-right text-sm font-semibold text-gray-700">{usd(r.market)}</div>
             </div>
@@ -87,7 +108,7 @@ export const RentGapChart = () => {
       </div>
 
       <p className="text-xs text-gray-400 mt-3">
-        The green dot sits above the red cap in every ZIP — a voucher pays more than MIN&rsquo;s rent
+        The green dot sits above the red cap in every ZIP, for every unit size — a voucher pays more than MIN&rsquo;s rent
         limit everywhere the overlay reaches, which is why the MIN units that get built lean on one. The
         blue-to-red distance is the full gap an unfunded mandate leaves for the market-rate units to carry.
       </p>
