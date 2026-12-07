@@ -28,6 +28,16 @@
 >    (`data/ucd_boundary.geojson`, City BIDs layer), not all of MIN in District 3. Mantua, Belmont and the blocks further
 >    west are reported separately.
 >
+> Boundary test, December 2026: the test now runs at 1,000, 1,500, 2,500 and 5,000 feet, with an outer-ring version that skips
+> the strip along the line, overall and by district (District 3's part of MIN is compared with the area nearest it, District 7's
+> likewise). Overall the gap grows with width (2 points at 1,500 feet, 19 at 2,500). In District 7 there is no gap at any width,
+> and the strip outside MIN fell as much as MIN did. In District 3 the gap is large and its range excludes zero beyond 1,500 feet.
+> Comparison areas in this test are not price-matched and the counts are small.
+>
+> Rent calculator, December 2026: break-even rents are outputs of BPN's pro forma (the model and its assumptions are not
+> published); market rents are Zillow ZORI for October 2026; affordable rents are the City's 2026 gross limits less a 10%
+> utility allowance. The earlier calculator used a different model's break-even band.
+>
 > Known weak points, all shown on the site: the overlay-wide gap in project starts could be chance; near the MIN boundary
 > the gap disappears; pre-2020 trends were not parallel; the District 7 range includes zero; projects that include new
 > construction alone give a smaller, less certain gap; renovations of existing apartment buildings count as projects.

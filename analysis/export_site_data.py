@@ -102,6 +102,13 @@ def main():
         "ucVsCore": pack(row(rows, "University City (MIN in UCD) vs Center City core")),
         "ucVsGreater": pack(row(rows, "University City (MIN in UCD) vs greater Center City")),
         "boundary1500": pack(row(rows, "within 1500 ft")),
+        "boundaryTable": [
+            {"area": area, "label": lab, **pack(row(rows, f"{pre}{key}"))}
+            for area, pre in (("All of MIN", ""), ("District 3", "District 3 | "), ("District 7", "District 7 | "))
+            for lab, key in (("Within 1,500 ft", "within 1500 ft"), ("Within 2,500 ft", "within 2500 ft"),
+                             ("Within 5,000 ft", "within 5000 ft"),
+                             ("Inside within 2,500 ft vs outside 1,500 to 5,000 ft", "ring: inside within 2500 ft vs outside 1500-5000"))
+        ],
         "allOutside": pack(row(rows, "all 10+ unit projects | control: all outside")),
         "reweighted": pack(row(rows, "all 10+ unit projects | control: reweighted")),
         "repeatFilings": {"notMerged": pack(row(rows, "repeat filings not merged")),

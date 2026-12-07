@@ -247,6 +247,21 @@ def show(r):
               + (f" {x.get('shortfall_ci95')}" if "shortfall_ci95" in x else ""))
 
 
+def piece_distances(d):
+    """Feet from each project to District 3's piece of the MIN boundary (west of 75.167 W)
+    and to District 7's piece (east of it)."""
+    from shapely.affinity import scale
+    from shapely.geometry import box
+    cur = geom("min_boundary_post230007.geojson")
+    cut = -75.167
+    out = []
+    for part in (cur.intersection(box(-76, 39, cut, 41)), cur.intersection(box(cut, 39, -74, 41))):
+        b = scale(part.boundary, xfact=FT_PER_DEG_LNG, yfact=FT_PER_DEG_LAT, origin=(0, 0))
+        out.append(pd.Series([b.distance(Point(x * FT_PER_DEG_LNG, y * FT_PER_DEG_LAT)) for x, y in zip(d.lng, d.lat)],
+                             index=d.index))
+    return out[0], out[1]
+
+
 def main():
     d = load()
     d["start"] = pd.to_datetime(d.start)
@@ -302,13 +317,38 @@ def main():
         r = line(lab, uc[uc.units >= 50], ctl)
         results["rows"].append(r); show(r)
 
-    print("\n== boundary: within 1,500 ft of the MIN line, inside vs outside")
-    for ft in (1000, 1500, 2500):
-        near_in = d[d.in_min_current & (d.dist_boundary_ft <= ft)]
-        near_in = near_in[np.where(near_in.start >= B230007, near_in.in_min_current, near_in.in_min_original)]
-        near_out = d[~d.in_min_current & (d.dist_boundary_ft <= ft)]
-        r = line(f"within {ft} ft of boundary: inside vs outside", near_in, near_out)
-        results["rows"].append(r); show(r)
+    print("\n== boundary: how close to the MIN line, inside vs outside, overall and by district")
+    # A project's time-varying treatment: inside the boundary in force when it started.
+    d_in = d[np.where(d.start >= B230007, d.in_min_current, d.in_min_original)]
+    d_out = d[~d.in_min_current]
+    dw, de = piece_distances(d)
+    d_out = d_out.assign(dist_west_ft=dw[d_out.index], dist_east_ft=de[d_out.index])
+    d_in = d_in.assign(dist_west_ft=dw[d_in.index], dist_east_ft=de[d_in.index])
+
+    def near(label, ins, out):
+        r = line(label, ins, out)
+        results["rows"].append(r)
+        show(r)
+
+    for ft in (1000, 1500, 2500, 5000):
+        near(f"within {ft} ft of boundary: inside vs outside",
+             d_in[d_in.in_min_current & (d_in.dist_boundary_ft <= ft)], d_out[d_out.dist_boundary_ft <= ft])
+    # Ring controls skip the strip along the line, which MIN itself may have affected.
+    for lo, hi in ((1500, 5000), (2500, 5000)):
+        near(f"ring: inside within 2500 ft vs outside {lo}-{hi} ft",
+             d_in[d_in.in_min_current & (d_in.dist_boundary_ft <= 2500)],
+             d_out[(d_out.dist_boundary_ft > lo) & (d_out.dist_boundary_ft <= hi)])
+    # By district: District 3's part of MIN is the piece west of 75.167 W, District 7's the piece east of it.
+    # Outside projects are compared with the piece they are nearest to, never with the whole overlay.
+    for name, num, col in (("District 3", 3, "dist_west_ft"), ("District 7", 7, "dist_east_ft")):
+        di = d_in[(d_in.council_district == num) & d_in.in_min_current]
+        nearest = np.where(d_out.dist_west_ft <= d_out.dist_east_ft, "dist_west_ft", "dist_east_ft")
+        side = d_out[nearest == col]
+        for ft in (1500, 2500, 5000):
+            near(f"{name} | within {ft} ft of boundary: inside vs outside",
+                 di[di.dist_boundary_ft <= ft], side[side[col] <= ft])
+        near(f"{name} | ring: inside within 2500 ft vs outside 1500-5000 ft",
+             di[di.dist_boundary_ft <= 2500], side[(side[col] > 1500) & (side[col] <= 5000)])
 
     print("\n== placebo: pretend MIN took effect 2018-07-18 (baseline years only)")
     pre = d[(d.start >= BASE0) & (d.start < RUSH0)]

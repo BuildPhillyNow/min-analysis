@@ -1,0 +1,23 @@
+{
+ "_note": "Outputs of BPN's pro forma (run in BPN's private repo; the model and its assumptions are not published). breakEven: rent per market-rate unit a new building needs, low and high land cost. newBuildingRentFactor: rent a new building of that unit size would get, as a multiple of a ZIP's all-unit Zillow rent index.",
+ "breakEven": {
+  "studio": {
+   "low": 1737,
+   "high": 1846
+  },
+  "one_br": {
+   "low": 1924,
+   "high": 2055
+  },
+  "two_br": {
+   "low": 2345,
+   "high": 2526
+  }
+ },
+ "newBuildingRentFactor": {
+  "studio": 0.9345,
+  "one_br": 1.1232,
+  "two_br": 1.3834
+ },
+ "twoBrExistingStockFactor": 1.1339
+}

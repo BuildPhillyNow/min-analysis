@@ -1,0 +1,104 @@
+{
+ "asOf": "December 2026",
+ "zoriMonth": "October 2026",
+ "cityGross40": {
+  "studio": 859,
+  "one_br": 920,
+  "two_br": 1104,
+  "three_br": 1276
+ },
+ "utilityAllowance": 0.1,
+ "breakEven": {
+  "studio": {
+   "low": 1737,
+   "high": 1846
+  },
+  "one_br": {
+   "low": 1924,
+   "high": 2055
+  },
+  "two_br": {
+   "low": 2345,
+   "high": 2526
+  }
+ },
+ "newBuildingRent": {
+  "studio": {
+   "19133": 1392,
+   "19124": 1164,
+   "19139": 1305,
+   "19143": 1430,
+   "19134": 1312,
+   "19122": 1758,
+   "19104": 1562,
+   "19125": 1778
+  },
+  "one_br": {
+   "19133": 1673,
+   "19124": 1399,
+   "19139": 1569,
+   "19143": 1718,
+   "19134": 1577,
+   "19122": 2114,
+   "19104": 1877,
+   "19125": 2137
+  },
+  "two_br": {
+   "19133": 2060,
+   "19124": 1723,
+   "19139": 1932,
+   "19143": 2116,
+   "19134": 1943,
+   "19122": 2603,
+   "19104": 2312,
+   "19125": 2632
+  }
+ },
+ "zips": [
+  {
+   "zip": "19133",
+   "hood": "Fairhill",
+   "zori": 1489
+  },
+  {
+   "zip": "19124",
+   "hood": "Frankford",
+   "zori": 1246
+  },
+  {
+   "zip": "19139",
+   "hood": "Mantua",
+   "zori": 1396
+  },
+  {
+   "zip": "19143",
+   "hood": "Kingsessing",
+   "zori": 1530
+  },
+  {
+   "zip": "19134",
+   "hood": "Kensington",
+   "zori": 1404
+  },
+  {
+   "zip": "19122",
+   "hood": "West Kensington",
+   "zori": 1882
+  },
+  {
+   "zip": "19104",
+   "hood": "University City",
+   "zori": 1672
+  },
+  {
+   "zip": "19125",
+   "hood": "Olde Kensington",
+   "zori": 1903
+  }
+ ],
+ "sources": {
+  "zori": "Zillow Observed Rent Index (ZORI), all homes plus multifamily, smoothed, October 2026, by ZIP",
+  "city": "City of Philadelphia, 2026 Mixed Income Housing Compliance Overview (June 3, 2026), Table 1: 40% AMI gross rent limits",
+  "proForma": "BPN's pro forma, for one typical new mid-rise building"
+ }
+}

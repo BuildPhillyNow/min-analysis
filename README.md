@@ -13,12 +13,13 @@ overlay than in comparable parts of the city?
 
 | Script (`analysis/`) | Question |
 |---|---|
-| `project_starts.py` | Did project starts fall more inside MIN than in comparable areas? Includes District 3 and 7, University City against Center City, the boundary test, a placebo and leave-one-out checks. |
+| `project_starts.py` | Did project starts fall more inside MIN than in comparable areas? Includes District 3 and 7, University City against Center City, the boundary test at several widths and by district, a placebo and leave-one-out checks. |
 | `parcel_odds.py` | Site by site, did parcels zoned for 10+ homes become less likely to get a project inside MIN? |
 | `zoning_conversion.py` | Do zoning permits issued under MIN reach a building permit as often as elsewhere? |
 | `matched_control.py` | The same comparison from City building permits alone, by period and project type. |
 | `export_site_data.py` | Collects the results into `src/data/generated/min-evidence.json`. No figure on the site is typed by hand. |
 | `build_map_data.py` | Builds the map of MIN's boundary over time and the projects zoned under it. |
+| `build_calculator_data.py` | Inputs for the rent calculator and rent-gap chart: Zillow ZORI (Oct 2026), the City's 2026 rent limits and break-even rents that are outputs of BPN's pro forma (the model itself is not published). |
 
 Each script states its method at the top. `analysis/METHODOLOGY.md` has the current status, the corrections
 made so far and the known weak points.

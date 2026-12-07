@@ -11,9 +11,16 @@ import { UniversityCityChart } from "@/components/UniversityCityChart";
 import { ProductionDeclineChart } from "@/components/ProductionDeclineChart";
 import { UNIT_LOSS, MIN_PIPELINE, INSIDE_MIN_BUILT } from "@/data/min-stats";
 import { MIH_2025_REPORT, CUMULATIVE_COMPARISON } from "@/data/mihb-stats";
-import { RENT_GAP_ZIPS, MIN_RENTS } from "@/data/rent-gap";
+import calc from "@/data/generated/min-calculator.json";
 import { MinMap } from "@/components/MinMap";
 import { E, drop, sg, r100 } from "@/data/evidence";
+
+const near = (area: string, label: string) =>
+  E.boundaryTable.find((r) => r.area === area && r.label === label)!;
+const D3_2500 = near("District 3", "Within 2,500 ft").projects;
+const D7_2500 = near("District 7", "Within 2,500 ft").projects;
+const ALL_2500 = near("All of MIN", "Within 2,500 ft").projects;
+const D7_1500 = near("District 7", "Within 1,500 ft").projects;
 
 const fmt = (n: number) => n.toLocaleString();
 const usd = (n: number) => `$${Math.round(n).toLocaleString()}`;
@@ -21,14 +28,13 @@ const usd = (n: number) => `$${Math.round(n).toLocaleString()}`;
 // Q5 — Mayor Parker's H.O.M.E. Initiative (phila.gov, Mar 2025 / Mar 2026)
 const HOME = { total: "$2 billion", homes: "30,000", newUnits: "13,500", bond: "$800 million" };
 
-// Close — subsidy per unit to reach each affordability level (avg MIN 2BR, RENT_GAP_ZIPS)
-const avgMarket2br = Math.round(
-  RENT_GAP_ZIPS.reduce((s, z) => s + (z.market_2br_est ?? 0), 0) / RENT_GAP_ZIPS.length,
+// Close — monthly subsidy for a new 2BR at MIN's 40% AMI, from the same numbers as the calculator
+const newRents2br = Object.values(calc.newBuildingRent.two_br);
+const avgNew2br = Math.round(newRents2br.reduce((sum, v) => sum + v, 0) / newRents2br.length);
+const subsidy2br40 = Math.max(
+  avgNew2br - Math.round(calc.cityGross40.two_br * (1 - calc.utilityAllowance)),
+  0,
 );
-const closeRows = [40, 50, 60, 80].map((L) => {
-  const rent = Math.round((MIN_RENTS.br2 * L) / 40);
-  return { L, rent, sub: Math.max(avgMarket2br - rent, 0) };
-});
 
 const HeroStat = ({ value, label, red = true }: { value: string; label: string; red?: boolean }) => (
   <div className="bg-white/10 rounded-xl p-4">
@@ -215,6 +221,22 @@ export default function HomePage() {
           years (range {r100(E.district3.units.shortfallLow)} to {r100(E.district3.units.shortfallHigh)}).
         </p>
 
+        <h3 className="font-(family-name:--font-display) text-lg font-black mb-3">
+          Near the MIN line, by district
+        </h3>
+        <DataTable
+          caption="Project starts of 10+ homes, 2016–2020 against July 2022–July 2026, inside MIN against the strip outside it. District 3 and 7 strips are measured from that district's part of the boundary."
+          headers={["", "Comparison", "Projects (inside, outside)", "Inside", "Outside", "Gap (95% range)"]}
+          rows={E.boundaryTable.map((r) => [
+            r.area, r.label, `${r.nInside}, ${r.nControl}`, `−${drop(r.projects.insideChg)}`, `−${drop(r.projects.controlChg)}`,
+            `${r.projects.gap} points (${sg(r.projects.gapLow)} to ${r.projects.gapHigh})`,
+          ])}
+        />
+        <p className="text-sm text-gray-500 mt-3 mb-6">
+          The comparison areas here are not price-matched, and the counts are small. In District 7, even the strip
+          within 1,500 feet outside MIN lost {drop(D7_1500.controlChg)} of its starts.
+        </p>
+
         <Callout variant="info" title="What the evidence does not show">
           <p className="mb-2">
             These comparisons cannot prove MIN caused the decline. Interest rates, construction costs and the end of
@@ -226,9 +248,15 @@ export default function HomePage() {
             in District 3 and in University City, and not in District 7.
           </p>
           <p className="mb-2">
-            Close to the MIN line the gap nearly disappears. Within 1,500 feet of the boundary, project starts fell{" "}
-            {drop(E.boundary1500.projects.insideChg)} just inside it and {drop(E.boundary1500.projects.controlChg)}{" "}
-            just outside. The neighborhoods next to MIN, such as Fishtown, had their own slump.
+            Near the MIN line, the answer depends on the district and on how wide a strip you compare. In District 7
+            there is no gap at any distance: starts fell {drop(D7_2500.insideChg)} inside MIN and{" "}
+            {drop(D7_2500.controlChg)} in the strip within 2,500 feet outside it, so the slump there looks
+            neighborhood-wide, not specific to MIN. In District 3 starts fell {drop(D3_2500.insideChg)} inside MIN and{" "}
+            {drop(D3_2500.controlChg)} in the same-width strip outside it, a gap of {D3_2500.gap} points
+            ({sg(D3_2500.gapLow)} to {D3_2500.gapHigh}) that stays clear at every width beyond 1,500 feet. Overall,
+            within 1,500 feet of the line the gap is {E.boundary1500.projects.gap} points, and it grows to{" "}
+            {ALL_2500.gap} points at 2,500 feet, with ranges that include zero. A narrow strip
+            next to MIN may also be affected by MIN itself, if projects moved across the line.
           </p>
           <p>
             Projects that did get zoning permits under MIN went on to building permits at the same rate as
@@ -331,22 +359,9 @@ export default function HomePage() {
           treating the mandate as free.
         </p>
         <p className="text-gray-700 mb-4">
-          That cost is estimable. Renting a 2-bedroom at each affordability level instead of at market takes roughly
-          this monthly subsidy in the average MIN neighborhood.
-        </p>
-        <DataTable
-          caption="Monthly subsidy per affordable 2-bedroom, by depth of affordability (average MIN neighborhood)"
-          headers={["Affordability level", "Allowed rent", "Subsidy per unit / mo", "Per unit / yr"]}
-          rows={closeRows.map((r) => [
-            `${r.L}% AMI${r.L === 40 ? " (MIN's requirement)" : ""}`,
-            usd(r.rent),
-            r.sub > 0 ? usd(r.sub) : "about $0",
-            r.sub > 0 ? usd(r.sub * 12) : "about $0",
-          ])}
-        />
-        <p className="text-sm text-gray-500 mt-2 mb-6">
-          MIN sets its requirement at the deepest level, 40% of AMI, unfunded. Shallower requirements cost far less; by
-          60% of AMI, much of the overlay&rsquo;s market rents already meet the cap.
+          That cost is estimable. Renting a new 2-bedroom at MIN&rsquo;s 40% of AMI instead of at market takes roughly{" "}
+          <strong>{usd(subsidy2br40)} a month</strong> ({usd(subsidy2br40 * 12)} a year) in the average MIN neighborhood.
+          The calculator above shows the figure for each unit size and depth of affordability.
         </p>
         <Callout variant="info" title="Other jurisdictions have addressed this">
           <p>
