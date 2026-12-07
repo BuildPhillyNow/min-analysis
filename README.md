@@ -60,3 +60,7 @@ bun install && bun run build
 ```
 
 The site is a static Next.js export.
+
+## License
+
+[CC BY 4.0](LICENSE). Reuse it, credit Build Philly Now.
