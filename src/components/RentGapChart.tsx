@@ -48,7 +48,7 @@ export const RentGapChart = () => {
   const capPct = pct(CAP);
   return (
     <div className="bpn-card mb-6">
-      <div className="text-sm font-semibold text-gray-700 mb-1">
+      <div className="text-sm font-semibold text-bpn-ink mb-1">
         {size.label} rent by MIN ZIP: how far the voucher and market sit above MIN&rsquo;s cap
       </div>
       <div className="flex gap-2 mb-3">
@@ -57,7 +57,7 @@ export const RentGapChart = () => {
             key={x.id}
             type="button"
             onClick={() => setSizeId(x.id)}
-            className={`px-3 py-1 rounded-full text-xs font-semibold border ${x.id === sizeId ? "bg-min-red text-white border-min-red" : "bg-white text-gray-600 border-gray-300"}`}
+            className={`px-3 py-1 rounded-full text-xs font-semibold border ${x.id === sizeId ? "bg-min-red text-white border-min-red" : "bg-white text-bpn-muted border-bpn-border"}`}
           >
             {x.label}
           </button>
@@ -78,19 +78,19 @@ export const RentGapChart = () => {
         <div className="space-y-2.5">
           {rows.map((r) => (
             <div key={r.hood} className="grid items-center gap-3" style={{ gridTemplateColumns: "8rem 1fr 3.5rem" }}>
-              <div className="text-sm text-gray-700 text-right">{r.hood}</div>
+              <div className="text-sm text-bpn-ink text-right">{r.hood}</div>
               <div className="relative h-5">
                 {/* base: $0 → cap (rent the tenant actually pays at the cap) */}
                 <div className="absolute top-1/2 h-0.5 bg-min-red/20 -translate-y-1/2"
                   style={{ left: 0, width: `${capPct}%` }} />
                 {/* gap segment: cap → market */}
-                <div className="absolute top-1/2 h-0.5 bg-gray-300 -translate-y-1/2"
+                <div className="absolute top-1/2 h-0.5 bg-[#d8d4cf] -translate-y-1/2"
                   style={{ left: `${capPct}%`, width: `${Math.max(pct(r.market) - capPct, 0)}%` }} />
                 <Dot v={CAP} color="#931010" title="MIN cap" />
                 <Dot v={r.voucher} color="#00844D" title="Voucher" />
                 <Dot v={r.market} color="#3566B0" title="New-building rent" />
               </div>
-              <div className="text-right text-sm font-semibold text-gray-700">{usd(r.market)}</div>
+              <div className="text-right text-sm font-semibold text-bpn-ink">{usd(r.market)}</div>
             </div>
           ))}
         </div>

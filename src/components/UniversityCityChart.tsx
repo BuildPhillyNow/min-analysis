@@ -15,7 +15,7 @@ const areas = [
 
 export const UniversityCityChart = () => (
   <div className="bpn-card">
-    <div className="text-sm font-semibold text-gray-700 mb-5">
+    <div className="text-sm font-semibold text-bpn-ink mb-5">
       Housing projects of 10+ homes started in four years, before and since MIN took effect
     </div>
 
@@ -27,7 +27,7 @@ export const UniversityCityChart = () => (
         return (
           <div key={label}>
             <div className="flex items-baseline justify-between mb-1.5">
-              <span className="text-sm font-medium text-gray-800">
+              <span className="text-sm font-medium text-bpn-ink">
                 {label} <span className="text-xs font-normal text-bpn-muted">({sub})</span>
               </span>
               <span className="text-sm font-bold" style={{ color }}>
@@ -36,8 +36,8 @@ export const UniversityCityChart = () => (
             </div>
             <div className="space-y-1">
               <div className="relative h-7 rounded bg-bpn-border/60">
-                <div className="h-full rounded bg-gray-300 flex items-center justify-end pr-2" style={{ width: "100%" }}>
-                  <span className="text-gray-700 text-xs font-bold">{before} projects</span>
+                <div className="h-full rounded bg-[#d8d4cf] flex items-center justify-end pr-2" style={{ width: "100%" }}>
+                  <span className="text-bpn-ink text-xs font-bold">{before} projects</span>
                 </div>
               </div>
               <div className="relative h-7 rounded bg-bpn-border/60">
@@ -56,11 +56,11 @@ export const UniversityCityChart = () => (
 
     <div className="flex gap-5 text-[11px] text-bpn-muted mt-4">
       <span>
-        <span className="inline-block w-3 h-3 rounded-sm bg-gray-300 align-middle mr-1" />
+        <span className="inline-block w-3 h-3 rounded-sm bg-[#d8d4cf] align-middle mr-1" />
         July 2016&ndash;July 2020
       </span>
       <span>
-        <span className="inline-block w-3 h-3 rounded-sm bg-gray-500 align-middle mr-1" />
+        <span className="inline-block w-3 h-3 rounded-sm bg-bpn-cream0 align-middle mr-1" />
         July 2022&ndash;July 2026
       </span>
     </div>

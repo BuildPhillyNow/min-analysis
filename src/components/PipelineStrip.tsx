@@ -31,26 +31,26 @@ export const PipelineStrip = ({ selected, onSelect }: { selected: number; onSele
   const pct = (a: number, b: number) => Math.round((a / b) * 100);
   return (
     <div className="mt-5 border-t border-bpn-border pt-4">
-      <div className="text-sm font-semibold text-gray-700">Every year at once</div>
+      <div className="text-sm font-semibold text-bpn-ink">Every year at once</div>
       <div className="text-xs text-bpn-muted mb-3">
         Projects · homes newly zoned each year; bar: homes zoned since July 2022 inside MIN, by where they stood at the
         year&rsquo;s end. Projects of 10+ homes.
       </div>
       <div className="grid grid-cols-[62px_64px_minmax(0,1fr)] sm:grid-cols-[92px_84px_84px_minmax(0,1fr)] gap-x-3 gap-y-2 items-center text-xs">
-        <span className="text-[11px] text-gray-500 leading-tight">Year, July to July</span>
-        <span className="text-[11px] text-gray-500 leading-tight">Newly zoned, MIN</span>
-        <span className="hidden sm:block text-[11px] text-gray-500 leading-tight">Comparable areas</span>
-        <span className="text-[11px] text-gray-500 leading-tight">Homes at year&rsquo;s end</span>
+        <span className="text-[11px] text-bpn-muted leading-tight">Year, July to July</span>
+        <span className="text-[11px] text-bpn-muted leading-tight">Newly zoned, MIN</span>
+        <span className="hidden sm:block text-[11px] text-bpn-muted leading-tight">Comparable areas</span>
+        <span className="text-[11px] text-bpn-muted leading-tight">Homes at year&rsquo;s end</span>
         {ins.map((y, i) => (
           <button key={y.label} type="button" onClick={() => onSelect(i)} className="contents text-left" aria-label={`Show ${y.label}`}>
-            <span className={i === selected ? "font-bold text-gray-900" : "text-gray-700"}>{y.label}</span>
+            <span className={i === selected ? "font-bold text-bpn-ink" : "text-bpn-ink"}>{y.label}</span>
             <span className="text-min-red whitespace-nowrap"><b className="text-sm">{y.newZoning}</b> · {fmt(y.newZoningHomes)}</span>
-            <span className="hidden sm:block text-gray-600 whitespace-nowrap">{ph(cmp[i].newZoning, cmp[i].newZoningHomes)}</span>
+            <span className="hidden sm:block text-bpn-muted whitespace-nowrap">{ph(cmp[i].newZoning, cmp[i].newZoningHomes)}</span>
             <Bar y={y} max={max} outline={i === selected} />
           </button>
         ))}
       </div>
-      <p className="text-xs text-gray-600 mt-3">
+      <p className="text-xs text-bpn-muted mt-3">
         <span className="sm:hidden">
           Comparable areas, newly zoned (projects): {cmp.slice(0, -1).map((y) => y.newZoning).join(" → ")}.{" "}
         </span>

@@ -5,22 +5,14 @@ interface CalloutProps {
 }
 
 const VARIANT_STYLES = {
-  info: "bg-bpn-card border-bpn-green text-bpn-ink",
-  warning: "bg-bpn-card border-min-red text-bpn-ink",
-  success: "bg-bpn-card border-bpn-green text-bpn-ink",
+  info: "border-l-bpn-green",
+  warning: "border-l-min-red",
+  success: "border-l-bpn-green",
 };
 
-export const Callout = ({
-  variant = "info",
-  title,
-  children,
-}: CalloutProps) => (
-  <div className={`rounded-r-md border-l-4 px-5 py-4 ${VARIANT_STYLES[variant]}`}>
-    {title && (
-      <p className="font-(family-name:--font-display) font-bold text-lg mb-1">
-        {title}
-      </p>
-    )}
-    <div className="text-sm leading-relaxed">{children}</div>
+export const Callout = ({ variant = "info", title, children }: CalloutProps) => (
+  <div className={`bg-bpn-card border border-bpn-border border-l-4 px-5 py-4 text-bpn-ink ${VARIANT_STYLES[variant]}`}>
+    {title && <p className="font-(family-name:--font-display) text-[17px] leading-snug mb-1.5">{title}</p>}
+    <div className="text-[14px] leading-relaxed">{children}</div>
   </div>
 );

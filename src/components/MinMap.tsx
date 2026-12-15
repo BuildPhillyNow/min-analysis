@@ -75,12 +75,12 @@ const Dot = ({ p, s, onPick }: { p: Project; s: Status; onPick: () => void }) =>
 
 const Tile = ({ label, projects, homes, sub, green }: { label: string; projects: number; homes: number; sub: string; green?: boolean }) => (
   <div className="bg-white/70 border border-bpn-border rounded p-2.5">
-    <div className="text-[11px] text-gray-600 leading-tight min-h-[2.4em]">{label}</div>
-    <div className={`font-(family-name:--font-display) font-black text-2xl leading-tight ${green ? "text-[#00844D]" : "text-gray-900"}`}>
-      {projects} <span className="text-xs font-semibold text-gray-600">{projects === 1 ? "project" : "projects"}</span>
+    <div className="text-[11px] text-bpn-muted leading-tight min-h-[2.4em]">{label}</div>
+    <div className={`font-(family-name:--font-display) text-2xl leading-tight ${green ? "text-[#00844D]" : "text-bpn-ink"}`}>
+      {projects} <span className="text-xs font-semibold text-bpn-muted">{projects === 1 ? "project" : "projects"}</span>
     </div>
-    <div className="text-xs font-semibold text-gray-700">{fmt(homes)} homes</div>
-    <div className="text-[11px] text-gray-500 leading-tight mt-0.5">{sub}</div>
+    <div className="text-xs font-semibold text-bpn-ink">{fmt(homes)} homes</div>
+    <div className="text-[11px] text-bpn-muted leading-tight mt-0.5">{sub}</div>
   </div>
 );
 
@@ -101,7 +101,7 @@ export const MinMap = () => {
 
   return (
     <div className="bpn-card">
-      <div className="text-sm font-semibold text-gray-700">
+      <div className="text-sm font-semibold text-bpn-ink">
         Projects of 10+ homes zoned inside MIN since it took effect, and how far each had gone
       </div>
       <div className="text-xs text-bpn-muted mb-3">
@@ -135,7 +135,7 @@ export const MinMap = () => {
           sub={`of ${y.total} projects · ${fmt(y.totalHomes)} homes zoned`} />
       </div>
 
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded border border-gray-200" role="img"
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded border border-bpn-border" role="img"
         aria-label={`Map of MIN and housing projects of ten or more homes at the end of ${y.label}: ${y.completed} completed of ${y.total}`}>
         <rect width={W} height={H} fill="#F5F3F1" />
         <path d={comparable} fill="#3566B0" fillOpacity={0.13} stroke="none" fillRule="evenodd" />
@@ -163,7 +163,7 @@ export const MinMap = () => {
         ))}
       </svg>
 
-      <div className="mt-3 text-sm text-gray-700 min-h-[2.5rem]">
+      <div className="mt-3 text-sm text-bpn-ink min-h-[2.5rem]">
         {picked ? (
           <span>
             <strong>{picked.address}</strong>: {picked.units} homes. Zoning permit {fmtDate(picked.zp)}
@@ -176,7 +176,7 @@ export const MinMap = () => {
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-gray-600 mt-1">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-bpn-muted mt-1">
         <span className="flex items-center gap-1">
           <span className="inline-block w-3 h-3 rounded-full" style={{ background: "#fff", border: "1.5px solid #931010" }} />
           {STATUS_LABEL.waiting}
@@ -198,8 +198,8 @@ export const MinMap = () => {
           Comparable areas (gray circles: their projects)
         </span>
         <span className="flex items-center gap-1">
-          <span className="inline-block w-2 h-2 rounded-full border border-gray-500" />
-          <span className="inline-block w-4 h-4 rounded-full border border-gray-500" />
+          <span className="inline-block w-2 h-2 rounded-full border border-bpn-muted" />
+          <span className="inline-block w-4 h-4 rounded-full border border-bpn-muted" />
           10 to 300+ homes
         </span>
       </div>

@@ -64,7 +64,7 @@ export const FilingTimelineChart = () => {
   const second = TOP + PANEL + 44;
   return (
     <div className="bpn-card">
-      <div className="text-sm font-semibold text-gray-700">
+      <div className="text-sm font-semibold text-bpn-ink">
         Projects with zoning permits issued under MIN whose applications were filed before July 18, 2022
       </div>
       <div className="text-xs text-bpn-muted mb-2">
@@ -95,12 +95,12 @@ export const FilingTimelineChart = () => {
       </svg>
       </div>
       <div className="sm:hidden text-[11px] text-bpn-muted">Swipe the chart sideways to see all years.</div>
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-gray-600 mt-1">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-bpn-muted mt-1">
         <span className="flex items-center gap-1"><span className="inline-block w-3 h-3" style={{ background: COLORS.before }} />Issued before MIN</span>
         <span className="flex items-center gap-1"><span className="inline-block w-3 h-3" style={{ background: COLORS.grandfathered }} />Issued under MIN, filed before it</span>
         <span className="flex items-center gap-1"><span className="inline-block w-3 h-3" style={{ background: COLORS.under }} />Filed under MIN</span>
       </div>
-      <p className="text-xs text-gray-600 mt-3">
+      <p className="text-xs text-bpn-muted mt-3">
         Inside MIN, <b>{gi.grandfatheredTotal} of {gi.totalPost} projects</b> ({gi.grandfatheredHomes.toLocaleString()} of{" "}
         {gi.totalPostHomes.toLocaleString()} homes) zoned since July 2022 were filed before it; in the comparable areas,{" "}
         <b>{gc.grandfatheredTotal} of {gc.totalPost}</b>. Two inside-MIN permits issued in late 2025 (430 W Berks St, 3935

@@ -17,7 +17,7 @@ export const RentRungsChart = () => {
   const a = N.afford2;
   return (
     <div className="bpn-card my-4">
-      <div className="text-sm font-semibold text-gray-700">Where the gap comes from, by ZIP code</div>
+      <div className="text-sm font-semibold text-bpn-ink">Where the gap comes from, by ZIP code</div>
       <div className="text-xs text-bpn-muted mb-3">
         MIN&rsquo;s rent for a 2-bedroom, the ZIP&rsquo;s typical rent today, and a new 2-bedroom&rsquo;s market rent, a month
       </div>
@@ -26,8 +26,8 @@ export const RentRungsChart = () => {
           const fresh = two[z.zip];
           return (
             <div key={z.zip} className="contents">
-              <span className="col-span-2 sm:col-span-1 text-gray-900 mt-2 sm:mt-0">
-                <b>{z.zip}</b> <span className="text-gray-600">{z.hood}</span>
+              <span className="col-span-2 sm:col-span-1 text-bpn-ink mt-2 sm:mt-0">
+                <b>{z.zip}</b> <span className="text-bpn-muted">{z.hood}</span>
               </span>
               <div className="relative h-4">
                 <div className="absolute top-[7px] h-[2px]" style={{ left: x(a), width: `calc(${x(z.zori)} - ${x(a)})`, background: C.area }} />
@@ -41,7 +41,7 @@ export const RentRungsChart = () => {
           );
         })}
       </div>
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-gray-600 mt-3">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-bpn-muted mt-3">
         <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: C.min }} />MIN rent, ${fmt(a)}</span>
         <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: C.area }} />Typical rent in the ZIP (Zillow, {calc.zoriMonth})</span>
         <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: C.fresh }} />New 2-bedroom at market (BPN estimate)</span>

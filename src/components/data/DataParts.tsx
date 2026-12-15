@@ -31,14 +31,14 @@ export const TextLink = ({ href, children }: { href: string; children: ReactNode
   <a href={href} className="text-bpn-green-dark underline underline-offset-2 hover:text-bpn-green">{children}</a>
 );
 
-export type Tile = { big: string; label: ReactNode; sub?: string };
+export type Tile = { big: string; label: ReactNode; sub?: string; red?: boolean };
 
 /** Big green numerals under a 2px ink rule, as on the East Callowhill story map. */
 export const StatTiles = ({ tiles }: { tiles: Tile[] }) => (
   <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8">
     {tiles.map((t) => (
-      <div key={t.big} className="border-t-2 border-bpn-ink pt-3">
-        <div className="font-(family-name:--font-display) text-[40px] md:text-[48px] leading-[0.95] text-bpn-green">{t.big}</div>
+      <div key={`${t.big}${t.label}`} className="border-t-2 border-bpn-ink pt-3">
+        <div className={`font-(family-name:--font-display) text-[40px] md:text-[48px] leading-[0.95] ${t.red ? "text-min-red" : "text-bpn-green"}`}>{t.big}</div>
         <div className="text-[14px] leading-snug text-bpn-ink mt-2">{t.label}</div>
         {t.sub && <div className="text-[12px] leading-snug text-bpn-muted mt-1">{t.sub}</div>}
       </div>

@@ -22,7 +22,7 @@ const rows = [
 
 export const ProductionDeclineChart = () => (
   <div className="bpn-card">
-    <div className="text-sm font-semibold text-gray-700 mb-5">
+    <div className="text-sm font-semibold text-bpn-ink mb-5">
       Homes in zoning permits for projects of 10+ homes, each year under MIN, as a share of the same area&rsquo;s
       2016&ndash;2020 rate
     </div>
@@ -31,11 +31,11 @@ export const ProductionDeclineChart = () => (
       {rows.map((r) => (
         <div key={r.label}>
           <div className="flex items-baseline justify-between gap-3 mb-1.5">
-            <span className="text-sm font-medium text-gray-800">{r.label}</span>
+            <span className="text-sm font-medium text-bpn-ink">{r.label}</span>
             <span className="text-xs text-bpn-muted text-right">{r.sub}</span>
           </div>
           <div className="relative h-9 rounded bg-bpn-border/60">
-            <div className="absolute inset-y-0 right-0 border-r-2 border-dashed border-gray-400" />
+            <div className="absolute inset-y-0 right-0 border-r-2 border-dashed border-[#b9b1a7]" />
             <div className="h-full rounded flex items-center justify-end pr-2 min-w-[2.5rem]"
               style={{ width: `${r.pct}%`, background: r.color }}>
               <span className="text-white text-sm font-bold">{r.pct}%</span>

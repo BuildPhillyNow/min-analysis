@@ -15,14 +15,14 @@ export const NeighborhoodChart = () => {
   const rows = N.rows.filter((r) => r.rent2 && Math.max(r.projectsBefore, r.projectsUnder) >= N.showMinBefore);
   return (
     <div className="bpn-card">
-      <div className="text-sm font-semibold text-gray-700">
+      <div className="text-sm font-semibold text-bpn-ink">
         What MIN asks per affordable 2-bedroom, and what happened to building, by neighborhood
       </div>
       <div className="text-xs text-bpn-muted mb-3">
         Bar: market rent for a new 2-bedroom, split into MIN&rsquo;s rent and the gap the developer covers each month.
         Right: homes in zoning permits for projects of 10+, {N.periods.before} against {N.periods.under}.
       </div>
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-700 mb-3">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-bpn-ink mb-3">
         <span className="flex items-center gap-1.5">
           <span className="inline-block w-3 h-3 rounded-sm bg-[#cfc8bf]" />MIN rent, ${fmt(N.afford2)}
         </span>
@@ -32,11 +32,11 @@ export const NeighborhoodChart = () => {
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)_88px] sm:grid-cols-[120px_minmax(0,1fr)_110px] gap-x-3 gap-y-1 sm:gap-y-2.5 items-center">
         <span className="hidden sm:block" />
-        <span className="hidden sm:block text-[11px] text-gray-500">New 2-bedroom rent a month</span>
-        <span className="hidden sm:block text-[11px] text-gray-500 text-right">Homes zoned, before → under MIN</span>
+        <span className="hidden sm:block text-[11px] text-bpn-muted">New 2-bedroom rent a month</span>
+        <span className="hidden sm:block text-[11px] text-bpn-muted text-right">Homes zoned, before → under MIN</span>
         {rows.map((r) => (
           <div key={r.name} className="contents">
-            <span className="col-span-2 sm:col-span-1 text-sm font-semibold text-gray-900 mt-2 sm:mt-0">{r.name}</span>
+            <span className="col-span-2 sm:col-span-1 text-sm font-semibold text-bpn-ink mt-2 sm:mt-0">{r.name}</span>
             <div className="flex items-center gap-2 min-w-0">
               <div className="flex h-4 shrink-0" style={{ width: pct(r.rent2!) }}>
                 <div className="bg-[#cfc8bf]" style={{ width: `${(N.afford2 / r.rent2!) * 100}%` }} />
@@ -46,8 +46,8 @@ export const NeighborhoodChart = () => {
                 <b className="text-min-red">${fmt(r.gap2!)}</b>
               </span>
             </div>
-            <span className="text-xs text-right whitespace-nowrap text-gray-700">
-              {fmt(r.homesBefore)} → <b className={r.homesUnder < r.homesBefore ? "text-min-red" : "text-gray-900"}>{fmt(r.homesUnder)}</b>
+            <span className="text-xs text-right whitespace-nowrap text-bpn-ink">
+              {fmt(r.homesBefore)} → <b className={r.homesUnder < r.homesBefore ? "text-min-red" : "text-bpn-ink"}>{fmt(r.homesUnder)}</b>
             </span>
           </div>
         ))}

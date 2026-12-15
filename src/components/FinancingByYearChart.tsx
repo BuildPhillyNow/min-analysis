@@ -20,11 +20,11 @@ export const FinancingByYearChart = () => {
   const lastYear = fin.years[fin.years.length - 1];
   return (
     <div className="bpn-card">
-      <div className="text-sm font-semibold text-gray-700 mb-1">
+      <div className="text-sm font-semibold text-bpn-ink mb-1">
         Homes in zoning permits for projects of 10+ homes inside MIN, by year of the zoning permit and how they are financed
       </div>
       <div className="text-xs text-bpn-muted mb-4">Today&rsquo;s MIN boundary. MIN took effect July 18, 2022. {lastYear} runs to {fin.asOf}.</div>
-      <div className="flex flex-wrap gap-x-4 gap-y-1 mb-4 text-xs text-gray-700">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 mb-4 text-xs text-bpn-ink">
         {cats.map((c) => (
           <span key={c} className="inline-flex items-center gap-1.5">
             <i className="inline-block w-3 h-3" style={{ background: COLORS[c] }} />
@@ -35,7 +35,7 @@ export const FinancingByYearChart = () => {
       <div className="flex items-end gap-1 sm:gap-2 h-56">
         {fin.years.map((y, i) => (
           <div key={y} className="flex-1 flex flex-col items-center justify-end h-full min-w-0">
-            <span className="text-[10px] sm:text-xs font-semibold text-gray-800 mb-1">{fmt(totals[i])}</span>
+            <span className="text-[10px] sm:text-xs font-semibold text-bpn-ink mb-1">{fmt(totals[i])}</span>
             <div className="w-full flex flex-col-reverse" style={{ height: `${(totals[i] / max) * 85}%` }}>
               {cats.map((c) => (fin.homes[c][i] > 0 ? (
                 <div key={c} title={`${c}: ${fmt(fin.homes[c][i])} homes`}

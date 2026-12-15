@@ -28,7 +28,7 @@ export const ComparableAreasMap = () => (
         <path key={s.id} d={path(s.polygons as Ring[][])} fill="#931010" fillOpacity={0.55} stroke="#931010" strokeWidth={0.8} fillRule="evenodd" />
       ))}
     </svg>
-    <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-gray-600 mt-2">
+    <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-bpn-muted mt-2">
       <span className="flex items-center gap-1"><span className="inline-block w-3.5 h-3 rounded-sm" style={{ background: "#3566B0", opacity: 0.6 }} />Comparable areas ({C.tracts} census tracts)</span>
       <span className="flex items-center gap-1"><span className="inline-block w-3.5 h-3 rounded-sm" style={{ background: "#931010", opacity: 0.7 }} />MIN</span>
       <span>Blank: priced above or below MIN&rsquo;s range, or no sales data</span>
