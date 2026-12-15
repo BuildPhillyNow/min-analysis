@@ -1,64 +1,79 @@
 "use client";
 
 import { useState } from "react";
-import { RENT_GAP_ZIPS } from "@/data/rent-gap";
+import calc from "@/data/generated/min-calculator.json";
 
 /**
- * "How high would rents need to go?" — the self-finance zone.
+ * "How high would rents need to go?" — the self-finance zone, by bedroom size.
  *
  * An unfunded IZ mandate has no public money; the market-rate units must carry the
- * affordable discount. A project self-finances when its blended rent clears the developer
- * break-even rent BE:  (1−s)·M + s·min(affRent, M) ≥ BE.  Solving for M gives the
- * self-finance line: (BE − s·affRent)/(1−s) where the affordability cap binds (affRent < BE),
- * and simply BE where it does not — i.e. at workforce income levels the affordable rent no
- * longer discounts, so the constraint is just ordinary market-rate feasibility.
- * BE (2BR break-even, ~6% yield-on-cost) is shown as a BAND across a plausible all-in development-cost
- * range. Hard construction cost is ~constant citywide; land is the geographic variable and rises with
- * rents, so a single citywide band is generous to the mandate in high-rent areas. Rough; rigorous = pro forma.
+ * affordable discount. A project self-finances when its blended rent clears the break-even
+ * rent BE:  (1−s)·M + s·min(affRent, M) ≥ BE.  Solving for M gives the self-finance line:
+ * (BE − s·affRent)/(1−s) where the affordability cap binds (affRent < BE), and simply BE where
+ * it does not.
+ *
+ * BE is the rent a new building needs, by unit size, from BPN's pro forma (outputs only, in
+ * min-calculator.json), shown as a BAND across a range of land costs. Affordable rents are the City's
+ * 2026 gross limits for the chosen AMI less a utility allowance. Market rents are what a new building of
+ * that unit size would rent for in each ZIP. One typical building, so a band, not a forecast for any site.
  */
 
-const AMI40_2BR = 1075;
+type Bedroom = "studio" | "one_br" | "two_br";
+const BEDROOMS: { id: Bedroom; label: string }[] = [
+  { id: "studio", label: "Studio" },
+  { id: "one_br", label: "1 bedroom" },
+  { id: "two_br", label: "2 bedroom" },
+];
+
 const MIN_SETASIDE = 20;
 const MIN_AMI = 40;
-const MAXRENT = 3200;
-const BE_LOW = 1713; // lower-cost construction
-const BE_HIGH = 2267; // higher-cost construction
+const MAXRENT = 3600;
 
 const usd = (n: number) => `$${Math.round(n).toLocaleString()}`;
-const affordableRent = (ami: number) => Math.round((AMI40_2BR * ami) / 40);
-const selfFinanceRent = (s: number, ami: number, be: number) => {
-  const aff = affordableRent(ami);
+const affordableRent = (bed: Bedroom, ami: number) =>
+  Math.round(((calc.cityGross40[bed] * ami) / 40) * (1 - calc.utilityAllowance));
+const selfFinanceRent = (s: number, aff: number, be: number) => {
   // Non-binding (affordable rent ≥ break-even): the project just needs to clear break-even.
   if (aff >= be) return be;
   // Binding: the market-rate units must carry the affordable discount.
   return (be - s * aff) / (1 - s);
 };
 
-const ROWS = [...RENT_GAP_ZIPS]
-  .map((z) => ({ hood: z.hood, rent: z.market_2br_est ?? 0 }))
-  .sort((a, b) => b.rent - a.rent);
-
 export const SubsidyDial = () => {
+  const [bed, setBed] = useState<Bedroom>("two_br");
   const [ami, setAmi] = useState(MIN_AMI);
   const [setAside, setSetAside] = useState(MIN_SETASIDE);
 
   const s = setAside / 100;
-  const thrLow = selfFinanceRent(s, ami, BE_LOW);
-  const thrHigh = selfFinanceRent(s, ami, BE_HIGH);
+  const aff = affordableRent(bed, ami);
+  const be = calc.breakEven[bed];
+  const thrLow = selfFinanceRent(s, aff, be.low);
+  const thrHigh = selfFinanceRent(s, aff, be.high);
   const lowPct = Math.max(0, Math.min((thrLow / MAXRENT) * 100, 100));
   const highPct = Math.max(0, Math.min((thrHigh / MAXRENT) * 100, 100));
+  const bedLabel = BEDROOMS.find((b) => b.id === bed)!.label.toLowerCase();
 
-  const rows = ROWS.map((r) => {
-    const state = r.rent >= thrHigh ? "clears" : r.rent >= thrLow ? "borderline" : "short";
-    const gap = Math.max(thrLow - r.rent, 0);
-    return { ...r, state, gap, pct: r.rent ? (gap / r.rent) * 100 : 0 };
-  });
+  // Subsidy that would close the gap: what a new unit of this size rents for in the average MIN
+  // neighborhood, against the affordable rent at each depth. Follows the unit-size and depth dials.
+  const newRents = Object.values(calc.newBuildingRent[bed]);
+  const avgNew = Math.round(newRents.reduce((sum, v) => sum + v, 0) / newRents.length);
+  const subsidyAt = (level: number) => Math.max(avgNew - affordableRent(bed, level), 0);
+  const subsidy = subsidyAt(ami);
+
+  const rows = calc.zips
+    .map((z) => ({ hood: z.hood, rent: calc.newBuildingRent[bed][z.zip as keyof (typeof calc.newBuildingRent)[Bedroom]] }))
+    .sort((a, b) => b.rent - a.rent)
+    .map((r) => {
+      const state = r.rent >= thrHigh ? "clears" : r.rent >= thrLow ? "borderline" : "short";
+      const gap = Math.max(thrLow - r.rent, 0);
+      return { ...r, state, gap, pct: r.rent ? (gap / r.rent) * 100 : 0 };
+    });
   const nClears = rows.filter((r) => r.state === "clears").length;
   const nBorder = rows.filter((r) => r.state === "borderline").length;
   const nShort = rows.filter((r) => r.state === "short").length;
   const isMIN = ami === MIN_AMI && setAside === MIN_SETASIDE;
   // Above this AMI the affordable rent meets/exceeds break-even: the cap stops binding and the line pins to BE.
-  const nonBinding = affordableRent(ami) >= BE_HIGH;
+  const nonBinding = aff >= be.high;
 
   const barColor = (st: string) =>
     st === "clears" ? "bg-bpn-green/80" : st === "borderline" ? "bg-amber-400/80" : "bg-min-red/70";
@@ -72,12 +87,33 @@ export const SubsidyDial = () => {
         <p className="text-gray-300 text-sm mt-1">
           With no public subsidy, an IZ mandate only pencils once market rents reach the{" "}
           <span className="text-white font-semibold">self-finance zone</span>, where the market-rate
-          units can carry the affordable ones. The dials set the mandate — how deep, how many. The bars are
-          each neighborhood&rsquo;s real market rent, and they don&rsquo;t move.
+          units can carry the affordable ones. The dials set the mandate: which unit size, how deep, how many.
+          The bars are what a new building would rent for in each neighborhood, and they don&rsquo;t move
+          with the mandate.
         </p>
       </div>
 
-      <div className="px-6 pt-5 pb-4 grid sm:grid-cols-2 gap-x-6 gap-y-4 border-b border-gray-100">
+      <div className="px-6 pt-5 pb-4 grid sm:grid-cols-3 gap-x-6 gap-y-4 border-b border-gray-100">
+        <div>
+          <label className="flex justify-between text-sm font-semibold text-gray-700 mb-2">
+            <span>Unit size</span>
+          </label>
+          <div className="inline-flex rounded-lg border border-gray-200 overflow-hidden" role="group" aria-label="Unit size">
+            {BEDROOMS.map((b) => (
+              <button
+                key={b.id}
+                type="button"
+                onClick={() => setBed(b.id)}
+                aria-pressed={bed === b.id}
+                className={`px-3 py-1.5 text-sm font-medium ${
+                  bed === b.id ? "bg-min-red text-white" : "bg-white text-gray-700 hover:bg-gray-50"
+                }`}
+              >
+                {b.label}
+              </button>
+            ))}
+          </div>
+        </div>
         <div>
           <label className="flex justify-between text-sm font-semibold text-gray-700 mb-2">
             <span>Depth of affordability</span>
@@ -101,9 +137,9 @@ export const SubsidyDial = () => {
         <span className="font-bold text-gray-900">
           {isMIN ? "MIN today (20% @ 40% AMI):" : `At ${setAside}% @ ${ami}% AMI:`}
         </span>{" "}
-        an unfunded mandate self-finances only where 2BR rents reach the{" "}
-        <strong className="text-min-red">≈ {usd(thrLow)}–{usd(thrHigh)}/mo</strong> zone (it varies with
-        development cost).{" "}
+        an unfunded mandate self-finances only where a new {bedLabel} rents for about{" "}
+        <strong className="text-min-red">{usd(thrLow)}&ndash;{usd(thrHigh)}/mo</strong> (it varies with land
+        cost), against an affordable {bedLabel} rent of {usd(aff)}.{" "}
         <strong>{nClears}</strong> of {rows.length} neighborhoods clear it outright,{" "}
         <strong>{nBorder}</strong> are borderline, <strong>{nShort}</strong> fall short.
       </div>
@@ -148,26 +184,53 @@ export const SubsidyDial = () => {
         <div className="flex items-center gap-2 sm:gap-3 pt-1 text-xs text-gray-400">
           <div className="w-20 sm:w-32 shrink-0" />
           <div className="flex-1 flex items-center gap-2">
-            <span className="inline-block w-6 h-3 bg-gray-300/60 border-x border-gray-400/60" /> self-finance zone ≈ {usd(thrLow)}–{usd(thrHigh)}/mo (2BR)
+            <span className="inline-block w-6 h-3 bg-gray-300/60 border-x border-gray-400/60" /> self-finance zone ≈ {usd(thrLow)}&ndash;{usd(thrHigh)}/mo ({bedLabel})
+          </div>
+        </div>
+      </div>
+
+      <div className="px-6 pb-4">
+        <div className="rounded-lg border border-gray-200 bg-white px-4 py-3">
+          <div className="text-sm font-semibold text-gray-800">
+            What it would cost to fund it instead: about{" "}
+            <span className="text-min-red">{subsidy > 0 ? usd(subsidy) : "about $0"} a month</span>
+            {subsidy > 0 && <span className="text-min-red"> ({usd(subsidy * 12)} a year)</span>} per
+            affordable {bedLabel}
+          </div>
+          <div className="text-xs text-gray-500 mt-1">
+            A new {bedLabel} rents for about {usd(avgNew)} in the average MIN neighborhood; the affordable rent at{" "}
+            {ami}% AMI is {usd(aff)}. The gap is the subsidy a funded program would pay.
+          </div>
+          <div className="grid grid-cols-4 gap-2 mt-3 text-center">
+            {[40, 50, 60, 80].map((level) => (
+              <div key={level} className={`rounded-md px-2 py-1.5 ${level === ami ? "bg-min-red-light border border-red-200" : "bg-gray-50"}`}>
+                <div className="text-[11px] text-gray-500">{level}% AMI{level === MIN_AMI ? " · MIN" : ""}</div>
+                <div className="text-sm font-bold text-gray-800">{subsidyAt(level) > 0 ? usd(subsidyAt(level)) : "$0"}<span className="text-[10px] font-normal text-gray-400">/mo</span></div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
 
       <div className="px-6 pb-5">
         <div className="rounded-lg bg-min-red-light border border-red-200 px-4 py-2.5 text-sm text-gray-700">
-          MIN assumes <strong>high and rising rents.</strong> At its real settings (20% @ 40% AMI) most of
-          the overlay sits below the zone. The mandate is a bet that these neighborhoods keep climbing toward
-          luxury rents; if rents stall, it stops producing.
+          MIN assumes <strong>high and rising rents.</strong>{" "}
+          {isMIN
+            ? `At its real settings (20% @ 40% AMI), ${nClears} of ${rows.length} neighborhoods clear the zone for a ${bedLabel}.`
+            : "Move the dials back to 20% @ 40% AMI to see MIN's real settings."}{" "}
+          The mandate is a bet that these neighborhoods keep climbing toward the rents new buildings need;
+          if rents stall, it stops producing.
         </div>
         <p className="text-xs text-gray-400 mt-3">
-          Rough band. The self-finance zone is the 2BR market rent at which the market-rate units&rsquo;
-          margin covers the affordable discount, at roughly a 6% yield on cost across a range of all-in
-          development cost. Hard construction cost is about the same citywide; land is the part that varies by
-          neighborhood, and it rises with rents, so a single cost band runs generous to the mandate in the
-          priciest areas. Rents from Zillow (Jun 2026), AMI rents from the 2025 MIR. This is{" "}
-          <strong>cost break-even, not a bankable return</strong>: a separate 150-unit pro forma finds a
-          financeable deal needs 2BR rents above the band, so even &ldquo;breaks even&rdquo; neighborhoods may
-          not attract financing. The rigorous version is a full per-project pro forma.
+          Model estimate, one typical building. The self-finance zone is the rent at which a new mid-rise, priced
+          by BPN&rsquo;s pro forma, reaches the return it needs to be built (the model&rsquo;s &ldquo;pencils&rdquo; line),
+          across a range of land costs; the market-rate units carry the affordable discount. Land is the part
+          that varies by neighborhood, and it rises with rents, so one band runs generous to the mandate in the
+          priciest areas. Neighborhood rents are Zillow&rsquo;s {calc.zoriMonth} rent index by ZIP, adjusted to what
+          a new building of that unit size would rent for. Affordable rents are the City&rsquo;s 2026 gross limits for the
+          chosen AMI (MIN: 40%) less a 10% utility allowance. This is{" "}
+          <strong>cost break-even, not a bankable return</strong>: a lender may want more, so even
+          &ldquo;breaks even&rdquo; neighborhoods may not attract financing.
         </p>
       </div>
     </div>
