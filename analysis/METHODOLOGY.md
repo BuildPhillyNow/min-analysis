@@ -1,4 +1,4 @@
-> **Status, November 2026: sections 2 and 3 below are superseded.**
+> **Status, December 15, 2026: sections 2 and 3 below are superseded.**
 > The matched-control estimate described in section 2 (about 400 to 500 new-construction units; 1,000 to 1,400 with
 > conversions) could not be reproduced. The script that produced it was never saved, the two stored citywide files
 > disagree with each other, and the result changes sign with the outlier trim. City unit counts on alterations are
@@ -8,13 +8,26 @@
 >
 > | Script | Question | Headline |
 > |---|---|---|
-> | `project_starts.py` | Did 10+ unit project starts fall more inside MIN than in comparable areas? | Overlay-wide: −61% vs −47% in projects (gap 14 points, 95% range −5 to 35); −72% vs −46% in homes (gap 27, range −4 to 53). District 3: gap 31 (12 to 56). University City vs Center City core: −67% vs −18% (gap 48, range 15 to 94) |
-> | `zoning_conversion.py` | Do zoning permits under MIN convert to building permits less often? | No: 49% vs 51% within 24 months |
-> | `parcel_odds.py` | Site by site, did MIN parcels become less likely to be developed? | Odds ratio 0.48 in price-matched tracts (0.24 to 0.93); 0.42 citywide (0.22 to 0.81); 0.92 within 1,500 ft of the boundary (0.38 to 2.22) |
-> | `matched_control.py` | The building-permit version, by period and project type | New construction −40% vs −21% from a 2016–2020 baseline; range includes zero |
+> | `project_starts.py` | Did 10+ unit project starts fall more inside MIN than in comparable areas? | Overlay-wide: −66% vs −60% in projects (gap 6 points, 95% range −11 to 22); −70% vs −58% in homes (gap 12, range −17 to 33). District 3: gap 8 (−13 to 32). District 7: gap 8 (−31 to 28). University City vs Center City core: −65% vs −25% (gap 40, range 5 to 78; homes 64, range 27 to 130) |
+> | `zoning_conversion.py` | Do zoning permits under MIN convert to building permits less often? | No: 49% vs 53% within 24 months |
+> | `parcel_odds.py` | Site by site, did MIN parcels become less likely to be developed? | Odds ratio 0.49 in price-matched tracts (0.25 to 0.96); 0.43 citywide (0.22 to 0.84); 0.91 within 1,500 ft of the boundary (0.36 to 2.33) |
+> | `matched_control.py` | The building-permit version, by period and project type | New construction −29% vs −23% from a 2016–2020 baseline (gap 6, range −92 to 69) |
 >
 > `export_site_data.py` collects the figures the site shows into `src/data/generated/min-evidence.json`.
 > `project_starts.py` uses BPN project groupings (a derived cohort file is committed); `parcel_odds.py` needs the BPN parcel cache.
+>
+> **Correction, December 15, 2026: retired parcel accounts.** `project_starts.py` located each project through the
+> parcel account on its permits, then dropped projects with no location. When lots are merged the City retires the old
+> accounts, so 266 records (many of them finished buildings) were dropped. They are now located through the City's
+> address service, AIS (`analysis/ais.py`, cached in `data/ais_projects.csv`), which gives each address's current account,
+> point and census tract; the current account is swapped in before repeat records are merged. `zoning_conversion.py` and
+> `matched_control.py` had the smaller form of the same gap (missing census tracts) and now fill tracts the same way;
+> `zoning_conversion.py` also finds building permits filed under the new account (3 of 13 such projects had one, among
+> them 4245 Sansom St). The cohort grew from 1,214 to 1,454 projects. The overlay-wide gap fell from 14 points to 6, the
+> homes gap from 27 to 12, and the District 3 gap from 25 to 8; all now have ranges that include zero. University City
+> against the Center City core moved from 48 to 40 points and still excludes zero. The 2018 placebo (pretending MIN took
+> effect July 2018) now shows starts rising 83% inside MIN against 26% in comparable areas, up from 30% against 26%: the
+> restored projects show a boom in MIN areas just before the overlay.
 >
 > Two corrections made on November 24, 2026:
 >
@@ -30,17 +43,19 @@
 >
 > Boundary test, December 2026: the test now runs at 1,000, 1,500, 2,500 and 5,000 feet, with an outer-ring version that skips
 > the strip along the line, overall and by district (District 3's part of MIN is compared with the area nearest it, District 7's
-> likewise). Overall the gap grows with width (2 points at 1,500 feet, 19 at 2,500). In District 7 there is no gap at any width,
-> and the strip outside MIN fell as much as MIN did. In District 3 the gap is large and its range excludes zero beyond 1,500 feet.
+> likewise). After the December 15 correction, overall the gap is 3 points at 1,500 feet and 8 at 2,500 and 5,000. In District 7
+> there is no gap at any width, and the strip outside MIN fell as much as MIN did. In District 3 the gap is 22 to 29 points, but
+> its range includes zero at every width.
 > Comparison areas in this test are not price-matched and the counts are small.
 >
 > Rent calculator, December 2026: break-even rents are outputs of BPN's pro forma (the model and its assumptions are not
 > published); market rents are Zillow ZORI for October 2026; affordable rents are the City's 2026 gross limits less a 10%
 > utility allowance. The earlier calculator used a different model's break-even band.
 >
-> Known weak points, all shown on the site: the overlay-wide gap in project starts could be chance; near the MIN boundary
-> the gap disappears; pre-2020 trends were not parallel; the District 7 range includes zero; projects that include new
-> construction alone give a smaller, less certain gap; renovations of existing apartment buildings count as projects.
+> Known weak points, all shown on the site: the overlay-wide gap in project starts, and the gap in each council district,
+> could be chance; near the MIN boundary the gap disappears; pre-2020 trends were not parallel (MIN areas boomed from 2018);
+> projects that include new construction alone show no gap; renovations of existing apartment buildings count as projects;
+> the site-by-site model finds a larger effect than the project count, and the two have not been reconciled.
 
 # MIN Overlay Impact Analysis — Methodology & Robustness
 

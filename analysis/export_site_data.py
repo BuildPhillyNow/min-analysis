@@ -118,6 +118,9 @@ def main():
         "uc50": pack(row(rows, "University City 50+ units")),
         "ucSize": uc_size,
         "yearlyShare": yearly,
+        # pretend MIN took effect 2018-07-18: change from 2016-18 to 2018-20, baseline years only
+        "placebo2018": {"insideProjects": round(ps["placebo_2018"]["inside_projects_chg"]),
+                        "controlProjects": round(ps["placebo_2018"]["control_projects_chg"])},
         "ucShare": {"p2012_16": share(-10, -6), "p2016_20": share(-6, -2), "p2020_22": share(-2, 0), "underMin": share(0, 4),
                     "years": uc_years, "ccProjectsUnderMin": cc_post,
                     "expectedAtUsualShare": int(round(cc_post * usual / (1 - usual))), "usualShare": round(usual * 100)},

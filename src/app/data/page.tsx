@@ -2,7 +2,9 @@ import { PageHero } from "@/components/layout/PageHero";
 import { PageSection } from "@/components/layout/PageSection";
 import { DataTable } from "@/components/ui/DataTable";
 import { DATA_FILES } from "@/data/min-stats";
-import { E, drop, sg } from "@/data/evidence";
+import { E, drop, sg, spansZero } from "@/data/evidence";
+
+const z = (r: { gapLow: number; gapHigh: number }) => (spansZero(r) ? "; the range includes zero" : "");
 
 const fmt = (n: number) => n.toLocaleString();
 
@@ -11,7 +13,7 @@ export default function DataPage() {
     <>
       <PageHero
         title="Data &amp; Methodology"
-        subtitle="Every claim in this analysis is backed by publicly available data. Download the datasets, review the methodology, and verify the findings."
+        subtitle="The datasets, code and methods behind this analysis, and the results that cut against its findings."
       />
 
       {/* Downloads */}
@@ -26,12 +28,27 @@ export default function DataPage() {
             records and are the basis of the current findings. The last three belong
             to the earlier version of the analysis and are kept for reference.
           </p>
+          <a
+            href="https://github.com/BuildPhillyNow/min-analysis"
+            className="flex items-center justify-between gap-4 mb-6 rounded-r-md border-l-4 border-bpn-green bg-bpn-card px-5 py-4 hover:bg-white/60"
+          >
+            <span>
+              <span className="block font-(family-name:--font-display) font-bold text-gray-900">
+                Code and data on GitHub
+              </span>
+              <span className="block text-sm text-gray-600">
+                The scripts that build every figure on this site, with the datasets they use:{" "}
+                <span className="whitespace-nowrap">github.com/BuildPhillyNow/min-analysis</span>
+              </span>
+            </span>
+            <span className="shrink-0 text-sm font-semibold text-bpn-green">View on GitHub &rarr;</span>
+          </a>
 
           <div className="space-y-4">
             {DATA_FILES.map((file) => (
               <div
                 key={file.name}
-                className="bg-bpn-card rounded-xl p-5 flex items-start justify-between gap-4"
+                className="bg-bpn-card rounded-lg p-5 flex items-start justify-between gap-4"
               >
                 <div>
                   <div className="font-mono text-sm font-semibold text-gray-800">
@@ -72,7 +89,8 @@ export default function DataPage() {
             Methodology
           </h2>
           <p className="text-gray-700 mb-4">
-            The analysis was rebuilt in November 2026. It asks one question: after MIN
+            The analysis was rebuilt in November 2026 and corrected on December 15, 2026
+            (see Limitations). It asks one question: after MIN
             took effect, did housing projects of 10 or more homes become scarcer inside
             the overlay than in comparable parts of the city?
           </p>
@@ -98,18 +116,18 @@ export default function DataPage() {
             headers={["Test", "Result"]}
             rows={[
               ["Project starts, MIN against comparable areas", `−${drop(E.main.projects.insideChg)} against −${drop(E.main.projects.controlChg)}; gap ${E.main.projects.gap} points (${sg(E.main.projects.gapLow)} to ${E.main.projects.gapHigh}); the range includes zero`],
-              ["Homes in those projects", `−${drop(E.main.units.insideChg)} against −${drop(E.main.units.controlChg)}; gap ${E.main.units.gap} points (${sg(E.main.units.gapLow)} to ${E.main.units.gapHigh})`],
+              ["Homes in those projects", `−${drop(E.main.units.insideChg)} against −${drop(E.main.units.controlChg)}; gap ${E.main.units.gap} points (${sg(E.main.units.gapLow)} to ${E.main.units.gapHigh})${z(E.main.units)}`],
               ["Four other definitions of comparable areas", `Gaps of ${E.gapRangeAcrossControls.projects[0]} to ${E.gapRangeAcrossControls.projects[1]} points (projects) and ${E.gapRangeAcrossControls.units[0]} to ${E.gapRangeAcrossControls.units[1]} (homes)`],
               ["Leaving out the first three months under MIN", `Gaps of ${E.excludeFirstThreeMonths.projects.gap} points (projects) and ${E.excludeFirstThreeMonths.units.gap} (homes)`],
-              ["District 3", `Gap ${E.district3.projects.gap} points (${sg(E.district3.projects.gapLow)} to ${E.district3.projects.gapHigh})`],
-              ["District 7", `Gap ${E.district7.projects.gap} points (${sg(E.district7.projects.gapLow)} to ${E.district7.projects.gapHigh}); the range includes zero`],
+              ["District 3", `Gap ${E.district3.projects.gap} points (${sg(E.district3.projects.gapLow)} to ${E.district3.projects.gapHigh})${z(E.district3.projects)}`],
+              ["District 7", `Gap ${E.district7.projects.gap} points (${sg(E.district7.projects.gapLow)} to ${E.district7.projects.gapHigh})${z(E.district7.projects)}`],
               ["If repeat records are merged within two years, or within five", `Gaps of ${E.repeatFilings.within2.projects.gap} and ${E.repeatFilings.within5.projects.gap} points (projects); ${E.repeatFilings.within2.units.gap} and ${E.repeatFilings.within5.units.gap} (homes)`],
-              ["If repeat records are not merged", `Gap ${E.repeatFilings.notMerged.projects.gap} points (${E.repeatFilings.notMerged.projects.gapLow} to ${E.repeatFilings.notMerged.projects.gapHigh}). This overstates the gap: repeat records are more common before 2020 and inside MIN.`],
-              ["University City (MIN inside the University City District) against the Center City core", `−${drop(E.ucVsCore.projects.insideChg)} against −${drop(E.ucVsCore.projects.controlChg)}; gap ${E.ucVsCore.projects.gap} points (${sg(E.ucVsCore.projects.gapLow)} to ${E.ucVsCore.projects.gapHigh})`],
-              ["University City against greater Center City", `Gap ${E.ucVsGreater.projects.gap} points (${sg(E.ucVsGreater.projects.gapLow)} to ${E.ucVsGreater.projects.gapHigh})`],
-              ["Projects that include new residential construction only", `Gap ${E.newResidential.projects.gap} points (${sg(E.newResidential.projects.gapLow)} to ${E.newResidential.projects.gapHigh}); the range includes zero`],
+              ["If repeat records are not merged", `Gap ${E.repeatFilings.notMerged.projects.gap} points (${sg(E.repeatFilings.notMerged.projects.gapLow)} to ${E.repeatFilings.notMerged.projects.gapHigh}). This overstates the gap: repeat records are more common before 2020 and inside MIN.`],
+              ["University City (MIN inside the University City District) against the Center City core", `−${drop(E.ucVsCore.projects.insideChg)} against −${drop(E.ucVsCore.projects.controlChg)}; gap ${E.ucVsCore.projects.gap} points (${sg(E.ucVsCore.projects.gapLow)} to ${E.ucVsCore.projects.gapHigh})${z(E.ucVsCore.projects)}; homes ${E.ucVsCore.units.gap} points (${sg(E.ucVsCore.units.gapLow)} to ${E.ucVsCore.units.gapHigh})`],
+              ["University City against greater Center City", `Gap ${E.ucVsGreater.projects.gap} points (${sg(E.ucVsGreater.projects.gapLow)} to ${E.ucVsGreater.projects.gapHigh})${z(E.ucVsGreater.projects)}; homes ${E.ucVsGreater.units.gap} points (${sg(E.ucVsGreater.units.gapLow)} to ${E.ucVsGreater.units.gapHigh})${z(E.ucVsGreater.units)}`],
+              ["Projects that include new residential construction only", `Gap ${E.newResidential.projects.gap} points (${sg(E.newResidential.projects.gapLow)} to ${E.newResidential.projects.gapHigh})${z(E.newResidential.projects)}`],
               ["Within 1,500 feet of the MIN boundary, inside against outside", `−${drop(E.boundary1500.projects.insideChg)} against −${drop(E.boundary1500.projects.controlChg)}; gap ${E.boundary1500.projects.gap} points (${sg(E.boundary1500.projects.gapLow)} to ${E.boundary1500.projects.gapHigh}); no clear difference`],
-              ["District 3 outside University City against greater Center City", `Gap ${E.d3OutsideUc.projects.gap} points (${sg(E.d3OutsideUc.projects.gapLow)} to ${E.d3OutsideUc.projects.gapHigh})`],
+              ["District 3 outside University City against greater Center City", `Gap ${E.d3OutsideUc.projects.gap} points (${sg(E.d3OutsideUc.projects.gapLow)} to ${E.d3OutsideUc.projects.gapHigh})${z(E.d3OutsideUc.projects)}`],
               ["Site-by-site model, tracts with similar prices", `A MIN site's odds of getting a project, relative to other sites: ${E.parcelOdds.matched.or} (${E.parcelOdds.matched.low} to ${E.parcelOdds.matched.high})`],
               ["Site-by-site model, citywide", `A MIN site's odds of getting a project, relative to other sites: ${E.parcelOdds.citywide.or} (${E.parcelOdds.citywide.low} to ${E.parcelOdds.citywide.high})`],
               ["Site-by-site model, within 1,500 feet of the boundary", `${E.parcelOdds.near1500.or} (${E.parcelOdds.near1500.low} to ${E.parcelOdds.near1500.high}); no difference`],
@@ -134,8 +152,9 @@ export default function DataPage() {
               slump of their own.
             </li>
             <li>
-              <strong>Trends before MIN were not parallel.</strong> Project starts in
-              MIN areas were growing faster than in comparable areas from 2018 to 2020.
+              <strong>Trends before MIN were not parallel.</strong> From 2016&ndash;18 to
+              2018&ndash;20, project starts rose {E.placebo2018.insideProjects}% inside MIN and{" "}
+              {E.placebo2018.controlProjects}% in comparable areas. Some of the decline under MIN is a return from that boom.
             </li>
             <li>
               <strong>Small numbers.</strong> About {Math.round(E.main.projects.insidePost * 4)}{" "}
@@ -164,16 +183,26 @@ export default function DataPage() {
               zoning stage are the most likely to be missing.
             </li>
             <li>
-              <strong>The abatement rush.</strong> Using a baseline that includes
-              2020 to 2022 shrinks the gap, because comparable areas had a larger
-              rush than MIN areas did. The baseline here excludes those years for that
-              reason.
+              <strong>The abatement rush.</strong> The deadlines for the 10-year tax
+              abatement pulled projects into 2020 to 2022 across the city, and more so
+              inside MIN. The baseline here excludes those years; including them would
+              widen the gap by about two points.
             </li>
             <li>
               <strong>Districts 4 and 8.</strong> Under the current council map, about
               1,340 of the overlay&rsquo;s roughly 38,500 parcels sit in District 4 and
               about 260 in District 8 (Build Philly Now parcel data, October 2026).
               They are counted as inside MIN.
+            </li>
+            <li>
+              <strong>Retired parcel accounts (corrected December 15, 2026).</strong>{" "}
+              Projects are located through the parcel account on their permits. When
+              lots are merged, the City retires the old accounts, and the November 2026
+              version of this analysis dropped 266 records that named a retired account.
+              They are now located through the City&rsquo;s address service (AIS), which
+              gives each address&rsquo;s current account. The overlay-wide gap in project
+              starts fell from 14 points to {E.main.projects.gap}, and the District 3 gap
+              from 25 to {E.district3.projects.gap}.
             </li>
             <li>
               <strong>Earlier estimates withdrawn.</strong> Earlier versions of this
@@ -259,7 +288,7 @@ export default function DataPage() {
                   href={source.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="shrink-0 text-xs text-bpn-green hover:underline"
+                  className="shrink-0 text-xs text-bpn-green-dark underline"
                 >
                   Source →
                 </a>
@@ -276,18 +305,19 @@ export default function DataPage() {
             Questions or Feedback
           </h2>
           <p className="text-gray-700 mb-4">
-            This analysis was prepared by Build Philly Now using publicly available
-            data. All code, data, and methodology are available for review.
+            This analysis was prepared by Build Philly Now from public City records. The code is public on{" "}
+            <a href="https://github.com/BuildPhillyNow/min-analysis" className="text-bpn-green underline">GitHub</a>.
+            One input is not public: Build Philly Now&rsquo;s zoning capacity data, used in the site-by-site model.
           </p>
           <p className="text-gray-700">
             Contact:{" "}
-            <a href="mailto:jon@buildphillynow.org" className="text-bpn-green hover:underline font-medium">
+            <a href="mailto:jon@buildphillynow.org" className="text-bpn-green-dark underline font-medium">
               jon@buildphillynow.org
             </a>
           </p>
           <p className="text-gray-700 mt-2">
             Explore the data:{" "}
-            <a href="https://map.buildphillynow.org" className="text-bpn-green hover:underline font-medium">
+            <a href="https://map.buildphillynow.org" className="text-bpn-green-dark underline font-medium">
               map.buildphillynow.org
             </a>
           </p>

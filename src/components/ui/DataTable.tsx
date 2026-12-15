@@ -5,26 +5,17 @@ interface DataTableProps {
   highlightRow?: number;
 }
 
-export const DataTable = ({
-  headers,
-  rows,
-  caption,
-  highlightRow,
-}: DataTableProps) => (
-  <div className="overflow-x-auto rounded-xl border border-gray-200">
-    <table className="w-full text-sm">
+/** Report-style table on a card: small muted headers over a heavy rule, thin rules between rows. */
+export const DataTable = ({ headers, rows, caption, highlightRow }: DataTableProps) => (
+  <div className="bpn-card overflow-x-auto">
+    <table className="w-full text-[13.5px] tabular-nums border-collapse">
       {caption && (
-        <caption className="px-4 py-2 text-left text-xs text-gray-500 bg-gray-50 border-b">
-          {caption}
-        </caption>
+        <caption className="text-left text-[14.5px] font-bold text-bpn-ink pb-3">{caption}</caption>
       )}
       <thead>
-        <tr className="bg-bpn-dark text-white">
+        <tr className="border-b-2 border-bpn-ink">
           {headers.map((h, i) => (
-            <th
-              key={i}
-              className="px-4 py-3 text-left font-semibold text-xs uppercase tracking-wide"
-            >
+            <th key={i} className="px-2 py-1.5 text-left text-[11px] font-bold text-bpn-muted align-bottom">
               {h}
             </th>
           ))}
@@ -34,16 +25,10 @@ export const DataTable = ({
         {rows.map((row, ri) => (
           <tr
             key={ri}
-            className={`border-b border-gray-100 ${
-              ri === highlightRow
-                ? "bg-bpn-green/10 font-semibold"
-                : ri % 2 === 0
-                ? "bg-white"
-                : "bg-gray-50"
-            }`}
+            className={`border-b border-bpn-border ${ri === highlightRow ? "bg-bpn-green/10 font-bold" : ""}`}
           >
             {row.map((cell, ci) => (
-              <td key={ci} className="px-4 py-3">
+              <td key={ci} className="px-2 py-2 align-top">
                 {typeof cell === "number" ? cell.toLocaleString() : cell}
               </td>
             ))}

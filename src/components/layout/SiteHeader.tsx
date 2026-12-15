@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState, type MouseEvent } from "react";
 
 const NAV_ITEMS = [
-  { href: "/#top", label: "Overview" },
+  { href: "/", label: "Overview" },
   { href: "/#q1", label: "The Case" },
   { href: "/#q4", label: "Compare" },
   { href: "/#q5", label: "H.O.M.E." },
@@ -36,21 +36,18 @@ export const SiteHeader = () => {
   };
 
   return (
-    <header className="print:hidden sticky top-0 z-50 bg-white border-b-2 border-bpn-green shadow-sm">
-      <div className="max-w-6xl mx-auto px-4 flex items-center justify-between h-16">
-        <Link href="/" className="flex items-center gap-2">
-          <img
-            src="/images/bpn-icon-green.png"
-            alt="Build Philly Now"
-            className="h-9"
-          />
-          <span className="hidden sm:inline font-(family-name:--font-display) font-bold text-sm text-gray-800">
-            MIN Impact Analysis
-          </span>
-        </Link>
+    <header className="print:hidden sticky top-0 z-50 bg-bpn-cream border-b border-bpn-border">
+      <div className="max-w-5xl mx-auto px-4 flex items-center justify-between gap-4 h-14">
+        <nav aria-label="Breadcrumb" className="text-[13px] text-bpn-muted truncate">
+          <a href="https://buildphillynow.org/" className="hover:text-bpn-green-dark hover:underline">Build Philly Now</a>
+          <span aria-hidden="true" className="mx-1.5">/</span>
+          <a href="https://buildphillynow.org/research/" className="hover:text-bpn-green-dark hover:underline">Research</a>
+          <span aria-hidden="true" className="mx-1.5">/</span>
+          <Link href="/" className="text-bpn-ink hover:text-bpn-green-dark hover:underline">Mixed Income Neighborhoods</Link>
+        </nav>
 
-        {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-1">
+        {/* Desktop nav: the report pages' picker buttons */}
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Sections">
           {NAV_ITEMS.map((item) => {
             const isActive = pathname === item.href;
             return (
@@ -58,10 +55,10 @@ export const SiteHeader = () => {
                 key={item.href}
                 href={item.href}
                 onClick={handleHashNav(item.href)}
-                className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                className={`px-2.5 py-1 rounded border text-[13px] font-bold transition-colors ${
                   isActive
-                    ? "bg-bpn-green text-white"
-                    : "text-gray-700 hover:bg-bpn-cream"
+                    ? "bg-bpn-green border-bpn-green text-white"
+                    : "bg-bpn-card border-bpn-border text-bpn-ink hover:border-bpn-green"
                 }`}
               >
                 {item.label}
@@ -70,9 +67,9 @@ export const SiteHeader = () => {
           })}
         </nav>
 
-        {/* Mobile hamburger */}
+        {/* Mobile menu */}
         <button
-          className="lg:hidden p-2"
+          className="lg:hidden p-2 shrink-0"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
         >
@@ -87,7 +84,7 @@ export const SiteHeader = () => {
       </div>
 
       {menuOpen && (
-        <nav className="lg:hidden border-t border-gray-200 bg-white">
+        <nav className="lg:hidden border-t border-bpn-border bg-bpn-card">
           {NAV_ITEMS.map((item) => {
             const isActive = pathname === item.href;
             return (
@@ -95,8 +92,8 @@ export const SiteHeader = () => {
                 key={item.href}
                 href={item.href}
                 onClick={handleHashNav(item.href)}
-                className={`block px-4 py-3 text-sm font-medium border-b border-gray-100 ${
-                  isActive ? "bg-bpn-green/10 text-bpn-green" : "text-gray-700"
+                className={`block px-4 py-3 text-sm font-bold border-b border-bpn-border ${
+                  isActive ? "text-bpn-green" : "text-bpn-ink"
                 }`}
               >
                 {item.label}

@@ -8,13 +8,13 @@ import { E } from "@/data/evidence";
  */
 
 const areas = [
-  { label: "University City", sub: "inside MIN", x: E.ucSize.uc, color: "#c0392b" },
-  { label: "Center City core", sub: "no MIN", x: E.ucSize.core, color: "#64748b" },
-  { label: "Greater Center City", sub: "no MIN", x: E.ucSize.greater, color: "#64748b" },
+  { label: "University City", sub: "inside MIN", x: E.ucSize.uc, color: "#931010" },
+  { label: "Center City core", sub: "no MIN", x: E.ucSize.core, color: "#5c5853" },
+  { label: "Greater Center City", sub: "no MIN", x: E.ucSize.greater, color: "#5c5853" },
 ] as const;
 
 export const UniversityCityChart = () => (
-  <div className="bg-white rounded-xl p-5 shadow-sm">
+  <div className="bpn-card">
     <div className="text-sm font-semibold text-gray-700 mb-5">
       Housing projects of 10+ homes started in four years, before and since MIN took effect
     </div>
@@ -28,19 +28,19 @@ export const UniversityCityChart = () => (
           <div key={label}>
             <div className="flex items-baseline justify-between mb-1.5">
               <span className="text-sm font-medium text-gray-800">
-                {label} <span className="text-xs font-normal text-gray-400">({sub})</span>
+                {label} <span className="text-xs font-normal text-bpn-muted">({sub})</span>
               </span>
               <span className="text-sm font-bold" style={{ color }}>
-                {change}%
+                {change < 0 ? `−${Math.abs(change)}` : change}%
               </span>
             </div>
             <div className="space-y-1">
-              <div className="relative h-7 rounded bg-gray-100">
+              <div className="relative h-7 rounded bg-bpn-border/60">
                 <div className="h-full rounded bg-gray-300 flex items-center justify-end pr-2" style={{ width: "100%" }}>
                   <span className="text-gray-700 text-xs font-bold">{before} projects</span>
                 </div>
               </div>
-              <div className="relative h-7 rounded bg-gray-100">
+              <div className="relative h-7 rounded bg-bpn-border/60">
                 <div
                   className="h-full rounded flex items-center justify-end pr-2 min-w-[5.5rem]"
                   style={{ width: `${(after / before) * 100}%`, background: color }}
@@ -54,7 +54,7 @@ export const UniversityCityChart = () => (
       })}
     </div>
 
-    <div className="flex gap-5 text-[11px] text-gray-500 mt-4">
+    <div className="flex gap-5 text-[11px] text-bpn-muted mt-4">
       <span>
         <span className="inline-block w-3 h-3 rounded-sm bg-gray-300 align-middle mr-1" />
         July 2016&ndash;July 2020

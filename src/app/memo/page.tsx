@@ -4,7 +4,7 @@ import { PageSection } from "@/components/layout/PageSection";
 import { DataTable } from "@/components/ui/DataTable";
 import { UNIT_LOSS, MIN_PIPELINE } from "@/data/min-stats";
 import { MIHB_CUMULATIVE, CUMULATIVE_COMPARISON } from "@/data/mihb-stats";
-import { E, drop, sg, r100 } from "@/data/evidence";
+import { E, drop, sg, r100, spansZero, gapText } from "@/data/evidence";
 import calc from "@/data/generated/min-calculator.json";
 
 const fmt = (n: number) => n.toLocaleString();
@@ -13,6 +13,8 @@ const near = (area: string, label: string) =>
 const D3_2500 = near("District 3", "Within 2,500 ft").projects;
 const D7_2500 = near("District 7", "Within 2,500 ft").projects;
 const ALL_2500 = near("All of MIN", "Within 2,500 ft").projects;
+const YS = E.yearlyShare;
+const shareOf = (label: string) => YS.find((y) => y.label === label)!.share;
 
 const usd = (n: number) => `$${Math.round(n).toLocaleString()}`;
 const SET_ASIDE = 0.2;
@@ -38,11 +40,11 @@ export default function MemoPage() {
   return (
     <>
       {/* Memo Header */}
-      <div className="bg-white border-b-4 border-bpn-green">
+      <div className="border-b-[3px] border-bpn-ink">
         <div className="max-w-4xl mx-auto px-4 py-12">
           <div className="flex items-center gap-3 mb-6">
-            <img src="/images/bpn-icon-green.png" alt="BPN" className="h-10" />
-            <span className="font-(family-name:--font-display) font-bold text-lg text-gray-800">
+            <img src="/images/bpn-logo-green.svg" alt="Build Philly Now" className="h-[34px] w-auto" />
+            <span className="sr-only">
               Build Philly Now
             </span>
           </div>
@@ -58,8 +60,8 @@ export default function MemoPage() {
             <span>March 2026, revised December 2026</span>
             <span className="font-bold">RE:</span>
             <span>
-              The Mixed-Income Neighborhoods Overlay: A Parcel-Level Impact
-              Analysis and Recommendations for Reform
+              The Mixed Income Neighborhoods Overlay: Housing Starts, Affordable
+              Units and Recommendations for Reform
             </span>
           </div>
           <div className="flex flex-wrap gap-3 print:hidden">
@@ -87,10 +89,10 @@ export default function MemoPage() {
             Executive Summary
           </h2>
           <p className="text-gray-700 mb-3">
-            Philadelphia&rsquo;s Mixed-Income Neighborhoods (MIN) overlay imposed a
-            20% affordable housing requirement at 40% of Area Median Income (AMI),
-            with no public subsidy,
-            on residential developments of 10 or more units in portions of Council
+            Philadelphia&rsquo;s Mixed Income Neighborhoods (MIN) overlay requires 20%
+            of the homes in residential developments of 10 or more units to be affordable,
+            rented to households earning up to 40% of area median income (AMI), or sold to
+            households up to 60%, with no money from the ordinance, in portions of Council
             Districts 3 and 7. It took effect July 18, 2022. Under the current council
             district map, about 1,340 of the overlay&rsquo;s roughly 38,500 parcels sit in
             District 4 and about 260 in District 8.
@@ -100,32 +102,35 @@ export default function MemoPage() {
             the overlay with projects in comparable parts of the city, before and after
             MIN took effect. It draws on {fmt(E.cohortProjects)} projects that started
             between 2012 and 2026. The analysis was rebuilt from City permit data in
-            November 2026 and replaces the estimates in earlier versions of this memo.
-            The decline is steeper inside MIN than outside it. The difference is clear in
-            the West Philadelphia half of the overlay and in University City; for the
-            overlay as a whole it is within the range chance could produce.
+            November 2026, corrected in December 2026, and replaces the estimates in
+            earlier versions of this memo. Project starts fell about as much inside MIN
+            as in comparable areas; the difference for the overlay as a whole, and for
+            each council district, is within the range chance could produce. The clear
+            exception is University City, where starts fell far more than in Center City.
+            Meanwhile MIN has delivered {UNIT_LOSS.affordableUnitsProduced} affordable
+            units in four years, and its payment option has raised nothing.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 my-6">
-            <div className="bg-min-red-light rounded-lg p-3 text-center border border-red-200">
+            <div className="bg-bpn-card border-l-4 border-min-red rounded-r-md p-3 text-center">
               <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">
                 −{drop(E.main.projects.insideChg)}
               </div>
               <div className="text-xs text-gray-600">housing projects starting inside MIN, against 2016&ndash;2020</div>
             </div>
-            <div className="bg-gray-100 rounded-lg p-3 text-center">
+            <div className="bg-bpn-card border-l-4 border-bpn-green rounded-r-md p-3 text-center">
               <div className="font-(family-name:--font-display) font-black text-2xl">
                 −{drop(E.main.projects.controlChg)}
               </div>
               <div className="text-xs text-gray-600">the same measure in comparable areas outside MIN</div>
             </div>
-            <div className="bg-gray-100 rounded-lg p-3 text-center">
+            <div className="bg-bpn-card border-l-4 border-bpn-green rounded-r-md p-3 text-center">
               <div className="font-(family-name:--font-display) font-black text-2xl">
                 {UNIT_LOSS.affordableUnitsProduced}
               </div>
               <div className="text-xs text-gray-600">affordable units delivered</div>
             </div>
-            <div className="bg-gray-100 rounded-lg p-3 text-center">
+            <div className="bg-bpn-card border-l-4 border-bpn-green rounded-r-md p-3 text-center">
               <div className="font-(family-name:--font-display) font-black text-2xl">
                 {CUMULATIVE_COMPARISON.min.revenueLabel}
               </div>
@@ -137,12 +142,13 @@ export default function MemoPage() {
             Near transit, the larger buildings the zoning code allows inside MIN come
             only with the 20% requirement, so transit-oriented zoning adds homes there
             only where a project can carry the mandate. Meanwhile, the city&rsquo;s voluntary Mixed Income Housing Bonus
-            (MIHB) has built {MIHB_CUMULATIVE.totalAffordableCreated} affordable
-            units and {MIHB_CUMULATIVE.contributionsLabel} in Housing
-            Trust Fund revenue using the incentive-based approach MIN rejected.
-            Portland, Oregon faced the same problems, reformed its program with full
-            public funding, and saw construction restart. Oregon has since made
-            unfunded inclusionary zoning illegal.
+            (MIHB), which trades extra floor area for affordable units or a payment, has
+            produced {MIHB_CUMULATIVE.totalAffordableCreated} affordable units and{" "}
+            {MIHB_CUMULATIVE.contributionsLabel} for the Housing Trust Fund. Portland,
+            Oregon, has offset the cost of its inclusionary program with tax exemptions
+            since 2024, and in March 2026 Oregon barred the other cities and counties in
+            the Portland region from enforcing such rules without offsetting their cost,
+            starting in 2028.
           </p>
         </div>
       </PageSection>
@@ -151,7 +157,7 @@ export default function MemoPage() {
       <PageSection background="cream">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
-            1. Fewer Projects Are Starting Inside MIN
+            1. Project Starts Fell About as Much Inside MIN as Elsewhere
           </h2>
           <DataTable
             caption="Housing projects of 10+ homes, by the year of each project's first permit. Before = July 2016 to July 2020; under MIN = July 2022 to July 2026."
@@ -186,19 +192,17 @@ export default function MemoPage() {
             {E.excludeFirstThreeMonths.units.gap}.
           </p>
           <p className="text-sm text-gray-600 mt-3">
-            If project starts inside MIN had fallen only as much as in comparable areas,
-            about {r100(E.main.units.shortfall)} more homes would have started in the four
-            years. The range on that figure runs from no shortfall to{" "}
-            {r100(E.main.units.shortfallHigh)}. For District 3&rsquo;s part of the overlay
-            alone the figure is about {r100(E.district3.units.shortfall)}, with a range of{" "}
-            {r100(E.district3.units.shortfallLow)} to {r100(E.district3.units.shortfallHigh)}.
+            Because these ranges include zero, this memo does not estimate a number of
+            homes lost across the overlay.
           </p>
           <p className="text-sm text-gray-600 mt-3">
-            A second test looks at sites instead of projects. Among{" "}
-            {fmt(E.parcelOdds.sites)} privately owned parcels zoned for 10 or more homes,
-            a site inside MIN became about half as likely to get a project as a site in
-            a tract with similar prices outside it (odds ratio {E.parcelOdds.matched.or},
-            95% range {E.parcelOdds.matched.low} to {E.parcelOdds.matched.high}).
+            A second test looks at sites instead of projects, and it points the other
+            way. Among {fmt(E.parcelOdds.sites)} privately owned parcels already zoned for
+            10 or more homes, a site inside MIN became about half as likely to get a
+            project as a site in a tract with similar prices outside it (odds ratio{" "}
+            {E.parcelOdds.matched.or}, 95% range {E.parcelOdds.matched.low} to{" "}
+            {E.parcelOdds.matched.high}). Neither test is precise enough to settle the
+            question for the overlay as a whole.
           </p>
 
           <h3 className="font-(family-name:--font-display) text-lg font-black mt-8 mb-3">
@@ -216,7 +220,8 @@ export default function MemoPage() {
             ]}
           />
           <p className="text-sm text-gray-600 mt-3">
-            The District 7 range includes zero, so the gap there could be chance.
+            Both ranges include zero, so neither district&rsquo;s gap can be told apart
+            from chance.
           </p>
         </div>
       </PageSection>
@@ -263,7 +268,12 @@ export default function MemoPage() {
             {E.ucVsCore.projects.gap} points against the core (95% range{" "}
             {sg(E.ucVsCore.projects.gapLow)} to {E.ucVsCore.projects.gapHigh}) and{" "}
             {E.ucVsGreater.projects.gap} against greater Center City (
-            {sg(E.ucVsGreater.projects.gapLow)} to {E.ucVsGreater.projects.gapHigh}). Had homes
+            {sg(E.ucVsGreater.projects.gapLow)} to {E.ucVsGreater.projects.gapHigh}
+            {spansZero(E.ucVsGreater.projects) ? ", a range that includes zero" : ""}). Counted
+            in homes, the gaps are {E.ucVsCore.units.gap} points against the core (
+            {sg(E.ucVsCore.units.gapLow)} to {E.ucVsCore.units.gapHigh}) and{" "}
+            {E.ucVsGreater.units.gap} against greater Center City ({sg(E.ucVsGreater.units.gapLow)}{" "}
+            to {E.ucVsGreater.units.gapHigh}). Had homes
             started in University City at greater Center City&rsquo;s pace, about{" "}
             {r100(E.ucVsGreater.units.shortfall)} more would have started there in four
             years (range {r100(E.ucVsGreater.units.shortfallLow)} to{" "}
@@ -281,13 +291,14 @@ export default function MemoPage() {
             3. What the Evidence Does Not Show
           </h2>
           <p className="text-gray-700 mb-4">
-            These comparisons cannot prove MIN caused the decline. Five findings limit
-            what can be claimed.
+            These comparisons cannot prove MIN caused any part of the decline. Five
+            findings limit what can be claimed.
           </p>
           <p className="text-gray-700 mb-3">
             <strong>For the overlay as a whole, the gap could be chance.</strong> The
-            range on the overlay-wide gap in project starts includes zero. The gap is
-            clear in District 3 and in University City, and not in District 7.
+            range on the overlay-wide gap in project starts includes zero, and so do the
+            ranges for District 3 and District 7 alone. The one clear gap is in
+            University City.
           </p>
           <p className="text-gray-700 mb-3">
             <strong>Near the MIN line the result depends on the district and on how wide a
@@ -297,7 +308,7 @@ export default function MemoPage() {
             slump there looks neighborhood-wide, not specific to MIN. In District 3 starts
             fell {drop(D3_2500.insideChg)} inside MIN and {drop(D3_2500.controlChg)} in the
             same-width strip outside it, a gap of {D3_2500.gap} points ({sg(D3_2500.gapLow)} to{" "}
-            {D3_2500.gapHigh}) that stays clear at every width beyond 1,500 feet. Overall,
+            {D3_2500.gapHigh}), with a range that includes zero at every width. Overall,
             within 1,500 feet of the line the gap is {E.boundary1500.projects.gap} points
             ({drop(E.boundary1500.projects.insideChg)} inside, {drop(E.boundary1500.projects.controlChg)}{" "}
             outside), and it grows to {ALL_2500.gap} points at 2,500 feet, with ranges that
@@ -310,12 +321,12 @@ export default function MemoPage() {
             headers={["", "Comparison", "Projects (inside, outside)", "Inside", "Outside", "Gap (95% range)"]}
             rows={E.boundaryTable.map((r) => [
               r.area, r.label, `${r.nInside}, ${r.nControl}`, `−${drop(r.projects.insideChg)}`, `−${drop(r.projects.controlChg)}`,
-              `${r.projects.gap} points (${sg(r.projects.gapLow)} to ${r.projects.gapHigh})`,
+              gapText(r.projects),
             ])}
           />
           <p className="text-gray-700 mb-3 mt-3">
             A site-by-site model of {fmt(E.parcelOdds.sites)} parcels zoned for 10 or more
-            homes points the same way: against the city as a whole, a MIN site&rsquo;s odds
+            homes finds a larger effect: against the city as a whole, a MIN site&rsquo;s odds
             of getting a project fell by more than half (odds ratio {E.parcelOdds.citywide.or},
             95% range {E.parcelOdds.citywide.low} to {E.parcelOdds.citywide.high}), but among
             sites within 1,500 feet of the line there is no difference ({E.parcelOdds.near1500.or},
@@ -337,17 +348,22 @@ export default function MemoPage() {
             For zoning permits issued in 2020 to 2022, about{" "}
             {E.conversion.insideBefore.m24}% inside MIN and {E.conversion.controlBefore.m24}%
             in comparable areas reached a building permit within two years. Conversion
-            has slowed everywhere. The difference under MIN is in how many projects are
-            proposed, not in how many of those proposed get built.
+            has slowed everywhere, and about as much inside MIN as outside it.
           </p>
           <p className="text-gray-700 mb-3">
-            <strong>MIN areas were growing faster than comparable areas before
-            2020.</strong> Some cooling was possible without MIN. In the last two years
-            the share of project starts in MIN areas has been below its level in 2012 to
-            2016, before that growth.
+            <strong>MIN areas had a boom of their own just before MIN.</strong> From
+            2016&ndash;18 to 2018&ndash;20, project starts rose much faster inside MIN than
+            in comparable areas, and MIN areas&rsquo; share of the two areas&rsquo; starts
+            reached {Math.max(shareOf("2018–19"), shareOf("2021–22"))}%, against about one in
+            five from 2012 to 2018. Under MIN the share went back to between{" "}
+            {Math.min(shareOf("2022–23"), shareOf("2023–24"), shareOf("2024–25"))}% and{" "}
+            {Math.max(shareOf("2022–23"), shareOf("2023–24"), shareOf("2024–25"))}% for three years,
+            and fell to {shareOf("2025–26")}% in the year to July 2026, when{" "}
+            {YS.find((y) => y.label === "2025–26")!.inside} projects started inside MIN. Some
+            of the decline is a return from that boom.
           </p>
           <p className="text-gray-700 mb-3">
-            <strong>New construction alone is less clear.</strong> For projects that
+            <strong>New construction alone shows no gap.</strong> For projects that
             include new residential construction, the gap is{" "}
             {E.newResidential.projects.gap} points in projects (range{" "}
             {sg(E.newResidential.projects.gapLow)} to {E.newResidential.projects.gapHigh}).
@@ -361,6 +377,14 @@ export default function MemoPage() {
             withdrawn those estimates. The code that produced them was not preserved,
             they could not be reproduced as stable results, and they relied on City
             unit counts that are incomplete before 2020.
+          </p>
+          <p className="text-sm text-gray-600 mt-3">
+            The November 2026 version of this memo reported a gap of 14 points in project
+            starts overall and 25 points in District 3. That analysis missed 266 permit
+            records whose parcel accounts the City retired after lots were merged. With
+            those projects restored (December 15, 2026), the gaps are{" "}
+            {E.main.projects.gap} and {E.district3.projects.gap} points, and neither can be
+            told apart from zero.
           </p>
         </div>
       </PageSection>
@@ -377,7 +401,7 @@ export default function MemoPage() {
               ["Affordable units built", fmt(CUMULATIVE_COMPARISON.mihb.affordableCreated), fmt(CUMULATIVE_COMPARISON.min.affordableDelivered)],
               ["In pipeline (approved)", fmt(CUMULATIVE_COMPARISON.mihb.affordableInPipeline), fmt(CUMULATIVE_COMPARISON.min.affordableInPipeline)],
               ["Revenue to city", CUMULATIVE_COMPARISON.mihb.revenueLabel, CUMULATIVE_COMPARISON.min.revenueLabel],
-              ["Effect on production", "Incentivizes density", "Deters construction"],
+              ["How it works", "Extra floor area in exchange for affordable units or a payment", "20% affordable at 40% AMI, required"],
               ["Geography", "Citywide", "Parts of Districts 3 and 7; about 1,600 parcels now in Districts 4 and 8"],
             ]}
           />
@@ -447,17 +471,18 @@ export default function MemoPage() {
           <DataTable
             headers={["Status", "Projects", "Total Units", "Affordable"]}
             rows={[
-              ["Delivered (CO)", String(MIN_PIPELINE.delivered.projects), fmt(MIN_PIPELINE.delivered.totalUnits), fmt(MIN_PIPELINE.delivered.affordableUnits)],
+              ["Completed", String(MIN_PIPELINE.delivered.projects), fmt(MIN_PIPELINE.delivered.totalUnits), fmt(MIN_PIPELINE.delivered.affordableUnits)],
               ["Under construction", String(MIN_PIPELINE.underConstruction.projects), fmt(MIN_PIPELINE.underConstruction.totalUnits), fmt(MIN_PIPELINE.underConstruction.affordableUnits)],
-              ["Expired ZP", String(MIN_PIPELINE.zoningOnly.expired.projects), fmt(MIN_PIPELINE.zoningOnly.expired.totalUnits), fmt(MIN_PIPELINE.zoningOnly.expired.affordableUnits)],
-              ["Stalled (18+ mo)", String(MIN_PIPELINE.zoningOnly.stalled.projects), fmt(MIN_PIPELINE.zoningOnly.stalled.totalUnits), fmt(MIN_PIPELINE.zoningOnly.stalled.affordableUnits)],
-              ["Recent ZP", String(MIN_PIPELINE.zoningOnly.recent.projects), fmt(MIN_PIPELINE.zoningOnly.recent.totalUnits), fmt(MIN_PIPELINE.zoningOnly.recent.affordableUnits)],
+              ["Zoning permit expired", String(MIN_PIPELINE.zoningOnly.expired.projects), fmt(MIN_PIPELINE.zoningOnly.expired.totalUnits), fmt(MIN_PIPELINE.zoningOnly.expired.affordableUnits)],
+              ["Stalled", String(MIN_PIPELINE.zoningOnly.stalled.projects), fmt(MIN_PIPELINE.zoningOnly.stalled.totalUnits), fmt(MIN_PIPELINE.zoningOnly.stalled.affordableUnits)],
+              ["Recent zoning permit", String(MIN_PIPELINE.zoningOnly.recent.projects), fmt(MIN_PIPELINE.zoningOnly.recent.totalUnits), fmt(MIN_PIPELINE.zoningOnly.recent.affordableUnits)],
             ]}
           />
           <p className="text-xs text-gray-500 mt-2">
-            3 zoning permits have expired. Average time since ZP for paper-only
-            projects: {MIN_PIPELINE.zoningOnly.avgMonthsSinceZP} months. None of
-            the 18 projects are subsidized/LIHTC — all private market.
+            Projects subject to MIN&rsquo;s requirement, from Build Philly Now&rsquo;s review of City
+            permits. &ldquo;Stalled&rdquo; means 18 months or more since the zoning permit with no
+            building permit. None of the 19 projects is in the City&rsquo;s inventory of subsidized
+            housing.
           </p>
         </div>
       </PageSection>
@@ -502,12 +527,15 @@ export default function MemoPage() {
             8. Other Cities Found a Better Way
           </h2>
           <p className="text-gray-700 mb-4">
-            Portland enacted an unfunded IZ mandate in 2017. Permits fell 40%.
-            Threshold gaming doubled. In 2024, Portland and Multnomah County fully
-            funded the program (~$220K/unit subsidy). Gaming returned to normal.
-            Construction restarted. On March 4, 2026, Oregon passed SB 1521 making
-            unfunded IZ illegal statewide. Philadelphia&rsquo;s MIN — 20% at 40%
-            AMI with no subsidy — would not survive that standard.
+            Portland began requiring affordable units in new buildings of 20 or more
+            homes in 2017, with limited offsets. In 2024, Portland and Multnomah County
+            changed the program so that property tax exemptions fully offset its cost;
+            the Sightline Institute estimates the offset at about $220,000 per
+            affordable home. In March 2026, Oregon enacted SB 1521, which bars the other
+            cities and counties in the Portland region from enforcing inclusionary rules
+            unless they offset the cost to developers, starting in 2028 for rentals.
+            Florida has required full offsets since 2019. MIN, at 20% and 40% of area
+            median income with no offset, would not meet either standard.
           </p>
         </div>
       </PageSection>
@@ -522,9 +550,11 @@ export default function MemoPage() {
             <div className="flex gap-3">
               <span className="font-(family-name:--font-display) font-black text-xl text-bpn-green">1.</span>
               <div>
-                <strong>Fund the gap.</strong> Close the $175K–$225K per-unit gap
-                between market and affordable rents using the Housing Trust Fund, tax abatement
-                savings, and PILOT revenue — as Portland now does at ~$220K/unit.
+                <strong>Fund the gap.</strong> Pay the difference between market and
+                affordable rents, about {usd(TWO_BR.subsidy)} a month for each affordable
+                2-bedroom in this memo&rsquo;s model, from the Housing Trust Fund, tax
+                exemptions or payments in lieu of taxes, as Portland now does with tax
+                exemptions.
               </div>
             </div>
             <div className="flex gap-3">
@@ -532,7 +562,7 @@ export default function MemoPage() {
               <div>
                 <strong>Adjust rates and ratios.</strong> Align set-aside percentages
                 and AMI targets with what the market can deliver given available
-                funding. Portland offers 10% at 60% AMI or 20% at 80% AMI.
+                funding. In central Portland, developers choose 10% at 60% AMI or 20% at 80% AMI.
               </div>
             </div>
             <div className="flex gap-3">
@@ -541,7 +571,7 @@ export default function MemoPage() {
                 <strong>Broaden the fee-in-lieu waiver.</strong>{" "}
                 MIN&rsquo;s buyout reaches only the last 5 of its 20 points and needs a
                 discretionary waiver; it has raised {CUMULATIVE_COMPARISON.min.revenueLabel}{" "}
-                since 2022. Widening it &mdash; or pairing the mandate with subsidy &mdash;
+                since 2022. Widening it, or pairing the mandate with subsidy,
                 would let projects that cannot carry 20% at 40% AMI contribute to the
                 Housing Trust Fund instead of not building at all.
               </div>
@@ -550,7 +580,7 @@ export default function MemoPage() {
               <span className="font-(family-name:--font-display) font-black text-xl text-bpn-green">4.</span>
               <div>
                 <strong>Require calibration studies.</strong> Review the program every
-                two years against construction costs and market rents, as Oregon now requires.
+                two years against construction costs and market rents.
               </div>
             </div>
           </div>
@@ -561,12 +591,12 @@ export default function MemoPage() {
       <PageSection background="cream">
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-gray-700 text-lg">
-            Mixed-income neighborhoods are a sound goal, and the mechanism needs to
-            change. Portland funded its program and construction restarted. Oregon
-            then barred the unfunded version. Philadelphia can follow either step.
+            Mixed-income neighborhoods can remain the goal. What needs to change is
+            asking private buildings to pay for them alone. Portland now pays for its
+            program, and Oregon will require its neighbors to do the same.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3 print:hidden">
-            <a href="/#q2" className="px-4 py-2 bg-bpn-dark text-white rounded text-sm font-medium hover:bg-gray-800">
+            <a href="/#q2" className="px-4 py-2 bg-bpn-green text-white rounded text-sm font-bold hover:bg-bpn-green-dark">
               The evidence →
             </a>
             <a href="/data/" className="px-4 py-2 bg-bpn-green text-white rounded text-sm font-medium hover:bg-bpn-green-dark">

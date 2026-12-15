@@ -55,6 +55,8 @@ from shapely.geometry import Point, shape
 from shapely.ops import unary_union
 from shapely.prepared import prep
 
+from ais import fill_tracts
+
 HERE = Path(__file__).parent
 DATA = HERE / "data"
 CARTO = "https://phl.carto.com/api/v2/sql"
@@ -133,10 +135,26 @@ def min_boundaries():
     return prep(local("min_boundary_2022_original.geojson")), prep(city)
 
 
+def add_tract_prices(d, t):
+    """Attach each project's tract price. A permit whose parcel account the City has since
+    retired (lots merged for the project) gets no tract from the OPA join; its tract is
+    filled from the City's address service first, so it is not dropped (December 2026 fix)."""
+    before = d.census_tract.isna()
+    d = fill_tracts(d)
+    d["tract_filled"] = before & d.census_tract.notna()
+    t = t.copy()
+    t["census_tract"] = pd.to_numeric(t.census_tract, errors="coerce")
+    return d.merge(t.rename(columns={"ppsf": "tract_ppsf", "n": "tract_sales"}), on="census_tract", how="left")
+
+
 def build(refresh=False):
     pj, tp = DATA / "matched_projects.csv", DATA / "tract_prices_pre_min.csv"
     if pj.exists() and tp.exists() and not refresh:
-        return pd.read_csv(pj, parse_dates=["permitissuedate"]), pd.read_csv(tp)
+        d, t = pd.read_csv(pj, parse_dates=["permitissuedate"]), pd.read_csv(tp)
+        if "tract_filled" not in d.columns:   # cached before the December 2026 fix
+            d = add_tract_prices(d.drop(columns=["tract_ppsf", "tract_sales"]), t)
+            d.to_csv(pj, index=False)
+        return d, t
     d, t = pull_projects(), pull_tract_prices()
     orig, cur = min_boundaries()
     d["in_min_current"] = [cur.contains(Point(x, y)) for x, y in zip(d.lng, d.lat)]
@@ -144,7 +162,7 @@ def build(refresh=False):
                    for x, y, when in zip(d.lng, d.lat, d.permitissuedate)]
     # pre-period projects are "inside" if the parcel is in the overlay as first enacted
     t = t[t.n >= 10]
-    d = d.merge(t.rename(columns={"ppsf": "tract_ppsf", "n": "tract_sales"}), on="census_tract", how="left")
+    d = add_tract_prices(d, t)
     d.to_csv(pj, index=False)
     t.to_csv(tp, index=False)
     return d, t

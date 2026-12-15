@@ -24,15 +24,25 @@ overlay than in comparable parts of the city?
 Each script states its method at the top. `analysis/METHODOLOGY.md` has the current status, the corrections
 made so far and the known weak points.
 
-## Results that cut against the headline
+## What the evidence shows
 
-They are on the site and in `analysis/*_results.json`:
+- MIN has produced 19 affordable units in four years, and its payment option has raised nothing (City program reports).
+- Housing project starts fell about as much inside MIN as in comparable areas. The overlay-wide gap, and the gap in each
+  council district, has a 95% range that includes zero.
+- University City, inside MIN, fell far more than Center City: a gap of 40 points in projects (5 to 78) against the
+  Center City core.
+- Site by site, parcels zoned for 10+ homes inside MIN became about half as likely to get a project, but not near the
+  boundary.
 
-- For the overlay as a whole, the gap in project starts has a 95% range that includes zero.
+Results that cut against a MIN effect, all on the site and in `analysis/*_results.json`:
+
 - Within 1,500 feet of the MIN boundary there is no difference between inside and outside.
 - Projects that get zoning permits under MIN reach building permits at the same rate as elsewhere.
-- The District 7 gap could be chance.
-- Counting only projects with new residential construction, the gap is smaller and less certain.
+- Counting only projects with new residential construction, there is no gap.
+- MIN areas boomed from 2018 to 2022, so part of the decline is a return from that boom.
+
+Corrected December 15, 2026: the November version dropped 266 permit records whose parcel accounts the City had
+retired, which overstated the gap (14 points then, 6 now). See `analysis/METHODOLOGY.md`.
 
 ## Data
 

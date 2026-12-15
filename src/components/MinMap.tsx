@@ -47,14 +47,14 @@ const STEPS = [
 ];
 
 const STAGE_STYLE: Record<string, { fill: string; stroke: string; label: string }> = {
-  zoning: { fill: "#ffffff", stroke: "#c0392b", label: "Zoning permit only" },
-  building: { fill: "#f5b041", stroke: "#b9770e", label: "Building permit issued" },
-  complete: { fill: "#27ae60", stroke: "#1e8449", label: "Completed" },
+  zoning: { fill: "#ffffff", stroke: "#931010", label: "Zoning permit only" },
+  building: { fill: "#C0841A", stroke: "#8A5E12", label: "Building permit issued" },
+  complete: { fill: "#00844D", stroke: "#006B3E", label: "Completed" },
 };
 const AREA_STYLE = [
-  { fill: "#c0392b", opacity: 0.14, stroke: "#c0392b", dash: undefined as string | undefined },
-  { fill: "#e67e22", opacity: 0.32, stroke: "#ca6f1e", dash: undefined as string | undefined },
-  { fill: "#8e44ad", opacity: 0.22, stroke: "#7d3c98", dash: "4 3" as string | undefined },
+  { fill: "#931010", opacity: 0.12, stroke: "#931010", dash: undefined as string | undefined },
+  { fill: "#C0841A", opacity: 0.32, stroke: "#8A5E12", dash: undefined as string | undefined },
+  { fill: "#8E4FA5", opacity: 0.22, stroke: "#6F3A82", dash: "4 3" as string | undefined },
 ];
 
 const radius = (units: number) => 1.6 + Math.sqrt(units) * 0.85;
@@ -75,7 +75,7 @@ export const MinMap = () => {
   const homes = inside.reduce((s, p) => s + p.units, 0);
 
   return (
-    <div className="bg-white rounded-xl p-4 md:p-5 shadow-sm">
+    <div className="bpn-card">
       <div className="text-sm font-semibold text-gray-700 mb-3">
         Where MIN applies, and the housing projects of 10+ homes that have received zoning permits since it took effect
       </div>
@@ -87,7 +87,7 @@ export const MinMap = () => {
             type="button"
             onClick={() => setStep(i)}
             className={`px-2.5 py-1 rounded text-xs font-medium border transition-colors ${
-              i === step ? "bg-bpn-dark text-white border-bpn-dark" : "bg-white text-gray-600 border-gray-300 hover:border-gray-500"
+              i === step ? "bg-bpn-green text-white border-bpn-green" : "bg-bpn-card text-bpn-ink border-bpn-border hover:border-bpn-green"
             }`}
           >
             {s.label}
@@ -96,10 +96,10 @@ export const MinMap = () => {
       </div>
 
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded border border-gray-200" role="img"
-        aria-label="Map of the Mixed-Income Neighborhoods overlay and housing projects of ten or more homes">
-        <rect width={W} height={H} fill="#f8f9fa" />
-        <path d={streets} fill="none" stroke="#dfe3e8" strokeWidth={1} />
-        <path d={centerCity} fill="none" stroke="#64748b" strokeWidth={1.2} strokeDasharray="6 4" />
+        aria-label="Map of the Mixed Income Neighborhoods overlay and housing projects of ten or more homes">
+        <rect width={W} height={H} fill="#F5F3F1" />
+        <path d={streets} fill="none" stroke="#E3DED8" strokeWidth={1} />
+        <path d={centerCity} fill="none" stroke="#5c5853" strokeWidth={1.2} strokeDasharray="6 4" />
         {stages.map((s) => {
           const st = AREA_STYLE[mapData.stages.findIndex((x) => x.id === s.id)];
           return (
@@ -108,8 +108,8 @@ export const MinMap = () => {
           );
         })}
         {shown.filter((p) => !p.inside).map((p) => (
-          <circle key={`${p.address}${p.zp}`} cx={px(p.lng)} cy={py(p.lat)} r={radius(p.units)} fill="#64748b"
-            fillOpacity={0.28} stroke="#64748b" strokeOpacity={0.5} strokeWidth={0.8}
+          <circle key={`${p.address}${p.zp}`} cx={px(p.lng)} cy={py(p.lat)} r={radius(p.units)} fill="#5c5853"
+            fillOpacity={0.28} stroke="#5c5853" strokeOpacity={0.5} strokeWidth={0.8}
             onMouseEnter={() => setPicked(p)} onClick={() => setPicked(p)} style={{ cursor: "pointer" }} />
         ))}
         {inside.map((p) => {
@@ -122,7 +122,7 @@ export const MinMap = () => {
         })}
         {mapData.labels.map((l) => (
           <text key={l.name} x={px(l.lng)} y={py(l.lat)} textAnchor="middle" fontSize={15} fontWeight={600}
-            fill="#334155" stroke="#f8f9fa" strokeWidth={3.5} paintOrder="stroke" style={{ pointerEvents: "none" }}>
+            fill="#1a1a1a" stroke="#F5F3F1" strokeWidth={3.5} paintOrder="stroke" style={{ pointerEvents: "none" }}>
             {l.name}
           </text>
         ))}
@@ -136,7 +136,7 @@ export const MinMap = () => {
             {picked.inside ? `${STAGE_STYLE[picked.stage].label}, inside MIN.` : "Outside MIN."}
           </span>
         ) : (
-          <span className="text-gray-400">Point at or tap a circle for the project.</span>
+          <span className="text-bpn-muted">Point at or tap a circle for the project.</span>
         )}
       </div>
 
@@ -154,7 +154,7 @@ export const MinMap = () => {
           </span>
         ))}
         <span className="flex items-center gap-1">
-          <span className="inline-block w-3 h-3 rounded-full" style={{ background: "#64748b", opacity: 0.4 }} />
+          <span className="inline-block w-3 h-3 rounded-full" style={{ background: "#5c5853", opacity: 0.4 }} />
           Project outside MIN
         </span>
         <span className="flex items-center gap-1">

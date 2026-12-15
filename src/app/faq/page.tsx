@@ -128,9 +128,9 @@ const BONUSES: Faq[] = [
           mentions vouchers. It appears to be City administrative policy rather than law Council passed.
         </p>
         <p>
-          It matters for whether MIN units pencil. In all eight MIN ZIP codes this site studies, the federal voucher
+          It matters for whether MIN units cover their costs. In all eight MIN ZIP codes this site studies, the federal voucher
           payment standard for a two-bedroom is above MIN&rsquo;s rent cap (see the{" "}
-          <Link href="/#q3" className="text-bpn-green hover:underline">rent chart on the home page</Link>). The
+          <Link href="/#q3" className="text-bpn-green-dark underline">rent chart on the home page</Link>). The
           first completed MIN project leased all five of its affordable units to voucher holders, according to the
           City&rsquo;s 2024 Mixed Income Housing Program Report. In 2025, about 28% of households in all
           mixed-income units, MIN and the voluntary bonus together, used a voucher.

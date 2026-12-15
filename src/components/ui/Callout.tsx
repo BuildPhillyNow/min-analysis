@@ -5,9 +5,9 @@ interface CalloutProps {
 }
 
 const VARIANT_STYLES = {
-  info: "bg-blue-50 border-blue-300 text-blue-900",
-  warning: "bg-red-50 border-scenario-danger text-red-900",
-  success: "bg-green-50 border-bpn-green text-green-900",
+  info: "bg-bpn-card border-bpn-green text-bpn-ink",
+  warning: "bg-bpn-card border-min-red text-bpn-ink",
+  success: "bg-bpn-card border-bpn-green text-bpn-ink",
 };
 
 export const Callout = ({
@@ -15,7 +15,7 @@ export const Callout = ({
   title,
   children,
 }: CalloutProps) => (
-  <div className={`rounded-xl border-l-4 p-5 ${VARIANT_STYLES[variant]}`}>
+  <div className={`rounded-r-md border-l-4 px-5 py-4 ${VARIANT_STYLES[variant]}`}>
     {title && (
       <p className="font-(family-name:--font-display) font-bold text-lg mb-1">
         {title}
