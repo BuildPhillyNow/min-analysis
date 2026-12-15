@@ -28,7 +28,14 @@ const zBefore = ZS.filter((y) => ["2017–18", "2018–19", "2019–20", "2020�
 const zBeforeLow = Math.min(...zBefore.map((y) => y.share));
 const zBeforeHigh = Math.max(...zBefore.map((y) => y.share));
 const zLatest = zShare("2025–26");
-const zLowestSince = [...ZS].reverse().find((y) => y.label !== "2025–26" && y.share <= zLatest.share);
+const zMin = Math.min(...ZS.map((y) => y.share));
+const zTied = ZS.filter((y) => y.label !== "2025–26" && y.share === zLatest.share).map((y) => y.label);
+const zLowText =
+  zLatest.share > zMin
+    ? `above the low of ${zMin}%`
+    : zTied.length
+      ? `tied with ${zTied.join(" and ")} for the lowest in data that begin in 2016`
+      : "the lowest in data that begin in 2016";
 
 const fmt = (n: number) => n.toLocaleString();
 const pts = (n: number) => `${sg(n)} ${Math.abs(n) === 1 ? "point" : "points"}`;
@@ -92,7 +99,7 @@ export default function HomePage() {
             <HeroStat value={String(UNIT_LOSS.affordableUnitsProduced)} label="affordable units produced, four years" red={false} />
             <HeroStat value={`−${drop(Z.main.units.insideChg)}`} label={`homes in zoning permits inside MIN; −${drop(Z.main.units.controlChg)} in comparable areas`} />
             <HeroStat value={`−${drop(Z.ucVsCore.units.insideChg)}`} label={`homes in zoning permits in University City; −${drop(Z.ucVsCore.units.controlChg)} in the Center City core`} />
-            <HeroStat value={`${zLatest.share}%`} label={`of large-project zoning permits in MIN and comparable areas were inside MIN in 2025–26; ${zBeforeLow}–${zBeforeHigh}% from 2017 to 2022`} />
+            <HeroStat value={String(Z.kpi.private)} label={`privately financed projects of 10+ homes filed under MIN that have received zoning permits inside it, ${fmt(Z.kpi.privateHomes)} homes`} />
           </div>
       </ReportHeader>
 
@@ -149,17 +156,36 @@ export default function HomePage() {
           {drop(Z.main.units.insideChg)} drop in homes. In areas outside MIN with similar home prices, homes in zoning
           permits fell {drop(Z.main.units.controlChg)}.
         </p>
+        <p className="text-gray-700 mb-4">
+          Since MIN took effect, {Z.kpi.private} privately financed projects of 10 or more homes whose zoning
+          applications were filed under its rules have received zoning permits inside the overlay, with{" "}
+          {fmt(Z.kpi.privateHomes)} homes in all. Another {Z.kpi.aroundCutoff} were filed within days of July 18, 2022,
+          too close to the date to place. The full list is on the{" "}
+          <Link href="/data/#kpi" className="text-bpn-green-dark underline font-medium">Data page</Link>.
+        </p>
 
         <div className="mb-3">
           <ProductionDeclineChart />
         </div>
         <p className="text-sm text-gray-500 mb-6">
-          Zoning permits for new buildings and additions; repeat permits on the same parcel within three years count
-          as one project. Comparable areas are census tracts outside MIN whose home sale prices before 2020 fall in
+          Zoning permits for new buildings and additions; repeat permits on the same parcel within three years, and
+          extensions of an earlier approval, count as one project. Permits for antennas, canopies and similar work
+          are left out. Comparable areas are census tracts outside MIN whose home sale prices before 2020 fall in
           the same range as the tracts inside it. The gap in homes is {gapText(Z.main.units)}: {Math.round(Z.main.units.sharePositive * 100)}% of
           resampled estimates show a gap, but the 95% range includes zero. Counted in projects rather than homes,
           the gap is {gapText(Z.main.projects)}. Leaving out the first six months under MIN, when most new permits
           had been applied for under the old rules, the gap in homes is {gapText(Z.excludeFirstSixMonths.units)}.
+        </p>
+        <p className="text-gray-700 mb-6">
+          <strong>Filing dates.</strong> The City&rsquo;s data give the date a zoning permit was issued, not the date
+          it was applied for. Permit numbers are assigned in order when an application is filed, which shows that{" "}
+          {Z.filedBefore.inside} of the {Z.filedBefore.insidePost} projects inside MIN with permits issued under MIN
+          were filed before it took effect, against {Z.filedBefore.control} of {Z.filedBefore.controlPost} in
+          comparable areas. Developers rushed to file in MIN areas first. Counting only applications filed under MIN,
+          on both sides, the gap is {gapText(Z.filedOnly.units)} in homes and {gapText(Z.filedOnly.projects)} in
+          projects, against {gapText(Z.main.units)} and {gapText(Z.main.projects)} counting by issue date: the gap
+          in projects widens and the gap in homes barely moves. Some of that rush moved projects earlier rather than
+          adding new ones.
         </p>
 
         <h3 className="font-(family-name:--font-display) text-lg font-black mb-3">
@@ -201,7 +227,7 @@ export default function HomePage() {
             {zShare("2016–17").share}% in 2016&ndash;17 and {zBeforeLow}% to {zBeforeHigh}% from 2017 to 2022. It
             was {zShare("2022–23").share}% in MIN&rsquo;s first year, when many permits had been applied for under the
             old rules, then {zShare("2023–24").share}% and {zShare("2024–25").share}%, and {zLatest.share}% in the year to
-            July 2026, {zLowestSince ? `the lowest since ${zLowestSince.label}` : "the lowest in data that begin in 2016"}. That year
+            July 2026, {zLowText}. That year
             had only {zLatest.inside} projects inside MIN, so one year proves little, but the share has fallen, not
             recovered.
           </p>

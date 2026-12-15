@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import evidence from "@/data/generated/min-evidence.json";
 import "./globals.css";
 
 // BPN brand fonts (brand-kit SKILL.md): Brother 1816 Bold for titles, Plus Jakarta Sans for text.
@@ -21,7 +22,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "The MIN Overlay: Housing Proposals and Affordable Units | Build Philly Now",
   description:
-    "Philadelphia's Mixed Income Neighborhoods overlay has produced 19 affordable units in four years, and its payment option has raised nothing. Homes in zoning permits inside it fell 64% against 41% in comparable parts of the city, with the steepest drop in University City. An analysis by Build Philly Now.",
+    `Philadelphia's Mixed Income Neighborhoods overlay has produced 19 affordable units in four years, and its payment option has raised nothing. Since it took effect, only ${evidence.zoning.kpi.private} privately financed projects of 10 or more homes filed under its rules have received zoning permits inside it. Homes in zoning permits there fell more than in comparable parts of the city, most of all in University City. An analysis by Build Philly Now.`,
 };
 
 export default function RootLayout({

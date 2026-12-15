@@ -27,6 +27,7 @@ Run from the repo root:
       python analysis/zoning_filings.py [--refresh]
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -41,10 +42,16 @@ from zoning_conversion import carto, parse_units
 HERE = Path(__file__).parent
 DATA = HERE / "data"
 OUT = DATA / "zoning_filings_cohort.csv"
+# --with-use adds change-of-use permits (conversions of existing buildings with no new floor area):
+# the current 'Change of Use' type and the legacy ZP_USE ENTSTR (entire structure) and PARTCH (partial change).
+WITH_USE = "--with-use" in sys.argv
+if WITH_USE:
+    OUT = DATA / "zoning_filings_with_use_cohort.csv"
 B0, R0, MIN, END = (pd.Timestamp(x, tz="UTC") for x in ("2016-07-18", "2020-07-18", "2022-07-18", "2026-07-18"))
 B230007 = pd.Timestamp("2023-04-25", tz="UTC")
 YEARS = {"baseline": 4.0, "rush": 2.0, "post": 4.0}
 RNG = np.random.default_rng(20261215)
+FILED_CUTOFF = 8600  # ZP-2022 sequence number filed about July 18, 2022 (8000 and 9000 bracket it)
 
 
 def pull():
@@ -56,9 +63,44 @@ def pull():
           FROM permits p LEFT JOIN opa_properties_public o ON o.parcel_number = p.opa_account_num
           WHERE ((p.permittype = 'Zoning' AND p.typeofwork IN ('New construction, addition, GFA change',
                                                              'Combined Lot Line Relocation and New Development'))
-              OR (p.permittype IN ('ZP_ZON/USE', 'ZP_ZONING') AND p.typeofwork IN ('NEWCON', 'ADD')))
+              OR (p.permittype IN ('ZP_ZON/USE', 'ZP_ZONING') AND p.typeofwork IN ('NEWCON', 'ADD'))
+              {"OR (p.permittype = 'Zoning' AND p.typeofwork = 'Change of Use') OR (p.permittype = 'ZP_USE' AND p.typeofwork IN ('ENTSTR', 'PARTCH'))" if WITH_USE else ""})
             AND p.permitissuedate >= '{y}-01-01' AND p.permitissuedate < '{y + 1}-01-01'"""))
     return pd.concat(rows, ignore_index=True)
+
+
+# Permits in these work types that are plainly not housing: telecom gear, signs, canopies and the like. They carry no
+# unit count of their own and would otherwise borrow one from a housing project on the same parcel.
+HARD_JUNK = re.compile(r"antenna|telecom|monopole|\brrus?\b|solar|billboard|\bsigns?\b|signage|cell(ular)? tower", re.I)
+SOFT_JUNK = re.compile(r"canopy|canopies|awning|infill|partial demolition|\bshed\b|fence|pergola|carport|cabinet|generator|"
+                       r"mechanical equipment|ramp", re.I)
+HOUSING = re.compile(r"dwelling|multi-?family|household living|residential|\(?\d+\)?\s+(total\s+|residential\s+)?units\b", re.I)
+BUILDING = re.compile(r"erection of (a|an|one|two|three|four|\(?\d)[^.;]{0,40}(structure|building)|new construction|"
+                      r"lot (line|adjust)|relocation of lot|subdivision|consolidat", re.I)
+
+
+# Permits that are part of a project counted under another permit, read by hand from the permit text
+SAME_PROJECT = {
+    "ZP-2023-004016": "4306 Market St lot adjustment folds 4306 into the 4312 Market St site (ZP-2023-006539)",
+}
+
+
+# Projects zoned under MIN that are not privately financed market-rate development, read by hand
+NOT_PRIVATE = {
+    "3750 BROWN ST": "tax credits (Women's Community Revitalization Project, Community Justice Land Trust)",
+    "4401 HOLDEN ST": "tax credits (PHFA)",
+    "3300 CHESTNUT ST": "University of Pennsylvania",
+    "5113 FRANKFORD AVE": "Frankford Community Development Corporation (nonprofit)",
+}
+
+
+def not_housing(text):
+    t = text if isinstance(text, str) else ""
+    if HARD_JUNK.search(t):
+        return not HOUSING.search(t)
+    if SOFT_JUNK.search(t):
+        return not (HOUSING.search(t) or BUILDING.search(t))
+    return False
 
 
 def geom(name):
@@ -72,6 +114,7 @@ def build(refresh=False):
     z["zp_date"] = pd.to_datetime(z.permitissuedate, utc=True)
     z = z[z.lng.notna() & z.opa_account_num.notna()].copy()
     z["opa"] = z.opa_account_num.astype(str).str.split(".").str[0].str.zfill(9)
+    z = z[~z.approvedscopeofwork.map(not_housing)].copy()
     z["text_units"] = z.approvedscopeofwork.map(parse_units)
     z = z.sort_values(["opa", "zp_date"])
     gap = z.groupby("opa").zp_date.diff().dt.days
@@ -82,14 +125,30 @@ def build(refresh=False):
     d["permits"] = g.size()
     d = d.reset_index(drop=True)
 
-    b = pd.read_csv(DATA / "bpn_parcel_project.csv", usecols=["opa_number", "max_unit_count", "category", "track"],
-                    low_memory=False)
-    b = b[(b.category == "development") & b.track.isin(["housing", "mixed_use"])]
+    b = pd.read_csv(DATA / "bpn_parcel_project.csv", usecols=["project_id", "opa_number", "max_unit_count", "category",
+                    "track", "first_event_date", "last_event_date"], low_memory=False)
+    b = b[(b.category == "development") & b.track.isin(["housing", "mixed_use"]) & b.max_unit_count.notna()]
     b["opa"] = b.opa_number.astype(str).str.zfill(9)
-    d = d.merge(b.groupby("opa").max_unit_count.max().rename("bpn_units"), on="opa", how="left")
+    b["f"] = pd.to_datetime(b.first_event_date, utc=True, errors="coerce") - pd.DateOffset(years=1)
+    b["l"] = pd.to_datetime(b.last_event_date, utc=True, errors="coerce") + pd.DateOffset(years=1)
+    # Borrow a BPN unit count only from a project on the parcel that was active within a year of the zoning permit
+    m = d[["opa", "zp_date"]].reset_index().merge(b[["opa", "project_id", "max_unit_count", "f", "l"]], on="opa")
+    m = m[(m.zp_date >= m.f) & (m.zp_date <= m.l)].sort_values("max_unit_count", ascending=False).drop_duplicates("index")
+    d["bpn_units"] = m.set_index("index").max_unit_count
+    d["bpn_project"] = m.set_index("index").project_id
     d["units"] = d.text_units.where(d.text_units.notna(), d.bpn_units)
     d["units_source"] = np.where(d.text_units.notna(), "zoning text", np.where(d.bpn_units.notna(), "bpn", "unknown"))
     d = d[d.units >= 10].copy()
+    # MIN covers zoning applications filed on or after July 18, 2022. An extension, renewal or reinstatement of an
+    # earlier approval is not a new application (4001 Market St, ZP-2022-008403: "EXTEND PERMIT" for the 2019 approval),
+    # so it is merged into the earlier project. A new application for the same site is a new project, under the rules
+    # in force when it was filed (4312 Market St: zoned 2018, new design on a consolidated lot filed 2023).
+    d = d.sort_values("zp_date")
+    ext = d.approvedscopeofwork.fillna("").str.contains(r"\bextend|extension|renew|reinstat", case=False)
+    seen = d.bpn_project.notna() & d.duplicated("bpn_project")
+    d = d[~(ext & seen)]
+    # Read by hand: a lot adjustment filed for the same building as another permit on a neighboring parcel
+    d = d[~d.permitnumber.isin(SAME_PROJECT)]
 
     d = fill_tracts(d)
     t = pd.read_csv(DATA / "tract_prices_pre_min.csv").rename(columns={"ppsf": "tract_ppsf"})
@@ -108,7 +167,7 @@ def build(refresh=False):
     d["in_cc_core"] = [core.contains(p) for p in pts]
     d["council_district"] = [next((n for n, g in districts if g.contains(p)), np.nan) for p in pts]
     keep = ["permitnumber", "address", "opa", "zp_date", "permittype", "typeofwork", "permits", "text_units",
-            "bpn_units", "units", "units_source", "lng", "lat", "census_tract", "tract_ppsf", "council_district",
+            "bpn_units", "bpn_project", "units", "units_source", "lng", "lat", "census_tract", "tract_ppsf", "council_district",
             "in_min", "in_min_original", "in_min_current", "in_ucd", "in_cc_core"]
     d[keep].sort_values("zp_date").to_csv(OUT, index=False)
     return pd.read_csv(OUT, parse_dates=["zp_date"])
@@ -187,6 +246,38 @@ def main():
     run("University City vs Center City core", ins_all[ins_all.in_ucd], out_all[out_all.in_cc_core])
     run("District 3 outside University City", ins_all[(ins_all.council_district == 3) & ~ins_all.in_ucd], band)
 
+    # Filing date. The data give the date a zoning permit was issued, not when it was applied for. Permit numbers are
+    # assigned in order at application (ZP-YYYY-NNNNNN), and issue dates by number show ZP-2022-0080xx to -0090xx were
+    # filed around July 18, 2022. Projects issued under MIN but filed before it were zoned under the old rules.
+    def filed_before(df, cut=FILED_CUTOFF):
+        m = df.permitnumber.str.extract(r"ZP-(\d{4})-(\d{6})").astype(float)
+        return (period(df.zp_date) == "post") & ((m[0] < 2022) | ((m[0] == 2022) & (m[1] < cut))).fillna(False)
+    fi, fc = filed_before(ins_all), filed_before(band)
+    results["filed_before_min"] = {
+        "inside": int(fi.sum()), "inside_post": int((period(ins_all.zp_date) == "post").sum()),
+        "control": int(fc.sum()), "control_post": int((period(band.zp_date) == "post").sum())}
+    print("\nissued under MIN but filed before it:", results["filed_before_min"])
+    run("filed under MIN only (permits filed before July 18, 2022 dropped)", ins_all[~fi], band[~fc])
+    run("District 3, filed under MIN only", ins_all[~fi & (ins_all.council_district == 3)], band[~fc])
+
+    # Privately financed projects of 10+ homes zoned inside MIN under its rules: zoning permit issued on or after July 18,
+    # 2022 (to date, not only to July 2026) and filed after MIN took effect. Financing read by hand from the owner of
+    # record and PHFA's 9% tax-credit lists; HUD's database of 4% bond deals has not been checked yet.
+    full = build()
+    k = full[(full.zp_date >= MIN) & full.in_min].copy()
+    m = k.permitnumber.str.extract(r"ZP-(\d{4})-(\d{6})").astype(float)
+    k["filed"] = np.select([(m[0] < 2022) | ((m[0] == 2022) & (m[1] < 8000)), (m[0] == 2022) & (m[1] < 9000)],
+                           ["before", "around July 18, 2022"], "after")
+    k = k[k.filed != "before"]
+    k["financing"] = k.address.map(NOT_PRIVATE).fillna("private")
+    results["kpi_projects"] = [{"address": a, "permit": p_, "issued": str(t.date()), "homes": int(u), "district": int(c),
+                                "filed": f, "financing": fn}
+                               for a, p_, t, u, c, f, fn in zip(k.address, k.permitnumber, k.zp_date, k.units,
+                                                                k.council_district, k.filed, k.financing)]
+    kp = k[k.financing == "private"]
+    print(f"\nprivately financed, filed after MIN: {(kp.filed == 'after').sum()} projects, {kp.units[kp.filed == 'after'].sum():.0f} homes;"
+          f" filed around July 18, 2022: {(kp.filed != 'after').sum()}")
+
     # Trend check before MIN: change from Jul 2016-Jul 2018 to Jul 2018-Jul 2020.
     m = pd.Timestamp("2018-07-18", tz="UTC")
     def two(df):
@@ -205,7 +296,7 @@ def main():
         nc = int(((band.zp_date >= b) & (band.zp_date < a)).sum())
         results["yearly"].append({"year_to_july": y, "inside": ni, "comparison": nc, "share": round(ni / (ni + nc), 3)})
         print(f"  {y}: {ni:3d} / {nc:3d}  {ni / (ni + nc):.0%}")
-    (HERE / "zoning_filings_results.json").write_text(json.dumps(results, indent=1))
+    (HERE / ("zoning_filings_with_use_results.json" if WITH_USE else "zoning_filings_results.json")).write_text(json.dumps(results, indent=1))
 
 
 if __name__ == "__main__":

@@ -120,8 +120,11 @@ export default function MemoPage() {
           <p className="text-gray-700 mb-3">
             Homes in zoning permits fell {drop(Z.main.units.insideChg)} inside MIN and{" "}
             {drop(Z.main.units.controlChg)} in comparable areas, a gap of {gapText(Z.main.units)}.
-            The drop is concentrated in West Philadelphia&rsquo;s part of MIN, where the gap
-            is {gapText(Z.district3.units)}, and above all in University City, where homes in zoning
+            Since July 2022, only {Z.kpi.private} privately financed projects of 10 or more homes
+            filed under MIN&rsquo;s rules have received zoning permits inside it. The drop is
+            concentrated in West Philadelphia&rsquo;s part of MIN, where the number of projects fell
+            {drop(Z.district3.projects.insideChg)} against {drop(Z.district3.projects.controlChg)} (a gap
+            of {gapText(Z.district3.projects)}), and above all in University City, where homes in zoning
             permits fell {drop(Z.ucVsCore.units.insideChg)} against {drop(Z.ucVsCore.units.controlChg)}{" "}
             in the Center City core. In District 7 the change matches comparable areas. MIN
             neighborhoods were booming before the overlay, and the counts are small, so the
@@ -192,8 +195,9 @@ export default function MemoPage() {
             MIN applies to zoning applications filed on or after July 18, 2022; a building
             permit issued since then can belong to a project zoned under the old rules, so
             projects are counted by zoning permit date. The count covers zoning permits for
-            new buildings and additions; repeat permits on a parcel within three years count
-            as one project. Comparable areas are census tracts outside MIN whose home sale
+            new buildings and additions; repeat permits on a parcel within three years, and
+            extensions of an earlier approval, count as one project; permits for antennas,
+            canopies and similar work are left out. Comparable areas are census tracts outside MIN whose home sale
             prices before 2020 fall in the same range as the tracts inside it. The baseline
             ends in July 2020 because the two years after it were distorted by the deadlines
             for the 10-year tax abatement, which pulled projects forward across the city.
@@ -206,7 +210,12 @@ export default function MemoPage() {
             for under the old rules, gives {gapText(Z.excludeFirstSixMonths.units)} in homes.
             Against all areas outside MIN it is {gapText(Z.allOutside.units)}. Using only the
             City&rsquo;s current permit system, with 2020&ndash;22 as the before period, it is{" "}
-            {gapText(Z.since2020.units)}.
+            {gapText(Z.since2020.units)}. Counting only applications filed under MIN, as
+            dated by their permit numbers, it is {gapText(Z.filedOnly.units)} in homes and{" "}
+            {gapText(Z.filedOnly.projects)} in projects: {Z.filedBefore.inside} of the{" "}
+            {Z.filedBefore.insidePost} projects inside MIN with permits issued under MIN were filed
+            before it took effect, against {Z.filedBefore.control} of {Z.filedBefore.controlPost} in
+            comparable areas.
           </p>
 
           <h3 className="font-(family-name:--font-display) text-lg font-black mt-8 mb-3">

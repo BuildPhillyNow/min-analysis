@@ -10,7 +10,7 @@
 >
 > | Script | Question | Headline |
 > |---|---|---|
-> | `zoning_filings.py` | Did zoning permits for 10+ home projects fall more inside MIN than in comparable areas? (main measure) | Homes: −64% vs −41% (gap 22 points, 95% range −7 to 49; 94% of resamples above zero). Projects: −50% vs −44% (gap 7, −18 to 27). First six months under MIN left out: homes gap 23 (−10 to 50). District 3 homes: −76% vs −41% (gap 35, 2 to 63). District 7: no difference. University City vs Center City core, homes: −87% vs −36% (gap 50, 5 to 146). Before MIN, 2016–18 to 2018–20: projects +31% inside vs −15% outside |
+> | `zoning_filings.py` | Did zoning permits for 10+ home projects fall more inside MIN than in comparable areas? (main measure) | Homes: −71% vs −46% (gap 24 points, −8 to 51). Projects: −59% vs −45% (gap 14 points (−8 to 34)). Only applications filed under MIN: homes 22 points (−5 to 44), projects 18 points (−4 to 34). District 3 projects: −74% vs −45% (gap 28 points (8 to 50)); homes gap 33 points (−16 to 61). District 7: no difference. University City vs Center City core, homes: −92% vs −37% (gap 56 points (14 to 162)). Before MIN, 2016–18 to 2018–20: projects +32% inside vs −12% outside. 21 privately financed projects (690 homes) filed under MIN have zoning permits inside it |
 > | `project_starts.py` | Did 10+ unit project starts fall more inside MIN than in comparable areas? | Overlay-wide: −66% vs −60% in projects (gap 6 points, 95% range −11 to 22); −70% vs −58% in homes (gap 12, range −17 to 33). District 3: gap 8 (−13 to 32). District 7: gap 8 (−31 to 28). University City vs Center City core: −65% vs −25% (gap 40, range 5 to 78; homes 64, range 27 to 130) |
 > | `zoning_conversion.py` | Do zoning permits under MIN convert to building permits less often? | No: 49% vs 53% within 24 months |
 > | `parcel_odds.py` | Site by site, did MIN parcels become less likely to be developed? | Odds ratio 0.49 in price-matched tracts (0.25 to 0.96); 0.43 citywide (0.22 to 0.84); 0.91 within 1,500 ft of the boundary (0.36 to 2.33) |
@@ -25,6 +25,15 @@
 > provided MIN units); permits before 2020 usually state a unit count and later ones seldom do, so the source of unit
 > counts changes in 2020 (with 2020–22 as the before period, all in the current system, the homes gap is 15, −6 to 32);
 > conversions needing only a change-of-use permit are left out; and MIN areas were booming just before the overlay.
+>
+> **Cleanup, December 15, 2026 (later the same day).** The first zoning-permit count included permits that are not
+> housing (cell antennas, canopies, awnings, a cellar infill) that borrowed a unit count from a BPN project on the same
+> parcel, sometimes years apart, and counted a stalled project's extension as a new project. Now: permits whose text is
+> plainly not housing are dropped; a BPN unit count is borrowed only from a project active within a year of the zoning
+> permit; extensions, renewals and reinstatements merge into the earlier project, while a new application counts as a new
+> project (MIN exempts only a "valid zoning permit application" filed before its effective date, Bill 210633-A §2); one
+> hand-read merge (4306 and 4312 Market St). The overall homes gap moved from 22 to 24 points, the projects gap from 7 to
+> 14; District 3's range now clears zero in projects, not homes.
 >
 > `export_site_data.py` collects the figures the site shows into `src/data/generated/min-evidence.json`.
 > `project_starts.py` uses BPN project groupings (a derived cohort file is committed); `parcel_odds.py` needs the BPN parcel cache.

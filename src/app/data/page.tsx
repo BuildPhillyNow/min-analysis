@@ -150,6 +150,8 @@ export default function DataPage() {
               ["Zoning permits, District 3", `Homes: ${zr(Z.district3.units)}; projects: gap ${gapText(Z.district3.projects)}`],
               ["Zoning permits, University City against the Center City core", `Homes: ${zr(Z.ucVsCore.units)}; projects: gap ${gapText(Z.ucVsCore.projects)}`],
               ["Zoning permits, District 3 outside University City", `Homes: gap ${gapText(Z.d3OutsideUc.units)}; projects: ${gapText(Z.d3OutsideUc.projects)}`],
+              ["Zoning permits, only applications filed under MIN (dated by permit number)", `Homes: gap ${gapText(Z.filedOnly.units)}; projects: ${gapText(Z.filedOnly.projects)}. ${Z.filedBefore.inside} of ${Z.filedBefore.insidePost} projects inside MIN and ${Z.filedBefore.control} of ${Z.filedBefore.controlPost} in comparable areas were filed before July 18, 2022`],
+              ["Zoning permits, District 3, only applications filed under MIN", `Homes: gap ${gapText(Z.d3FiledOnly.units)}; projects: ${gapText(Z.d3FiledOnly.projects)}`],
               ["Zoning permits, District 7", `Homes: −${drop(Z.district7.units.insideChg)} against −${drop(Z.district7.units.controlChg)}; no difference. Too few projects before 2020 for a usable range.`],
               ["Construction starts, MIN against comparable areas", `−${drop(E.main.projects.insideChg)} against −${drop(E.main.projects.controlChg)}; gap ${E.main.projects.gap} points (${sg(E.main.projects.gapLow)} to ${E.main.projects.gapHigh}); the range includes zero`],
               ["Homes in those projects", `−${drop(E.main.units.insideChg)} against −${drop(E.main.units.controlChg)}; gap ${E.main.units.gap} points (${sg(E.main.units.gapLow)} to ${E.main.units.gapHigh})${z(E.main.units)}`],
@@ -202,12 +204,24 @@ export default function DataPage() {
               projects either way move every figure, which is why ranges are shown.
             </li>
             <li>
+              <strong>Which permits count.</strong> Zoning permits for new buildings and
+              additions, with permits for antennas, canopies, awnings and similar work left
+              out. Repeat permits on a parcel within three years, and extensions,
+              renewals and reinstatements of an earlier approval, count as one project. A
+              new application for a site whose earlier approval lapsed counts as a new
+              project, because MIN&rsquo;s effective-date clause exempts only a
+              &ldquo;valid zoning permit application&rdquo; filed before July 18, 2022
+              (Bill No. 210633-A, Section 2).
+            </li>
+            <li>
               <strong>Permit date, not application date.</strong> MIN applies by the date
               a zoning application was filed. The data give the date the permit was
-              issued, weeks to months later, so permits issued soon after July 18, 2022
-              were mostly applied for under the old rules. The results table shows the
-              gap with the first six months left out. The line is not clean: 2520 N Front
-              St received its zoning permit in October 2022 and still provided MIN units.
+              issued, weeks to months later. Permit numbers are assigned in order when an
+              application is filed (ZP-2022-008600 was filed about July 18, 2022), so the
+              results table also shows the gap counting only applications filed under MIN.
+              Numbers from ZP-2022-008000 to -008999 are too close to the date to place.
+              2520 N Front St, ZP-2022-009125, was filed after the date and provided MIN
+              units.
             </li>
             <li>
               <strong>Unit counts in zoning permits.</strong> Permits from before March
@@ -269,6 +283,26 @@ export default function DataPage() {
               preserved and they could not be reproduced as stable results.
             </li>
           </ul>
+
+          <h3 id="kpi" className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3 scroll-mt-24">
+            Projects zoned under MIN
+          </h3>
+          <p className="text-sm text-gray-600 mb-3">
+            Every project of 10 or more homes inside MIN with a zoning permit issued since July 18, 2022 and an
+            application filed under MIN&rsquo;s rules, or too close to the date to place. {Z.kpi.private} are
+            privately financed and filed after the date, with {Z.kpi.privateHomes.toLocaleString()} homes. Financing
+            is judged from the owner of record and PHFA&rsquo;s 9% tax-credit lists; HUD&rsquo;s list of 4%
+            bond-financed projects has not yet been checked. Homes are from the permit or Build Philly Now&rsquo;s
+            project records.
+          </p>
+          <DataTable
+            headers={["Address", "Zoning permit", "Issued", "Homes", "District", "Filed", "Financing"]}
+            rows={Z.kpi.projects.map((p) => [
+              p.address, p.permit, p.issued, String(p.homes), String(p.district),
+              p.filed === "after" ? "After July 18, 2022" : "Within days of July 18, 2022",
+              p.financing === "private" ? "Private" : p.financing,
+            ])}
+          />
 
           <h3 id="calculator" className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3 scroll-mt-24">
             The rent calculator&rsquo;s assumptions

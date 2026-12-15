@@ -36,10 +36,10 @@
       id: "delivered", k: "Four years",
       h: "What MIN has produced",
       big: String(N.minAffordable), bigLabel: "affordable homes under MIN&rsquo;s requirement, July 2022 to 2025",
-      body: `<p>The City&rsquo;s 2025 Mixed Income Housing Program Report lists four finished buildings that owed MIN units.
-        Together they hold ${affAll} affordable homes; ${affAll - N.minAffordable} of those came from the voluntary density bonus, which two
-        of the buildings also used. MIN&rsquo;s payment option, open only for the last 5 of its 20 percentage points, has
-        raised nothing for the Housing Trust Fund.</p>
+      body: `<p>Four buildings have been finished under MIN, all in Kensington and Frankford. The City&rsquo;s 2025 Mixed
+        Income Housing Program Report counts ${N.minAffordable} MIN affordable homes in them.</p>
+        <p>Two of the four also used the City&rsquo;s voluntary density bonus, so they have some extra affordable homes. The
+        report gives one total for each of those buildings and does not say how many came from each program.</p>
         <ol class="al">${delivered.map((d) => `<li><b>${d.n}</b><span>${d.a}</span><em>${d.u} homes, ${d.aff} affordable &middot; ${d.prog} &middot; finished ${String(d.co).slice(0, 4)}</em></li>`).join("")}</ol>`,
       bigClass: "",
       view: { fit: "delivered" },
@@ -82,8 +82,11 @@
         permits inside MIN covered about ${fmt(zu.insideBase)} homes a year in projects of 10 or more. Under MIN, about
         ${fmt(zu.insidePost)}. In neighborhoods outside MIN with similar home prices, the drop was ${pct(zu.controlChg)}.</p>
         <p>The gap is ${gt(zu)} in homes and ${gt(zp)} in projects. Both ranges include zero, so across the overlay the
-        drop cannot yet be separated from the citywide slump. It is concentrated in District 3, West Philadelphia: a gap of
-        ${gt(Z.district3.units)} in homes. In District 7, Kensington to Frankford, the drop matches comparable areas.</p>
+        drop cannot yet be separated from the citywide slump. It is concentrated in District 3, West Philadelphia, where
+        the number of projects fell ${pct(Z.district3.projects.insideChg)}: a gap of ${gt(Z.district3.projects)}. In District 7,
+        Kensington to Frankford, the drop matches comparable areas.</p>
+        <p>Since July 2022, ${Z.kpi.private} privately financed projects of 10 or more homes filed under MIN&rsquo;s rules
+        have received zoning permits inside it.</p>
         <p>Counted by construction start instead, which includes projects zoned before MIN, the gap is ${sp.gap} points.</p>`,
       legend: [["dot", C.min, "Inside MIN, zoning permit July 2022 to July 2026"], ["ring", C.min, "Inside MIN, July 2016 to July 2020"],
         ["dot", C.cmp, "Comparable areas, July 2022 to July 2026"], ["ring", C.cmp, "Comparable areas, July 2016 to July 2020"]],
@@ -154,7 +157,8 @@
   }
   document.getElementById("method").innerHTML = [
     `Projects are zoning permits for new buildings or additions with 10 or more homes. Repeat permits on the same parcel
-     within three years are one project, dated by the first permit. Homes come from the permit text or, where it gives none,
+     within three years, and extensions of an earlier approval, are one project, dated by the first permit. Permits for
+     antennas, canopies and similar work are left out. Homes come from the permit text or, where it gives none,
      Build Philly Now&rsquo;s project records.`,
     `Inside MIN means inside the boundary in force on the permit date. Ranges are 95% ranges from resampling census tracts
      3,000 times.`,

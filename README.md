@@ -29,10 +29,11 @@ made so far and the known weak points.
 
 - MIN has produced 19 affordable units in four years, and its payment option has raised nothing (City program reports).
 - MIN applies only to zoning applications filed on or after July 18, 2022, so the main measure counts projects of 10+
-  homes by zoning permit date (`analysis/zoning_filings.py`). Homes in zoning permits fell 64% inside MIN against 41% in
-  comparable areas: a gap of 22 points whose 95% range (−7 to 49) includes zero.
-- The drop is concentrated in West Philadelphia's part of MIN (District 3: a gap of 35 points in homes, 2 to 63), above all
-  University City (−87% against −36% in the Center City core). In District 7 the change matches comparable areas.
+  homes by zoning permit date (`analysis/zoning_filings.py`). Homes in zoning permits fell 71% inside MIN against 46% in
+  comparable areas: a gap of 24 points (−8 to 51) whose 95% range includes zero.
+- Since July 2022, 21 privately financed projects of 10+ homes filed under MIN have received zoning permits inside it.
+- The drop is concentrated in West Philadelphia's part of MIN (District 3: projects fell 74% against 45%, a gap of
+  28 points (8 to 50)), above all University City (−92% in homes against −37% in the Center City core). In District 7 the change matches comparable areas.
 - Counted by construction start instead, which mixes in projects zoned before MIN, the gap is smaller: 6 points in projects
   (−11 to 22).
 - Site by site, parcels zoned for 10+ homes inside MIN became about half as likely to get a project, but not near the
