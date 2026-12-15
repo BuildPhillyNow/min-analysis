@@ -1,5 +1,6 @@
 "use client";
 
+import { StatTiles } from "@/components/data/DataParts";
 import { PageSection } from "@/components/layout/PageSection";
 import { DataTable } from "@/components/ui/DataTable";
 import { UNIT_LOSS, MIN_PIPELINE } from "@/data/min-stats";
@@ -42,11 +43,7 @@ const RENT_ROWS = UNIT_SIZES.map(({ id, label }) => {
   const rents = Object.values(calc.newBuildingRent[id]);
   const avgNew = Math.round(rents.reduce((sum, v) => sum + v, 0) / rents.length);
   const aff = Math.round(calc.cityGross40[id] * (1 - calc.utilityAllowance));
-  const need = (be: number) => (be - SET_ASIDE * aff) / (1 - SET_ASIDE);
-  const needLow = need(calc.breakEven[id].low);
-  const needHigh = need(calc.breakEven[id].high);
-  const clear = rents.filter((r) => r >= needLow).length;
-  return { label, avgNew, aff, needLow, needHigh, clear, total: rents.length, subsidy: Math.max(avgNew - aff, 0) };
+  return { label, avgNew, aff, total: rents.length, subsidy: Math.max(avgNew - aff, 0) };
 });
 const TWO_BR = RENT_ROWS[2];
 
@@ -62,10 +59,10 @@ export default function MemoPage() {
               Build Philly Now
             </span>
           </div>
-          <div className="text-sm text-gray-500 uppercase tracking-widest mb-4">
+          <div className="text-[11px] font-bold text-bpn-green uppercase tracking-[0.14em] mb-3">
             Memorandum
           </div>
-          <div className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm text-gray-700 mb-6">
+          <div className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm text-bpn-ink text-[15px] leading-relaxed mb-6">
             <span className="font-bold">TO:</span>
             <span>Members of Philadelphia City Council</span>
             <span className="font-bold">FROM:</span>
@@ -82,13 +79,13 @@ export default function MemoPage() {
             <a
               href="/BPN_MIN_Memo.pdf"
               download
-              className="inline-block px-4 py-2 bg-bpn-green text-white rounded text-sm font-medium hover:bg-bpn-green-dark transition-colors"
+              className="inline-block px-4 py-2 bg-bpn-green text-white text-sm font-medium hover:bg-bpn-green-dark transition-colors"
             >
               Download Memo (PDF) →
             </a>
             <a
               href="/data/"
-              className="inline-block px-4 py-2 border border-bpn-green text-bpn-green rounded text-sm font-medium hover:bg-bpn-cream transition-colors"
+              className="inline-block px-4 py-2 border border-bpn-green text-bpn-green text-sm font-medium hover:bg-bpn-cream transition-colors"
             >
               Full Data Package →
             </a>
@@ -99,10 +96,10 @@ export default function MemoPage() {
       {/* Executive Summary */}
       <PageSection>
         <div className="max-w-4xl mx-auto prose-sm">
-          <h2 className="font-(family-name:--font-display) text-2xl font-black mb-4">
+          <h2 className="font-(family-name:--font-display) text-[26px] leading-tight text-bpn-ink mb-4">
             Executive Summary
           </h2>
-          <p className="text-gray-700 mb-3">
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
             Philadelphia&rsquo;s Mixed Income Neighborhoods (MIN) overlay requires 20%
             of the homes in residential developments of 10 or more units to be affordable,
             rented to households earning up to 40% of area median income (AMI), or sold to
@@ -111,7 +108,7 @@ export default function MemoPage() {
             district map, about 1,340 of the overlay&rsquo;s roughly 38,500 parcels sit in
             District 4 and about 260 in District 8.
           </p>
-          <p className="text-gray-700 mb-3">
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
             MIN has delivered {UNIT_LOSS.affordableUnitsProduced} affordable units in four
             years, all in District 7, and its payment option has raised nothing. This memo
             asks whether it is also holding back private development. MIN applies only to
@@ -119,7 +116,7 @@ export default function MemoPage() {
             projects of 10 or more homes when they receive their zoning permit, inside the
             overlay and in comparable parts of the city, before and after MIN took effect.
           </p>
-          <p className="text-gray-700 mb-3">
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
             Homes in zoning permits fell {drop(Z.main.units.insideChg)} inside MIN and{" "}
             {drop(Z.main.units.controlChg)} in comparable areas, a gap of {gapText(Z.main.units)}.
             Since July 2022, only {Z.kpi.private} privately financed projects of 10 or more homes
@@ -135,34 +132,18 @@ export default function MemoPage() {
             mandate would bite. The City should fund the mandate or repeal it.
           </p>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 my-6">
-            <div className="bg-bpn-card border-l-4 border-min-red rounded-r-md p-3 text-center">
-              <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">
-                −{drop(Z.main.units.insideChg)}
-              </div>
-              <div className="text-xs text-gray-600">homes in zoning permits inside MIN, against 2016&ndash;2020</div>
-            </div>
-            <div className="bg-bpn-card border-l-4 border-bpn-green rounded-r-md p-3 text-center">
-              <div className="font-(family-name:--font-display) font-black text-2xl">
-                −{drop(Z.main.units.controlChg)}
-              </div>
-              <div className="text-xs text-gray-600">the same measure in comparable areas outside MIN</div>
-            </div>
-            <div className="bg-bpn-card border-l-4 border-min-red rounded-r-md p-3 text-center">
-              <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">
-                {hoodUC.projectsBefore} → {hoodUC.projectsUnder}
-              </div>
-              <div className="text-xs text-gray-600">projects of 10+ homes zoned in University City, before MIN and under it</div>
-            </div>
-            <div className="bg-bpn-card border-l-4 border-bpn-green rounded-r-md p-3 text-center">
-              <div className="font-(family-name:--font-display) font-black text-2xl">
-                {UNIT_LOSS.affordableUnitsProduced}
-              </div>
-              <div className="text-xs text-gray-600">affordable units delivered in four years</div>
-            </div>
+          <div className="my-8">
+            <StatTiles
+              tiles={[
+                { big: `−${drop(Z.main.units.insideChg)}`, red: true, label: "homes in zoning permits inside MIN", sub: "against 2016–2020" },
+                { big: `−${drop(Z.main.units.controlChg)}`, label: "the same measure in comparable areas outside MIN" },
+                { big: `${hoodUC.projectsBefore} → ${hoodUC.projectsUnder}`, red: true, label: "projects of 10+ homes zoned in University City", sub: "before MIN and under it" },
+                { big: String(UNIT_LOSS.affordableUnitsProduced), label: "affordable units delivered in four years" },
+              ]}
+            />
           </div>
 
-          <p className="text-gray-700">
+          <p className="text-bpn-ink text-[15px] leading-relaxed">
             Near transit, the larger buildings the zoning code allows inside MIN come
             only with the 20% requirement, so transit-oriented zoning adds homes there
             only where a project can carry the mandate. Meanwhile, the city&rsquo;s voluntary Mixed Income Housing Bonus
@@ -180,7 +161,7 @@ export default function MemoPage() {
       {/* Section 1: Zoning permits */}
       <PageSection background="cream">
         <div className="max-w-4xl mx-auto">
-          <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
+          <h2 className="font-(family-name:--font-display) text-[26px] leading-tight text-bpn-ink mb-4">
             1. Fewer Homes Proposed Inside MIN, Mostly in West Philadelphia
           </h2>
           <DataTable
@@ -193,7 +174,7 @@ export default function MemoPage() {
               ["Homes in comparable areas", fmt(Math.round(Z.main.units.controlBase)), fmt(Math.round(Z.main.units.controlPost)), `−${drop(Z.main.units.controlChg)}`],
             ]}
           />
-          <p className="text-sm text-gray-600 mt-3">
+          <p className="text-[13px] leading-relaxed text-bpn-muted mt-3">
             MIN applies to zoning applications filed on or after July 18, 2022; a building
             permit issued since then can belong to a project zoned under the old rules, so
             projects are counted by zoning permit date. The count covers zoning permits for
@@ -204,7 +185,7 @@ export default function MemoPage() {
             ends in July 2020 because the two years after it were distorted by the deadlines
             for the 10-year tax abatement, which pulled projects forward across the city.
           </p>
-          <p className="text-sm text-gray-600 mt-3">
+          <p className="text-[13px] leading-relaxed text-bpn-muted mt-3">
             The gap is {gapText(Z.main.units)} in homes and {gapText(Z.main.projects)} in
             projects. In {Math.round(Z.main.units.sharePositive * 100)}% of resampled
             estimates the gap in homes is above zero, but its 95% range includes zero.
@@ -220,7 +201,7 @@ export default function MemoPage() {
             comparable areas.
           </p>
 
-          <h3 className="font-(family-name:--font-display) text-lg font-black mt-8 mb-3">
+          <h3 className="font-(family-name:--font-display) text-xl leading-tight mt-8 mb-3">
             Where the drop is
           </h3>
           <DataTable
@@ -232,26 +213,26 @@ export default function MemoPage() {
               zRow("District 7 (Kensington to Frankford)", Z.district7, "comparable areas", true),
             ]}
           />
-          <p className="text-sm text-gray-600 mt-3">
+          <p className="text-[13px] leading-relaxed text-bpn-muted mt-3">
             District 7 had few large projects before 2020, so
             its range is too wide to report. Its change matches the comparable areas because building fell sharply in both, so no gap there means an area-wide slump, not healthy building.
           </p>
 
-          <p className="text-gray-700 mt-6 mb-3">
+          <p className="text-bpn-ink text-[15px] leading-relaxed mt-6 mb-3">
             <strong>Construction starts tell a weaker version of the same story.</strong>{" "}
             Counted by building permit date, which includes projects zoned before MIN,
             starts fell {drop(E.main.projects.insideChg)} inside MIN and{" "}
             {drop(E.main.projects.controlChg)} in comparable areas, a gap of{" "}
             {gapText(E.main.projects)} in projects and {gapText(E.main.units)} in homes.
           </p>
-          <p className="text-gray-700 mb-3">
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
             <strong>Sites.</strong> Among {fmt(E.parcelOdds.sites)} privately owned parcels
             already zoned for 10 or more homes, a site inside MIN became about half as likely
             to get a project as a site in a tract with similar prices outside it (odds ratio{" "}
             {E.parcelOdds.matched.or}, 95% range {E.parcelOdds.matched.low} to{" "}
             {E.parcelOdds.matched.high}).
           </p>
-          <p className="text-sm text-gray-600 mt-3">
+          <p className="text-[13px] leading-relaxed text-bpn-muted mt-3">
             Because the overlay-wide ranges include zero, this memo does not estimate a
             number of homes lost.
           </p>
@@ -261,10 +242,10 @@ export default function MemoPage() {
       {/* Section 2: Where MIN bites */}
       <PageSection>
         <div className="max-w-4xl mx-auto">
-          <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
+          <h2 className="font-(family-name:--font-display) text-[26px] leading-tight text-bpn-ink mb-4">
             2. Where MIN Bites
           </h2>
-          <p className="text-gray-700 mb-4">
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-4">
             The drop is uneven across the overlay. In University City, the City&rsquo;s neighborhood around Penn and
             Drexel, <strong>{hoodUC.projectsBefore} projects</strong> of 10 or more homes ({fmt(hoodUC.homesBefore)}{" "}
             homes) got zoning permits in the four years before MIN, and <strong>{hoodUC.projectsUnder}</strong> in four
@@ -283,7 +264,7 @@ export default function MemoPage() {
             ])}
             highlightRow={0}
           />
-          <p className="text-sm text-gray-600 mt-3">
+          <p className="text-[13px] leading-relaxed text-bpn-muted mt-3">
             Neighborhoods with at least {HOODS.showMinBefore} projects in either period; every neighborhood, and each
             step of the rent gap with its source, is on the Data page. These are plain counts; most neighborhoods have
             too few projects for a statistical range. The largest University City project started before MIN had{" "}
@@ -297,15 +278,15 @@ export default function MemoPage() {
       {/* Section 3: Limits */}
       <PageSection background="cream">
         <div className="max-w-4xl mx-auto">
-          <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
+          <h2 className="font-(family-name:--font-display) text-[26px] leading-tight text-bpn-ink mb-4">
             3. What the Evidence Cannot Show
           </h2>
-          <p className="text-gray-700 mb-4">
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-4">
             These comparisons cannot prove MIN caused the overlay-wide decline. Interest
             rates, construction costs and the end of the full tax abatement hit the whole
             city. Four findings limit what can be claimed.
           </p>
-          <p className="text-gray-700 mb-3">
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
             <strong>MIN areas had a boom of their own just before MIN.</strong> From
             2016&ndash;18 to 2018&ndash;20, projects in zoning permits rose{" "}
             {Z.placebo2018.insideProjects}% inside MIN&rsquo;s boundaries and fell{" "}
@@ -319,7 +300,7 @@ export default function MemoPage() {
             year to July 2026, with only {zLatest.inside} projects. The share has fallen, not
             recovered.
           </p>
-          <p className="text-gray-700 mb-3">
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
             <strong>Near the MIN line the result depends on the district and on how wide a
             strip is compared.</strong> This test uses construction starts. In District 7 there is no gap at any distance:
             project starts fell {drop(D7_2500.insideChg)} inside MIN and{" "}
@@ -343,7 +324,7 @@ export default function MemoPage() {
               gapText(r.projects),
             ])}
           />
-          <p className="text-gray-700 mb-3 mt-3">
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3 mt-3">
             A site-by-site model of {fmt(E.parcelOdds.sites)} parcels zoned for 10 or more
             homes finds a larger effect: against the city as a whole, a MIN site&rsquo;s odds
             of getting a project fell by more than half (odds ratio {E.parcelOdds.citywide.or},
@@ -351,7 +332,7 @@ export default function MemoPage() {
             sites within 1,500 feet of the line there is no difference ({E.parcelOdds.near1500.or},
             range {E.parcelOdds.near1500.low} to {E.parcelOdds.near1500.high}).
           </p>
-          <p className="text-gray-700 mb-3">
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
             <strong>Projects that get zoning permits under MIN go on to building
             permits at the same rate as elsewhere.</strong>
           </p>
@@ -363,19 +344,19 @@ export default function MemoPage() {
               ["Comparable areas", String(E.conversion.controlUnderMin.projects), `${E.conversion.controlUnderMin.m12}%`, `${E.conversion.controlUnderMin.m18}%`, `${E.conversion.controlUnderMin.m24}%`, `${E.conversion.controlUnderMin.ever}%`],
             ]}
           />
-          <p className="text-sm text-gray-600 mt-3 mb-3">
+          <p className="text-[13px] leading-relaxed text-bpn-muted mt-3 mb-3">
             For zoning permits issued in 2020 to 2022, about{" "}
             {E.conversion.insideBefore.m24}% inside MIN and {E.conversion.controlBefore.m24}%
             in comparable areas reached a building permit within two years. Conversion
             has slowed everywhere, and about as much inside MIN as outside it.
           </p>
-          <p className="text-gray-700 mb-3">
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
             <strong>Counted by construction start, new buildings alone show no gap.</strong>{" "}
             For construction starts that include new residential construction, the gap is{" "}
             {E.newResidential.projects.gap} points in projects (range{" "}
             {sg(E.newResidential.projects.gapLow)} to {E.newResidential.projects.gapHigh}).
           </p>
-          <p className="text-sm text-gray-600 mt-4">
+          <p className="text-[13px] leading-relaxed text-bpn-muted mt-4">
             Earlier versions of this memo estimated that MIN deterred about 450
             new-construction homes, or 1,000 to 1,400 homes counting conversions, and
             showed larger figures from a comparison within Districts 3 and 7. We have
@@ -389,7 +370,7 @@ export default function MemoPage() {
       {/* Section 4: MIHB Comparison */}
       <PageSection>
         <div className="max-w-4xl mx-auto">
-          <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
+          <h2 className="font-(family-name:--font-display) text-[26px] leading-tight text-bpn-ink mb-4">
             4. The Voluntary Bonus Outperformed the Mandate
           </h2>
           <DataTable
@@ -402,7 +383,7 @@ export default function MemoPage() {
               ["Geography", "Citywide", "Parts of Districts 3 and 7; about 1,600 parcels now in Districts 4 and 8"],
             ]}
           />
-          <p className="text-gray-700 mt-4">
+          <p className="text-bpn-ink text-[15px] leading-relaxed mt-4">
             MIN lets a developer pay a fee for only the last 5 of its 20 points, and only
             with a Planning and Development waiver (&sect;14-533(3)(b)(.1)). The fee is
             $9 per square foot of the maximum floor area allowed in RM-2/3/4, RMX, IRMX
@@ -418,51 +399,45 @@ export default function MemoPage() {
       {/* Section 5: Rents */}
       <PageSection background="cream">
         <div className="max-w-4xl mx-auto">
-          <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
+          <h2 className="font-(family-name:--font-display) text-[26px] leading-tight text-bpn-ink mb-4">
             5. How High Would Rents Have to Go?
           </h2>
-          <p className="text-gray-700 mb-3">
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
             An unfunded mandate has no public money behind it: the market-rate units must
             carry the discount on the 20% set aside at 40% of area median income. A new
             building covers its costs only if its blended rent reaches what the building
-            needs. Using the break-even rents from BPN&rsquo;s pro forma, the City&rsquo;s
-            2026 rent limits and Zillow&rsquo;s {calc.zoriMonth} rent index for the eight
-            ZIP codes that cover MIN, the market rents needed are well above what new
-            buildings there would rent for.
+            needs. Comparing the City&rsquo;s 2026 rent limits with Zillow&rsquo;s {calc.zoriMonth} rent
+            index for the eight ZIP codes that cover MIN, adjusted to a new building, the
+            affordable rent sits far below what a new unit would rent for.
           </p>
           <DataTable
             caption={`Rent for a new unit, by size: what MIN needs against the average in the eight MIN ZIP codes (${calc.zoriMonth})`}
-            headers={["Unit", "Affordable rent at 40% AMI", "Market rent needed to self-finance", "Average new-building rent", "ZIP codes that clear it", "Cost to fund per affordable unit"]}
+            headers={["Unit", "Affordable rent at 40% AMI", "Average new-building rent", "Cost to fund per affordable unit"]}
             rows={RENT_ROWS.map((r) => [
               r.label,
               `${usd(r.aff)} a month`,
-              `${usd(r.needLow)} to ${usd(r.needHigh)}`,
               usd(r.avgNew),
-              `${r.clear} of ${r.total}`,
               `${usd(r.subsidy)} a month (${usd(r.subsidy * 12)} a year)`,
             ])}
           />
-          <p className="text-gray-700 mt-4">
-            At MIN&rsquo;s settings no ZIP code clears the line for any unit size. Funding
+          <p className="text-bpn-ink text-[15px] leading-relaxed mt-4">
+            At MIN&rsquo;s settings the affordable rent is below a new unit&rsquo;s market rent in every size. Funding
             the affordable units instead would take roughly {usd(TWO_BR.subsidy)} a month
             ({usd(TWO_BR.subsidy * 12)} a year) for each affordable 2-bedroom, the gap
             between what a new one rents for and the affordable rent. The interactive
             calculator on the MIN analysis site shows the same figures for other unit
             sizes and depths of affordability.
           </p>
-          <p className="text-sm text-gray-600 mt-3">
-            This is a model estimate for one typical building, and it measures cost
-            break-even, not the return a lender may require. Break-even rents are shown as
-            a range across land costs; affordable rents are the City&rsquo;s 2026 gross
-            limits less a 10% utility allowance.
-          </p>
+          <p className="text-[13px] leading-relaxed text-bpn-muted mt-3">
+            Market rents are Zillow&rsquo;s index adjusted to a new building by BPN; affordable rents are the
+            City&rsquo;s 2026 gross limits less a 10% utility allowance.</p>
         </div>
       </PageSection>
 
       {/* Section 6: MIN Pipeline */}
       <PageSection>
         <div className="max-w-4xl mx-auto">
-          <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
+          <h2 className="font-(family-name:--font-display) text-[26px] leading-tight text-bpn-ink mb-4">
             6. MIN&rsquo;s Pipeline
           </h2>
           <DataTable
@@ -475,7 +450,7 @@ export default function MemoPage() {
               ["Recent zoning permit", String(MIN_PIPELINE.zoningOnly.recent.projects), fmt(MIN_PIPELINE.zoningOnly.recent.totalUnits), fmt(MIN_PIPELINE.zoningOnly.recent.affordableUnits)],
             ]}
           />
-          <p className="text-xs text-gray-500 mt-2">
+          <p className="text-[12px] text-bpn-muted mt-2">
             Projects subject to MIN&rsquo;s requirement, from Build Philly Now&rsquo;s review of City
             permits. &ldquo;Stalled&rdquo; means 18 months or more since the zoning permit with no
             building permit. None of the 19 projects is in the City&rsquo;s inventory of subsidized
@@ -487,16 +462,16 @@ export default function MemoPage() {
       {/* Section 7: TOC Impact */}
       <PageSection background="cream">
         <div className="max-w-4xl mx-auto">
-          <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
+          <h2 className="font-(family-name:--font-display) text-[26px] leading-tight text-bpn-ink mb-4">
             7. MIN and Transit-Oriented Zoning
           </h2>
-          <p className="text-gray-700 mb-3">
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
             The Transit-Oriented Communities (/TOC) overlay, amended in June 2026, covers
             lots within a quarter mile of 13 Market-Frankford Line stations. It overlaps
             MIN in West Philadelphia and Kensington, and every /TOC lot in the 7th
             Council District is now inside MIN (&sect;14-533(1)(b)).
           </p>
-          <p className="text-gray-700 mb-3">
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
             MIN does not take density away near transit. &sect;14-513(5)(a)(.2) leaves MIN
             lots out of the 30% floor-area increase that /TOC gives CMX-3, CMX-4 and CMX-5
             lots, but MIN&rsquo;s own table sets higher limits: 800% of lot area for
@@ -506,7 +481,7 @@ export default function MemoPage() {
             homes near transit therefore depend on whether projects can carry the mandate
             without subsidy.
           </p>
-          <p className="text-sm text-gray-600 mt-3">
+          <p className="text-[13px] leading-relaxed text-bpn-muted mt-3">
             Earlier versions of this memo reported a 1,364-unit loss from a statutory block
             on the transit floor-area bonus, and a district table built on it. We have
             withdrawn those figures. They treated the exclusion in &sect;14-513(5)(a)(.2) as
@@ -520,10 +495,10 @@ export default function MemoPage() {
       {/* Section 8: Peer Cities */}
       <PageSection>
         <div className="max-w-4xl mx-auto">
-          <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
+          <h2 className="font-(family-name:--font-display) text-[26px] leading-tight text-bpn-ink mb-4">
             8. Other Cities Found a Better Way
           </h2>
-          <p className="text-gray-700 mb-4">
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-4">
             Portland began requiring affordable units in new buildings of 20 or more
             homes in 2017, with limited offsets. In 2024, Portland and Multnomah County
             changed the program so that property tax exemptions fully offset its cost;
@@ -540,12 +515,12 @@ export default function MemoPage() {
       {/* Section 9: Recommendations */}
       <PageSection background="cream">
         <div className="max-w-4xl mx-auto">
-          <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
+          <h2 className="font-(family-name:--font-display) text-[26px] leading-tight text-bpn-ink mb-4">
             9. Recommendations
           </h2>
           <div className="space-y-4">
             <div className="flex gap-3">
-              <span className="font-(family-name:--font-display) font-black text-xl text-bpn-green">1.</span>
+              <span className="font-(family-name:--font-display) text-xl text-bpn-green">1.</span>
               <div>
                 <strong>Fund the gap.</strong> Pay the difference between market and
                 affordable rents, about {usd(TWO_BR.subsidy)} a month for each affordable
@@ -555,7 +530,7 @@ export default function MemoPage() {
               </div>
             </div>
             <div className="flex gap-3">
-              <span className="font-(family-name:--font-display) font-black text-xl text-bpn-green">2.</span>
+              <span className="font-(family-name:--font-display) text-xl text-bpn-green">2.</span>
               <div>
                 <strong>Adjust rates and ratios.</strong> Align set-aside percentages
                 and AMI targets with what the market can deliver given available
@@ -563,7 +538,7 @@ export default function MemoPage() {
               </div>
             </div>
             <div className="flex gap-3">
-              <span className="font-(family-name:--font-display) font-black text-xl text-bpn-green">3.</span>
+              <span className="font-(family-name:--font-display) text-xl text-bpn-green">3.</span>
               <div>
                 <strong>Broaden the fee-in-lieu waiver.</strong>{" "}
                 MIN&rsquo;s buyout reaches only the last 5 of its 20 points and needs a
@@ -574,7 +549,7 @@ export default function MemoPage() {
               </div>
             </div>
             <div className="flex gap-3">
-              <span className="font-(family-name:--font-display) font-black text-xl text-bpn-green">4.</span>
+              <span className="font-(family-name:--font-display) text-xl text-bpn-green">4.</span>
               <div>
                 <strong>Require calibration studies.</strong> Review the program every
                 two years against construction costs and market rents.
@@ -587,19 +562,19 @@ export default function MemoPage() {
       {/* Closing */}
       <PageSection background="cream">
         <div className="max-w-3xl mx-auto text-center">
-          <p className="text-gray-700 text-lg">
+          <p className="text-bpn-ink text-lg leading-relaxed">
             Mixed-income neighborhoods can remain the goal. What needs to change is
             asking private buildings to pay for them alone. Portland now pays for its
             program, and Oregon will require its neighbors to do the same.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3 print:hidden">
-            <a href="/#q2" className="px-4 py-2 bg-bpn-green text-white rounded text-sm font-bold hover:bg-bpn-green-dark">
+            <a href="/#q2" className="px-4 py-2 bg-bpn-green text-white text-sm font-bold hover:bg-bpn-green-dark">
               The evidence →
             </a>
-            <a href="/data/" className="px-4 py-2 bg-bpn-green text-white rounded text-sm font-medium hover:bg-bpn-green-dark">
+            <a href="/data/" className="px-4 py-2 bg-bpn-green text-white text-sm font-medium hover:bg-bpn-green-dark">
               Data Download →
             </a>
-            <a href="https://map.buildphillynow.org" className="px-4 py-2 border border-bpn-green text-bpn-green rounded text-sm font-medium hover:bg-bpn-cream">
+            <a href="https://map.buildphillynow.org" className="px-4 py-2 border border-bpn-green text-bpn-green text-sm font-medium hover:bg-bpn-cream">
               Explore the Map →
             </a>
           </div>

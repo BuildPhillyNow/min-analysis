@@ -181,8 +181,8 @@ const FaqGroup = ({ items }: { items: Faq[] }) => (
   <div className="space-y-8 max-w-3xl">
     {items.map((f) => (
       <div key={f.id} id={f.id} className="scroll-mt-24">
-        <h3 className="font-(family-name:--font-display) text-lg font-black mb-2">{f.q}</h3>
-        <div className="text-gray-700 space-y-3">{f.a}</div>
+        <h3 className="font-(family-name:--font-display) text-[19px] leading-snug text-bpn-ink mb-2">{f.q}</h3>
+        <div className="text-bpn-ink text-[15px] leading-relaxed space-y-3">{f.a}</div>
       </div>
     ))}
   </div>

@@ -51,8 +51,8 @@ const NAV = [
 const DataPage = () => (
   <>
     <PageHero
-      title="Data and methods"
-      subtitle="The records, code and tests behind this analysis, including the results that cut against our findings."
+      title="Data &amp; Methodology"
+      subtitle="The datasets, code and methods behind this analysis, and the results that cut against its findings."
     />
     <PageSection>
       <StatTiles tiles={TILES} />
