@@ -7,7 +7,7 @@
   const sg = (n) => (n < 0 ? `−${Math.abs(n)}` : String(n));
   const C = { min: "#931010", cmp: "#3566B0", core: "#3566B0", gray: "#8a847c", green: "#00844D", blue: "#3566B0", ochre: "#B07A1F" };
 
-  const Z = N.zoning, zu = Z.main.units, zp = Z.main.projects, zuc = Z.ucVsCore.units, sp = N.main.projects;
+  const Z = N.zoning, zu = Z.main.units, zp = Z.main.projects, sp = N.main.projects;
   const b = N.built, share = (l) => Z.yearlyShare.find((y) => y.label === l);
   const before = Z.yearlyShare.filter((y) => ["2017–18", "2018–19", "2019–20", "2020–21", "2021–22"].includes(y.label));
   const gt = (x) => `${sg(x.gap)} points (${sg(x.gapLow)} to ${x.gapHigh})`;
@@ -24,15 +24,23 @@
   const rateRow = (label, v, color) => `<div style="display:grid;grid-template-columns:118px 1fr 34px;gap:6px;align-items:center;font-size:11.5px">
       <span style="color:var(--muted)">${label}</span><span style="height:11px;width:${v}%;background:${color}"></span><span><b>${v}%</b></span></div>`;
   const rateBars = [["Inside MIN", rate(zu), C.min], ["District 3", rate(Z.district3.units), C.min],
-    ["University City", rate(zuc), C.min], ["District 7", rate(Z.district7.units), C.min],
-    ["Comparable areas", Math.round((zu.controlPost / zu.controlBase) * 100), C.cmp],
-    ["Center City core", Math.round((zuc.controlPost / zuc.controlBase) * 100), C.cmp]].map((r) => rateRow(...r)).join("");
-  const ucMax = Math.max(N.zuc.uc.before.homes, N.zuc.core.before.homes, N.zuc.uc.underMin.homes, N.zuc.core.underMin.homes);
-  const ucRow = (label, a, bb, color) => `<div style="font-size:11.5px"><span style="color:var(--muted)">${label}</span>
-      <div style="display:grid;grid-template-columns:70px 1fr 40px;gap:6px;align-items:center"><span>2016&ndash;20</span><span style="height:9px;width:${(a / ucMax) * 100}%;background:#b9b1a7"></span><span>${fmt(a)}</span>
-      <span>2022&ndash;26</span><span style="height:9px;width:${(bb / ucMax) * 100}%;background:${color}"></span><span><b>${fmt(bb)}</b></span></div></div>`;
-  const ucBars = ucRow("University City, homes", N.zuc.uc.before.homes, N.zuc.uc.underMin.homes, C.min)
-    + ucRow("Center City core, homes", N.zuc.core.before.homes, N.zuc.core.underMin.homes, C.core);
+    ["District 7", rate(Z.district7.units), C.min],
+    ["Comparable areas", Math.round((zu.controlPost / zu.controlBase) * 100), C.cmp]].map((r) => rateRow(...r)).join("");
+  // Where MIN bites: homes in zoning permits by City neighborhood, before MIN and under it
+  const H = N.hoods;
+  const hBig = H.rows.filter((r) => Math.max(r.projectsBefore, r.projectsUnder) >= H.showMinBefore);
+  const hRest = H.rows.filter((r) => !hBig.includes(r));
+  const hRows = hBig.concat([{ name: `${hRest.length} other neighborhoods`, homesBefore: hRest.reduce((a, r) => a + r.homesBefore, 0),
+    homesUnder: hRest.reduce((a, r) => a + r.homesUnder, 0), projectsBefore: hRest.reduce((a, r) => a + r.projectsBefore, 0),
+    projectsUnder: hRest.reduce((a, r) => a + r.projectsUnder, 0), gap2: null }]);
+  const hMax = Math.max(...hRows.map((r) => Math.max(r.homesBefore, r.homesUnder)));
+  const hRow = (r) => `<div style="font-size:11.5px;margin-bottom:5px"><div style="display:flex;justify-content:space-between;gap:6px">
+      <span><b>${r.name}</b></span><span style="color:var(--muted)">${r.gap2 ? `gap $${fmt(r.gap2)}/mo` : ""}</span></div>
+      <div style="display:grid;grid-template-columns:1fr 44px;gap:2px 6px;align-items:center">
+      <span style="height:8px;width:${(r.homesBefore / hMax) * 100}%;background:#b9b1a7"></span><span>${fmt(r.homesBefore)}</span>
+      <span style="height:8px;width:${(r.homesUnder / hMax) * 100}%;min-width:${r.homesUnder ? 2 : 0}px;background:${C.min}"></span><span><b>${fmt(r.homesUnder)}</b></span></div></div>`;
+  const hoodBars = hRows.map(hRow).join("");
+  const hUC = H.rows.find((r) => r.name === "University City");
 
   const STEPS = [
     {
@@ -128,18 +136,17 @@
     },
     {
       id: "uc", k: "The sharpest drop",
-      h: "University City stopped tracking Center City",
-      big: `−${pct(zuc.insideChg)}`, bigClass: "min", bigLabel: `homes in zoning permits in University City; −${pct(zuc.controlChg)} in the Center City core`,
-      body: `<p>University City is the one place outside Center City where high-rise housing has been built in volume, and it is
-        inside MIN. Projects of 10+ homes with zoning permits:</p>
-        <div style="display:flex;flex-direction:column;gap:4px;margin:8px 0 10px">${ucBars}</div>
-        <p>The gap in homes is <b>${sg(zuc.gap)} points</b> (${sg(zuc.gapLow)} to ${zuc.gapHigh}), a range that clears zero. The
-        counts are small, and other causes, such as the wave of laboratory building in University City after 2021, have not
-        been tested.</p>`,
-      legend: [["dot", C.min, "University City, July 2022 to July 2026"], ["dot", C.core, "Center City core, July 2022 to July 2026"],
-        ["line", "#1a1a1a", "University City District; Center City core"]],
-      view: { center: [-75.188, 39.954], zoom: 13.1 },
-      layers: ["overlay-faint", "uc"],
+      h: "Where MIN bites",
+      big: `${hUC.projectsBefore} → ${hUC.projectsUnder}`, bigClass: "min",
+      bigLabel: "projects of 10+ homes zoned in University City, four years before MIN against four years under it",
+      body: `<p>The drop is uneven. Homes in zoning permits for projects of 10+, <span style="color:#8a847c">2016&ndash;20</span>
+        against <b style="color:${C.min}">2022&ndash;26</b>, with the monthly gap between a new 2-bedroom&rsquo;s market rent and MIN&rsquo;s rent:</p>
+        <div style="margin:8px 0 10px">${hoodBars}</div>
+        <p>Comparable areas fell <b>${Math.abs(Math.round(H.comparison.homesChg))}%</b>. The gap is $1,300+ a month in the four
+        neighborhoods that fell most; Frankford, where it is smallest, gained. Plain counts; most neighborhoods are too small for a statistical range.</p>`,
+      legend: [["fill", C.min, "Fell more than comparable areas"], ["fill", "#b9b1a7", "Fell less, or grew"]],
+      view: { center: [-75.175, 39.968], zoom: 11.6 },
+      layers: ["overlay-faint", "hoods"],
     },
     {
       id: "cost", k: "The choice",
@@ -214,7 +221,7 @@
   const LAYERS = {
     overlay: ["overlay-fill", "overlay-line"], "overlay-faint": ["overlay-faint"], districts: ["districts-line"],
     delivered: ["delivered-circle", "delivered-num"], built: ["built-circle"], since: ["since-circle"],
-    then: ["starts-before"], now: ["starts-under"], uc: ["uc-under", "ucd-line", "core-line"],
+    then: ["starts-before"], now: ["starts-under"], uc: ["uc-under", "ucd-line", "core-line"], hoods: ["hoods-fill", "hoods-line"],
   };
 
   map.on("load", () => {
@@ -250,6 +257,11 @@
     dot("uc-under", "ucAll", ["==", ["get", "p"], "under"], ucColor);
     map.addLayer({ id: "ucd-line", type: "line", source: "ucd", ...vis, paint: { "line-color": "#1a1a1a", "line-width": 1.4 } });
     map.addLayer({ id: "core-line", type: "line", source: "ccCore", ...vis, paint: { "line-color": "#1a1a1a", "line-width": 1.4, "line-dasharray": [2, 2] } });
+    map.addSource("hoods", { type: "geojson", data: M.hoods });
+    const fellMore = ["<", ["get", "chg"], H.comparison.homesChg / 100];
+    map.addLayer({ id: "hoods-fill", type: "fill", source: "hoods", ...vis,
+      paint: { "fill-color": ["case", fellMore, C.min, "#b9b1a7"], "fill-opacity": ["case", fellMore, 0.55, 0.45] } });
+    map.addLayer({ id: "hoods-line", type: "line", source: "hoods", ...vis, paint: { "line-color": "#fff", "line-width": 1 } });
     map.addLayer({ id: "delivered-circle", type: "circle", source: "delivered", ...vis, paint: {
       "circle-radius": 11, "circle-color": C.green, "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
     map.addLayer({ id: "delivered-num", type: "symbol", source: "delivered", ...vis,

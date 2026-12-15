@@ -6,6 +6,8 @@ Sources, matched to the zoning-permit cohort (data/zoning_filings_cohort.csv) by
 - data/hud_lihtc_philadelphia.csv: HUD's LIHTC database, Philadelphia rows; placed in service through 2024, so it
   covers projects zoned before about 2021 and misses newer 4% bond deals.
 - data/mih_projects_2025.csv: the City's 2025 Mixed Income Housing Program Report, every MIN and bonus development.
+- data/dhcd_affordable_housing_production.geojson: the City's list of affordable projects it funded, complete or
+  under construction (not preservation of occupied buildings). Catches 4% bond deals, which take City gap money.
 - NOT_PRIVATE in zoning_filings.py: projects read by hand.
 A project is MIN-compliant if its zoning application was filed on or after July 18, 2022 (dated by permit number) and
 it is privately financed. Projects whose number is too close to the date to place count as filed under the old rules
@@ -65,7 +67,13 @@ def main():
     # New construction only (TYPE 1): acquisition-rehab deals such as University Square, 3901 Market St, add no homes.
     hud = hud[(pd.to_numeric(hud.YR_ALLOC, errors="coerce").fillna(0) >= 2012) & (hud.TYPE == "1")]
     mih = pd.read_csv(DATA / "mih_projects_2025.csv").dropna(subset=["address"])
-    tc = {**index(phfa.address, ["PHFA 9% award"] * len(phfa)), **index(hud.PROJ_ADD, ["HUD LIHTC database"] * len(hud))}
+    # The City's list of affordable projects it funded (complete or under construction). Nearly every tax-credit deal
+    # in Philadelphia, 4% bond deals included, takes City gap money, so this catches 4% deals the other lists miss.
+    # Preservation of occupied buildings adds no homes and is left out.
+    dh = pd.DataFrame([f["properties"] for f in json.load(open(DATA / "dhcd_affordable_housing_production.geojson"))["features"]])
+    dh = dh[dh.development_type.fillna("").str.contains("New Construction|Rehab \\(unoccupied", regex=True)]
+    tc = {**index(dh.address, ["City-funded affordable housing list"] * len(dh)),
+          **index(phfa.address, ["PHFA 9% award"] * len(phfa)), **index(hud.PROJ_ADD, ["HUD LIHTC database"] * len(hud))}
     mihx = index(mih.address, mih.program)
 
     m = c.permitnumber.astype(str).str.extract(r"ZP-(\d{4})-(\d{6})").astype(float)

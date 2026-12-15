@@ -8,16 +8,20 @@ import { Callout } from "@/components/ui/Callout";
 import { DataTable } from "@/components/ui/DataTable";
 import { SubsidyDial } from "@/components/SubsidyDial";
 import { RentGapChart } from "@/components/RentGapChart";
-import { UniversityCityChart } from "@/components/UniversityCityChart";
 import { ProductionDeclineChart } from "@/components/ProductionDeclineChart";
 import { FinancingByYearChart } from "@/components/FinancingByYearChart";
-import { FilingRushChart } from "@/components/FilingRushChart";
+import { FilingTimelineChart } from "@/components/FilingTimelineChart";
 import { ShareByYearChart } from "@/components/ShareByYearChart";
+import { NeighborhoodChart } from "@/components/NeighborhoodChart";
+import HOODS from "@/data/generated/min-neighborhoods.json";
 import { UNIT_LOSS, MIN_PIPELINE, INSIDE_MIN_BUILT } from "@/data/min-stats";
 import { MIH_2025_REPORT, CUMULATIVE_COMPARISON } from "@/data/mihb-stats";
 import calc from "@/data/generated/min-calculator.json";
 import { MinMap } from "@/components/MinMap";
+import mapData from "@/data/generated/min-map.json";
 import { E, drop, sg, r100, spansZero, gapText } from "@/data/evidence";
+
+const MAPY = mapData.years.inside;
 
 const near = (area: string, label: string) =>
   E.boundaryTable.find((r) => r.area === area && r.label === label)!;
@@ -30,6 +34,8 @@ const zShare = (label: string) => ZS.find((y) => y.label === label)!;
 const zLatest = zShare("2025–26");
 const zMin = Math.min(...ZS.map((y) => y.share));
 const zTied = ZS.filter((y) => y.label !== "2025–26" && y.share === zLatest.share).map((y) => y.label);
+const hoodUC = HOODS.rows.find((r) => r.name === "University City")!;
+const hoodGap = (zip: string) => HOODS.rows.find((r) => r.zip === zip)?.gap2 ?? 0;
 const zLowText =
   zLatest.share > zMin
     ? `above the low of ${zMin}%`
@@ -92,13 +98,13 @@ export default function HomePage() {
             applies to zoning applications filed after July 18, 2022, so we count projects when they get their zoning
             permit. Homes in zoning permits for projects of 10 or more fell {drop(Z.main.units.insideChg)} inside MIN,
             against {drop(Z.main.units.controlChg)} in comparable parts of the city. The drop is concentrated in West
-            Philadelphia, University City above all. In Kensington and Frankford it matches comparable areas. The record,
+            Philadelphia, University City above all. In District 7 as a whole it matches comparable areas. The record,
             in five questions.
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 mb-2">
             <HeroStat value={String(UNIT_LOSS.affordableUnitsProduced)} label="affordable units produced, four years" red={false} />
             <HeroStat value={`−${drop(Z.main.units.insideChg)}`} label={`homes in zoning permits inside MIN; −${drop(Z.main.units.controlChg)} in comparable areas`} />
-            <HeroStat value={`−${drop(Z.ucVsCore.units.insideChg)}`} label={`homes in zoning permits in University City; −${drop(Z.ucVsCore.units.controlChg)} in the Center City core`} />
+            <HeroStat value={`${hoodUC.projectsBefore} → ${hoodUC.projectsUnder}`} label="projects of 10+ homes zoned in University City, four years before MIN against four years under it" />
             <HeroStat value={String(Z.kpi.private)} label={`privately financed projects of 10+ homes filed under MIN that have received zoning permits inside it, ${fmt(Z.kpi.privateHomes)} homes`} />
           </div>
       </ReportHeader>
@@ -182,7 +188,7 @@ export default function HomePage() {
           A rush to file before MIN
         </h3>
         <div className="mb-3">
-          <FilingRushChart />
+          <FilingTimelineChart />
         </div>
         <p className="text-gray-700 mb-6">
           The City&rsquo;s data date a zoning permit when it was issued; its permit number shows when it was filed.
@@ -202,7 +208,6 @@ export default function HomePage() {
             [
               ["All of MIN", Z.main, "comparable areas"],
               ["District 3 (West Philadelphia)", Z.district3, "comparable areas"],
-              ["University City", Z.ucVsCore, "Center City core"],
               ["District 7 (Kensington to Frankford)", Z.district7, "comparable areas"],
             ] as const
           ).map(([name, x, vs]) => [
@@ -211,10 +216,9 @@ export default function HomePage() {
             x === Z.district7 ? pts(x.units.gap) : gapText(x.units),
             x === Z.district7 ? pts(x.projects.gap) : gapText(x.projects),
           ])}
-          highlightRow={2}
+          highlightRow={1}
         />
         <p className="text-sm text-gray-500 mt-3 mb-6">
-          University City is the part of MIN inside the University City District&rsquo;s boundary, part of District 3.
           District 7 had few large projects before 2020, so its range is too wide to report; its change matches the
           comparable areas almost exactly. MIN also covers small parts of Districts 4 and 8.
         </p>
@@ -260,69 +264,49 @@ export default function HomePage() {
         </p>
 
         <h3 className="font-(family-name:--font-display) text-lg font-black mb-3">
-          Where MIN applies and what has been proposed there
+          Many projects zoned, few finished, and fewer starting
         </h3>
+        <p className="text-gray-700 mb-4">
+          Of the <strong>{MAPY.at(-1)!.total} projects</strong> of 10 or more homes (
+          {fmt(MAPY.at(-1)!.totalHomes)} homes) zoned inside MIN since it took effect, <strong>{MAPY.at(-1)!.completed} are
+          finished</strong> ({MAPY.at(-1)!.completedHomes} homes). Newly zoned projects there fell from{" "}
+          <strong>{MAPY[0].newZoning}</strong> ({fmt(MAPY[0].newZoningHomes)} homes) in MIN&rsquo;s first year to{" "}
+          <strong>{MAPY.at(-2)!.newZoning}</strong> ({fmt(MAPY.at(-2)!.newZoningHomes)} homes) in its fourth.
+        </p>
         <div className="mb-3">
           <MinMap />
         </div>
         <p className="text-sm text-gray-500 mb-6">
-          MIN has been enlarged twice: the 54th to 63rd Street corridor in April 2023, and a few blocks near 49th
-          Street and Woodland Avenue in June 2025 (too small to draw here). See{" "}
-          <Link href="/faq/#bills" className="text-bpn-green-dark underline">every bill that has changed MIN</Link>. Circles
-          are projects of 10+ homes with a zoning permit issued since July 18, 2022; colors show each
-          project&rsquo;s status today.
+          Projects of 10+ homes with a zoning permit issued since July 18, 2022, from City permit records; completed
+          means a certificate of occupancy. Projects zoned before MIN that finished since are not counted. MIN has been
+          enlarged twice: the 54th to 63rd Street corridor in April 2023, and a few blocks near 49th Street and Woodland
+          Avenue in June 2025 (too small to draw here). See{" "}
+          <Link href="/faq/#bills" className="text-bpn-green-dark underline">every bill that has changed MIN</Link>.{" "}
+          <Link href="/data/#comparable-areas" className="text-bpn-green-dark underline">What the comparable areas are</Link>.
         </p>
 
         <h3 className="font-(family-name:--font-display) text-lg font-black mb-3">
-          University City stopped tracking Center City
+          Where MIN bites
         </h3>
         <p className="text-gray-700 mb-4">
-          The clearest case is University City, the one place outside Center City where high-rise housing has been
-          built in volume. University City here means the part of the overlay inside the University City
-          District&rsquo;s boundary, from the Schuylkill River west to 50th Street. In the four years before the
-          abatement rush, {E.ucSize.uc.before.projects} projects of 10 or more homes started there, with{" "}
-          {E.ucSize.uc.before.homes.toLocaleString()} homes. In four years under MIN,{" "}
-          {E.ucSize.uc.underMin.projects} have, with {E.ucSize.uc.underMin.homes.toLocaleString()} homes. The
-          Center City core kept most of its pace: {E.ucSize.core.before.projects} projects before,{" "}
-          {E.ucSize.core.underMin.projects} under MIN. At the zoning stage the drop is larger: homes in zoning permits
-          fell {drop(Z.ucVsCore.units.insideChg)} in University City and {drop(Z.ucVsCore.units.controlChg)} in the
-          Center City core.
+          The drop is not even. In University City, the City&rsquo;s neighborhood around Penn and Drexel,{" "}
+          <strong>{hoodUC.projectsBefore} projects</strong> of 10 or more homes ({fmt(hoodUC.homesBefore)} homes) got
+          zoning permits in the four years before MIN. In four years under it: <strong>{hoodUC.projectsUnder}</strong>.
+          Spruce Hill, East Kensington and Old Kensington fell by more than comparable areas did. West Kensington, Mantua
+          and West Powelton held up better, and Frankford gained.
         </p>
         <div className="mb-4">
-          <UniversityCityChart />
+          <NeighborhoodChart />
         </div>
-        <DataTable
-          caption="Housing projects of 10+ homes started, July 2016–July 2020 against July 2022–July 2026"
-          headers={["", "Projects 2016–20", "Projects 2022–26", "Homes 2016–20", "Homes 2022–26", "Projects of 100+ homes 2016–20", "Projects of 100+ homes 2022–26"]}
-          rows={(
-            [["University City (MIN)", E.ucSize.uc], ["Center City core (no MIN)", E.ucSize.core], ["Greater Center City (no MIN)", E.ucSize.greater]] as const
-          ).map(([name, x]) => [
-            name, String(x.before.projects), String(x.underMin.projects), x.before.homes.toLocaleString(),
-            x.underMin.homes.toLocaleString(), String(x.before.big), String(x.underMin.big),
-          ])}
-          highlightRow={0}
-        />
-        <p className="text-gray-700 mt-4 mb-4">
-          The largest University City project started before MIN had {E.ucSize.uc.before.largest} homes. The
-          largest started under it has {E.ucSize.uc.underMin.largest}. Of the earlier projects,{" "}
-          {E.ucSize.ucBeforeEastOf40th} were east of 40th Street, beside the universities and hospitals. Of the projects started under
-          MIN, {E.ucSize.ucUnderMinEastOf40th === 0 ? "none is" : `${E.ucSize.ucUnderMinEastOf40th} are`}.
-        </p>
-        <p className="text-sm text-gray-500 mb-6">
-          Project starts fell {drop(E.ucVsCore.projects.insideChg)} in University City,{" "}
-          {drop(E.ucVsCore.projects.controlChg)} in the Center City core and{" "}
-          {drop(E.ucVsGreater.projects.controlChg)} in greater Center City. The gap is{" "}
-          {E.ucVsCore.projects.gap} points against the core (95% range {sg(E.ucVsCore.projects.gapLow)} to{" "}
-          {E.ucVsCore.projects.gapHigh}) and {E.ucVsGreater.projects.gap} against greater Center City (
-          {sg(E.ucVsGreater.projects.gapLow)} to {E.ucVsGreater.projects.gapHigh}
-          {spansZero(E.ucVsGreater.projects) ? ", a range that includes zero" : ""}). Counted in homes, the gaps are{" "}
-          {E.ucVsCore.units.gap} points against the core ({sg(E.ucVsCore.units.gapLow)} to {E.ucVsCore.units.gapHigh})
-          and {E.ucVsGreater.units.gap} against greater Center City ({sg(E.ucVsGreater.units.gapLow)} to{" "}
-          {E.ucVsGreater.units.gapHigh}). Had homes started in University City
-          at greater Center City&rsquo;s pace, about {r100(E.ucVsGreater.units.shortfall)} more would have started
-          there in four years (range {r100(E.ucVsGreater.units.shortfallLow)} to{" "}
-          {r100(E.ucVsGreater.units.shortfallHigh)}). The counts are small. Other explanations, such as the wave of
-          laboratory construction in University City after 2021, have not been tested.
+        <p className="text-gray-700 mb-6">
+          Where building fell most, MIN costs a developer more per affordable home: the gap between a new 2-bedroom&rsquo;s
+          market rent and MIN&rsquo;s rent is <strong>${fmt(hoodGap("19125"))} a month</strong> in East Kensington and{" "}
+          <strong>${fmt(hoodGap("19104"))}</strong> around the universities, against{" "}
+          <strong>${fmt(hoodGap("19124"))}</strong> in Frankford, which gained. West Kensington has a gap as large ($
+          {fmt(hoodGap("19122"))}) and held up, so rent alone does not explain the pattern. The largest University City project started
+          before MIN had {E.ucSize.uc.before.largest} homes; the largest started under it has{" "}
+          {E.ucSize.uc.underMin.largest}. The counts are small, and other explanations, such as the wave of laboratory
+          construction in University City after 2021, have not been tested.
         </p>
 
         <h3 className="font-(family-name:--font-display) text-lg font-black mb-3">

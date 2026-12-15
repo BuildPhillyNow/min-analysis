@@ -228,6 +228,23 @@ def main():
     for f in districts["features"]:
         f["properties"] = {"d": int(float(f["properties"][dist_key]))}
 
+    # Neighborhoods (City map) for the "Where MIN bites" step: counts and rent gaps from neighborhoods.py,
+    # polygons clipped to today's MIN boundary so the shading covers only MIN.
+    from shapely.geometry import mapping, shape as _shape
+    hoods = json.loads((ROOT / "src" / "data" / "generated" / "min-neighborhoods.json").read_text())
+    hrow = {r["name"]: r for r in hoods["rows"]}
+    minb = _shape(json.loads((DATA / "min_boundary_post230007.geojson").read_text())["features"][0]["geometry"]).buffer(0)
+    hfeat = []
+    for f in json.loads((DATA / "phila_neighborhoods.geojson").read_text())["features"]:
+        r = hrow.get(f["properties"]["MAPNAME"])
+        if not r:
+            continue
+        g = _shape(f["geometry"]).buffer(0).intersection(minb).simplify(0.0001)
+        if g.is_empty:
+            continue
+        hfeat.append({"type": "Feature", "geometry": rounded(json.loads(json.dumps(mapping(g)))),
+                      "properties": {"n": r["name"], "hb": r["homesBefore"], "hu": r["homesUnder"],
+                                     "chg": (round(r["homesUnder"] / r["homesBefore"] - 1, 2) if r["homesBefore"] else 1)}})
     rents = list(calc["newBuildingRent"]["two_br"].values())
     avg2 = round(sum(rents) / len(rents))
     subsidy = max(avg2 - round(calc["cityGross40"]["two_br"] * (1 - calc["utilityAllowance"])), 0)
@@ -252,6 +269,7 @@ def main():
         "minAffordable": 19, "bonusAffordable": 194, "bonusRevenue": "$37.0 million",
         "placebo": ev["placebo2018"], "yearlyShare": ev["yearlyShare"], "parcelOdds": ev["parcelOdds"],
         "ucVsCore": ev["ucVsCore"], "zoning": ev["zoning"], "zuc": zuc,
+        "hoods": {k: hoods[k] for k in ("rows", "comparison", "afford2", "showMinBefore", "periods")},
     }
 
     js = "window.MIN=" + json.dumps({
@@ -260,6 +278,7 @@ def main():
         "ucd": outline(DATA / "ucd_boundary.geojson"),
         "ccCore": outline(DATA / "cc_core_boundary.geojson"),
         "labels": mp["labels"],
+        "hoods": fc(hfeat),
     }, separators=(",", ":")) + ";\n"
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(js)

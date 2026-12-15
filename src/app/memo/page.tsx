@@ -6,8 +6,10 @@ import { UNIT_LOSS, MIN_PIPELINE } from "@/data/min-stats";
 import { MIHB_CUMULATIVE, CUMULATIVE_COMPARISON } from "@/data/mihb-stats";
 import { E, drop, sg, r100, spansZero, gapText } from "@/data/evidence";
 import calc from "@/data/generated/min-calculator.json";
+import HOODS from "@/data/generated/min-neighborhoods.json";
 
 const fmt = (n: number) => n.toLocaleString();
+const hoodUC = HOODS.rows.find((r) => r.name === "University City")!;
 const pts = (n: number) => `${sg(n)} ${Math.abs(n) === 1 ? "point" : "points"}`;
 const near = (area: string, label: string) =>
   E.boundaryTable.find((r) => r.area === area && r.label === label)!;
@@ -124,9 +126,9 @@ export default function MemoPage() {
             filed under MIN&rsquo;s rules have received zoning permits inside it. The drop is
             concentrated in West Philadelphia&rsquo;s part of MIN, where the number of projects fell{" "}
             <strong>{drop(Z.district3.projects.insideChg)}</strong> against {drop(Z.district3.projects.controlChg)}, a gap
-            of {gapText(Z.district3.projects)}, and above all in University City, where homes in zoning
-            permits fell {drop(Z.ucVsCore.units.insideChg)} against {drop(Z.ucVsCore.units.controlChg)}{" "}
-            in the Center City core. In District 7 the change matches comparable areas. MIN
+            of {gapText(Z.district3.projects)}, and above all in University City, where{" "}
+            {hoodUC.projectsBefore} projects of 10 or more homes were zoned in the four years before MIN and{" "}
+            {hoodUC.projectsUnder} in four years under it. In District 7 the change matches comparable areas. MIN
             neighborhoods were booming before the overlay, and the counts are small, so the
             evidence does not prove MIN caused the overlay-wide decline. It does show that
             MIN has produced almost nothing, and that private building fell most where a
@@ -148,9 +150,9 @@ export default function MemoPage() {
             </div>
             <div className="bg-bpn-card border-l-4 border-min-red rounded-r-md p-3 text-center">
               <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">
-                −{drop(Z.ucVsCore.units.insideChg)}
+                {hoodUC.projectsBefore} → {hoodUC.projectsUnder}
               </div>
-              <div className="text-xs text-gray-600">University City; −{drop(Z.ucVsCore.units.controlChg)} in the Center City core</div>
+              <div className="text-xs text-gray-600">projects of 10+ homes zoned in University City, before MIN and under it</div>
             </div>
             <div className="bg-bpn-card border-l-4 border-bpn-green rounded-r-md p-3 text-center">
               <div className="font-(family-name:--font-display) font-black text-2xl">
@@ -227,13 +229,11 @@ export default function MemoPage() {
             rows={[
               zRow("All of MIN", Z.main, "comparable areas"),
               zRow("District 3 (West Philadelphia)", Z.district3, "comparable areas"),
-              zRow("University City", Z.ucVsCore, "Center City core"),
               zRow("District 7 (Kensington to Frankford)", Z.district7, "comparable areas", true),
             ]}
           />
           <p className="text-sm text-gray-600 mt-3">
-            University City is the part of MIN inside the University City District&rsquo;s
-            boundary, part of District 3. District 7 had few large projects before 2020, so
+            District 7 had few large projects before 2020, so
             its range is too wide to report; its change matches the comparable areas.
           </p>
 
@@ -258,63 +258,38 @@ export default function MemoPage() {
         </div>
       </PageSection>
 
-      {/* Section 2: University City */}
+      {/* Section 2: Where MIN bites */}
       <PageSection>
         <div className="max-w-4xl mx-auto">
           <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
-            2. University City Stopped Tracking Center City
+            2. Where MIN Bites
           </h2>
           <p className="text-gray-700 mb-4">
-            University City is the one place outside Center City where high-rise
-            housing has been built in volume. Here it means the part of the overlay
-            inside the University City District&rsquo;s boundary, from the Schuylkill
-            River west to 50th Street. In the four years before the abatement rush,{" "}
-            {E.ucSize.uc.before.projects} projects of 10 or more homes started there,
-            with {fmt(E.ucSize.uc.before.homes)} homes. In four years under MIN,{" "}
-            {E.ucSize.uc.underMin.projects} have, with {fmt(E.ucSize.uc.underMin.homes)}{" "}
-            homes. The Center City core kept most of its pace. At the zoning stage the drop
-            is larger: homes in zoning permits fell {drop(Z.ucVsCore.units.insideChg)} in
-            University City and {drop(Z.ucVsCore.units.controlChg)} in the Center City core,
-            a gap of {gapText(Z.ucVsCore.units)}.
+            The drop is uneven across the overlay. In University City, the City&rsquo;s neighborhood around Penn and
+            Drexel, <strong>{hoodUC.projectsBefore} projects</strong> of 10 or more homes ({fmt(hoodUC.homesBefore)}{" "}
+            homes) got zoning permits in the four years before MIN, and <strong>{hoodUC.projectsUnder}</strong> in four
+            years under it. Spruce Hill, East Kensington and Old Kensington also fell by more than comparable areas
+            ({Math.round(HOODS.comparison.homesChg)}% in homes); West Kensington, Mantua and West Powelton held up better,
+            and Frankford gained. The gap between a new 2-bedroom&rsquo;s market rent and MIN&rsquo;s rent is $1,318 to
+            $1,638 a month in University City, Spruce Hill, East Kensington and Old Kensington; in Frankford, which gained, it is $729. West Kensington has a
+            gap as large and held up, so rent alone does not explain the pattern.
           </p>
           <DataTable
-            caption="Housing projects of 10+ homes started, July 2016–July 2020 against July 2022–July 2026"
-            headers={["", "Projects 2016–20", "Projects 2022–26", "Homes 2016–20", "Homes 2022–26", "100+ home projects 2016–20", "100+ home projects 2022–26"]}
-            rows={(
-            [["University City (MIN)", E.ucSize.uc], ["Center City core (no MIN)", E.ucSize.core], ["Greater Center City (no MIN)", E.ucSize.greater]] as const
-          ).map(([name, x]) => [
-            name, String(x.before.projects), String(x.underMin.projects), x.before.homes.toLocaleString(),
-            x.underMin.homes.toLocaleString(), String(x.before.big), String(x.underMin.big),
-          ])}
+            caption="Projects and homes of 10+ home projects in zoning permits, July 2016–July 2020 against July 2022–July 2026, with the monthly gap between a new 2-bedroom's market rent and MIN's rent"
+            headers={["Neighborhood", "Projects before", "Projects under MIN", "Homes before", "Homes under MIN", "Gap per 2-bedroom"]}
+            rows={HOODS.rows.filter((r) => Math.max(r.projectsBefore, r.projectsUnder) >= HOODS.showMinBefore).map((r) => [
+              r.name, String(r.projectsBefore), String(r.projectsUnder), fmt(r.homesBefore), fmt(r.homesUnder),
+              r.gap2 ? `$${fmt(r.gap2)}` : "—",
+            ])}
             highlightRow={0}
           />
           <p className="text-sm text-gray-600 mt-3">
-            The largest University City project started before MIN had{" "}
-            {E.ucSize.uc.before.largest} homes; the largest started under it has{" "}
-            {E.ucSize.uc.underMin.largest}. Of the earlier projects,{" "}
-            {E.ucSize.ucBeforeEastOf40th} were east of 40th Street, beside the universities and hospitals.
-            Of the projects started under MIN,{" "}
-            {E.ucSize.ucUnderMinEastOf40th === 0 ? "none is" : `${E.ucSize.ucUnderMinEastOf40th} are`}.
-          </p>
-          <p className="text-sm text-gray-600 mt-3">
-            Project starts fell {drop(E.ucVsCore.projects.insideChg)} in University City,{" "}
-            {drop(E.ucVsCore.projects.controlChg)} in the Center City core and{" "}
-            {drop(E.ucVsGreater.projects.controlChg)} in greater Center City. The gap is{" "}
-            {E.ucVsCore.projects.gap} points against the core (95% range{" "}
-            {sg(E.ucVsCore.projects.gapLow)} to {E.ucVsCore.projects.gapHigh}) and{" "}
-            {E.ucVsGreater.projects.gap} against greater Center City (
-            {sg(E.ucVsGreater.projects.gapLow)} to {E.ucVsGreater.projects.gapHigh}
-            {spansZero(E.ucVsGreater.projects) ? ", a range that includes zero" : ""}). Counted
-            in homes, the gaps are {E.ucVsCore.units.gap} points against the core (
-            {sg(E.ucVsCore.units.gapLow)} to {E.ucVsCore.units.gapHigh}) and{" "}
-            {E.ucVsGreater.units.gap} against greater Center City ({sg(E.ucVsGreater.units.gapLow)}{" "}
-            to {E.ucVsGreater.units.gapHigh}). Had homes
-            started in University City at greater Center City&rsquo;s pace, about{" "}
-            {r100(E.ucVsGreater.units.shortfall)} more would have started there in four
-            years (range {r100(E.ucVsGreater.units.shortfallLow)} to{" "}
-            {r100(E.ucVsGreater.units.shortfallHigh)}). The counts are small. Other
-            explanations, such as the wave of laboratory construction in University City
-            after 2021, have not been tested here.
+            Neighborhoods with at least {HOODS.showMinBefore} projects in either period; every neighborhood, and each
+            step of the rent gap with its source, is on the Data page. These are plain counts; most neighborhoods have
+            too few projects for a statistical range. The largest University City project started before MIN had{" "}
+            {E.ucSize.uc.before.largest} homes; the largest started under it has {E.ucSize.uc.underMin.largest}. Other
+            explanations, such as the wave of laboratory construction in University City after 2021, have not been
+            tested here.
           </p>
         </div>
       </PageSection>

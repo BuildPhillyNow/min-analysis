@@ -10,7 +10,7 @@
 >
 > | Script | Question | Headline |
 > |---|---|---|
-> | `zoning_filings.py` | Did zoning permits for 10+ home projects fall more inside MIN than in comparable areas? (main measure) | Homes: −71% vs −46% (gap 24 points, −8 to 51). Projects: −59% vs −45% (gap 14 points (−8 to 34)). Only applications filed under MIN: homes 22 points (−5 to 44), projects 18 points (−4 to 34). District 3 projects: −74% vs −45% (gap 28 points (8 to 50)); homes gap 33 points (−16 to 61). District 7: no difference. University City vs Center City core, homes: −92% vs −34% (gap 59 points (14 to 197)). Before MIN, 2016–18 to 2018–20: projects +32% inside vs −12% outside. 21 privately financed projects (690 homes) filed under MIN have zoning permits inside it |
+> | `zoning_filings.py` | Did zoning permits for 10+ home projects fall more inside MIN than in comparable areas? (main measure) | Homes: −72% vs −45% (gap 27 points, −5 to 53). Projects: −60% vs −45% (gap 15 points, −8 to 35). Only applications filed under MIN: homes 23 points (−4 to 45), projects 18 points (−4 to 34). District 3 projects: −74% vs −45% (gap 28 points, 7 to 50); homes gap 34 points (−15 to 62). District 7: no difference. University City vs Center City core, homes: −92% vs −34% (gap 59 points, 14 to 197). 21 privately financed projects (690 homes) filed under MIN have zoning permits inside it |
 > | `project_starts.py` | Did 10+ unit project starts fall more inside MIN than in comparable areas? | Overlay-wide: −66% vs −60% in projects (gap 6 points, 95% range −11 to 22); −70% vs −58% in homes (gap 12, range −17 to 33). District 3: gap 8 (−13 to 32). District 7: gap 8 (−31 to 28). University City vs Center City core: −65% vs −25% (gap 40, range 5 to 78; homes 64, range 27 to 130) |
 > | `zoning_conversion.py` | Do zoning permits under MIN convert to building permits less often? | No: 49% vs 53% within 24 months |
 > | `parcel_odds.py` | Site by site, did MIN parcels become less likely to be developed? | Odds ratio 0.49 in price-matched tracts (0.25 to 0.96); 0.43 citywide (0.22 to 0.84); 0.91 within 1,500 ft of the boundary (0.36 to 2.33) |
@@ -35,6 +35,41 @@
 > hand-read merge (4306 and 4312 Market St); a BPN count is dropped when the parcel's own new-construction building
 > permit is plainly non-residential (3300 Chestnut St, a Penn performing arts center, and five sites outside MIN). The overall homes gap moved from 22 to 24 points, the projects gap from 7 to
 > 14; District 3's range now clears zero in projects, not homes.
+>
+> **Site merge, December 15, 2026 (evening).** The City assigns a new 881xxxxxx parcel account when lots are consolidated for a
+> project, so one building could appear as two projects, each with its own zoning permit. `zoning_filings.py` now merges repeat
+> permits within three years by site (the street address as well as the parcel account). It merged 25 duplicates, among them
+> 2739 N 5th St, 1952-58 N Front St, 2009 N Howard St, 4050 Ludlow St, 4415 Chestnut St and 510 N Broad St (410 homes), and
+> changed the homes count on three permits (3315 N 13th St 23→28, 3952-54 Lancaster Ave 12→15, 642 Moore St 48→52). Effect:
+> main homes gap 24→27 points, projects 14→15; District 3 projects 28 (7 to 50), homes 34 (−15 to 62); University City against
+> the core unchanged; filed under MIN only, homes 23 (−4 to 45), projects 18 (−4 to 34); projects inside MIN under MIN 39→38.
+>
+> **Comparable areas** (`comparable_areas.py`, `public/data/comparable_tracts.csv`). The comparison group is every project of
+> 10+ homes outside today's MIN boundary in a 2010 census tract whose median home sale price per square foot, July 2016 to
+> July 2020 (`tract_prices_pre_min.csv`), falls between the 5th and 95th percentile of the tracts where MIN projects sit
+> ($54 to $273): 213 tracts and 626 projects. Tracts priced above (Center City, Graduate Hospital, Northern Liberties) or
+> below (Haddington, Hartranft, Hunting Park) are left out. Four other definitions are in the results table.
+>
+> **Neighborhoods and the rent gap** (`neighborhoods.py`). Projects are placed in the City's neighborhood map (OpenDataPhilly,
+> MAPNAME) and counted for the four years before MIN and the four years under it, plain counts with no ranges. Rent gap per
+> month for a 2-bedroom = new-building rent minus MIN rent. New-building rent = the Zillow Observed Rent Index (all homes plus
+> multifamily, smoothed, October 31, 2026) for the neighborhood's ZIP × 1.3834, a factor from BPN's pro forma that converts
+> the all-unit index to a new 2-bedroom, including a 15% new-construction premium and rent growth to the year a building would
+> open. MIN rent = $1,104, the City's 40% of area median income gross rent for a 2-bedroom (2026 Mixed Income Housing
+> Compliance Overview, June 3, 2026, Table 1), less a 10% utility allowance (our assumption) = $994. A neighborhood takes the ZIP
+> covering most of its area inside MIN. The pro forma's assumptions are in `analysis/data/calculator_inputs.json`; its code is
+> not public. The gap is not highest where building fell most: East Kensington ($1,638) and West Kensington ($1,609) exceed
+> University City ($1,318), and West Kensington held up.
+>
+> **Year-by-year map** (`map_co_dates.py`, `map_pipeline_years.py`). Completion dates are the earliest certificate of
+> occupancy on a new-construction or addition building permit issued on or after the zoning permit, by parcel account or
+> address (City permits table). A project's status at a year's end uses those dates. Only projects zoned on or after July 18,
+> 2022 are counted; projects zoned earlier that finished since are not.
+>
+> **Filing dates** (`filing_timeline.py`). A permit number dates its filing: ZP-2022 numbers below 8600 and all earlier years
+> were filed before July 18, 2022. Policy dates marked: the full 10-year abatement's last day, December 31, 2021 (Bill 200366,
+> signed December 15, 2020; applications from January 1, 2022 phase down 10% a year); MIN's effective date; the April 25, 2023
+> corridor (Bill 230007).
 >
 > `export_site_data.py` collects the figures the site shows into `src/data/generated/min-evidence.json`.
 > `project_starts.py` uses BPN project groupings (a derived cohort file is committed); `parcel_odds.py` needs the BPN parcel cache.
@@ -216,8 +251,17 @@ A MIN amendment lets project-based vouchers count toward the affordability requi
 > today's MIN boundary by calendar year, split into market rate, voluntary bonus (City 2025 Mixed Income Housing Program
 > Report), MIN-compliant (privately financed, filed on or after July 18, 2022) and tax credit or nonprofit (PHFA 9% awards
 > 2021-2025, HUD's LIHTC database new construction placed in service through 2024, and projects read by hand). No public
-> list covers 4% bond deals not yet placed in service, so recent tax-credit projects can be missed.
+> City DHCD production list (new construction and unoccupied rehab, complete or under construction) added December 15, 2026: it moved
+> 3701 Brown St (Triangle Senior, 2022) and 118-60 E Indiana Ave (the Mill, Impact Services, 2019) to nonprofit and found no
+> MIN-era tax-credit deals. PHFA has published no 2026 9% award list (latest: October 2025); 4% deals appear only in board agendas,
+> and the 41 agendas from 2023 to 2026, plus PAID agendas, list only rehab and preservation in Philadelphia (Mid City, Beury,
+> Mary Field, 801 Residence, Westpark, The Pavilion), none new construction in MIN. Recent tax-credit projects can still be missed.
 >
-> **Not done: conversions.** Conversions of existing buildings that need only a change-of-use zoning permit are not in the
-> count. Most such permits state no unit count (449 of 629 checked), so counting them would mean reading each permit by
-> hand, inside and outside MIN, before and after.
+> **Conversions** (`conversions.py`, `data/conversions_hand_read.csv`). 3,614 change-of-use permits that add housing were in scope;
+> 449 of 629 checked stated no unit count, so we read 159 by hand: the 76 counted at 10+ homes and 83 unknowns left after screening
+> (rules in the script), with every other permit and rental license on the parcel. Homes added = homes after minus homes before.
+> Confirmed 10+ homes: inside MIN before MIN 2 (47 homes), under MIN 0; comparable areas before 8 (332 homes), under MIN 6 (136).
+> Cannot tell from City records: 4 and 12 inside MIN, 28 and 33 in comparable areas (the City's current permit system records only
+> "Multi-Family"). Some inside-MIN unknowns are use permits on new buildings already counted (118 E Indiana, 4014 Ludlow,
+> 620 N 37th, 2009 N Howard). 508-14 S 42nd St may be +26 to +48. 4902-06 Chestnut St is listed among the 11-unit unknowns with its
+> prior use unknown.

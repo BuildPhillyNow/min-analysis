@@ -162,8 +162,13 @@ def build(refresh=False):
     z["opa"] = z.opa_account_num.astype(str).str.split(".").str[0].str.zfill(9)
     z = z[~z.approvedscopeofwork.map(not_housing)].copy()
     z["text_units"] = z.approvedscopeofwork.map(parse_units)
-    z = z.sort_values(["opa", "zp_date"])
-    gap = z.groupby("opa").zp_date.diff().dt.days
+    # A parcel can get a new OPA number between permits (2739 N 5th St: 885251905 in 2019, 881000064 in 2020), so
+    # repeat permits are matched on the site: the parcel number, or the same street address.
+    z["_addr"] = z.address.fillna("").str.upper().str.replace(r"\s+", " ", regex=True).str.strip()
+    site = z.groupby("_addr").opa.transform("first").where(z._addr != "", z.opa)
+    z["site"] = site.groupby(z.opa).transform("first")
+    z = z.sort_values(["site", "zp_date"])
+    gap = z.groupby("site").zp_date.diff().dt.days
     z["_p"] = (gap.isna() | (gap > 3 * 365.25)).cumsum()
     g = z.groupby("_p")
     d = g.head(1).set_index("_p").copy()

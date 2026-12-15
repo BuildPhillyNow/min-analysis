@@ -4,6 +4,11 @@ import { DataTable } from "@/components/ui/DataTable";
 import { DATA_FILES } from "@/data/min-stats";
 import { E, drop, sg, spansZero, gapText } from "@/data/evidence";
 import calc from "@/data/generated/min-calculator.json";
+import HOODS from "@/data/generated/min-neighborhoods.json";
+import CONV from "@/data/generated/min-conversions.json";
+import CMP from "@/data/generated/min-comparable.json";
+import { ComparableAreasMap } from "@/components/ComparableAreasMap";
+import { RentRungsChart } from "@/components/RentRungsChart";
 
 const z = (r: { gapLow: number; gapHigh: number }) => (spansZero(r) ? "; the range includes zero" : "");
 
@@ -136,6 +141,43 @@ export default function DataPage() {
             ]}
           />
 
+          <h3 id="comparable-areas" className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3 scroll-mt-24">
+            What the comparable areas are
+          </h3>
+          <p className="text-gray-700 text-sm mb-3">
+            Every comparison on this site sets MIN against the parts of the city outside it where homes sold for about
+            the same price before MIN. We rank census tracts by median home sale price per square foot from July 2016 to
+            July 2020. The comparable areas are the <strong>{CMP.tracts} tracts</strong> outside MIN priced between{" "}
+            <strong>${CMP.lo} and ${CMP.hi}</strong> a square foot, the range that covers the middle 90% of MIN&rsquo;s
+            projects. They hold {fmt(CMP.projects)} projects of 10+ homes since 2016.
+          </p>
+          <ComparableAreasMap />
+          <ul className="list-disc pl-5 text-gray-700 text-sm space-y-2 mb-3">
+            <li>
+              <strong>Where their projects are:</strong>{" "}
+              {CMP.projectHoods.slice(0, 10).map((h) => `${h.name} (${h.projects})`).join(", ")}. Parts of Kensington
+              outside MIN count as comparable.
+            </li>
+            <li>
+              <strong>Left out as pricier than MIN:</strong> {CMP.above.slice(0, 10).join(", ")}.
+            </li>
+            <li>
+              <strong>Left out as cheaper than MIN:</strong> {CMP.below.slice(0, 10).join(", ")}.
+            </li>
+            <li>
+              <strong>Other definitions.</strong> Against all of the city outside MIN, the zoning-permit gap in homes is{" "}
+              {gapText(Z.allOutside.units)}. In the construction-starts check, all of the city outside MIN, the full price
+              range of MIN&rsquo;s projects, a narrower 10th to 90th percentile band, and comparable projects reweighted to
+              match MIN&rsquo;s price mix give gaps of {E.gapRangeAcrossControls.projects[0]} to{" "}
+              {E.gapRangeAcrossControls.projects[1]} points in projects.
+            </li>
+          </ul>
+          <p className="text-sm text-gray-600 mb-2">
+            Tract list with prices and sale counts:{" "}
+            <a href="/data/comparable_tracts.csv" className="text-bpn-green-dark underline">comparable_tracts.csv</a>.
+            Tracts are the City&rsquo;s 2010 census tracts; a tract mostly inside MIN is left out.
+          </p>
+
           <h3 className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">
             Results, including the ones that cut the other way
           </h3>
@@ -177,6 +219,86 @@ export default function DataPage() {
             parcels whose zoning allows 10 or more homes by right,{" "}
             {fmt(E.parcelOdds.sitesInside)} of them inside MIN. It uses Build Philly
             Now&rsquo;s zoning capacity data, which is not part of the downloads.
+          </p>
+
+          <h3 id="neighborhoods" className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">
+            By neighborhood
+          </h3>
+          <p className="text-gray-700 text-sm mb-3">
+            Projects of 10+ homes in zoning permits inside today&rsquo;s MIN boundary, located in the City&rsquo;s
+            neighborhood map (OpenDataPhilly, 159 neighborhoods). Four years before MIN ({HOODS.periods.before}) against
+            four years under it ({HOODS.periods.under}). Every neighborhood with a project in either period is listed.
+            These are plain counts, without ranges; District 3 carries the formal test. Comparable areas fell{" "}
+            {Math.abs(Math.round(HOODS.comparison.homesChg))}% in homes over the same periods.
+          </p>
+          <DataTable
+            headers={["Neighborhood", "Projects 2016–20", "Projects 2022–26", "Homes 2016–20", "Homes 2022–26", "ZIP used for rent"]}
+            rows={HOODS.rows.map((r) => [r.name, String(r.projectsBefore), String(r.projectsUnder), fmt(r.homesBefore), fmt(r.homesUnder), r.zip ?? "—"])}
+          />
+
+          <h3 id="rent-gap" className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">
+            Rent gap by neighborhood: method and sources
+          </h3>
+          <p className="text-gray-700 text-sm mb-3">
+            The gap is what a new 2-bedroom would rent for at market, minus the rent MIN allows, per month. Each step:
+          </p>
+          <ol className="list-decimal pl-5 text-gray-700 text-sm space-y-2 mb-3">
+            <li>
+              <strong>Area rent.</strong> Zillow Observed Rent Index (ZORI), all homes plus multifamily, smoothed, by
+              ZIP, {HOODS.method.zoriMonth}. A neighborhood takes the ZIP covering most of its area inside MIN (share
+              shown below).
+            </li>
+            <li>
+              <strong>New-building rent.</strong> Area rent × {HOODS.method.factor2br} for a 2-bedroom. The factor comes
+              from Build Philly Now&rsquo;s pro forma: it converts the all-unit index to a 1,000 sq ft 2-bedroom in a
+              new building, including a 15% premium for new construction and rent growth to the year the building
+              would open. The model&rsquo;s assumptions are listed with the calculator; its code is not public.
+            </li>
+            <li>
+              <strong>MIN rent.</strong> ${fmt(HOODS.method.cityGross40_2br)} a month, the City&rsquo;s gross rent limit
+              for a 2-bedroom at 40% of area median income (2026 Mixed Income Housing Compliance Overview, June 3, 2026,
+              Table 1), less a {Math.round(HOODS.method.utilityAllowance * 100)}% utility allowance (our assumption): $
+              {fmt(HOODS.afford2)}.
+            </li>
+            <li>
+              <strong>Gap</strong> = new-building rent − MIN rent. Times 12 for a year.
+            </li>
+          </ol>
+          <RentRungsChart />
+          <DataTable
+            headers={["Neighborhood", "ZIP (share of its MIN area)", "Zillow index", `× ${HOODS.method.factor2br}`, `− $${fmt(HOODS.afford2)}`, "Gap a month", "Gap a year"]}
+            rows={HOODS.rows.filter((r) => r.zip).map((r) => [
+              r.name, `${r.zip} (${Math.round((r.zipShare ?? 0) * 100)}%)`, `$${fmt(r.zori!)}`, `$${fmt(r.rent2!)}`,
+              `$${fmt(HOODS.afford2)}`, `$${fmt(r.gap2!)}`, `$${fmt(r.gap2! * 12)}`,
+            ])}
+          />
+          <p className="text-sm text-gray-600 mt-3 mb-2">
+            Zillow&rsquo;s index covers every rental, old and new, and Zillow does not split it by bedroom, so the
+            factor carries the most weight. A different factor would move every gap up or down together without
+            changing their order.
+          </p>
+
+          <h3 id="conversions" className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">
+            Conversions of existing buildings
+          </h3>
+          <p className="text-gray-700 text-sm mb-3">
+            The main count covers new buildings. Conversions of existing buildings to homes need only a change-of-use
+            zoning permit, and the City&rsquo;s records rarely say how many homes one adds: its current permit system
+            records the use (&ldquo;Multi-Family&rdquo;) without a count. We read all {CONV.read} change-of-use
+            permits in MIN and comparable areas that might have added 10 or more homes, with every other permit and
+            rental license on the parcel, and counted the homes each added.
+          </p>
+          <DataTable
+            headers={["", "Added 10+ homes", "Homes added", "Added fewer", "Cannot tell from City records"]}
+            rows={([["Inside MIN, 2016–20", CONV.table.MIN_before], ["Inside MIN, 2022–26", CONV.table.MIN_under], ["Comparable areas, 2016–20", CONV.table.comparable_before], ["Comparable areas, 2022–26", CONV.table.comparable_under]] as const).map(([n, x]) => [
+              n, String(x.big), fmt(x.bigHomes), String(x.small), String(x.unknown),
+            ])}
+          />
+          <p className="text-sm text-gray-600 mt-3 mb-2">
+            No conversion of 10 or more homes inside MIN under its rules is confirmed. The {CONV.minUnderUnknown.length}{" "}
+            under MIN that City records cannot size: {CONV.minUnderUnknown.map((u) => `${u.address} (${u.permit})`).join("; ")}.
+            Some are use permits on new buildings already counted. Every read, with the evidence for it, is in{" "}
+            <a href="/data/conversions_hand_read.csv" className="text-bpn-green-dark underline">conversions_hand_read.csv</a>.
           </p>
 
           <h3 className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">
