@@ -138,7 +138,7 @@ export const MinMap = () => {
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded border border-gray-200" role="img"
         aria-label={`Map of MIN and housing projects of ten or more homes at the end of ${y.label}: ${y.completed} completed of ${y.total}`}>
         <rect width={W} height={H} fill="#F5F3F1" />
-        <path d={comparable} fill="#5B7FA6" fillOpacity={0.13} stroke="none" fillRule="evenodd" />
+        <path d={comparable} fill="#3566B0" fillOpacity={0.13} stroke="none" fillRule="evenodd" />
         <path d={streets} fill="none" stroke="#E3DED8" strokeWidth={1} />
         {stages.map((s, i) => {
           const st = AREA_STYLE[i] ?? AREA_STYLE[0];
@@ -194,7 +194,7 @@ export const MinMap = () => {
           MIN
         </span>
         <span className="flex items-center gap-1">
-          <span className="inline-block w-3.5 h-3 rounded-sm" style={{ background: "#5B7FA6", opacity: 0.35 }} />
+          <span className="inline-block w-3.5 h-3 rounded-sm" style={{ background: "#3566B0", opacity: 0.35 }} />
           Comparable areas (gray circles: their projects)
         </span>
         <span className="flex items-center gap-1">

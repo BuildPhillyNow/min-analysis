@@ -23,13 +23,13 @@ export const ComparableAreasMap = () => (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img"
       aria-label={`Map of Philadelphia showing the ${C.tracts} comparable census tracts and the MIN overlay`}>
       <path d={path(cityPolys)} fill="#F5F3F1" stroke="#9a948c" strokeWidth={1} />
-      <path d={path(polys)} fill="#5B7FA6" fillOpacity={0.35} stroke="#5B7FA6" strokeWidth={0.6} fillRule="evenodd" />
+      <path d={path(polys)} fill="#3566B0" fillOpacity={0.35} stroke="#3566B0" strokeWidth={0.6} fillRule="evenodd" />
       {mapData.stages.map((s) => (
         <path key={s.id} d={path(s.polygons as Ring[][])} fill="#931010" fillOpacity={0.55} stroke="#931010" strokeWidth={0.8} fillRule="evenodd" />
       ))}
     </svg>
     <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-gray-600 mt-2">
-      <span className="flex items-center gap-1"><span className="inline-block w-3.5 h-3 rounded-sm" style={{ background: "#5B7FA6", opacity: 0.6 }} />Comparable areas ({C.tracts} census tracts)</span>
+      <span className="flex items-center gap-1"><span className="inline-block w-3.5 h-3 rounded-sm" style={{ background: "#3566B0", opacity: 0.6 }} />Comparable areas ({C.tracts} census tracts)</span>
       <span className="flex items-center gap-1"><span className="inline-block w-3.5 h-3 rounded-sm" style={{ background: "#931010", opacity: 0.7 }} />MIN</span>
       <span>Blank: priced above or below MIN&rsquo;s range, or no sales data</span>
     </div>
