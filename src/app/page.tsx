@@ -98,7 +98,7 @@ export default function HomePage() {
             applies to zoning applications filed after July 18, 2022, so we count projects when they get their zoning
             permit. Homes in zoning permits for projects of 10 or more fell {drop(Z.main.units.insideChg)} inside MIN,
             against {drop(Z.main.units.controlChg)} in comparable parts of the city. The drop is concentrated in West
-            Philadelphia, University City above all. In District 7 as a whole it matches comparable areas. The record,
+            Philadelphia, University City above all. In District 7 as a whole permits fell about as much in comparable areas, which means the slump there is area-wide, not that building is healthy. The record,
             in five questions.
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 mb-2">
@@ -219,8 +219,8 @@ export default function HomePage() {
           highlightRow={1}
         />
         <p className="text-sm text-gray-500 mt-3 mb-6">
-          District 7 had few large projects before 2020, so its range is too wide to report; its change matches the
-          comparable areas almost exactly. MIN also covers small parts of Districts 4 and 8.
+          District 7 had few large projects before 2020, so its range is too wide to report. Its change matches the
+          comparable areas almost exactly because building fell sharply both inside MIN and in similarly priced areas outside it: no gap there means the whole area is slow, not that MIN neighborhoods are doing well. MIN also covers small parts of Districts 4 and 8.
         </p>
 
         <Callout variant="warning" title="The trend before MIN">
@@ -339,7 +339,7 @@ export default function HomePage() {
           <p>
             <strong>Not yet provable:</strong> that MIN caused the overlay-wide decline. Interest rates, construction
             costs and the end of the full tax abatement hit the whole city, MIN neighborhoods were coming off a boom,
-            and the counts are small. In District 7 there is no gap at all, and near the MIN line the gap in starts is
+            and the counts are small. In District 7 there is no gap, but only because building fell almost as much outside MIN as inside it, so the whole area is slow; near the MIN line the gap in starts is
             small. Supporters who say MIN needs more time have a point only if the share of projects inside MIN
             recovers; so far it has fallen.
           </p>

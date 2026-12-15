@@ -34,7 +34,7 @@ made so far and the known weak points.
 - Since July 2022, 21 privately financed projects of 10+ homes filed under MIN have received zoning permits inside it.
 - The drop is concentrated in West Philadelphia's part of MIN (District 3: projects fell 74% against 45%, a gap of
   28 points (7 to 50)), above all University City, where projects of 10+ homes zoned fell from 14 in the four years
-  before MIN to 0 under it (`analysis/neighborhoods.py`). In District 7 the change matches comparable areas.
+  before MIN to 0 under it (`analysis/neighborhoods.py`). In District 7 the change matches comparable areas because building fell about as much outside MIN as inside it: an area-wide slump, not healthy building.
 - Counted by construction start instead, which mixes in projects zoned before MIN, the gap is smaller: 6 points in projects
   (−11 to 22).
 - Site by site, parcels zoned for 10+ homes inside MIN became about half as likely to get a project, but not near the

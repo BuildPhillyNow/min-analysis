@@ -102,7 +102,7 @@
 > Boundary test, December 2026: the test now runs at 1,000, 1,500, 2,500 and 5,000 feet, with an outer-ring version that skips
 > the strip along the line, overall and by district (District 3's part of MIN is compared with the area nearest it, District 7's
 > likewise). After the December 15 correction, overall the gap is 3 points at 1,500 feet and 8 at 2,500 and 5,000. In District 7
-> there is no gap at any width, and the strip outside MIN fell as much as MIN did. In District 3 the gap is 22 to 29 points, but
+> there is no gap at any width because the strip outside MIN fell as much as MIN did: the whole area is in a slump, which is not the same as MIN neighborhoods doing well. In District 3 the gap is 22 to 29 points, but
 > its range includes zero at every width.
 > Comparison areas in this test are not price-matched and the counts are small.
 >

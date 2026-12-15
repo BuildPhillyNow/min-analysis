@@ -128,7 +128,7 @@ export default function MemoPage() {
             <strong>{drop(Z.district3.projects.insideChg)}</strong> against {drop(Z.district3.projects.controlChg)}, a gap
             of {gapText(Z.district3.projects)}, and above all in University City, where{" "}
             {hoodUC.projectsBefore} projects of 10 or more homes were zoned in the four years before MIN and{" "}
-            {hoodUC.projectsUnder} in four years under it. In District 7 the change matches comparable areas. MIN
+            {hoodUC.projectsUnder} in four years under it. In District 7 the change matches comparable areas because building fell about as much outside MIN as inside it: the whole area is slow, not thriving. MIN
             neighborhoods were booming before the overlay, and the counts are small, so the
             evidence does not prove MIN caused the overlay-wide decline. It does show that
             MIN has produced almost nothing, and that private building fell most where a
@@ -234,7 +234,7 @@ export default function MemoPage() {
           />
           <p className="text-sm text-gray-600 mt-3">
             District 7 had few large projects before 2020, so
-            its range is too wide to report; its change matches the comparable areas.
+            its range is too wide to report. Its change matches the comparable areas because building fell sharply in both, so no gap there means an area-wide slump, not healthy building.
           </p>
 
           <p className="text-gray-700 mt-6 mb-3">
@@ -324,7 +324,7 @@ export default function MemoPage() {
             strip is compared.</strong> This test uses construction starts. In District 7 there is no gap at any distance:
             project starts fell {drop(D7_2500.insideChg)} inside MIN and{" "}
             {drop(D7_2500.controlChg)} in the strip within 2,500 feet outside it, so the
-            slump there looks neighborhood-wide, not specific to MIN. In District 3 starts
+            slump there looks neighborhood-wide, not specific to MIN. No gap does not mean building is going well; it fell sharply both inside and outside. In District 3 starts
             fell {drop(D3_2500.insideChg)} inside MIN and {drop(D3_2500.controlChg)} in the
             same-width strip outside it, a gap of {D3_2500.gap} points ({sg(D3_2500.gapLow)} to{" "}
             {D3_2500.gapHigh}), with a range that includes zero at every width. Overall,
