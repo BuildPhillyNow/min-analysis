@@ -33,7 +33,7 @@ made so far and the known weak points.
   comparable areas: a gap of 24 points (−8 to 51) whose 95% range includes zero.
 - Since July 2022, 21 privately financed projects of 10+ homes filed under MIN have received zoning permits inside it.
 - The drop is concentrated in West Philadelphia's part of MIN (District 3: projects fell 74% against 45%, a gap of
-  28 points (8 to 50)), above all University City (−92% in homes against −37% in the Center City core). In District 7 the change matches comparable areas.
+  28 points (8 to 50)), above all University City (−92% in homes against −34% in the Center City core). In District 7 the change matches comparable areas.
 - Counted by construction start instead, which mixes in projects zoned before MIN, the gap is smaller: 6 points in projects
   (−11 to 22).
 - Site by site, parcels zoned for 10+ homes inside MIN became about half as likely to get a project, but not near the

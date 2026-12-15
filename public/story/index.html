@@ -6,7 +6,7 @@
 <meta property="og:description" content="19 affordable units in four years, every building finished inside the overlay, and the drop in homes proposed there. A scroll through the record.">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.7.0/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@5.7.0/dist/maplibre-gl.js"></script>
-<script src="./data.js?v=1"></script>
+<script src="./data.js?v=20261215"></script>
 <style>
 :root{--bg:#EAE7E4;--ink:#1a1a1a;--muted:#5c5853;--accent:#00844D;--card:#F5F3F1;--line:#D9D3CB;--min:#931010;--cmp:#3566B0}
 @font-face{font-family:'Brother1816';src:url('./assets/Brother1816-Bold.otf');font-weight:700}
@@ -33,6 +33,17 @@ header a:hover{color:var(--accent)}
 .card p{margin:0 0 14px}
 .big{font:700 64px/.95 'Brother1816';color:var(--accent);border-top:2px solid var(--ink);padding-top:12px;margin-top:6px}
 .big.min{color:var(--min)}
+.card b{color:var(--ink)}
+table.gap{border-collapse:collapse;width:100%;margin:0 0 14px;font-size:15px}
+table.gap th,table.gap td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--line)}
+table.gap th:first-child,table.gap td:first-child{text-align:left}
+.calc{border:2px solid var(--ink);padding:14px 16px;margin:6px 0 10px;display:flex;flex-direction:column;gap:10px;font-size:14px;background:var(--card)}
+.calc-h{font:700 18px 'Brother1816'}
+.calc label{display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+.calc select,.calc input[type=number]{font:inherit;padding:5px 6px;border:1px solid var(--line);background:#fff;max-width:160px}
+.calc input[type=range]{width:100%;accent-color:#931010}
+.calc-out{border-top:1px solid var(--line);padding-top:10px;line-height:1.6}
+.calc-out .tot{font-size:20px;color:#931010}
 .big+span{display:block;color:var(--muted);font-size:14px;margin-top:6px}
 .note{font-size:12.5px;color:var(--muted);margin-top:14px}
 ol.al{list-style:none;padding:0;margin:16px 0 0;font-size:13.5px;line-height:1.35}
@@ -55,15 +66,15 @@ ol.al em{font-style:normal;color:var(--muted);font-size:12.5px}
 .end .links a.alt{background:transparent;color:#006B3E;border:1px solid var(--accent)}
 @media(max-width:800px){
  .wrap{display:block}
- .mapcol{position:fixed;left:0;right:0;top:0;height:44vh;z-index:6;border-left:0;border-bottom:2px solid var(--ink)}
- .scroll{padding:44vh 18px 0}
+ .mapcol{position:fixed;left:0;right:0;top:39px;height:44vh;z-index:6;border-left:0;border-bottom:2px solid var(--ink)}
+ .scroll{padding:calc(44vh + 39px) 18px 0}
  .hero{min-height:70vh}.hero h1{font-size:34px}
  .step{min-height:70vh;align-items:flex-start;padding-top:24px}
  .card{max-width:none;background:var(--bg)}
  .card h2{font-size:25px}.big{font-size:48px}
  .legend{left:8px;bottom:8px;padding:6px 8px;font-size:10.5px;gap:3px;max-width:62%}
  .src{display:none}
- header{padding:8px 14px;background:transparent}header img{height:22px}
+ header{padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line)}header img{height:22px}
  .end{padding:8vh 18px 10vh}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
@@ -87,5 +98,5 @@ ol.al em{font-style:normal;color:var(--muted);font-size:12.5px}
 <ul id="method"></ul>
 <p>Build Philly Now is a Philadelphia housing nonprofit. Code and data: <a href="https://github.com/BuildPhillyNow/min-analysis">github.com/BuildPhillyNow/min-analysis</a>. Questions or corrections: <a href="mailto:jon@buildphillynow.org">jon@buildphillynow.org</a>.</p>
 </section>
-<script src="./story.js?v=1"></script>
+<script src="./story.js?v=20261215"></script>
 </body></html>

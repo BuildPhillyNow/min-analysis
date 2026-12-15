@@ -89,9 +89,55 @@ SAME_PROJECT = {
 NOT_PRIVATE = {
     "3750 BROWN ST": "tax credits (Women's Community Revitalization Project, Community Justice Land Trust)",
     "4401 HOLDEN ST": "tax credits (PHFA)",
-    "3300 CHESTNUT ST": "University of Pennsylvania",
-    "5113 FRANKFORD AVE": "Frankford Community Development Corporation (nonprofit)",
+    "5113 FRANKFORD AVE": "Frankford Community Development Corporation (nonprofit); 80 of 132 homes affordable per its building permit; applied for 9% tax credits in 2024",
 }
+
+
+def nc_permits(d):
+    """For each project, the City's new-construction building permits on its parcel issued from one year before to five
+    years after its zoning permit: their largest unit count (0 if none stated) and whether any text is residential.
+    Both NaN where there is no such permit."""
+    opas = sorted(set(d.opa))
+    rows = []
+    for i in range(0, len(opas), 400):
+        inlist = ",".join(f"'{o}'" for o in opas[i:i + 400])
+        rows.append(carto(f"""
+          SELECT lpad(opa_account_num::text, 9, '0') AS opa, permitissuedate, numberofunits, approvedscopeofwork
+          FROM permits WHERE opa_account_num IN ({inlist})
+            AND ((permittype IN ('Building', 'Residential Building') AND typeofwork = 'New Construction')
+              OR permittype = 'BP_NEWCNST')"""))
+    bp = pd.concat(rows, ignore_index=True)
+    bp["t"] = pd.to_datetime(bp.permitissuedate, utc=True)
+    bp["u"] = pd.to_numeric(bp.numberofunits, errors="coerce").fillna(0)
+    txt = bp.approvedscopeofwork.fillna("")
+    bp["res"] = txt.str.contains(r"(?:" + HOUSING.pattern + r")|group living|living units|apartment|\bR-?2\b|family",
+                                 case=False, regex=True)
+    bp["nonres"] = txt.str.contains(r"education|assembly|self.storage|storage facility|airport|artist studio|"
+                                    r"\bR-?1\b|hotel|warehouse|industrial|office building", case=False, regex=True)
+    m = d[["opa", "zp_date"]].reset_index().merge(bp, on="opa")
+    m = m[(m.t >= m.zp_date - pd.DateOffset(years=1)) & (m.t <= m.zp_date + pd.DateOffset(years=5))]
+    g = m.groupby("index")
+    return pd.DataFrame({"units": g.u.max(), "residential": g.res.any(), "nonresidential": g.nonres.any()}).reindex(d.index)
+
+
+def bp_units(d):
+    """Largest unit count on a new-construction or addition building permit for each project's parcel, issued from one
+    year before to five years after its zoning permit; NaN where the parcel has no such permit."""
+    opas = sorted(set(d.opa))
+    rows = []
+    for i in range(0, len(opas), 400):
+        inlist = ",".join(f"'{o}'" for o in opas[i:i + 400])
+        rows.append(carto(f"""
+          SELECT lpad(opa_account_num::text, 9, '0') AS opa, permitissuedate, numberofunits FROM permits
+          WHERE opa_account_num IN ({inlist}) AND numberofunits IS NOT NULL
+            AND ((permittype IN ('Building', 'Residential Building')
+                  AND typeofwork IN ('New Construction', 'Addition and/or Alteration'))
+              OR (permittype IN ('BP_NEWCNST', 'BP_ADDITON')))"""))
+    bp = pd.concat(rows, ignore_index=True)
+    bp["t"] = pd.to_datetime(bp.permitissuedate, utc=True)
+    m = d[["opa", "zp_date"]].reset_index().merge(bp, on="opa")
+    m = m[(m.t >= m.zp_date - pd.DateOffset(years=1)) & (m.t <= m.zp_date + pd.DateOffset(years=5))]
+    return m.groupby("index").numberofunits.max().reindex(d.index)
 
 
 def not_housing(text):
@@ -127,17 +173,29 @@ def build(refresh=False):
 
     b = pd.read_csv(DATA / "bpn_parcel_project.csv", usecols=["project_id", "opa_number", "max_unit_count", "category",
                     "track", "first_event_date", "last_event_date"], low_memory=False)
-    b = b[(b.category == "development") & b.track.isin(["housing", "mixed_use"]) & b.max_unit_count.notna()]
+    b = b[(b.category == "development") & b.track.isin(["housing", "mixed_use"]) & b.max_unit_count.notna()].copy()
+    b["span_yrs"] = (pd.to_datetime(b.last_event_date, utc=True, errors="coerce")
+                     - pd.to_datetime(b.first_event_date, utc=True, errors="coerce")).dt.days / 365.25
     b["opa"] = b.opa_number.astype(str).str.zfill(9)
     b["f"] = pd.to_datetime(b.first_event_date, utc=True, errors="coerce") - pd.DateOffset(years=1)
     b["l"] = pd.to_datetime(b.last_event_date, utc=True, errors="coerce") + pd.DateOffset(years=1)
     # Borrow a BPN unit count only from a project on the parcel that was active within a year of the zoning permit
-    m = d[["opa", "zp_date"]].reset_index().merge(b[["opa", "project_id", "max_unit_count", "f", "l"]], on="opa")
+    m = d[["opa", "zp_date"]].reset_index().merge(b[["opa", "project_id", "max_unit_count", "f", "l", "span_yrs"]], on="opa")
     m = m[(m.zp_date >= m.f) & (m.zp_date <= m.l)].sort_values("max_unit_count", ascending=False).drop_duplicates("index")
     d["bpn_units"] = m.set_index("index").max_unit_count
     d["bpn_project"] = m.set_index("index").project_id
-    d["units"] = d.text_units.where(d.text_units.notna(), d.bpn_units)
-    d["units_source"] = np.where(d.text_units.notna(), "zoning text", np.where(d.bpn_units.notna(), "bpn", "unknown"))
+    d["bpn_span_yrs"] = m.set_index("index").span_yrs
+    # A borrowed count can belong to another project on the parcel (3300 Chestnut St: BPN's 2007-2025 record has 98
+    # homes; the 2024 zoning permit there is for a Penn performing arts center). Check it against the City's own
+    # building permits: if the parcel got a new-construction permit from one year before to five years after the
+    # zoning permit for a plainly non-residential use (a school, an airport building, self-storage, a hotel), and none
+    # of those permits is residential or has 10+ units, the borrowed count is dropped.
+    nc = nc_permits(d)
+    d["nc_units"] = nc.units
+    veto = (d.text_units.isna() & (nc.units < 10) & nc.nonresidential.eq(True) & nc.residential.ne(True))
+    d["units"] = d.text_units.where(d.text_units.notna(), d.bpn_units.where(~veto))
+    d["units_source"] = np.select([d.text_units.notna(), d.units.notna()], ["zoning text", "bpn"], "unknown")
+    d[d.text_units.isna() & d.bpn_units.notna() & veto].to_csv(DATA / "zoning_filings_vetoed.csv", index=False)
     d = d[d.units >= 10].copy()
     # MIN covers zoning applications filed on or after July 18, 2022. An extension, renewal or reinstatement of an
     # earlier approval is not a new application (4001 Market St, ZP-2022-008403: "EXTEND PERMIT" for the 2019 approval),
@@ -167,7 +225,7 @@ def build(refresh=False):
     d["in_cc_core"] = [core.contains(p) for p in pts]
     d["council_district"] = [next((n for n, g in districts if g.contains(p)), np.nan) for p in pts]
     keep = ["permitnumber", "address", "opa", "zp_date", "permittype", "typeofwork", "permits", "text_units",
-            "bpn_units", "bpn_project", "units", "units_source", "lng", "lat", "census_tract", "tract_ppsf", "council_district",
+            "bpn_units", "bpn_project", "bpn_span_yrs", "nc_units", "units", "units_source", "lng", "lat", "census_tract", "tract_ppsf", "council_district",
             "in_min", "in_min_original", "in_min_current", "in_ucd", "in_cc_core"]
     d[keep].sort_values("zp_date").to_csv(OUT, index=False)
     return pd.read_csv(OUT, parse_dates=["zp_date"])

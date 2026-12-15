@@ -231,6 +231,11 @@ def main():
     rents = list(calc["newBuildingRent"]["two_br"].values())
     avg2 = round(sum(rents) / len(rents))
     subsidy = max(avg2 - round(calc["cityGross40"]["two_br"] * (1 - calc["utilityAllowance"])), 0)
+    def gap(bed):
+        r = list(calc["newBuildingRent"][bed].values())
+        return max(round(sum(r) / len(r)) - round(calc["cityGross40"][bed] * (1 - calc["utilityAllowance"])), 0)
+    subsidy_by_bed = {bed: gap(bed) for bed in ["studio", "one_br", "two_br"]}
+    calc_small = {k: calc[k] for k in ["newBuildingRent", "cityGross40", "utilityAllowance"]}
 
     zon = [f for f in since["features"] if f["properties"]["s"] == "zoning"]
     nums = {
@@ -240,7 +245,7 @@ def main():
         "acres2022": mp["stages"][0]["acres"], "acres2023": mp["stages"][1]["acres"],
         "since": {s_: sum(f["properties"]["s"] == s_ for f in since["features"]) for s_ in ["zoning", "building", "complete"]},
         "zoningOnlyHomes": sum(f["properties"]["u"] for f in zon),
-        "subsidy2br": subsidy,
+        "subsidy2br": subsidy, "subsidyByBed": subsidy_by_bed, "calc": calc_small,
         "built": builtNums,
         "filedBefore": int((b.filed != "after").sum()),
         # City 2025 Mixed Income Housing Program Report, as in src/data/min-stats.ts and mihb-stats.ts

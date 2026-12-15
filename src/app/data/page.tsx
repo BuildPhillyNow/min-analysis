@@ -206,7 +206,9 @@ export default function DataPage() {
             <li>
               <strong>Which permits count.</strong> Zoning permits for new buildings and
               additions, with permits for antennas, canopies, awnings and similar work left
-              out. Repeat permits on a parcel within three years, and extensions,
+              out. Where a permit states no unit count, the count comes from Build Philly Now&rsquo;s project
+              record for the parcel, unless the parcel&rsquo;s own new-construction building permit is plainly not
+              housing (3300 Chestnut St, a Penn performing arts center). Repeat permits on a parcel within three years, and extensions,
               renewals and reinstatements of an earlier approval, count as one project. A
               new application for a site whose earlier approval lapsed counts as a new
               project, because MIN&rsquo;s effective-date clause exempts only a

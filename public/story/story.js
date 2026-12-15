@@ -19,6 +19,21 @@
       <span style="height:11px;width:${y.share * 2.4}%;background:${y.underMin ? C.min : "#b9b1a7"}"></span>
       <span>${y.share}%</span></div>`).join("");
 
+  const cnt = (p, g) => M.projects.features.filter((f) => f.properties.p === p && f.properties.g === g).length;
+  const rate = (x) => Math.round((x.insidePost / x.insideBase) * 100);
+  const rateRow = (label, v, color) => `<div style="display:grid;grid-template-columns:118px 1fr 34px;gap:6px;align-items:center;font-size:11.5px">
+      <span style="color:var(--muted)">${label}</span><span style="height:11px;width:${v}%;background:${color}"></span><span><b>${v}%</b></span></div>`;
+  const rateBars = [["Inside MIN", rate(zu), C.min], ["District 3", rate(Z.district3.units), C.min],
+    ["University City", rate(zuc), C.min], ["District 7", rate(Z.district7.units), C.min],
+    ["Comparable areas", Math.round((zu.controlPost / zu.controlBase) * 100), C.cmp],
+    ["Center City core", Math.round((zuc.controlPost / zuc.controlBase) * 100), C.cmp]].map((r) => rateRow(...r)).join("");
+  const ucMax = Math.max(N.zuc.uc.before.homes, N.zuc.core.before.homes, N.zuc.uc.underMin.homes, N.zuc.core.underMin.homes);
+  const ucRow = (label, a, bb, color) => `<div style="font-size:11.5px"><span style="color:var(--muted)">${label}</span>
+      <div style="display:grid;grid-template-columns:70px 1fr 40px;gap:6px;align-items:center"><span>2016&ndash;20</span><span style="height:9px;width:${(a / ucMax) * 100}%;background:#b9b1a7"></span><span>${fmt(a)}</span>
+      <span>2022&ndash;26</span><span style="height:9px;width:${(bb / ucMax) * 100}%;background:${color}"></span><span><b>${fmt(bb)}</b></span></div></div>`;
+  const ucBars = ucRow("University City, homes", N.zuc.uc.before.homes, N.zuc.uc.underMin.homes, C.min)
+    + ucRow("Center City core, homes", N.zuc.core.before.homes, N.zuc.core.underMin.homes, C.core);
+
   const STEPS = [
     {
       id: "overlay", k: "The rule",
@@ -74,57 +89,54 @@
       layers: ["overlay-faint", "since"],
     },
     {
-      id: "starts", k: "Private building",
-      h: "Fewer homes proposed, most of all in West Philadelphia",
-      big: `−${pct(zu.insideChg)}`, bigClass: "min", bigLabel: `homes in zoning permits inside MIN; −${pct(zu.controlChg)} in comparable areas`,
-      body: `<p>MIN applies to projects whose zoning application was filed after July 18, 2022, so the test is the zoning
-        permit, the point where a developer decides to try. In the four years before the 2021 tax-abatement rush, zoning
-        permits inside MIN covered about ${fmt(zu.insideBase)} homes a year in projects of 10 or more. Under MIN, about
-        ${fmt(zu.insidePost)}. In neighborhoods outside MIN with similar home prices, the drop was ${pct(zu.controlChg)}.</p>
-        <p>The gap is ${gt(zu)} in homes and ${gt(zp)} in projects. Both ranges include zero, so across the overlay the
-        drop cannot yet be separated from the citywide slump. It is concentrated in District 3, West Philadelphia, where
-        the number of projects fell ${pct(Z.district3.projects.insideChg)}: a gap of ${gt(Z.district3.projects)}. In District 7,
-        Kensington to Frankford, the drop matches comparable areas.</p>
-        <p>Since July 2022, ${Z.kpi.private} privately financed projects of 10 or more homes filed under MIN&rsquo;s rules
-        have received zoning permits inside it.</p>
-        <p>Counted by construction start instead, which includes projects zoned before MIN, the gap is ${sp.gap} points.</p>`,
-      legend: [["dot", C.min, "Inside MIN, zoning permit July 2022 to July 2026"], ["ring", C.min, "Inside MIN, July 2016 to July 2020"],
-        ["dot", C.cmp, "Comparable areas, July 2022 to July 2026"], ["ring", C.cmp, "Comparable areas, July 2016 to July 2020"]],
+      id: "then", k: "Before MIN",
+      h: "July 2016 to July 2020: a building boom",
+      big: fmt(zu.insideBase), bigClass: "min", bigLabel: "homes a year in zoning permits for projects of 10+ inside today&rsquo;s MIN",
+      body: `<p>Each dot is a project of 10 or more homes that got its zoning permit in those four years, sized by homes.
+        MIN neighborhoods were booming: from 2016&ndash;18 to 2018&ndash;20, projects there rose
+        <b>${Z.placebo2018.insideProjects}%</b> while they fell <b>${pct(Z.placebo2018.controlProjects)}</b> in comparable areas.</p>`,
+      legend: [["dot", C.min, `Inside MIN (${cnt("before", "min")} projects)`], ["dot", C.cmp, `Comparable areas (${cnt("before", "comparable")})`]],
       note: "Comparable areas: census tracts outside MIN whose home sale prices before 2020 fall in the range of the tracts inside it.",
       view: { center: [-75.16, 39.975], zoom: 11.2 },
-      layers: ["overlay-faint", "starts"],
+      layers: ["overlay-faint", "then"],
     },
     {
-      id: "boom", k: "Before MIN",
-      h: "A boom, then a slide",
-      body: `<p>MIN neighborhoods were booming just before the overlay. From 2016&ndash;18 to 2018&ndash;20, projects in zoning
-        permits rose ${Z.placebo2018.insideProjects}% inside MIN and fell ${pct(Z.placebo2018.controlProjects)} in comparable
-        areas, so part of the later drop may be that boom ending.</p>
-        <p>From 2017 to 2022, MIN neighborhoods had ${Math.min(...before.map((y) => y.share))}% to
-        ${Math.max(...before.map((y) => y.share))}% of the large-project zoning permits in MIN and comparable areas. Under MIN
-        the share was ${share("2022–23").share}% in the first year, when many permits had been applied for under the old rules,
-        then ${share("2023–24").share}% and ${share("2024–25").share}%, and ${share("2025–26").share}% in the year to July 2026, with
-        only ${share("2025–26").inside} projects. One year proves little, but the share has fallen, not recovered.</p>
-        <div style="display:flex;flex-direction:column;gap:3px;margin:12px 0 4px">${bars}</div>
-        <p class="note">Share of zoning permits for projects of 10+ homes in MIN and comparable areas that were inside MIN, by year from July. Red: under MIN.</p>`,
-      legend: [["dot", C.min, "Inside MIN, zoning permit July 2022 to July 2026"], ["ring", C.min, "Inside MIN, July 2016 to July 2020"],
-        ["dot", C.cmp, "Comparable areas, July 2022 to July 2026"], ["ring", C.cmp, "Comparable areas, July 2016 to July 2020"]],
+      id: "starts", k: "Under MIN",
+      h: "July 2022 to July 2026: fewer homes proposed, most of all in West Philadelphia",
+      big: `−${pct(zu.insideChg)}`, bigClass: "min", bigLabel: `homes in zoning permits inside MIN; −${pct(zu.controlChg)} in comparable areas`,
+      body: `<p>Homes a year in zoning permits under MIN, as a share of each area&rsquo;s 2016&ndash;2020 rate:</p>
+        <div style="display:flex;flex-direction:column;gap:4px;margin:8px 0 10px">${rateBars}</div>
+        <p>Across the overlay the gap is <b>${sg(zu.gap)} points</b>, but its range (${sg(zu.gapLow)} to ${zu.gapHigh}) includes
+        zero. In District 3 the number of projects fell <b>${pct(Z.district3.projects.insideChg)}</b>, a gap of
+        ${gt(Z.district3.projects)} that clears zero. Since July 2022, <b>${Z.kpi.private}</b> privately financed projects of 10
+        or more homes filed under MIN&rsquo;s rules have received zoning permits inside it.</p>`,
+      legend: [["dot", C.min, `Inside MIN (${cnt("under", "min")} projects)`], ["dot", C.cmp, `Comparable areas (${cnt("under", "comparable")})`]],
+      note: "MIN applies to zoning applications filed on or after July 18, 2022, so projects are dated by zoning permit.",
       view: { center: [-75.16, 39.975], zoom: 11.2 },
-      layers: ["overlay-faint", "starts"],
+      layers: ["overlay-faint", "now"],
+    },
+    {
+      id: "boom", k: "Year by year",
+      h: "MIN&rsquo;s share has fallen, not recovered",
+      body: `<p>Share of zoning permits for projects of 10+ homes in MIN and comparable areas that were inside MIN, by year from
+        July. Red: under MIN.</p>
+        <div style="display:flex;flex-direction:column;gap:3px;margin:12px 0 4px">${bars}</div>
+        <p class="note">The year to July 2026 had only ${share("2025–26").inside} projects inside MIN.</p>`,
+      legend: [["dot", C.min, `Inside MIN (${cnt("under", "min")} projects)`], ["dot", C.cmp, `Comparable areas (${cnt("under", "comparable")})`]],
+      view: { center: [-75.16, 39.975], zoom: 11.2 },
+      layers: ["overlay-faint", "now"],
     },
     {
       id: "uc", k: "The sharpest drop",
       h: "University City stopped tracking Center City",
       big: `−${pct(zuc.insideChg)}`, bigClass: "min", bigLabel: `homes in zoning permits in University City; −${pct(zuc.controlChg)} in the Center City core`,
-      body: `<p>University City is the one place outside Center City where high-rise housing has been built in volume, and it
-        is inside MIN. In the four years before the abatement rush, zoning permits there covered ${N.zuc.uc.before.projects}
-        projects of 10 or more homes, with ${fmt(N.zuc.uc.before.homes)} homes. In four years under MIN, ${N.zuc.uc.underMin.projects},
-        with ${fmt(N.zuc.uc.underMin.homes)}. The Center City core went from ${fmt(N.zuc.core.before.homes)} homes to
-        ${fmt(N.zuc.core.underMin.homes)}.</p>
-        <p>The gap in homes is ${gt(zuc)}, a range that clears zero. The counts are small, and other causes, such as the wave
-        of laboratory building in University City after 2021, have not been tested.</p>`,
-      legend: [["dot", C.min, "University City, zoning permit July 2022 to July 2026"], ["ring", C.min, "University City, July 2016 to July 2020"],
-        ["dot", C.core, "Center City core, July 2022 to July 2026"], ["ring", C.core, "Center City core, July 2016 to July 2020"],
+      body: `<p>University City is the one place outside Center City where high-rise housing has been built in volume, and it is
+        inside MIN. Projects of 10+ homes with zoning permits:</p>
+        <div style="display:flex;flex-direction:column;gap:4px;margin:8px 0 10px">${ucBars}</div>
+        <p>The gap in homes is <b>${sg(zuc.gap)} points</b> (${sg(zuc.gapLow)} to ${zuc.gapHigh}), a range that clears zero. The
+        counts are small, and other causes, such as the wave of laboratory building in University City after 2021, have not
+        been tested.</p>`,
+      legend: [["dot", C.min, "University City, July 2022 to July 2026"], ["dot", C.core, "Center City core, July 2022 to July 2026"],
         ["line", "#1a1a1a", "University City District; Center City core"]],
       view: { center: [-75.188, 39.954], zoom: 13.1 },
       layers: ["overlay-faint", "uc"],
@@ -132,14 +144,23 @@
     {
       id: "cost", k: "The choice",
       h: "Fund it, or repeal it",
-      big: `$${fmt(N.subsidy2br)}`, bigLabel: "a month to rent one new 2-bedroom at MIN&rsquo;s 40% of area median income",
-      body: `<p>Whether or not MIN is what slowed private building, it has produced ${N.minAffordable} affordable homes in four
-        years, so keeping it as it is buys neither housing nor affordability.</p>
-        <p>MIN puts the whole cost of its affordable homes on the developer. In the average MIN neighborhood, renting a new
-        2-bedroom at MIN&rsquo;s limit instead of at market costs about $${fmt(N.subsidy2br)} a month, $${fmt(N.subsidy2br * 12)} a
-        year. The City can pay that difference, as Portland now does with tax exemptions, or drop the requirement.</p>
-        <p>The voluntary bonus, which asks less and pays for itself with extra floor area, has produced far more:
-        ${N.bonusAffordable} affordable homes citywide since 2017, and ${N.bonusRevenue} for the Housing Trust Fund.</p>`,
+      big: `$${fmt(N.subsidyByBed.two_br * 12)}`, bigLabel: "a year, per affordable 2-bedroom, to rent it at MIN&rsquo;s limit instead of market",
+      body: `<p>MIN puts the whole cost of its affordable homes on the developer. In the average MIN neighborhood, the gap
+        between a new apartment&rsquo;s market rent and MIN&rsquo;s limit (40% of area median income) is:</p>
+        <table class="gap"><tr><th></th><th>A month</th><th>A year</th></tr>
+        <tr><td>1 bedroom</td><td>$${fmt(N.subsidyByBed.one_br)}</td><td><b>$${fmt(N.subsidyByBed.one_br * 12)}</b></td></tr>
+        <tr><td>2 bedrooms</td><td>$${fmt(N.subsidyByBed.two_br)}</td><td><b>$${fmt(N.subsidyByBed.two_br * 12)}</b></td></tr></table>
+        <p>The City can pay that difference, as Portland now does with tax exemptions, or drop the requirement. In four years
+        MIN has produced <b>${N.minAffordable}</b> affordable homes; the voluntary bonus, which pays for itself with extra floor
+        area, has produced <b>${N.bonusAffordable}</b> citywide since 2017.</p>
+        <div class="calc" id="calc">
+          <div class="calc-h">What would it cost the City?</div>
+          <label><span>Unit size</span><select id="c-bed"><option value="studio">Studio</option><option value="one_br">1 bedroom</option><option value="two_br" selected>2 bedrooms</option></select></label>
+          <label><span>Affordable to <b id="c-ami-v">40%</b> of area median income</span><input type="range" id="c-ami" min="30" max="80" step="10" value="40"></label>
+          <label><span>Affordable share: <b id="c-sa-v">20%</b></span><input type="range" id="c-sa" min="10" max="30" step="5" value="20"></label>
+          <label><span>Homes in the building</span><input type="number" id="c-n" min="10" max="500" value="100"></label>
+          <div class="calc-out" id="c-out"></div>
+        </div>`,
       view: { center: [-75.175, 39.975], zoom: 11.2 },
       layers: ["overlay", "districts"],
     },
@@ -155,6 +176,21 @@
       ${s.body}${s.note ? `<p class="note">${s.note}</p>` : ""}</div>`;
     sc.appendChild(el);
   }
+  // ---------- subsidy calculator (same inputs as the main site's calculator: data/min-calculator.json)
+  const CK = N.calc, $ = (id) => document.getElementById(id);
+  const runCalc = () => {
+    const bed = $("c-bed").value, ami = +$("c-ami").value, sa = +$("c-sa").value, n = Math.max(10, +$("c-n").value || 10);
+    $("c-ami-v").textContent = `${ami}%`; $("c-sa-v").textContent = `${sa}%`;
+    const r = Object.values(CK.newBuildingRent[bed]), mkt = Math.round(r.reduce((a, v) => a + v, 0) / r.length);
+    const aff = Math.round(((CK.cityGross40[bed] * ami) / 40) * (1 - CK.utilityAllowance));
+    const per = Math.max(mkt - aff, 0), units = Math.ceil((n * sa) / 100);
+    $("c-out").innerHTML = `Market rent <b>$${fmt(mkt)}</b>; affordable rent <b>$${fmt(aff)}</b><br>
+      Gap per affordable home: <b>$${fmt(per)}</b> a month, <b>$${fmt(per * 12)}</b> a year<br>
+      For ${units} affordable homes in a ${n}-home building: <b class="tot">$${fmt(per * 12 * units)}</b> a year`;
+  };
+  for (const id of ["c-bed", "c-ami", "c-sa", "c-n"]) $(id).addEventListener("input", runCalc);
+  runCalc();
+
   document.getElementById("method").innerHTML = [
     `Projects are zoning permits for new buildings or additions with 10 or more homes. Repeat permits on the same parcel
      within three years, and extensions of an earlier approval, are one project, dated by the first permit. Permits for
@@ -162,9 +198,6 @@
      Build Philly Now&rsquo;s project records.`,
     `Inside MIN means inside the boundary in force on the permit date. Ranges are 95% ranges from resampling census tracts
      3,000 times.`,
-    `Revised December 15, 2026: an earlier version counted construction starts and missed 266 permit records whose parcel
-     accounts the City retired after lots were merged. With them restored, the gap in starts is ${sp.gap} points. MIN
-     applies at the zoning stage, so zoning permits are now the main measure.`,
     `Finished buildings: every building of 10+ homes with a certificate of occupancy since July 18, 2022 inside MIN, from City
      permits. Affordable homes are from the City&rsquo;s 2023 to 2025 Mixed Income Housing Program Reports.`,
     `Data as of ${N.asOf}. Full method, every test and the code: the Data and methods page.`,
@@ -181,7 +214,7 @@
   const LAYERS = {
     overlay: ["overlay-fill", "overlay-line"], "overlay-faint": ["overlay-faint"], districts: ["districts-line"],
     delivered: ["delivered-circle", "delivered-num"], built: ["built-circle"], since: ["since-circle"],
-    starts: ["starts-before", "starts-under"], uc: ["uc-before", "uc-under", "ucd-line", "core-line"],
+    then: ["starts-before"], now: ["starts-under"], uc: ["uc-under", "ucd-line", "core-line"],
   };
 
   map.on("load", () => {
@@ -207,7 +240,7 @@
     const dot = (id, src, filter, color) => map.addLayer({ id, type: "circle", source: src, filter, ...vis, paint: {
       "circle-radius": r(["get", "u"], 0.8), "circle-color": color, "circle-opacity": 0.85, "circle-stroke-color": "#fff", "circle-stroke-width": 0.8 } });
     const grpColor = ["match", ["get", "g"], "min", C.min, C.cmp];
-    ring("starts-before", "projects", ["==", ["get", "p"], "before"], grpColor);
+    dot("starts-before", "projects", ["==", ["get", "p"], "before"], grpColor);
     dot("starts-under", "projects", ["==", ["get", "p"], "under"], grpColor);
     // University City: MIN projects inside the University City District, and the Center City core
     map.addSource("ucAll", { type: "geojson", data: { type: "FeatureCollection",

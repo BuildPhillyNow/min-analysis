@@ -10,7 +10,7 @@
 >
 > | Script | Question | Headline |
 > |---|---|---|
-> | `zoning_filings.py` | Did zoning permits for 10+ home projects fall more inside MIN than in comparable areas? (main measure) | Homes: −71% vs −46% (gap 24 points, −8 to 51). Projects: −59% vs −45% (gap 14 points (−8 to 34)). Only applications filed under MIN: homes 22 points (−5 to 44), projects 18 points (−4 to 34). District 3 projects: −74% vs −45% (gap 28 points (8 to 50)); homes gap 33 points (−16 to 61). District 7: no difference. University City vs Center City core, homes: −92% vs −37% (gap 56 points (14 to 162)). Before MIN, 2016–18 to 2018–20: projects +32% inside vs −12% outside. 21 privately financed projects (690 homes) filed under MIN have zoning permits inside it |
+> | `zoning_filings.py` | Did zoning permits for 10+ home projects fall more inside MIN than in comparable areas? (main measure) | Homes: −71% vs −46% (gap 24 points, −8 to 51). Projects: −59% vs −45% (gap 14 points (−8 to 34)). Only applications filed under MIN: homes 22 points (−5 to 44), projects 18 points (−4 to 34). District 3 projects: −74% vs −45% (gap 28 points (8 to 50)); homes gap 33 points (−16 to 61). District 7: no difference. University City vs Center City core, homes: −92% vs −34% (gap 59 points (14 to 197)). Before MIN, 2016–18 to 2018–20: projects +32% inside vs −12% outside. 21 privately financed projects (690 homes) filed under MIN have zoning permits inside it |
 > | `project_starts.py` | Did 10+ unit project starts fall more inside MIN than in comparable areas? | Overlay-wide: −66% vs −60% in projects (gap 6 points, 95% range −11 to 22); −70% vs −58% in homes (gap 12, range −17 to 33). District 3: gap 8 (−13 to 32). District 7: gap 8 (−31 to 28). University City vs Center City core: −65% vs −25% (gap 40, range 5 to 78; homes 64, range 27 to 130) |
 > | `zoning_conversion.py` | Do zoning permits under MIN convert to building permits less often? | No: 49% vs 53% within 24 months |
 > | `parcel_odds.py` | Site by site, did MIN parcels become less likely to be developed? | Odds ratio 0.49 in price-matched tracts (0.25 to 0.96); 0.43 citywide (0.22 to 0.84); 0.91 within 1,500 ft of the boundary (0.36 to 2.33) |
@@ -32,7 +32,8 @@
 > plainly not housing are dropped; a BPN unit count is borrowed only from a project active within a year of the zoning
 > permit; extensions, renewals and reinstatements merge into the earlier project, while a new application counts as a new
 > project (MIN exempts only a "valid zoning permit application" filed before its effective date, Bill 210633-A §2); one
-> hand-read merge (4306 and 4312 Market St). The overall homes gap moved from 22 to 24 points, the projects gap from 7 to
+> hand-read merge (4306 and 4312 Market St); a BPN count is dropped when the parcel's own new-construction building
+> permit is plainly non-residential (3300 Chestnut St, a Penn performing arts center, and five sites outside MIN). The overall homes gap moved from 22 to 24 points, the projects gap from 7 to
 > 14; District 3's range now clears zero in projects, not homes.
 >
 > `export_site_data.py` collects the figures the site shows into `src/data/generated/min-evidence.json`.
@@ -210,3 +211,13 @@ A MIN amendment lets project-based vouchers count toward the affordability requi
 ## Reproduce
 
 `build_permits.py` (pull + spatial join) → `compute_stats.py {legacy|symmetric}` (DiD figures) → `classify_projects.py` (market-rate vs subsidized) → `pressure_test.py` (completions, unit-weighting, spillover, threshold) → `reconstruct_vintages.py` (boundary vintages). Independent cross-check: `analysis/r/min_did.R` (+ `_diag`, `_rush`). All intermediate CSVs in `analysis/data/`.
+
+> **Financing by year** (`financing_by_year.py`, December 15, 2026): homes in zoning permits for 10+ home projects inside
+> today's MIN boundary by calendar year, split into market rate, voluntary bonus (City 2025 Mixed Income Housing Program
+> Report), MIN-compliant (privately financed, filed on or after July 18, 2022) and tax credit or nonprofit (PHFA 9% awards
+> 2021-2025, HUD's LIHTC database new construction placed in service through 2024, and projects read by hand). No public
+> list covers 4% bond deals not yet placed in service, so recent tax-credit projects can be missed.
+>
+> **Not done: conversions.** Conversions of existing buildings that need only a change-of-use zoning permit are not in the
+> count. Most such permits state no unit count (449 of 629 checked), so counting them would mean reading each permit by
+> hand, inside and outside MIN, before and after.

@@ -122,9 +122,9 @@ export default function MemoPage() {
             {drop(Z.main.units.controlChg)} in comparable areas, a gap of {gapText(Z.main.units)}.
             Since July 2022, only {Z.kpi.private} privately financed projects of 10 or more homes
             filed under MIN&rsquo;s rules have received zoning permits inside it. The drop is
-            concentrated in West Philadelphia&rsquo;s part of MIN, where the number of projects fell
-            {drop(Z.district3.projects.insideChg)} against {drop(Z.district3.projects.controlChg)} (a gap
-            of {gapText(Z.district3.projects)}), and above all in University City, where homes in zoning
+            concentrated in West Philadelphia&rsquo;s part of MIN, where the number of projects fell{" "}
+            <strong>{drop(Z.district3.projects.insideChg)}</strong> against {drop(Z.district3.projects.controlChg)}, a gap
+            of {gapText(Z.district3.projects)}, and above all in University City, where homes in zoning
             permits fell {drop(Z.ucVsCore.units.insideChg)} against {drop(Z.ucVsCore.units.controlChg)}{" "}
             in the Center City core. In District 7 the change matches comparable areas. MIN
             neighborhoods were booming before the overlay, and the counts are small, so the
@@ -407,14 +407,6 @@ export default function MemoPage() {
             withdrawn those estimates. The code that produced them was not preserved,
             they could not be reproduced as stable results, and they relied on City
             unit counts that are incomplete before 2020.
-          </p>
-          <p className="text-sm text-gray-600 mt-3">
-            The November 2026 version of this memo reported a gap of 14 points in project
-            starts overall and 25 points in District 3. That analysis missed 266 permit
-            records whose parcel accounts the City retired after lots were merged. With
-            those projects restored (December 15, 2026), the gaps in starts are{" "}
-            {E.main.projects.gap} and {E.district3.projects.gap} points. Since December 15,
-            this memo counts projects by zoning permit date, because that is when MIN applies.
           </p>
         </div>
       </PageSection>

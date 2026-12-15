@@ -10,6 +10,9 @@ import { SubsidyDial } from "@/components/SubsidyDial";
 import { RentGapChart } from "@/components/RentGapChart";
 import { UniversityCityChart } from "@/components/UniversityCityChart";
 import { ProductionDeclineChart } from "@/components/ProductionDeclineChart";
+import { FinancingByYearChart } from "@/components/FinancingByYearChart";
+import { FilingRushChart } from "@/components/FilingRushChart";
+import { ShareByYearChart } from "@/components/ShareByYearChart";
 import { UNIT_LOSS, MIN_PIPELINE, INSIDE_MIN_BUILT } from "@/data/min-stats";
 import { MIH_2025_REPORT, CUMULATIVE_COMPARISON } from "@/data/mihb-stats";
 import calc from "@/data/generated/min-calculator.json";
@@ -24,9 +27,6 @@ const D7_1500 = near("District 7", "Within 1,500 ft").projects;
 const Z = E.zoning;
 const ZS = Z.yearlyShare;
 const zShare = (label: string) => ZS.find((y) => y.label === label)!;
-const zBefore = ZS.filter((y) => ["2017–18", "2018–19", "2019–20", "2020–21", "2021–22"].includes(y.label));
-const zBeforeLow = Math.min(...zBefore.map((y) => y.share));
-const zBeforeHigh = Math.max(...zBefore.map((y) => y.share));
 const zLatest = zShare("2025–26");
 const zMin = Math.min(...ZS.map((y) => y.share));
 const zTied = ZS.filter((y) => y.label !== "2025–26" && y.share === zLatest.share).map((y) => y.label);
@@ -138,30 +138,32 @@ export default function HomePage() {
             None of them has been completed.
           </p>
         </Callout>
-        <p className="text-gray-600 mt-6">
-          The second question is whether it is holding back private building.
-        </p>
       </PageSection>
 
       {/* 2 — Q2 */}
       <PageSection id="q2" background="cream" heading="2. Is it holding back private development?">
         <p className="text-gray-700 mb-4">
-          MIN applies only to projects whose zoning application was filed on or after July 18, 2022. A building
-          permit issued since then can belong to a project zoned years earlier under the old rules, so we count
-          projects when they receive their zoning permit, the stage at which a developer decides to try. In the four
-          years before the 2021 tax-abatement rush, zoning permits inside MIN&rsquo;s boundaries covered about{" "}
-          {Math.round(Z.main.projects.insideBase)} projects of 10 or more homes a year, with about{" "}
-          {r100(Z.main.units.insideBase)} homes. In four years under MIN, they have covered about{" "}
-          {Math.round(Z.main.projects.insidePost)} projects and {r100(Z.main.units.insidePost)} homes a year: a{" "}
-          {drop(Z.main.units.insideChg)} drop in homes. In areas outside MIN with similar home prices, homes in zoning
-          permits fell {drop(Z.main.units.controlChg)}.
+          MIN applies only to zoning applications filed on or after July 18, 2022, so we count projects when they get
+          their zoning permit, the stage at which a developer decides to try. In the four years before the 2021
+          tax-abatement rush, zoning permits inside MIN&rsquo;s boundaries covered about{" "}
+          <strong>{r100(Z.main.units.insideBase)} homes a year</strong> in projects of 10 or more. Under MIN, about{" "}
+          <strong>{r100(Z.main.units.insidePost)}</strong>: a <strong>{drop(Z.main.units.insideChg)} drop</strong>,
+          against <strong>{drop(Z.main.units.controlChg)}</strong> in areas outside MIN with similar home prices.
         </p>
         <p className="text-gray-700 mb-4">
-          Since MIN took effect, {Z.kpi.private} privately financed projects of 10 or more homes whose zoning
-          applications were filed under its rules have received zoning permits inside the overlay, with{" "}
-          {fmt(Z.kpi.privateHomes)} homes in all. Another {Z.kpi.aroundCutoff} were filed within days of July 18, 2022,
-          too close to the date to place. The full list is on the{" "}
+          Since MIN took effect, <strong>{Z.kpi.private} privately financed projects</strong> of 10 or more homes filed
+          under its rules have received zoning permits inside the overlay, with <strong>{fmt(Z.kpi.privateHomes)} homes</strong>.
+          Another {Z.kpi.aroundCutoff} were filed within days of July 18, 2022, too close to place. The list is on the{" "}
           <Link href="/data/#kpi" className="text-bpn-green-dark underline font-medium">Data page</Link>.
+        </p>
+        <div className="mb-3">
+          <FinancingByYearChart />
+        </div>
+        <p className="text-sm text-gray-500 mb-6">
+          Tax credit or nonprofit: projects on PHFA&rsquo;s 9% tax-credit award lists or in HUD&rsquo;s tax-credit
+          database (new construction, placed in service through 2024), plus three read by hand. Neither list covers 4%
+          bond-financed projects not yet built, so a few recent projects counted as MIN-compliant or market rate may be
+          tax-credit deals. Voluntary bonus: projects in the City&rsquo;s 2025 Mixed Income Housing Program Report.
         </p>
 
         <div className="mb-3">
@@ -176,16 +178,18 @@ export default function HomePage() {
           the gap is {gapText(Z.main.projects)}. Leaving out the first six months under MIN, when most new permits
           had been applied for under the old rules, the gap in homes is {gapText(Z.excludeFirstSixMonths.units)}.
         </p>
+        <h3 className="font-(family-name:--font-display) text-lg font-black mb-3">
+          A rush to file before MIN
+        </h3>
+        <div className="mb-3">
+          <FilingRushChart />
+        </div>
         <p className="text-gray-700 mb-6">
-          <strong>Filing dates.</strong> The City&rsquo;s data give the date a zoning permit was issued, not the date
-          it was applied for. Permit numbers are assigned in order when an application is filed, which shows that{" "}
-          {Z.filedBefore.inside} of the {Z.filedBefore.insidePost} projects inside MIN with permits issued under MIN
-          were filed before it took effect, against {Z.filedBefore.control} of {Z.filedBefore.controlPost} in
-          comparable areas. Developers rushed to file in MIN areas first. Counting only applications filed under MIN,
-          on both sides, the gap is {gapText(Z.filedOnly.units)} in homes and {gapText(Z.filedOnly.projects)} in
-          projects, against {gapText(Z.main.units)} and {gapText(Z.main.projects)} counting by issue date: the gap
-          in projects widens and the gap in homes barely moves. Some of that rush moved projects earlier rather than
-          adding new ones.
+          The City&rsquo;s data date a zoning permit when it was issued; its permit number shows when it was filed.
+          Developers in MIN areas filed early. Counting only applications filed under MIN, the gap is{" "}
+          <strong>{pts(Z.filedOnly.projects.gap)}</strong> in projects (against {pts(Z.main.projects.gap)} by issue date)
+          and <strong>{pts(Z.filedOnly.units.gap)}</strong> in homes (against {pts(Z.main.units.gap)}). Both ranges still
+          include zero.
         </p>
 
         <h3 className="font-(family-name:--font-display) text-lg font-black mb-3">
@@ -216,22 +220,20 @@ export default function HomePage() {
         </p>
 
         <Callout variant="warning" title="The trend before MIN">
-          <p className="mb-2">
-            MIN neighborhoods were booming before the overlay. From 2016&ndash;18 to 2018&ndash;20, projects in zoning
-            permits rose {Z.placebo2018.insideProjects}% inside MIN&rsquo;s boundaries and fell{" "}
-            {Math.abs(Z.placebo2018.controlProjects)}% in the comparable areas; homes rose {Z.placebo2018.insideHomes}%
-            and {Z.placebo2018.controlHomes}%. Part of the drop since 2022 could be that boom ending rather than MIN.
-          </p>
           <p>
-            The share of large-project zoning permits that were inside MIN, among MIN and comparable areas, was{" "}
-            {zShare("2016–17").share}% in 2016&ndash;17 and {zBeforeLow}% to {zBeforeHigh}% from 2017 to 2022. It
-            was {zShare("2022–23").share}% in MIN&rsquo;s first year, when many permits had been applied for under the
-            old rules, then {zShare("2023–24").share}% and {zShare("2024–25").share}%, and {zLatest.share}% in the year to
-            July 2026, {zLowText}. That year
-            had only {zLatest.inside} projects inside MIN, so one year proves little, but the share has fallen, not
-            recovered.
+            MIN neighborhoods were booming before the overlay. From 2016&ndash;18 to 2018&ndash;20, projects in zoning
+            permits rose <strong>{Z.placebo2018.insideProjects}%</strong> inside MIN&rsquo;s boundaries and fell{" "}
+            <strong>{Math.abs(Z.placebo2018.controlProjects)}%</strong> in the comparable areas. Part of the drop since
+            2022 could be that boom ending rather than MIN.
           </p>
         </Callout>
+        <div className="my-4">
+          <ShareByYearChart />
+        </div>
+        <p className="text-gray-700 mb-6">
+          MIN&rsquo;s share was <strong>{zLatest.share}%</strong> in the year to July 2026, {zLowText}. That year had only{" "}
+          {zLatest.inside} projects inside MIN, so one year proves little, but the share has fallen, not recovered.
+        </p>
         <div className="mb-6" />
 
         <h3 className="font-(family-name:--font-display) text-lg font-black mb-3">
@@ -256,16 +258,6 @@ export default function HomePage() {
           at about the same rate as comparable projects elsewhere: {E.conversion.insideUnderMin.m24}% within two
           years, against {E.conversion.controlUnderMin.m24}%. Any effect is in projects that are never proposed.
         </p>
-        <Callout variant="info" title="Corrected December 15, 2026">
-          <p>
-            An earlier version of this page counted projects by building permit date and reported a gap of 14 points
-            in project starts and a 73% decline in West Philadelphia&rsquo;s part of MIN. That count missed 266 permit
-            records whose parcel accounts the City retired after lots were merged; with them restored, the gap in
-            starts is {E.main.projects.gap} points. This page now counts projects by zoning permit date, because that
-            is when MIN applies.
-          </p>
-        </Callout>
-        <div className="mb-6" />
 
         <h3 className="font-(family-name:--font-display) text-lg font-black mb-3">
           Where MIN applies and what has been proposed there
@@ -370,7 +362,7 @@ export default function HomePage() {
         </Callout>
         <p className="text-gray-600 mt-6">
           Even a mandate that slowed construction might be worth it if it were the only way to get affordable
-          homes from private development. The next two questions look at the alternatives.
+          homes from private development.
         </p>
       </PageSection>
 
