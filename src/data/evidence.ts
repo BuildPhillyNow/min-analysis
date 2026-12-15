@@ -16,3 +16,8 @@ export const sg = (n: number) => (n < 0 ? `−${Math.abs(n)}` : String(n));
 export const r100 = (n: number) => (Math.round(n / 100) * 100).toLocaleString();
 /** "69%" from -69 */
 export const drop = (n: number) => `${Math.abs(n)}%`;
+/** True when a 95% range runs from below zero to above it */
+export const spansZero = (r: { gapLow: number; gapHigh: number }) => r.gapLow <= 0 && r.gapHigh >= 0;
+/** "12 points (−17 to 33)" */
+export const gapText = (r: { gap: number; gapLow: number; gapHigh: number }) =>
+  `${sg(r.gap)} ${Math.abs(r.gap) === 1 ? "point" : "points"} (${sg(r.gapLow)} to ${sg(r.gapHigh)})`;

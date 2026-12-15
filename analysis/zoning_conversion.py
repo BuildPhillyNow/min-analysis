@@ -37,6 +37,8 @@ import requests
 from shapely.geometry import Point, shape
 from shapely.prepared import prep
 
+from ais import ais_accounts, fill_tracts
+
 HERE = Path(__file__).parent
 DATA = HERE / "data"
 CARTO = "https://phl.carto.com/api/v2/sql"
@@ -99,7 +101,11 @@ def pull():
 def build(refresh=False):
     out = DATA / "zoning_cohort.csv"
     if out.exists() and not refresh:
-        return pd.read_csv(out, parse_dates=["zp_date", "bp_date", "pulled"])
+        zp = pd.read_csv(out, parse_dates=["zp_date", "bp_date", "pulled"], dtype={"opa": str})
+        if "account_retired" not in zp.columns:   # cached before the December 2026 fix
+            zp = repair(zp)
+            zp.to_csv(out, index=False)
+        return zp
     zp, bp = pull()
     pulled = pd.Timestamp.now(tz="UTC")
     zp["zp_date"] = pd.to_datetime(zp.permitissuedate, utc=True)
@@ -144,8 +150,39 @@ def build(refresh=False):
     keep = ["permitnumber", "address", "opa", "zp_date", "status", "typeofwork", "lng", "lat", "census_tract", "zoning",
             "text_units", "bpn_units", "units", "units_source", "bp_date", "co", "in_min_current", "in_min",
             "tract_ppsf", "pulled"]
-    zp[keep].to_csv(out, index=False)
+    repair(zp[keep]).to_csv(out, index=False)
     return pd.read_csv(out, parse_dates=["zp_date", "bp_date", "pulled"])
+
+
+def repair(zp):
+    """Permits whose parcel account the City later retired (lots merged for the project):
+    1. the OPA join found no census tract, so the permit had no price band and dropped out
+       of the comparison; fill the tract from the City's address service (AIS);
+    2. a building permit filed on the new account did not match the zoning permit's old
+       one, so the project looked stalled; for 10+ unit permits with no building permit,
+       look for one on the same address or the address's current account."""
+    zp = fill_tracts(zp)
+    t = pd.read_csv(DATA / "tract_prices_pre_min.csv").rename(columns={"ppsf": "tract_ppsf"})
+    t["census_tract"] = pd.to_numeric(t.census_tract, errors="coerce")
+    zp = zp.drop(columns="tract_ppsf").merge(t[["census_tract", "tract_ppsf"]], on="census_tract", how="left")
+    need = zp[zp.bp_date.isna() & (zp.units >= 10)]
+    a = ais_accounts(need.address.unique()).set_index("address")
+    cur = need.address.map(a.ais_opa).astype("string").str.zfill(9)
+    zp["account_retired"] = False
+    for i, new in cur[cur.notna() & (cur != need.opa)].items():
+        zp.loc[i, "account_retired"] = True
+        r = zp.loc[i]
+        addr = str(r.address).replace("'", "''")
+        rows = carto(f"""
+          SELECT permitissuedate, certificateofoccupancydate FROM permits
+          WHERE permittype IN ('Building','Residential Building')
+            AND (typeofwork ILIKE '%new construction%' OR typeofwork ILIKE '%addition%')
+            AND (address = '{addr}' OR opa_account_num = '{new}')
+            AND permitissuedate >= '{r.zp_date.date()}' ORDER BY permitissuedate""")
+        if len(rows):
+            zp.loc[i, "bp_date"] = pd.to_datetime(rows.permitissuedate.iloc[0], utc=True)
+            zp.loc[i, "co"] = bool(rows.certificateofoccupancydate.notna().any())
+    return zp
 
 
 def rate_table(d, label, months=(12, 18, 24)):

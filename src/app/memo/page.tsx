@@ -4,15 +4,29 @@ import { PageSection } from "@/components/layout/PageSection";
 import { DataTable } from "@/components/ui/DataTable";
 import { UNIT_LOSS, MIN_PIPELINE } from "@/data/min-stats";
 import { MIHB_CUMULATIVE, CUMULATIVE_COMPARISON } from "@/data/mihb-stats";
-import { E, drop, sg, r100 } from "@/data/evidence";
+import { E, drop, sg, r100, spansZero, gapText } from "@/data/evidence";
 import calc from "@/data/generated/min-calculator.json";
 
 const fmt = (n: number) => n.toLocaleString();
+const pts = (n: number) => `${sg(n)} ${Math.abs(n) === 1 ? "point" : "points"}`;
 const near = (area: string, label: string) =>
   E.boundaryTable.find((r) => r.area === area && r.label === label)!;
 const D3_2500 = near("District 3", "Within 2,500 ft").projects;
 const D7_2500 = near("District 7", "Within 2,500 ft").projects;
 const ALL_2500 = near("All of MIN", "Within 2,500 ft").projects;
+const Z = E.zoning;
+const ZS = Z.yearlyShare;
+const zShare = (label: string) => ZS.find((y) => y.label === label)!;
+const zBefore = ZS.filter((y) => ["2017–18", "2018–19", "2019–20", "2020–21", "2021–22"].includes(y.label));
+const zBeforeLow = Math.min(...zBefore.map((y) => y.share));
+const zBeforeHigh = Math.max(...zBefore.map((y) => y.share));
+const zLatest = zShare("2025–26");
+const zRow = (name: string, x: typeof Z.main, vs: string, wide = false) => [
+  name, fmt(Math.round(x.units.insideBase)), fmt(Math.round(x.units.insidePost)), `−${drop(x.units.insideChg)}`,
+  `−${drop(x.units.controlChg)} (${vs})`,
+  wide ? pts(x.units.gap) : gapText(x.units),
+  wide ? pts(x.projects.gap) : gapText(x.projects),
+];
 
 const usd = (n: number) => `$${Math.round(n).toLocaleString()}`;
 const SET_ASIDE = 0.2;
@@ -38,11 +52,11 @@ export default function MemoPage() {
   return (
     <>
       {/* Memo Header */}
-      <div className="bg-white border-b-4 border-bpn-green">
+      <div className="border-b-[3px] border-bpn-ink">
         <div className="max-w-4xl mx-auto px-4 py-12">
           <div className="flex items-center gap-3 mb-6">
-            <img src="/images/bpn-icon-green.png" alt="BPN" className="h-10" />
-            <span className="font-(family-name:--font-display) font-bold text-lg text-gray-800">
+            <img src="/images/bpn-logo-green.svg" alt="Build Philly Now" className="h-[34px] w-auto" />
+            <span className="sr-only">
               Build Philly Now
             </span>
           </div>
@@ -58,8 +72,8 @@ export default function MemoPage() {
             <span>March 2026, revised December 2026</span>
             <span className="font-bold">RE:</span>
             <span>
-              The Mixed-Income Neighborhoods Overlay: A Parcel-Level Impact
-              Analysis and Recommendations for Reform
+              The Mixed Income Neighborhoods Overlay: Housing Proposals, Affordable
+              Units and Recommendations for Reform
             </span>
           </div>
           <div className="flex flex-wrap gap-3 print:hidden">
@@ -87,49 +101,62 @@ export default function MemoPage() {
             Executive Summary
           </h2>
           <p className="text-gray-700 mb-3">
-            Philadelphia&rsquo;s Mixed-Income Neighborhoods (MIN) overlay imposed a
-            20% affordable housing requirement at 40% of Area Median Income (AMI),
-            with no public subsidy,
-            on residential developments of 10 or more units in portions of Council
+            Philadelphia&rsquo;s Mixed Income Neighborhoods (MIN) overlay requires 20%
+            of the homes in residential developments of 10 or more units to be affordable,
+            rented to households earning up to 40% of area median income (AMI), or sold to
+            households up to 60%, with no money from the ordinance, in portions of Council
             Districts 3 and 7. It took effect July 18, 2022. Under the current council
             district map, about 1,340 of the overlay&rsquo;s roughly 38,500 parcels sit in
             District 4 and about 260 in District 8.
           </p>
           <p className="text-gray-700 mb-3">
-            This memo compares housing projects of 10 or more homes that started inside
-            the overlay with projects in comparable parts of the city, before and after
-            MIN took effect. It draws on {fmt(E.cohortProjects)} projects that started
-            between 2012 and 2026. The analysis was rebuilt from City permit data in
-            November 2026 and replaces the estimates in earlier versions of this memo.
-            The decline is steeper inside MIN than outside it. The difference is clear in
-            the West Philadelphia half of the overlay and in University City; for the
-            overlay as a whole it is within the range chance could produce.
+            MIN has delivered {UNIT_LOSS.affordableUnitsProduced} affordable units in four
+            years, all in District 7, and its payment option has raised nothing. This memo
+            asks whether it is also holding back private development. MIN applies only to
+            zoning applications filed on or after July 18, 2022, so the memo counts housing
+            projects of 10 or more homes when they receive their zoning permit, inside the
+            overlay and in comparable parts of the city, before and after MIN took effect.
+          </p>
+          <p className="text-gray-700 mb-3">
+            Homes in zoning permits fell {drop(Z.main.units.insideChg)} inside MIN and{" "}
+            {drop(Z.main.units.controlChg)} in comparable areas, a gap of {gapText(Z.main.units)}.
+            Since July 2022, only {Z.kpi.private} privately financed projects of 10 or more homes
+            filed under MIN&rsquo;s rules have received zoning permits inside it. The drop is
+            concentrated in West Philadelphia&rsquo;s part of MIN, where the number of projects fell{" "}
+            <strong>{drop(Z.district3.projects.insideChg)}</strong> against {drop(Z.district3.projects.controlChg)}, a gap
+            of {gapText(Z.district3.projects)}, and above all in University City, where homes in zoning
+            permits fell {drop(Z.ucVsCore.units.insideChg)} against {drop(Z.ucVsCore.units.controlChg)}{" "}
+            in the Center City core. In District 7 the change matches comparable areas. MIN
+            neighborhoods were booming before the overlay, and the counts are small, so the
+            evidence does not prove MIN caused the overlay-wide decline. It does show that
+            MIN has produced almost nothing, and that private building fell most where a
+            mandate would bite. The City should fund the mandate or repeal it.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 my-6">
-            <div className="bg-min-red-light rounded-lg p-3 text-center border border-red-200">
+            <div className="bg-bpn-card border-l-4 border-min-red rounded-r-md p-3 text-center">
               <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">
-                −{drop(E.main.projects.insideChg)}
+                −{drop(Z.main.units.insideChg)}
               </div>
-              <div className="text-xs text-gray-600">housing projects starting inside MIN, against 2016&ndash;2020</div>
+              <div className="text-xs text-gray-600">homes in zoning permits inside MIN, against 2016&ndash;2020</div>
             </div>
-            <div className="bg-gray-100 rounded-lg p-3 text-center">
+            <div className="bg-bpn-card border-l-4 border-bpn-green rounded-r-md p-3 text-center">
               <div className="font-(family-name:--font-display) font-black text-2xl">
-                −{drop(E.main.projects.controlChg)}
+                −{drop(Z.main.units.controlChg)}
               </div>
               <div className="text-xs text-gray-600">the same measure in comparable areas outside MIN</div>
             </div>
-            <div className="bg-gray-100 rounded-lg p-3 text-center">
+            <div className="bg-bpn-card border-l-4 border-min-red rounded-r-md p-3 text-center">
+              <div className="font-(family-name:--font-display) font-black text-2xl text-min-red">
+                −{drop(Z.ucVsCore.units.insideChg)}
+              </div>
+              <div className="text-xs text-gray-600">University City; −{drop(Z.ucVsCore.units.controlChg)} in the Center City core</div>
+            </div>
+            <div className="bg-bpn-card border-l-4 border-bpn-green rounded-r-md p-3 text-center">
               <div className="font-(family-name:--font-display) font-black text-2xl">
                 {UNIT_LOSS.affordableUnitsProduced}
               </div>
-              <div className="text-xs text-gray-600">affordable units delivered</div>
-            </div>
-            <div className="bg-gray-100 rounded-lg p-3 text-center">
-              <div className="font-(family-name:--font-display) font-black text-2xl">
-                {CUMULATIVE_COMPARISON.min.revenueLabel}
-              </div>
-              <div className="text-xs text-gray-600">paid to the Housing Trust Fund under MIN</div>
+              <div className="text-xs text-gray-600">affordable units delivered in four years</div>
             </div>
           </div>
 
@@ -137,86 +164,96 @@ export default function MemoPage() {
             Near transit, the larger buildings the zoning code allows inside MIN come
             only with the 20% requirement, so transit-oriented zoning adds homes there
             only where a project can carry the mandate. Meanwhile, the city&rsquo;s voluntary Mixed Income Housing Bonus
-            (MIHB) has built {MIHB_CUMULATIVE.totalAffordableCreated} affordable
-            units and {MIHB_CUMULATIVE.contributionsLabel} in Housing
-            Trust Fund revenue using the incentive-based approach MIN rejected.
-            Portland, Oregon faced the same problems, reformed its program with full
-            public funding, and saw construction restart. Oregon has since made
-            unfunded inclusionary zoning illegal.
+            (MIHB), which trades extra floor area for affordable units or a payment, has
+            produced {MIHB_CUMULATIVE.totalAffordableCreated} affordable units and{" "}
+            {MIHB_CUMULATIVE.contributionsLabel} for the Housing Trust Fund. Portland,
+            Oregon, has offset the cost of its inclusionary program with tax exemptions
+            since 2024, and in March 2026 Oregon barred the other cities and counties in
+            the Portland region from enforcing such rules without offsetting their cost,
+            starting in 2028.
           </p>
         </div>
       </PageSection>
 
-      {/* Section 1: Project starts */}
+      {/* Section 1: Zoning permits */}
       <PageSection background="cream">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
-            1. Fewer Projects Are Starting Inside MIN
+            1. Fewer Homes Proposed Inside MIN, Mostly in West Philadelphia
           </h2>
           <DataTable
-            caption="Housing projects of 10+ homes, by the year of each project's first permit. Before = July 2016 to July 2020; under MIN = July 2022 to July 2026."
+            caption="Housing projects of 10+ homes, by zoning permit date. Before = July 2016 to July 2020; under MIN = July 2022 to July 2026."
             headers={["", "Before, per year", "Under MIN, per year", "Change"]}
             rows={[
-              ["Projects inside MIN", String(E.main.projects.insideBase), String(E.main.projects.insidePost), `−${drop(E.main.projects.insideChg)}`],
-              ["Projects in comparable areas", String(E.main.projects.controlBase), String(E.main.projects.controlPost), `−${drop(E.main.projects.controlChg)}`],
-              ["Homes inside MIN", fmt(Math.round(E.main.units.insideBase)), fmt(Math.round(E.main.units.insidePost)), `−${drop(E.main.units.insideChg)}`],
-              ["Homes in comparable areas", fmt(Math.round(E.main.units.controlBase)), fmt(Math.round(E.main.units.controlPost)), `−${drop(E.main.units.controlChg)}`],
+              ["Projects inside MIN", String(Z.main.projects.insideBase), String(Z.main.projects.insidePost), `−${drop(Z.main.projects.insideChg)}`],
+              ["Projects in comparable areas", String(Z.main.projects.controlBase), String(Z.main.projects.controlPost), `−${drop(Z.main.projects.controlChg)}`],
+              ["Homes inside MIN", fmt(Math.round(Z.main.units.insideBase)), fmt(Math.round(Z.main.units.insidePost)), `−${drop(Z.main.units.insideChg)}`],
+              ["Homes in comparable areas", fmt(Math.round(Z.main.units.controlBase)), fmt(Math.round(Z.main.units.controlPost)), `−${drop(Z.main.units.controlChg)}`],
             ]}
           />
           <p className="text-sm text-gray-600 mt-3">
-            Comparable areas are census tracts outside MIN whose home sale prices before
-            2020 fall in the same range as the tracts inside it. The baseline ends in
-            July 2020 because the two years after it were distorted by the deadlines for
-            the 10-year tax abatement, which pulled projects forward across the city.
+            MIN applies to zoning applications filed on or after July 18, 2022; a building
+            permit issued since then can belong to a project zoned under the old rules, so
+            projects are counted by zoning permit date. The count covers zoning permits for
+            new buildings and additions; repeat permits on a parcel within three years, and
+            extensions of an earlier approval, count as one project; permits for antennas,
+            canopies and similar work are left out. Comparable areas are census tracts outside MIN whose home sale
+            prices before 2020 fall in the same range as the tracts inside it. The baseline
+            ends in July 2020 because the two years after it were distorted by the deadlines
+            for the 10-year tax abatement, which pulled projects forward across the city.
           </p>
           <p className="text-sm text-gray-600 mt-3">
-            The gap is {E.main.projects.gap} percentage points in projects and{" "}
-            {E.main.units.gap} in homes. Large projects are few and uneven from year to
-            year, so the estimates are imprecise. The 95% range is{" "}
-            {sg(E.main.projects.gapLow)} to {E.main.projects.gapHigh} points for projects
-            and {sg(E.main.units.gapLow)} to {E.main.units.gapHigh} for homes. Both ranges
-            include zero, so for the overlay as a whole a gap of this size could be
-            chance. Four other
-            ways of choosing comparable areas give gaps of{" "}
-            {E.gapRangeAcrossControls.projects[0]} to {E.gapRangeAcrossControls.projects[1]}{" "}
-            points for projects and {E.gapRangeAcrossControls.units[0]} to{" "}
-            {E.gapRangeAcrossControls.units[1]} for homes. Leaving out the first three
-            months under MIN, when most permits had been filed before it took effect,
-            gives {E.excludeFirstThreeMonths.projects.gap} and{" "}
-            {E.excludeFirstThreeMonths.units.gap}.
-          </p>
-          <p className="text-sm text-gray-600 mt-3">
-            If project starts inside MIN had fallen only as much as in comparable areas,
-            about {r100(E.main.units.shortfall)} more homes would have started in the four
-            years. The range on that figure runs from no shortfall to{" "}
-            {r100(E.main.units.shortfallHigh)}. For District 3&rsquo;s part of the overlay
-            alone the figure is about {r100(E.district3.units.shortfall)}, with a range of{" "}
-            {r100(E.district3.units.shortfallLow)} to {r100(E.district3.units.shortfallHigh)}.
-          </p>
-          <p className="text-sm text-gray-600 mt-3">
-            A second test looks at sites instead of projects. Among{" "}
-            {fmt(E.parcelOdds.sites)} privately owned parcels zoned for 10 or more homes,
-            a site inside MIN became about half as likely to get a project as a site in
-            a tract with similar prices outside it (odds ratio {E.parcelOdds.matched.or},
-            95% range {E.parcelOdds.matched.low} to {E.parcelOdds.matched.high}).
+            The gap is {gapText(Z.main.units)} in homes and {gapText(Z.main.projects)} in
+            projects. In {Math.round(Z.main.units.sharePositive * 100)}% of resampled
+            estimates the gap in homes is above zero, but its 95% range includes zero.
+            Leaving out the first six months under MIN, when most permits had been applied
+            for under the old rules, gives {gapText(Z.excludeFirstSixMonths.units)} in homes.
+            Against all areas outside MIN it is {gapText(Z.allOutside.units)}. Using only the
+            City&rsquo;s current permit system, with 2020&ndash;22 as the before period, it is{" "}
+            {gapText(Z.since2020.units)}. Counting only applications filed under MIN, as
+            dated by their permit numbers, it is {gapText(Z.filedOnly.units)} in homes and{" "}
+            {gapText(Z.filedOnly.projects)} in projects: {Z.filedBefore.inside} of the{" "}
+            {Z.filedBefore.insidePost} projects inside MIN with permits issued under MIN were filed
+            before it took effect, against {Z.filedBefore.control} of {Z.filedBefore.controlPost} in
+            comparable areas.
           </p>
 
           <h3 className="font-(family-name:--font-display) text-lg font-black mt-8 mb-3">
-            By council district
+            Where the drop is
           </h3>
           <DataTable
-            headers={["Part of MIN", "Before", "Under MIN", "Change", "Comparable areas", "Gap (95% range)"]}
+            caption="Homes a year in zoning permits for projects of 10+ homes"
+            headers={["Part of MIN", "Before", "Under MIN", "Change", "Comparison", "Gap in homes (95% range)", "Gap in projects"]}
             rows={[
-              ["District 3", `${E.district3.projects.insideBase}/yr`, `${E.district3.projects.insidePost}/yr`,
-                `−${drop(E.district3.projects.insideChg)}`, `−${drop(E.district3.projects.controlChg)}`,
-                `${E.district3.projects.gap} points (${sg(E.district3.projects.gapLow)} to ${E.district3.projects.gapHigh})`],
-              ["District 7", `${E.district7.projects.insideBase}/yr`, `${E.district7.projects.insidePost}/yr`,
-                `−${drop(E.district7.projects.insideChg)}`, `−${drop(E.district7.projects.controlChg)}`,
-                `${E.district7.projects.gap} points (${sg(E.district7.projects.gapLow)} to ${E.district7.projects.gapHigh})`],
+              zRow("All of MIN", Z.main, "comparable areas"),
+              zRow("District 3 (West Philadelphia)", Z.district3, "comparable areas"),
+              zRow("University City", Z.ucVsCore, "Center City core"),
+              zRow("District 7 (Kensington to Frankford)", Z.district7, "comparable areas", true),
             ]}
           />
           <p className="text-sm text-gray-600 mt-3">
-            The District 7 range includes zero, so the gap there could be chance.
+            University City is the part of MIN inside the University City District&rsquo;s
+            boundary, part of District 3. District 7 had few large projects before 2020, so
+            its range is too wide to report; its change matches the comparable areas.
+          </p>
+
+          <p className="text-gray-700 mt-6 mb-3">
+            <strong>Construction starts tell a weaker version of the same story.</strong>{" "}
+            Counted by building permit date, which includes projects zoned before MIN,
+            starts fell {drop(E.main.projects.insideChg)} inside MIN and{" "}
+            {drop(E.main.projects.controlChg)} in comparable areas, a gap of{" "}
+            {gapText(E.main.projects)} in projects and {gapText(E.main.units)} in homes.
+          </p>
+          <p className="text-gray-700 mb-3">
+            <strong>Sites.</strong> Among {fmt(E.parcelOdds.sites)} privately owned parcels
+            already zoned for 10 or more homes, a site inside MIN became about half as likely
+            to get a project as a site in a tract with similar prices outside it (odds ratio{" "}
+            {E.parcelOdds.matched.or}, 95% range {E.parcelOdds.matched.low} to{" "}
+            {E.parcelOdds.matched.high}).
+          </p>
+          <p className="text-sm text-gray-600 mt-3">
+            Because the overlay-wide ranges include zero, this memo does not estimate a
+            number of homes lost.
           </p>
         </div>
       </PageSection>
@@ -235,7 +272,10 @@ export default function MemoPage() {
             {E.ucSize.uc.before.projects} projects of 10 or more homes started there,
             with {fmt(E.ucSize.uc.before.homes)} homes. In four years under MIN,{" "}
             {E.ucSize.uc.underMin.projects} have, with {fmt(E.ucSize.uc.underMin.homes)}{" "}
-            homes. The Center City core kept most of its pace.
+            homes. The Center City core kept most of its pace. At the zoning stage the drop
+            is larger: homes in zoning permits fell {drop(Z.ucVsCore.units.insideChg)} in
+            University City and {drop(Z.ucVsCore.units.controlChg)} in the Center City core,
+            a gap of {gapText(Z.ucVsCore.units)}.
           </p>
           <DataTable
             caption="Housing projects of 10+ homes started, July 2016–July 2020 against July 2022–July 2026"
@@ -263,7 +303,12 @@ export default function MemoPage() {
             {E.ucVsCore.projects.gap} points against the core (95% range{" "}
             {sg(E.ucVsCore.projects.gapLow)} to {E.ucVsCore.projects.gapHigh}) and{" "}
             {E.ucVsGreater.projects.gap} against greater Center City (
-            {sg(E.ucVsGreater.projects.gapLow)} to {E.ucVsGreater.projects.gapHigh}). Had homes
+            {sg(E.ucVsGreater.projects.gapLow)} to {E.ucVsGreater.projects.gapHigh}
+            {spansZero(E.ucVsGreater.projects) ? ", a range that includes zero" : ""}). Counted
+            in homes, the gaps are {E.ucVsCore.units.gap} points against the core (
+            {sg(E.ucVsCore.units.gapLow)} to {E.ucVsCore.units.gapHigh}) and{" "}
+            {E.ucVsGreater.units.gap} against greater Center City ({sg(E.ucVsGreater.units.gapLow)}{" "}
+            to {E.ucVsGreater.units.gapHigh}). Had homes
             started in University City at greater Center City&rsquo;s pace, about{" "}
             {r100(E.ucVsGreater.units.shortfall)} more would have started there in four
             years (range {r100(E.ucVsGreater.units.shortfallLow)} to{" "}
@@ -278,26 +323,36 @@ export default function MemoPage() {
       <PageSection background="cream">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-(family-name:--font-display) text-xl font-black mb-4">
-            3. What the Evidence Does Not Show
+            3. What the Evidence Cannot Show
           </h2>
           <p className="text-gray-700 mb-4">
-            These comparisons cannot prove MIN caused the decline. Five findings limit
-            what can be claimed.
+            These comparisons cannot prove MIN caused the overlay-wide decline. Interest
+            rates, construction costs and the end of the full tax abatement hit the whole
+            city. Four findings limit what can be claimed.
           </p>
           <p className="text-gray-700 mb-3">
-            <strong>For the overlay as a whole, the gap could be chance.</strong> The
-            range on the overlay-wide gap in project starts includes zero. The gap is
-            clear in District 3 and in University City, and not in District 7.
+            <strong>MIN areas had a boom of their own just before MIN.</strong> From
+            2016&ndash;18 to 2018&ndash;20, projects in zoning permits rose{" "}
+            {Z.placebo2018.insideProjects}% inside MIN&rsquo;s boundaries and fell{" "}
+            {Math.abs(Z.placebo2018.controlProjects)}% in comparable areas; homes rose{" "}
+            {Z.placebo2018.insideHomes}% and {Z.placebo2018.controlHomes}%. Some of the
+            decline since 2022 may be that boom ending. MIN areas&rsquo; share of the large-project
+            zoning permits in MIN and comparable areas was {zBeforeLow}% to {zBeforeHigh}%
+            from 2017 to 2022. Under MIN it was {zShare("2022–23").share}% in the first year,
+            when many permits had been applied for under the old rules, then{" "}
+            {zShare("2023–24").share}% and {zShare("2024–25").share}%, and {zLatest.share}% in the
+            year to July 2026, with only {zLatest.inside} projects. The share has fallen, not
+            recovered.
           </p>
           <p className="text-gray-700 mb-3">
             <strong>Near the MIN line the result depends on the district and on how wide a
-            strip is compared.</strong> In District 7 there is no gap at any distance:
+            strip is compared.</strong> This test uses construction starts. In District 7 there is no gap at any distance:
             project starts fell {drop(D7_2500.insideChg)} inside MIN and{" "}
             {drop(D7_2500.controlChg)} in the strip within 2,500 feet outside it, so the
             slump there looks neighborhood-wide, not specific to MIN. In District 3 starts
             fell {drop(D3_2500.insideChg)} inside MIN and {drop(D3_2500.controlChg)} in the
             same-width strip outside it, a gap of {D3_2500.gap} points ({sg(D3_2500.gapLow)} to{" "}
-            {D3_2500.gapHigh}) that stays clear at every width beyond 1,500 feet. Overall,
+            {D3_2500.gapHigh}), with a range that includes zero at every width. Overall,
             within 1,500 feet of the line the gap is {E.boundary1500.projects.gap} points
             ({drop(E.boundary1500.projects.insideChg)} inside, {drop(E.boundary1500.projects.controlChg)}{" "}
             outside), and it grows to {ALL_2500.gap} points at 2,500 feet, with ranges that
@@ -310,12 +365,12 @@ export default function MemoPage() {
             headers={["", "Comparison", "Projects (inside, outside)", "Inside", "Outside", "Gap (95% range)"]}
             rows={E.boundaryTable.map((r) => [
               r.area, r.label, `${r.nInside}, ${r.nControl}`, `−${drop(r.projects.insideChg)}`, `−${drop(r.projects.controlChg)}`,
-              `${r.projects.gap} points (${sg(r.projects.gapLow)} to ${r.projects.gapHigh})`,
+              gapText(r.projects),
             ])}
           />
           <p className="text-gray-700 mb-3 mt-3">
             A site-by-site model of {fmt(E.parcelOdds.sites)} parcels zoned for 10 or more
-            homes points the same way: against the city as a whole, a MIN site&rsquo;s odds
+            homes finds a larger effect: against the city as a whole, a MIN site&rsquo;s odds
             of getting a project fell by more than half (odds ratio {E.parcelOdds.citywide.or},
             95% range {E.parcelOdds.citywide.low} to {E.parcelOdds.citywide.high}), but among
             sites within 1,500 feet of the line there is no difference ({E.parcelOdds.near1500.or},
@@ -337,22 +392,13 @@ export default function MemoPage() {
             For zoning permits issued in 2020 to 2022, about{" "}
             {E.conversion.insideBefore.m24}% inside MIN and {E.conversion.controlBefore.m24}%
             in comparable areas reached a building permit within two years. Conversion
-            has slowed everywhere. The difference under MIN is in how many projects are
-            proposed, not in how many of those proposed get built.
+            has slowed everywhere, and about as much inside MIN as outside it.
           </p>
           <p className="text-gray-700 mb-3">
-            <strong>MIN areas were growing faster than comparable areas before
-            2020.</strong> Some cooling was possible without MIN. In the last two years
-            the share of project starts in MIN areas has been below its level in 2012 to
-            2016, before that growth.
-          </p>
-          <p className="text-gray-700 mb-3">
-            <strong>New construction alone is less clear.</strong> For projects that
-            include new residential construction, the gap is{" "}
+            <strong>Counted by construction start, new buildings alone show no gap.</strong>{" "}
+            For construction starts that include new residential construction, the gap is{" "}
             {E.newResidential.projects.gap} points in projects (range{" "}
             {sg(E.newResidential.projects.gapLow)} to {E.newResidential.projects.gapHigh}).
-            The main comparison counts renovations and conversions, which MIN also
-            regulates.
           </p>
           <p className="text-sm text-gray-600 mt-4">
             Earlier versions of this memo estimated that MIN deterred about 450
@@ -377,7 +423,7 @@ export default function MemoPage() {
               ["Affordable units built", fmt(CUMULATIVE_COMPARISON.mihb.affordableCreated), fmt(CUMULATIVE_COMPARISON.min.affordableDelivered)],
               ["In pipeline (approved)", fmt(CUMULATIVE_COMPARISON.mihb.affordableInPipeline), fmt(CUMULATIVE_COMPARISON.min.affordableInPipeline)],
               ["Revenue to city", CUMULATIVE_COMPARISON.mihb.revenueLabel, CUMULATIVE_COMPARISON.min.revenueLabel],
-              ["Effect on production", "Incentivizes density", "Deters construction"],
+              ["How it works", "Extra floor area in exchange for affordable units or a payment", "20% affordable at 40% AMI, required"],
               ["Geography", "Citywide", "Parts of Districts 3 and 7; about 1,600 parcels now in Districts 4 and 8"],
             ]}
           />
@@ -447,17 +493,18 @@ export default function MemoPage() {
           <DataTable
             headers={["Status", "Projects", "Total Units", "Affordable"]}
             rows={[
-              ["Delivered (CO)", String(MIN_PIPELINE.delivered.projects), fmt(MIN_PIPELINE.delivered.totalUnits), fmt(MIN_PIPELINE.delivered.affordableUnits)],
+              ["Completed", String(MIN_PIPELINE.delivered.projects), fmt(MIN_PIPELINE.delivered.totalUnits), fmt(MIN_PIPELINE.delivered.affordableUnits)],
               ["Under construction", String(MIN_PIPELINE.underConstruction.projects), fmt(MIN_PIPELINE.underConstruction.totalUnits), fmt(MIN_PIPELINE.underConstruction.affordableUnits)],
-              ["Expired ZP", String(MIN_PIPELINE.zoningOnly.expired.projects), fmt(MIN_PIPELINE.zoningOnly.expired.totalUnits), fmt(MIN_PIPELINE.zoningOnly.expired.affordableUnits)],
-              ["Stalled (18+ mo)", String(MIN_PIPELINE.zoningOnly.stalled.projects), fmt(MIN_PIPELINE.zoningOnly.stalled.totalUnits), fmt(MIN_PIPELINE.zoningOnly.stalled.affordableUnits)],
-              ["Recent ZP", String(MIN_PIPELINE.zoningOnly.recent.projects), fmt(MIN_PIPELINE.zoningOnly.recent.totalUnits), fmt(MIN_PIPELINE.zoningOnly.recent.affordableUnits)],
+              ["Zoning permit expired", String(MIN_PIPELINE.zoningOnly.expired.projects), fmt(MIN_PIPELINE.zoningOnly.expired.totalUnits), fmt(MIN_PIPELINE.zoningOnly.expired.affordableUnits)],
+              ["Stalled", String(MIN_PIPELINE.zoningOnly.stalled.projects), fmt(MIN_PIPELINE.zoningOnly.stalled.totalUnits), fmt(MIN_PIPELINE.zoningOnly.stalled.affordableUnits)],
+              ["Recent zoning permit", String(MIN_PIPELINE.zoningOnly.recent.projects), fmt(MIN_PIPELINE.zoningOnly.recent.totalUnits), fmt(MIN_PIPELINE.zoningOnly.recent.affordableUnits)],
             ]}
           />
           <p className="text-xs text-gray-500 mt-2">
-            3 zoning permits have expired. Average time since ZP for paper-only
-            projects: {MIN_PIPELINE.zoningOnly.avgMonthsSinceZP} months. None of
-            the 18 projects are subsidized/LIHTC — all private market.
+            Projects subject to MIN&rsquo;s requirement, from Build Philly Now&rsquo;s review of City
+            permits. &ldquo;Stalled&rdquo; means 18 months or more since the zoning permit with no
+            building permit. None of the 19 projects is in the City&rsquo;s inventory of subsidized
+            housing.
           </p>
         </div>
       </PageSection>
@@ -502,12 +549,15 @@ export default function MemoPage() {
             8. Other Cities Found a Better Way
           </h2>
           <p className="text-gray-700 mb-4">
-            Portland enacted an unfunded IZ mandate in 2017. Permits fell 40%.
-            Threshold gaming doubled. In 2024, Portland and Multnomah County fully
-            funded the program (~$220K/unit subsidy). Gaming returned to normal.
-            Construction restarted. On March 4, 2026, Oregon passed SB 1521 making
-            unfunded IZ illegal statewide. Philadelphia&rsquo;s MIN — 20% at 40%
-            AMI with no subsidy — would not survive that standard.
+            Portland began requiring affordable units in new buildings of 20 or more
+            homes in 2017, with limited offsets. In 2024, Portland and Multnomah County
+            changed the program so that property tax exemptions fully offset its cost;
+            the Sightline Institute estimates the offset at about $220,000 per
+            affordable home. In March 2026, Oregon enacted SB 1521, which bars the other
+            cities and counties in the Portland region from enforcing inclusionary rules
+            unless they offset the cost to developers, starting in 2028 for rentals.
+            Florida has required full offsets since 2019. MIN, at 20% and 40% of area
+            median income with no offset, would not meet either standard.
           </p>
         </div>
       </PageSection>
@@ -522,9 +572,11 @@ export default function MemoPage() {
             <div className="flex gap-3">
               <span className="font-(family-name:--font-display) font-black text-xl text-bpn-green">1.</span>
               <div>
-                <strong>Fund the gap.</strong> Close the $175K–$225K per-unit gap
-                between market and affordable rents using the Housing Trust Fund, tax abatement
-                savings, and PILOT revenue — as Portland now does at ~$220K/unit.
+                <strong>Fund the gap.</strong> Pay the difference between market and
+                affordable rents, about {usd(TWO_BR.subsidy)} a month for each affordable
+                2-bedroom in this memo&rsquo;s model, from the Housing Trust Fund, tax
+                exemptions or payments in lieu of taxes, as Portland now does with tax
+                exemptions.
               </div>
             </div>
             <div className="flex gap-3">
@@ -532,7 +584,7 @@ export default function MemoPage() {
               <div>
                 <strong>Adjust rates and ratios.</strong> Align set-aside percentages
                 and AMI targets with what the market can deliver given available
-                funding. Portland offers 10% at 60% AMI or 20% at 80% AMI.
+                funding. In central Portland, developers choose 10% at 60% AMI or 20% at 80% AMI.
               </div>
             </div>
             <div className="flex gap-3">
@@ -541,7 +593,7 @@ export default function MemoPage() {
                 <strong>Broaden the fee-in-lieu waiver.</strong>{" "}
                 MIN&rsquo;s buyout reaches only the last 5 of its 20 points and needs a
                 discretionary waiver; it has raised {CUMULATIVE_COMPARISON.min.revenueLabel}{" "}
-                since 2022. Widening it &mdash; or pairing the mandate with subsidy &mdash;
+                since 2022. Widening it, or pairing the mandate with subsidy,
                 would let projects that cannot carry 20% at 40% AMI contribute to the
                 Housing Trust Fund instead of not building at all.
               </div>
@@ -550,7 +602,7 @@ export default function MemoPage() {
               <span className="font-(family-name:--font-display) font-black text-xl text-bpn-green">4.</span>
               <div>
                 <strong>Require calibration studies.</strong> Review the program every
-                two years against construction costs and market rents, as Oregon now requires.
+                two years against construction costs and market rents.
               </div>
             </div>
           </div>
@@ -561,12 +613,12 @@ export default function MemoPage() {
       <PageSection background="cream">
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-gray-700 text-lg">
-            Mixed-income neighborhoods are a sound goal, and the mechanism needs to
-            change. Portland funded its program and construction restarted. Oregon
-            then barred the unfunded version. Philadelphia can follow either step.
+            Mixed-income neighborhoods can remain the goal. What needs to change is
+            asking private buildings to pay for them alone. Portland now pays for its
+            program, and Oregon will require its neighbors to do the same.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3 print:hidden">
-            <a href="/#q2" className="px-4 py-2 bg-bpn-dark text-white rounded text-sm font-medium hover:bg-gray-800">
+            <a href="/#q2" className="px-4 py-2 bg-bpn-green text-white rounded text-sm font-bold hover:bg-bpn-green-dark">
               The evidence →
             </a>
             <a href="/data/" className="px-4 py-2 bg-bpn-green text-white rounded text-sm font-medium hover:bg-bpn-green-dark">

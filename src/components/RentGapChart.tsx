@@ -47,7 +47,7 @@ export const RentGapChart = () => {
     .sort((a, b) => b.market - a.market);
   const capPct = pct(CAP);
   return (
-    <div className="bg-white rounded-xl p-5 border border-gray-200 mb-6">
+    <div className="bpn-card mb-6">
       <div className="text-sm font-semibold text-gray-700 mb-1">
         {size.label} rent by MIN ZIP: how far the voucher and market sit above MIN&rsquo;s cap
       </div>
@@ -63,10 +63,10 @@ export const RentGapChart = () => {
           </button>
         ))}
       </div>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500 mb-4">
-        <span className="flex items-center gap-1"><i className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: "#c0392b" }} /> MIN 40%-AMI cap ({usd(CAP)}, citywide)</span>
-        <span className="flex items-center gap-1"><i className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: "#16a34a" }} /> Voucher standard (HUD SAFMR)</span>
-        <span className="flex items-center gap-1"><i className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: "#3b82f6" }} /> New-building {size.label.toLowerCase()} rent (Zillow-based est.)</span>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-bpn-muted mb-4">
+        <span className="flex items-center gap-1"><i className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: "#931010" }} /> MIN 40%-AMI cap ({usd(CAP)}, citywide)</span>
+        <span className="flex items-center gap-1"><i className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: "#00844D" }} /> Voucher standard (HUD SAFMR)</span>
+        <span className="flex items-center gap-1"><i className="inline-block w-2.5 h-2.5 rounded-full" style={{ background: "#3566B0" }} /> New-building {size.label.toLowerCase()} rent (Zillow-based est.)</span>
       </div>
 
       {/* rows: grid columns [label | track | value], gap-3. The flat cap guide is
@@ -86,9 +86,9 @@ export const RentGapChart = () => {
                 {/* gap segment: cap → market */}
                 <div className="absolute top-1/2 h-0.5 bg-gray-300 -translate-y-1/2"
                   style={{ left: `${capPct}%`, width: `${Math.max(pct(r.market) - capPct, 0)}%` }} />
-                <Dot v={CAP} color="#c0392b" title="MIN cap" />
-                <Dot v={r.voucher} color="#16a34a" title="Voucher" />
-                <Dot v={r.market} color="#3b82f6" title="New-building rent" />
+                <Dot v={CAP} color="#931010" title="MIN cap" />
+                <Dot v={r.voucher} color="#00844D" title="Voucher" />
+                <Dot v={r.market} color="#3566B0" title="New-building rent" />
               </div>
               <div className="text-right text-sm font-semibold text-gray-700">{usd(r.market)}</div>
             </div>
@@ -97,7 +97,7 @@ export const RentGapChart = () => {
       </div>
 
       {/* x-axis ticks */}
-      <div className="grid items-center gap-3 mt-1 text-[10px] text-gray-400" style={{ gridTemplateColumns: "8rem 1fr 3.5rem" }}>
+      <div className="grid items-center gap-3 mt-1 text-[10px] text-bpn-muted" style={{ gridTemplateColumns: "8rem 1fr 3.5rem" }}>
         <div />
         <div className="relative h-4">
           {TICKS.map((t) => (
@@ -107,10 +107,10 @@ export const RentGapChart = () => {
         <div />
       </div>
 
-      <p className="text-xs text-gray-400 mt-3">
-        The green dot sits above the red cap in every ZIP, for every unit size — a voucher pays more than MIN&rsquo;s rent
-        limit everywhere the overlay reaches, which is why the MIN units that get built lean on one. The
-        blue-to-red distance is the full gap an unfunded mandate leaves for the market-rate units to carry.
+      <p className="text-xs text-bpn-muted mt-3">
+        In every ZIP code shown and for every unit size, the voucher standard (green) is above MIN&rsquo;s rent
+        cap (red), so a voucher holder&rsquo;s unit can earn more than the cap. The distance from the red cap to the
+        blue new-building rent is the discount the market-rate units must cover when no voucher is used.
       </p>
     </div>
   );

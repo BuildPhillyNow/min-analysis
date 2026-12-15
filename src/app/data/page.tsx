@@ -2,16 +2,22 @@ import { PageHero } from "@/components/layout/PageHero";
 import { PageSection } from "@/components/layout/PageSection";
 import { DataTable } from "@/components/ui/DataTable";
 import { DATA_FILES } from "@/data/min-stats";
-import { E, drop, sg } from "@/data/evidence";
+import { E, drop, sg, spansZero, gapText } from "@/data/evidence";
+import calc from "@/data/generated/min-calculator.json";
+
+const z = (r: { gapLow: number; gapHigh: number }) => (spansZero(r) ? "; the range includes zero" : "");
 
 const fmt = (n: number) => n.toLocaleString();
+const Z = E.zoning;
+const zr = (x: { insideChg: number; controlChg: number; gap: number; gapLow: number; gapHigh: number }) =>
+  `−${drop(x.insideChg)} against −${drop(x.controlChg)}; gap ${gapText(x)}${z(x)}`;
 
 export default function DataPage() {
   return (
     <>
       <PageHero
         title="Data &amp; Methodology"
-        subtitle="Every claim in this analysis is backed by publicly available data. Download the datasets, review the methodology, and verify the findings."
+        subtitle="The datasets, code and methods behind this analysis, and the results that cut against its findings."
       />
 
       {/* Downloads */}
@@ -22,16 +28,31 @@ export default function DataPage() {
           </h2>
           <p className="text-gray-700 mb-6">
             The datasets behind the comparisons on this site are available for
-            download. The first two were built in November 2026 from City permit
-            records and are the basis of the current findings. The last three belong
-            to the earlier version of the analysis and are kept for reference.
+            download. The first three were built from City permit records in November
+            and December 2026 and are the basis of the current findings. The last three
+            belong to the earlier version of the analysis and are kept for reference.
           </p>
+          <a
+            href="https://github.com/BuildPhillyNow/min-analysis"
+            className="flex items-center justify-between gap-4 mb-6 rounded-r-md border-l-4 border-bpn-green bg-bpn-card px-5 py-4 hover:bg-white/60"
+          >
+            <span>
+              <span className="block font-(family-name:--font-display) font-bold text-gray-900">
+                Code and data on GitHub
+              </span>
+              <span className="block text-sm text-gray-600">
+                The scripts that build every figure on this site, with the datasets they use:{" "}
+                <span className="whitespace-nowrap">github.com/BuildPhillyNow/min-analysis</span>
+              </span>
+            </span>
+            <span className="shrink-0 text-sm font-semibold text-bpn-green">View on GitHub &rarr;</span>
+          </a>
 
           <div className="space-y-4">
             {DATA_FILES.map((file) => (
               <div
                 key={file.name}
-                className="bg-bpn-card rounded-xl p-5 flex items-start justify-between gap-4"
+                className="bg-bpn-card rounded-lg p-5 flex items-start justify-between gap-4"
               >
                 <div>
                   <div className="font-mono text-sm font-semibold text-gray-800">
@@ -72,10 +93,34 @@ export default function DataPage() {
             Methodology
           </h2>
           <p className="text-gray-700 mb-4">
-            The analysis was rebuilt in November 2026. It asks one question: after MIN
+            The analysis was rebuilt in November 2026 and revised on December 15, 2026
+            (see Limitations). It asks one question: after MIN
             took effect, did housing projects of 10 or more homes become scarcer inside
-            the overlay than in comparable parts of the city?
+            the overlay than in comparable parts of the city? MIN applies only to zoning
+            applications filed on or after July 18, 2022, so the main measure counts
+            projects when they receive their zoning permit. Construction starts, counted
+            by building permit, are a second check.
           </p>
+
+          <h3 className="font-(family-name:--font-display) text-lg font-bold mt-6 mb-3">
+            Main measure: zoning permits
+          </h3>
+          <DataTable
+            headers={["Element", "Detail"]}
+            rows={[
+              ["Permits", "City zoning permits for new construction or an addition: the current types (New construction, addition, GFA change; Combined Lot Line Relocation and New Development) and, before the City's March 2020 permit system, the legacy types (ZP_ZON/USE and ZP_ZONING, NEWCON and ADD). Conversions that need only a change-of-use permit are not included."],
+              ["Projects", "Zoning permits on the same parcel within three years of each other are one project, dated by the first"],
+              ["Homes per project", "The largest dwelling-unit count written on the project's zoning permits; if none, the largest unit count in Build Philly Now's project records for the parcel. Projects of 10+ homes only."],
+              ["Before, rush and under MIN", `${E.baseline}; July 2020 to July 2022 (the abatement rush, shown but not used); ${E.post}`],
+              ["Inside MIN", "The permit's location is inside the MIN boundary in force on the permit date"],
+              ["Comparable areas, uncertainty", "As for construction starts, below"],
+              ["Projects under MIN", `${Z.main.nInsidePost} inside MIN, ${Z.main.nControlPost} in comparable areas`],
+            ]}
+          />
+
+          <h3 className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">
+            Second check: construction starts
+          </h3>
 
           <DataTable
             headers={["Element", "Detail"]}
@@ -97,19 +142,30 @@ export default function DataPage() {
           <DataTable
             headers={["Test", "Result"]}
             rows={[
-              ["Project starts, MIN against comparable areas", `−${drop(E.main.projects.insideChg)} against −${drop(E.main.projects.controlChg)}; gap ${E.main.projects.gap} points (${sg(E.main.projects.gapLow)} to ${E.main.projects.gapHigh}); the range includes zero`],
-              ["Homes in those projects", `−${drop(E.main.units.insideChg)} against −${drop(E.main.units.controlChg)}; gap ${E.main.units.gap} points (${sg(E.main.units.gapLow)} to ${E.main.units.gapHigh})`],
+              ["Homes in zoning permits, MIN against comparable areas", zr(Z.main.units)],
+              ["Projects in zoning permits", zr(Z.main.projects)],
+              ["Zoning permits, leaving out the first six months under MIN", `Homes: gap ${gapText(Z.excludeFirstSixMonths.units)}; projects: ${gapText(Z.excludeFirstSixMonths.projects)}`],
+              ["Zoning permits, against all areas outside MIN", `Homes: gap ${gapText(Z.allOutside.units)}; projects: ${gapText(Z.allOutside.projects)}`],
+              ["Zoning permits, current permit system only (2020–22 as the before period)", `Homes: gap ${gapText(Z.since2020.units)}; projects: ${gapText(Z.since2020.projects)}`],
+              ["Zoning permits, District 3", `Homes: ${zr(Z.district3.units)}; projects: gap ${gapText(Z.district3.projects)}`],
+              ["Zoning permits, University City against the Center City core", `Homes: ${zr(Z.ucVsCore.units)}; projects: gap ${gapText(Z.ucVsCore.projects)}`],
+              ["Zoning permits, District 3 outside University City", `Homes: gap ${gapText(Z.d3OutsideUc.units)}; projects: ${gapText(Z.d3OutsideUc.projects)}`],
+              ["Zoning permits, only applications filed under MIN (dated by permit number)", `Homes: gap ${gapText(Z.filedOnly.units)}; projects: ${gapText(Z.filedOnly.projects)}. ${Z.filedBefore.inside} of ${Z.filedBefore.insidePost} projects inside MIN and ${Z.filedBefore.control} of ${Z.filedBefore.controlPost} in comparable areas were filed before July 18, 2022`],
+              ["Zoning permits, District 3, only applications filed under MIN", `Homes: gap ${gapText(Z.d3FiledOnly.units)}; projects: ${gapText(Z.d3FiledOnly.projects)}`],
+              ["Zoning permits, District 7", `Homes: −${drop(Z.district7.units.insideChg)} against −${drop(Z.district7.units.controlChg)}; no difference. Too few projects before 2020 for a usable range.`],
+              ["Construction starts, MIN against comparable areas", `−${drop(E.main.projects.insideChg)} against −${drop(E.main.projects.controlChg)}; gap ${E.main.projects.gap} points (${sg(E.main.projects.gapLow)} to ${E.main.projects.gapHigh}); the range includes zero`],
+              ["Homes in those projects", `−${drop(E.main.units.insideChg)} against −${drop(E.main.units.controlChg)}; gap ${E.main.units.gap} points (${sg(E.main.units.gapLow)} to ${E.main.units.gapHigh})${z(E.main.units)}`],
               ["Four other definitions of comparable areas", `Gaps of ${E.gapRangeAcrossControls.projects[0]} to ${E.gapRangeAcrossControls.projects[1]} points (projects) and ${E.gapRangeAcrossControls.units[0]} to ${E.gapRangeAcrossControls.units[1]} (homes)`],
               ["Leaving out the first three months under MIN", `Gaps of ${E.excludeFirstThreeMonths.projects.gap} points (projects) and ${E.excludeFirstThreeMonths.units.gap} (homes)`],
-              ["District 3", `Gap ${E.district3.projects.gap} points (${sg(E.district3.projects.gapLow)} to ${E.district3.projects.gapHigh})`],
-              ["District 7", `Gap ${E.district7.projects.gap} points (${sg(E.district7.projects.gapLow)} to ${E.district7.projects.gapHigh}); the range includes zero`],
+              ["District 3", `Gap ${E.district3.projects.gap} points (${sg(E.district3.projects.gapLow)} to ${E.district3.projects.gapHigh})${z(E.district3.projects)}`],
+              ["District 7", `Gap ${E.district7.projects.gap} points (${sg(E.district7.projects.gapLow)} to ${E.district7.projects.gapHigh})${z(E.district7.projects)}`],
               ["If repeat records are merged within two years, or within five", `Gaps of ${E.repeatFilings.within2.projects.gap} and ${E.repeatFilings.within5.projects.gap} points (projects); ${E.repeatFilings.within2.units.gap} and ${E.repeatFilings.within5.units.gap} (homes)`],
-              ["If repeat records are not merged", `Gap ${E.repeatFilings.notMerged.projects.gap} points (${E.repeatFilings.notMerged.projects.gapLow} to ${E.repeatFilings.notMerged.projects.gapHigh}). This overstates the gap: repeat records are more common before 2020 and inside MIN.`],
-              ["University City (MIN inside the University City District) against the Center City core", `−${drop(E.ucVsCore.projects.insideChg)} against −${drop(E.ucVsCore.projects.controlChg)}; gap ${E.ucVsCore.projects.gap} points (${sg(E.ucVsCore.projects.gapLow)} to ${E.ucVsCore.projects.gapHigh})`],
-              ["University City against greater Center City", `Gap ${E.ucVsGreater.projects.gap} points (${sg(E.ucVsGreater.projects.gapLow)} to ${E.ucVsGreater.projects.gapHigh})`],
-              ["Projects that include new residential construction only", `Gap ${E.newResidential.projects.gap} points (${sg(E.newResidential.projects.gapLow)} to ${E.newResidential.projects.gapHigh}); the range includes zero`],
+              ["If repeat records are not merged", `Gap ${E.repeatFilings.notMerged.projects.gap} points (${sg(E.repeatFilings.notMerged.projects.gapLow)} to ${E.repeatFilings.notMerged.projects.gapHigh}). This overstates the gap: repeat records are more common before 2020 and inside MIN.`],
+              ["University City (MIN inside the University City District) against the Center City core", `−${drop(E.ucVsCore.projects.insideChg)} against −${drop(E.ucVsCore.projects.controlChg)}; gap ${E.ucVsCore.projects.gap} points (${sg(E.ucVsCore.projects.gapLow)} to ${E.ucVsCore.projects.gapHigh})${z(E.ucVsCore.projects)}; homes ${E.ucVsCore.units.gap} points (${sg(E.ucVsCore.units.gapLow)} to ${E.ucVsCore.units.gapHigh})`],
+              ["University City against greater Center City", `Gap ${E.ucVsGreater.projects.gap} points (${sg(E.ucVsGreater.projects.gapLow)} to ${E.ucVsGreater.projects.gapHigh})${z(E.ucVsGreater.projects)}; homes ${E.ucVsGreater.units.gap} points (${sg(E.ucVsGreater.units.gapLow)} to ${E.ucVsGreater.units.gapHigh})${z(E.ucVsGreater.units)}`],
+              ["Projects that include new residential construction only", `Gap ${E.newResidential.projects.gap} points (${sg(E.newResidential.projects.gapLow)} to ${E.newResidential.projects.gapHigh})${z(E.newResidential.projects)}`],
               ["Within 1,500 feet of the MIN boundary, inside against outside", `−${drop(E.boundary1500.projects.insideChg)} against −${drop(E.boundary1500.projects.controlChg)}; gap ${E.boundary1500.projects.gap} points (${sg(E.boundary1500.projects.gapLow)} to ${E.boundary1500.projects.gapHigh}); no clear difference`],
-              ["District 3 outside University City against greater Center City", `Gap ${E.d3OutsideUc.projects.gap} points (${sg(E.d3OutsideUc.projects.gapLow)} to ${E.d3OutsideUc.projects.gapHigh})`],
+              ["District 3 outside University City against greater Center City", `Gap ${E.d3OutsideUc.projects.gap} points (${sg(E.d3OutsideUc.projects.gapLow)} to ${E.d3OutsideUc.projects.gapHigh})${z(E.d3OutsideUc.projects)}`],
               ["Site-by-site model, tracts with similar prices", `A MIN site's odds of getting a project, relative to other sites: ${E.parcelOdds.matched.or} (${E.parcelOdds.matched.low} to ${E.parcelOdds.matched.high})`],
               ["Site-by-site model, citywide", `A MIN site's odds of getting a project, relative to other sites: ${E.parcelOdds.citywide.or} (${E.parcelOdds.citywide.low} to ${E.parcelOdds.citywide.high})`],
               ["Site-by-site model, within 1,500 feet of the boundary", `${E.parcelOdds.near1500.or} (${E.parcelOdds.near1500.low} to ${E.parcelOdds.near1500.high}); no difference`],
@@ -134,13 +190,47 @@ export default function DataPage() {
               slump of their own.
             </li>
             <li>
-              <strong>Trends before MIN were not parallel.</strong> Project starts in
-              MIN areas were growing faster than in comparable areas from 2018 to 2020.
+              <strong>Trends before MIN were not parallel.</strong> From 2016&ndash;18 to
+              2018&ndash;20, projects in zoning permits rose {Z.placebo2018.insideProjects}% inside
+              MIN and changed {sg(Z.placebo2018.controlProjects)}% in comparable areas (homes:{" "}
+              {sg(Z.placebo2018.insideHomes)}% and {sg(Z.placebo2018.controlHomes)}%). Construction starts
+              show the same pattern ({E.placebo2018.insideProjects}% and {E.placebo2018.controlProjects}%).
+              Some of the decline under MIN may be a return from that boom.
             </li>
             <li>
-              <strong>Small numbers.</strong> About {Math.round(E.main.projects.insidePost * 4)}{" "}
-              projects of 10+ homes have started inside MIN since July 2022. A few
+              <strong>Small numbers.</strong> {Z.main.nInsidePost} projects of 10+ homes have
+              received zoning permits inside MIN since July 2022, and about{" "}
+              {Math.round(E.main.projects.insidePost * 4)} have started construction. A few
               projects either way move every figure, which is why ranges are shown.
+            </li>
+            <li>
+              <strong>Which permits count.</strong> Zoning permits for new buildings and
+              additions, with permits for antennas, canopies, awnings and similar work left
+              out. Where a permit states no unit count, the count comes from Build Philly Now&rsquo;s project
+              record for the parcel, unless the parcel&rsquo;s own new-construction building permit is plainly not
+              housing (3300 Chestnut St, a Penn performing arts center). Repeat permits on a parcel within three years, and extensions,
+              renewals and reinstatements of an earlier approval, count as one project. A
+              new application for a site whose earlier approval lapsed counts as a new
+              project, because MIN&rsquo;s effective-date clause exempts only a
+              &ldquo;valid zoning permit application&rdquo; filed before July 18, 2022
+              (Bill No. 210633-A, Section 2).
+            </li>
+            <li>
+              <strong>Permit date, not application date.</strong> MIN applies by the date
+              a zoning application was filed. The data give the date the permit was
+              issued, weeks to months later. Permit numbers are assigned in order when an
+              application is filed (ZP-2022-008600 was filed about July 18, 2022), so the
+              results table also shows the gap counting only applications filed under MIN.
+              Numbers from ZP-2022-008000 to -008999 are too close to the date to place.
+              2520 N Front St, ZP-2022-009125, was filed after the date and provided MIN
+              units.
+            </li>
+            <li>
+              <strong>Unit counts in zoning permits.</strong> Permits from before March
+              2020 usually state the number of homes; the City&rsquo;s current system
+              seldom does, so later counts come mostly from Build Philly Now&rsquo;s
+              project records. The same rule applies inside and outside MIN. Zoning
+              permits with no unit count either way are left out.
             </li>
             <li>
               <strong>Renovations.</strong> A renovation of an existing apartment
@@ -164,16 +254,28 @@ export default function DataPage() {
               zoning stage are the most likely to be missing.
             </li>
             <li>
-              <strong>The abatement rush.</strong> Using a baseline that includes
-              2020 to 2022 shrinks the gap, because comparable areas had a larger
-              rush than MIN areas did. The baseline here excludes those years for that
-              reason.
+              <strong>The abatement rush.</strong> The deadlines for the 10-year tax
+              abatement pulled projects into 2020 to 2022 across the city, and more so
+              inside MIN. The baseline here excludes those years; including them would
+              widen the gap by about two points.
             </li>
             <li>
               <strong>Districts 4 and 8.</strong> Under the current council map, about
               1,340 of the overlay&rsquo;s roughly 38,500 parcels sit in District 4 and
               about 260 in District 8 (Build Philly Now parcel data, October 2026).
               They are counted as inside MIN.
+            </li>
+            <li>
+              <strong>Retired parcel accounts (corrected December 15, 2026).</strong>{" "}
+              Projects are located through the parcel account on their permits. When
+              lots are merged, the City retires the old accounts, and the November 2026
+              version of this analysis dropped 266 records that named a retired account.
+              They are now located through the City&rsquo;s address service (AIS), which
+              gives each address&rsquo;s current account. The overlay-wide gap in construction
+              starts fell from 14 points to {E.main.projects.gap}, and the District 3 gap
+              from 25 to {E.district3.projects.gap}. The same day, the main measure moved
+              from construction starts to zoning permits, because MIN applies at the zoning
+              stage.
             </li>
             <li>
               <strong>Earlier estimates withdrawn.</strong> Earlier versions of this
@@ -183,6 +285,51 @@ export default function DataPage() {
               preserved and they could not be reproduced as stable results.
             </li>
           </ul>
+
+          <h3 id="kpi" className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3 scroll-mt-24">
+            Projects zoned under MIN
+          </h3>
+          <p className="text-sm text-gray-600 mb-3">
+            Every project of 10 or more homes inside MIN with a zoning permit issued since July 18, 2022 and an
+            application filed under MIN&rsquo;s rules, or too close to the date to place. {Z.kpi.private} are
+            privately financed and filed after the date, with {Z.kpi.privateHomes.toLocaleString()} homes. Financing
+            is judged from the owner of record and PHFA&rsquo;s 9% tax-credit lists; HUD&rsquo;s list of 4%
+            bond-financed projects has not yet been checked. Homes are from the permit or Build Philly Now&rsquo;s
+            project records.
+          </p>
+          <DataTable
+            headers={["Address", "Zoning permit", "Issued", "Homes", "District", "Filed", "Financing"]}
+            rows={Z.kpi.projects.map((p) => [
+              p.address, p.permit, p.issued, String(p.homes), String(p.district),
+              p.filed === "after" ? "After July 18, 2022" : "Within days of July 18, 2022",
+              p.financing === "private" ? "Private" : p.financing,
+            ])}
+          />
+
+          <h3 id="calculator" className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3 scroll-mt-24">
+            The rent calculator&rsquo;s assumptions
+          </h3>
+          <p className="text-gray-700 mb-3">
+            The self-finance zone in the rent calculator comes from Build Philly Now&rsquo;s pro forma for one typical new
+            building. The model&rsquo;s code is not public; its inputs and results are. The rent a new building needs, per
+            market-rate unit, with no affordable units:
+          </p>
+          <DataTable
+            headers={["Unit size", "Land at $50 a sq ft", "Land at $150 a sq ft", "MIN rent cap (40% of area median income, less utilities)"]}
+            rows={(["studio", "one_br", "two_br"] as const).map((t) => [
+              { studio: "Studio", one_br: "1-bedroom", two_br: "2-bedroom" }[t],
+              `$${calc.breakEven[t].low.toLocaleString()}`,
+              `$${calc.breakEven[t].high.toLocaleString()}`,
+              `$${Math.round(calc.cityGross40[t] * (1 - calc.utilityAllowance)).toLocaleString()}`,
+            ])}
+          />
+          <div className="mt-4" />
+          <DataTable headers={["Assumption", "Value"]} rows={calc.assumptions.map(([k, v]) => [k, v])} />
+          <p className="text-sm text-gray-600 mt-3 mb-3">
+            Neighborhood rents are Zillow&rsquo;s {calc.zoriMonth} rent index by ZIP, multiplied by{" "}
+            {calc.newBuildingFactor.studio}, {calc.newBuildingFactor.one_br} and {calc.newBuildingFactor.two_br} for a new
+            studio, 1-bedroom and 2-bedroom. All inputs are in analysis/data/calculator_inputs.json in the code repository.
+          </p>
 
           <h3 className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">
             Transit Zones
@@ -259,7 +406,7 @@ export default function DataPage() {
                   href={source.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="shrink-0 text-xs text-bpn-green hover:underline"
+                  className="shrink-0 text-xs text-bpn-green-dark underline"
                 >
                   Source →
                 </a>
@@ -276,18 +423,19 @@ export default function DataPage() {
             Questions or Feedback
           </h2>
           <p className="text-gray-700 mb-4">
-            This analysis was prepared by Build Philly Now using publicly available
-            data. All code, data, and methodology are available for review.
+            This analysis was prepared by Build Philly Now from public City records. The code is public on{" "}
+            <a href="https://github.com/BuildPhillyNow/min-analysis" className="text-bpn-green underline">GitHub</a>.
+            One input is not public: Build Philly Now&rsquo;s zoning capacity data, used in the site-by-site model.
           </p>
           <p className="text-gray-700">
             Contact:{" "}
-            <a href="mailto:jon@buildphillynow.org" className="text-bpn-green hover:underline font-medium">
+            <a href="mailto:jon@buildphillynow.org" className="text-bpn-green-dark underline font-medium">
               jon@buildphillynow.org
             </a>
           </p>
           <p className="text-gray-700 mt-2">
             Explore the data:{" "}
-            <a href="https://map.buildphillynow.org" className="text-bpn-green hover:underline font-medium">
+            <a href="https://map.buildphillynow.org" className="text-bpn-green-dark underline font-medium">
               map.buildphillynow.org
             </a>
           </p>

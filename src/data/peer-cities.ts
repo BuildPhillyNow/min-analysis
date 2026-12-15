@@ -58,7 +58,7 @@ export const PEER_PROGRAMS: CityProgram[] = [
     triggerSize: "10+ units",
     fundingMechanism: "None. Developer absorbs full cost. Payment in lieu allowed only for the last 5 of the 20 points, by waiver (§14-533(3)(b)(.1)); $0 collected.",
     costPerUnit: null,
-    outcome: "19 affordable units delivered (per City 2025 MIR). Project starts of 10+ homes inside MIN down 61% from 2016–2020, against 47% in comparable areas; down 79% in its West Philadelphia half. $0 revenue to city.",
+    outcome: "19 affordable units delivered (per City 2025 MIR). Project starts of 10+ homes inside MIN down 61% from 2016–2020, against 47% in comparable areas; down 73% in its West Philadelphia half. $0 revenue to city.",
     thresholdGaming: "No threshold gaming detected — developers are not downsizing, they are simply not building.",
     yearEnacted: 2022,
     yearReformed: null,
