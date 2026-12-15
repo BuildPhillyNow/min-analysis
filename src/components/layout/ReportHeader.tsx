@@ -11,8 +11,7 @@ interface ReportHeaderProps {
 /** The title block of a buildphillynow.org report: logo, green tag, title, lede, links, then a heavy rule. */
 export const ReportHeader = ({ tag, title, children, links, id }: ReportHeaderProps) => (
   <header id={id} className="border-b-[3px] border-bpn-ink">
-    <div className="max-w-5xl mx-auto px-4 pt-8 pb-6">
-      <img src="/images/bpn-logo-green.svg" alt="Build Philly Now" className="h-[34px] w-auto mb-4" />
+    <div className="max-w-5xl mx-auto px-4 pt-9 pb-6">
       <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-bpn-green">{tag}</p>
       <h1 className="font-(family-name:--font-display) text-[28px] md:text-[40px] leading-[1.1] text-bpn-ink mt-1.5 mb-2">
         {title}

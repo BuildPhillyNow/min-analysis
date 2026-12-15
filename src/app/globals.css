@@ -27,7 +27,7 @@
 
 /* Offset anchor jumps so section headers clear the sticky nav (h-16 = 4rem). */
 html {
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6.5rem;
   scroll-behavior: smooth;
 }
 

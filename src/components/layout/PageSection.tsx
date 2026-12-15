@@ -10,7 +10,7 @@ interface PageSectionProps {
 }
 
 export const PageSection = ({ heading, kicker, subheading, children, id }: PageSectionProps) => (
-  <section id={id} className="py-10 md:py-14 border-b border-bpn-border scroll-mt-16">
+  <section id={id} className="py-10 md:py-14 border-b border-bpn-border scroll-mt-24">
     <div className="max-w-5xl mx-auto px-4">
       {heading && (
         <div className="mb-6">

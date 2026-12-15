@@ -2,104 +2,126 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type MouseEvent } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 
-const NAV_ITEMS = [
-  { href: "/", label: "Overview" },
-  { href: "/#q1", label: "The Case" },
-  { href: "/#q4", label: "Compare" },
-  { href: "/#q5", label: "H.O.M.E." },
-  { href: "/#close", label: "Solutions" },
-  { href: "/faq/", label: "FAQ" },
+/** The report's pages. Findings is the home page; the story map is a separate static page. */
+const PAGES = [
+  { href: "/", label: "Findings" },
   { href: "/data/", label: "Data" },
   { href: "/memo/", label: "Memo" },
+  { href: "/faq/", label: "FAQ" },
+  { href: "/story/", label: "Story map", external: true },
 ];
+
+/** The sections of the Findings page, in reading order. */
+const SECTIONS = [
+  { id: "what", label: "What MIN is" },
+  { id: "q1", label: "Affordable units" },
+  { id: "q2", label: "Private building" },
+  { id: "q3", label: "Can it work?" },
+  { id: "q4", label: "Voluntary bonus" },
+  { id: "q5", label: "H.O.M.E." },
+  { id: "close", label: "Takeaway" },
+];
+
+const isHome = (p: string) => p === "/" || p === "";
 
 export const SiteHeader = () => {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState("");
+  const home = isHome(pathname);
 
-  // Next's <Link href="/#q1"> doesn't scroll to the fragment when already on "/".
-  // On the home page, intercept hash links and scroll the target into view ourselves
-  // (scroll-padding-top in globals.css handles the sticky-header offset).
-  const handleHashNav = (href: string) => (e: MouseEvent<HTMLAnchorElement>) => {
-    setMenuOpen(false);
-    const hashIdx = href.indexOf("#");
-    if (hashIdx === -1 || pathname !== "/") return;
-    const id = href.slice(hashIdx + 1);
+  // Highlight the section being read.
+  useEffect(() => {
+    if (!home) return;
+    const els = SECTIONS.map((s) => document.getElementById(s.id)).filter((e): e is HTMLElement => !!e);
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (hit) setActive(hit.target.id);
+      },
+      { rootMargin: "-110px 0px -60% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [home]);
+
+  const jump = (id: string) => (e: MouseEvent<HTMLAnchorElement>) => {
     const el = document.getElementById(id);
-    if (el) {
-      e.preventDefault();
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-      window.history.replaceState(null, "", `#${id}`);
-    }
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.history.replaceState(null, "", `#${id}`);
   };
+
+  const isActive = (href: string) => (href === "/" ? home : pathname.startsWith(href));
+  const linkCls = (on: boolean) =>
+    `relative py-[19px] text-[13px] font-bold tracking-[0.02em] transition-colors ${
+      on ? "text-bpn-ink after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-bpn-green" : "text-bpn-muted hover:text-bpn-ink"
+    }`;
 
   return (
     <header className="print:hidden sticky top-0 z-50 bg-bpn-cream border-b border-bpn-border">
       <div className="max-w-5xl mx-auto px-4 flex items-center justify-between gap-4 h-14">
-        <nav aria-label="Breadcrumb" className="text-[13px] text-bpn-muted truncate">
-          <a href="https://buildphillynow.org/" className="hover:text-bpn-green-dark hover:underline">Build Philly Now</a>
-          <span aria-hidden="true" className="mx-1.5">/</span>
-          <a href="https://buildphillynow.org/research/" className="hover:text-bpn-green-dark hover:underline">Research</a>
-          <span aria-hidden="true" className="mx-1.5">/</span>
-          <Link href="/" className="text-bpn-ink hover:text-bpn-green-dark hover:underline">Mixed Income Neighborhoods</Link>
-        </nav>
+        <div className="flex items-center gap-3 min-w-0">
+          <a href="https://buildphillynow.org/" aria-label="Build Philly Now" className="shrink-0">
+            <img src="/images/bpn-logo-green.svg" alt="Build Philly Now" className="h-[26px] w-auto" />
+          </a>
+          <span aria-hidden className="h-5 w-px bg-bpn-border shrink-0" />
+          <Link href="/" className="font-(family-name:--font-display) text-[15px] leading-tight text-bpn-ink truncate hover:text-bpn-green-dark">
+            Mixed Income Neighborhoods
+          </Link>
+        </div>
 
-        {/* Desktop nav: the report pages' picker buttons */}
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Sections">
-          {NAV_ITEMS.map((item) => {
-            const isActive = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={handleHashNav(item.href)}
-                className={`px-2.5 py-1 rounded border text-[13px] font-bold transition-colors ${
-                  isActive
-                    ? "bg-bpn-green border-bpn-green text-white"
-                    : "bg-bpn-card border-bpn-border text-bpn-ink hover:border-bpn-green"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Mobile menu */}
-        <button
-          className="lg:hidden p-2 shrink-0"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            {menuOpen ? (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+        <nav className="hidden md:flex items-stretch gap-6" aria-label="Pages">
+          {PAGES.map((p) =>
+            p.external ? (
+              <a key={p.href} href={p.href} className={linkCls(false)}>{p.label}</a>
             ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            )}
+              <Link key={p.href} href={p.href} className={linkCls(isActive(p.href))} aria-current={isActive(p.href) ? "page" : undefined}>
+                {p.label}
+              </Link>
+            ),
+          )}
+        </nav>
+
+        <button className="md:hidden p-2 -mr-2 shrink-0" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu" aria-expanded={menuOpen}>
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={menuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
           </svg>
         </button>
       </div>
 
-      {menuOpen && (
-        <nav className="lg:hidden border-t border-bpn-border bg-bpn-card">
-          {NAV_ITEMS.map((item) => {
-            const isActive = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={handleHashNav(item.href)}
-                className={`block px-4 py-3 text-sm font-bold border-b border-bpn-border ${
-                  isActive ? "text-bpn-green" : "text-bpn-ink"
-                }`}
+      {home && (
+        <div className="border-t border-bpn-border bg-bpn-card/60">
+          <nav aria-label="On this page" className="max-w-5xl mx-auto px-4 flex gap-5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] h-9 items-center">
+            {SECTIONS.map((s) => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                onClick={jump(s.id)}
+                className={`text-[11px] font-bold uppercase tracking-[0.1em] ${active === s.id ? "text-bpn-green-dark" : "text-bpn-muted hover:text-bpn-ink"}`}
               >
-                {item.label}
-              </Link>
-            );
-          })}
+                {s.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      )}
+
+      {menuOpen && (
+        <nav className="md:hidden border-t border-bpn-border bg-bpn-card" aria-label="Pages">
+          {PAGES.map((p) => (
+            <a
+              key={p.href}
+              href={p.href}
+              onClick={() => setMenuOpen(false)}
+              className={`block px-4 py-3 text-[15px] font-bold border-b border-bpn-border ${!p.external && isActive(p.href) ? "text-bpn-green-dark" : "text-bpn-ink"}`}
+            >
+              {p.label}
+            </a>
+          ))}
         </nav>
       )}
     </header>
