@@ -221,6 +221,14 @@ export const SubsidyDial = () => {
           The mandate is a bet that these neighborhoods keep climbing toward the rents new buildings need;
           if rents stall, it stops producing.
         </div>
+        <div className="rounded-lg bg-bpn-card border border-bpn-border px-4 py-2.5 text-sm text-gray-700 mt-3">
+          <strong>Then how did four buildings provide MIN units?</strong> They had help the mandate itself does not
+          give. The first leased all five of its affordable homes to housing voucher holders; a voucher can pay more
+          than MIN&rsquo;s rent cap, and in all eight MIN ZIP codes studied here the federal payment standard is above it. Two others
+          used the voluntary density bonus, whose extra floor area adds market-rate homes. All four are small, 33 or fewer
+          homes each, and two are conversions of existing buildings, which skip much of the land and construction cost of
+          the new building modeled here.
+        </div>
         <p className="text-xs text-bpn-muted mt-3">
           Model estimate, one typical building. The self-finance zone is the rent at which a new mid-rise, priced
           by BPN&rsquo;s pro forma, reaches the return it needs to be built (the model&rsquo;s &ldquo;pencils&rdquo; line),
@@ -228,9 +236,11 @@ export const SubsidyDial = () => {
           that varies by neighborhood, and it rises with rents, so one band runs generous to the mandate in the
           priciest areas. Neighborhood rents are Zillow&rsquo;s {calc.zoriMonth} rent index by ZIP, adjusted to what
           a new building of that unit size would rent for. Affordable rents are the City&rsquo;s 2026 gross limits for the
-          chosen AMI (MIN: 40%) less a 10% utility allowance. This is{" "}
-          <strong>cost break-even, not a bankable return</strong>: a lender may want more, so even
-          &ldquo;breaks even&rdquo; neighborhoods may not attract financing.
+          chosen AMI (MIN: 40%) less a 10% utility allowance. The &ldquo;pencils&rdquo; line is a 6.0% yield on cost,
+          below the model&rsquo;s 6.46% exit cap rate, so a lender may want more:{" "}
+          <strong>the rents shown are a floor</strong>, and even neighborhoods that clear the zone may not attract
+          financing.{" "}
+          <a href="/data/#calculator" className="underline text-bpn-green-dark">Every assumption behind the model</a>.
         </p>
       </div>
     </div>

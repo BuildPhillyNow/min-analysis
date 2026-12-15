@@ -48,8 +48,7 @@
 > its range includes zero at every width.
 > Comparison areas in this test are not price-matched and the counts are small.
 >
-> Rent calculator, December 2026: break-even rents are outputs of BPN's pro forma (the model and its assumptions are not
-> published); market rents are Zillow ZORI for October 2026; affordable rents are the City's 2026 gross limits less a 10%
+> Rent calculator, December 2026: break-even rents are outputs of BPN's pro forma (the model's code is not public; its assumptions are, in `data/calculator_inputs.json`, reproduced December 15); market rents are Zillow ZORI for October 2026; affordable rents are the City's 2026 gross limits less a 10%
 > utility allowance. The earlier calculator used a different model's break-even band.
 >
 > Known weak points, all shown on the site: the overlay-wide gap in project starts, and the gap in each council district,
@@ -77,7 +76,7 @@ This document records how the analysis was built, every way we stress-tested it,
 
 **Dating: when did MIN actually apply?** The city's own rule (§14-533, confirmed in the 2024 MIR report) is that MIN attaches to projects whose **zoning-permit application was filed after July 18, 2022** — an *entitlement-date* trigger, not a building-permit date. We therefore date each project two ways and report both: by **building-permit date** (when construction was permitted) and by **entitlement date** (earliest development zoning permit at the parcel — the city's legal trigger). This distinction turns out to matter a great deal (§2).
 
-**Boundary vintages.** MIN's boundary was amended five times (Bills 210633-A, 220418, 230007, 240333, 250372). We reconstructed dated boundary vintages (`reconstruct_vintages.py`) and verified that **no amendment misclassifies a single project in the analysis** — the one substantive geometry change (Bill 230007's 54th→63rd El-corridor extension) contains one large project, entitled in 2020, i.e. pre-MIN regardless. Details in the boundary appendix.
+**Boundary vintages.** MIN's boundary was amended five times (Bills 210633-A, 220418, 230007, 240333, 250372). We reconstructed dated boundary vintages (`reconstruct_vintages.py`) and verified that **no amendment misclassifies a single project in the analysis** — the one substantive geometry change (Bill 230007's 54th→63rd L corridor extension) contains one large project, entitled in 2020, i.e. pre-MIN regardless. Details in the boundary appendix.
 
 **Reproduction gate.** Before changing anything, we confirmed the rebuilt pipeline reproduces the published legacy-window figures to the decimal: new-construction ≥10u DiD 27.7→8.7 inside / 6.8→4.6 outside; 64 lost permits (122 expected − 58 actual); per-project size estimators mean 60.4 / trimmed 46.6 / median 30.0. The machinery is faithful; what follows is about *interpretation*, not arithmetic.
 

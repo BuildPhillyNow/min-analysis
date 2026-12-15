@@ -3,7 +3,7 @@ Reconstruct dated MIN overlay boundary vintages from the current consolidated
 shapefile + the ordinance street text, for as-of-date applicability.
 
 Only subarea (a) West Philadelphia changed geometry in the study window, via:
-  - Bill 230007 (eff 4/25/2023): inserted the 54th->63rd St Market/El corridor.
+  - Bill 230007 (eff 4/25/2023): inserted the 54th->63rd St Market-Frankford Line (L) corridor.
   - Bill 250372 (eff ~6/2025): 49th & Woodland path swap.
 The published GIS layer (our shapefile) lags the code: it reflects 230007 but
 NOT 250372 (May-2025 and Nov-2025 extracts are byte-identical). So:
@@ -34,7 +34,7 @@ def lng54(lat): return A[0] * lat + A[1]
 la0, la1 = 39.90, 40.00
 west_halfplane = Polygon([(lng54(la0), la0), (lng54(la1), la1), (-75.32, la1), (-75.32, la0)])
 
-corridor_230007 = cur.intersection(west_halfplane)     # the 54th->63rd El corridor (added Apr 2023)
+corridor_230007 = cur.intersection(west_halfplane)     # the 54th->63rd L corridor (added Apr 2023)
 min_original = cur.difference(west_halfplane)           # original 7/18/2022 boundary
 print(f"current MIN acres:      {cur.area*0:.0f}", end="")  # placeholder
 def acres(g): return gpd.GeoSeries([g], crs=4326).to_crs(2272).area.iloc[0] / 43560

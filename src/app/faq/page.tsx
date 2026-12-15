@@ -148,7 +148,7 @@ const MAP: Faq[] = [
       <p>
         In West Philadelphia and University City, including Mantua, which has been in the overlay since 2021; in
         Kensington and Fairhill; in Frankford, Northwood, Mayfair and Wissinoming; in part of Hunting Park; and on lots near the
-        Market-Frankford El in Council District 7 (§14-533(1)).
+        Market-Frankford Line (the L) in Council District 7 (§14-533(1)).
       </p>
     ),
   },
@@ -170,7 +170,7 @@ const MAP: Faq[] = [
     q: "Did the 2026 transit overlay bill expand MIN?",
     a: (
       <p>
-        No. Bill 260517 renamed the /TOD overlay to /TOC and widened its reach around El stations. Inside MIN, it
+        No. Bill 260517 renamed the /TOD overlay to /TOC and widened its reach around L stations. Inside MIN, it
         changed only the name in the District 7 rule. MIN&rsquo;s boundaries did not change.
       </p>
     ),

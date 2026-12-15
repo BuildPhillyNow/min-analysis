@@ -3,6 +3,7 @@ import { PageSection } from "@/components/layout/PageSection";
 import { DataTable } from "@/components/ui/DataTable";
 import { DATA_FILES } from "@/data/min-stats";
 import { E, drop, sg, spansZero } from "@/data/evidence";
+import calc from "@/data/generated/min-calculator.json";
 
 const z = (r: { gapLow: number; gapHigh: number }) => (spansZero(r) ? "; the range includes zero" : "");
 
@@ -212,6 +213,31 @@ export default function DataPage() {
               preserved and they could not be reproduced as stable results.
             </li>
           </ul>
+
+          <h3 id="calculator" className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3 scroll-mt-24">
+            The rent calculator&rsquo;s assumptions
+          </h3>
+          <p className="text-gray-700 mb-3">
+            The self-finance zone in the rent calculator comes from Build Philly Now&rsquo;s pro forma for one typical new
+            building. The model&rsquo;s code is not public; its inputs and results are. The rent a new building needs, per
+            market-rate unit, with no affordable units:
+          </p>
+          <DataTable
+            headers={["Unit size", "Land at $50 a sq ft", "Land at $150 a sq ft", "MIN rent cap (40% of area median income, less utilities)"]}
+            rows={(["studio", "one_br", "two_br"] as const).map((t) => [
+              { studio: "Studio", one_br: "1-bedroom", two_br: "2-bedroom" }[t],
+              `$${calc.breakEven[t].low.toLocaleString()}`,
+              `$${calc.breakEven[t].high.toLocaleString()}`,
+              `$${Math.round(calc.cityGross40[t] * (1 - calc.utilityAllowance)).toLocaleString()}`,
+            ])}
+          />
+          <div className="mt-4" />
+          <DataTable headers={["Assumption", "Value"]} rows={calc.assumptions.map(([k, v]) => [k, v])} />
+          <p className="text-sm text-gray-600 mt-3 mb-3">
+            Neighborhood rents are Zillow&rsquo;s {calc.zoriMonth} rent index by ZIP, multiplied by{" "}
+            {calc.newBuildingFactor.studio}, {calc.newBuildingFactor.one_br} and {calc.newBuildingFactor.two_br} for a new
+            studio, 1-bedroom and 2-bedroom. All inputs are in analysis/data/calculator_inputs.json in the code repository.
+          </p>
 
           <h3 className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">
             Transit Zones

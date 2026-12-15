@@ -103,7 +103,7 @@ export default function HomePage() {
           provides no money toward those units.
         </p>
         <p className="text-gray-700 max-w-3xl">
-          It covers West Philadelphia and University City, Kensington and Fairhill, Frankford, part of Hunting Park, and lots near the El in Council District 7. Council has amended it seven times and
+          It covers West Philadelphia and University City, Kensington and Fairhill, Frankford, part of Hunting Park, and lots near the L in Council District 7. Council has amended it seven times and
           enlarged it twice.{" "}
           <Link href="/faq/" className="text-bpn-green-dark underline font-medium">
             Every bill, the exemptions and how it interacts with other bonuses
