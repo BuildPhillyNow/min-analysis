@@ -19,9 +19,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "The MIN Overlay: Housing Starts and Affordable Units | Build Philly Now",
+  title: "The MIN Overlay: Housing Proposals and Affordable Units | Build Philly Now",
   description:
-    "Philadelphia's Mixed Income Neighborhoods overlay has produced 19 affordable units in four years. Its payment option has raised nothing. Housing project starts inside it fell about as much as in comparable parts of the city, except in University City, where they fell far more than in Center City. An analysis by Build Philly Now.",
+    "Philadelphia's Mixed Income Neighborhoods overlay has produced 19 affordable units in four years, and its payment option has raised nothing. Homes in zoning permits inside it fell 64% against 41% in comparable parts of the city, with the steepest drop in University City. An analysis by Build Philly Now.",
 };
 
 export default function RootLayout({

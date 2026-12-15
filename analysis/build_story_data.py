@@ -2,7 +2,7 @@
 
 Reads the same files the main site uses, so the story map and the site cite one set of numbers:
   analysis/data/project_starts_cohort.csv   project starts (project_starts.py)
-  src/data/generated/min-evidence.json      comparison results (project_starts.py)
+  src/data/generated/min-evidence.json      comparison results (zoning_filings.py, project_starts.py)
   src/data/generated/min-map.json           overlay stages and projects since July 2022 (build_map_data.py)
   src/data/generated/min-calculator.json    rents and affordable limits (build_calculator_data.py)
   analysis/data/min_buildings_completed.csv 10+ home buildings finished inside MIN since July 2022
@@ -132,6 +132,42 @@ def main():
     assert (ucp.period == "before").sum() == uc["uc"]["before"]["projects"]
     assert (ucp.period == "under").sum() == uc["uc"]["underMin"]["projects"]
 
+    # --- main measure: projects by zoning permit date, grouped exactly as zoning_filings.py main() does
+    z = pd.read_csv(DATA / "zoning_filings_cohort.csv", parse_dates=["zp_date"])
+    z = z[z.tract_ppsf.notna()].copy()
+    z["zp_date"] = z.zp_date.dt.tz_localize(None) if z.zp_date.dt.tz is not None else z.zp_date
+    z["period"] = None
+    z.loc[(z.zp_date >= BASE0) & (z.zp_date < RUSH0), "period"] = "before"
+    z.loc[(z.zp_date >= MIN) & (z.zp_date < END), "period"] = "under"
+    zv = z[z.in_min].tract_ppsf
+    z["grp"] = "other"
+    z.loc[~z.in_min_current & z.tract_ppsf.between(zv.quantile(0.05), zv.quantile(0.95)), "grp"] = "comparable"
+    z.loc[z.in_min, "grp"] = "min"
+    zs = z[z.period.notna() & z.grp.isin(["min", "comparable"])]
+    zn = zs.groupby(["grp", "period"]).size()
+    zm = ev["zoning"]["main"]["projects"]
+    for (g, p_), key in [(("min", "before"), "insideBase"), (("min", "under"), "insidePost"),
+                         (("comparable", "before"), "controlBase"), (("comparable", "under"), "controlPost")]:
+        assert abs(zn[(g, p_)] / 4 - zm[key]) <= 0.051, (g, p_, zn[(g, p_)], zm[key])
+    zprojects = fc([{
+        "type": "Feature",
+        "geometry": {"type": "Point", "coordinates": [r5(r.lng), r5(r.lat)]},
+        "properties": {"g": r.grp, "p": r.period, "u": int(r.units), "a": nice(r.address),
+                       "y": int(r.zp_date.year), "uc": bool(r.in_ucd and r.in_min), "cc": bool(r.in_cc_core)},
+    } for r in zs.itertuples()])
+    zc = z[z.period.notna() & z.in_cc_core & ~z.in_min_current]
+    zcore = fc([{
+        "type": "Feature",
+        "geometry": {"type": "Point", "coordinates": [r5(r.lng), r5(r.lat)]},
+        "properties": {"g": "core", "p": r.period, "u": int(r.units), "a": nice(r.address), "y": int(r.zp_date.year)},
+    } for r in zc.itertuples()])
+    zucp = z[z.period.notna() & z.in_min & z.in_ucd]
+    zuc = {k: {"before": {"projects": int((x.period == "before").sum()), "homes": int(x.units[x.period == "before"].sum())},
+               "underMin": {"projects": int((x.period == "under").sum()), "homes": int(x.units[x.period == "under"].sum())}}
+           for k, x in (("uc", zucp), ("core", zc))}
+    zu = ev["zoning"]["ucVsCore"]["units"]
+    assert abs(zuc["uc"]["before"]["homes"] / 4 - zu["insideBase"]) <= 0.51 and abs(zuc["core"]["underMin"]["homes"] / 4 - zu["controlPost"]) <= 0.51
+
     # --- every 10+ home building finished inside MIN since July 18, 2022
     b = pd.read_csv(DATA / "min_buildings_completed.csv", dtype={"zoning_permit": str}, keep_default_na=False)
     aff = {key.upper(): (a_, prog) for _, key, _, a_, _, prog in DELIVERED}
@@ -210,11 +246,11 @@ def main():
         # City 2025 Mixed Income Housing Program Report, as in src/data/min-stats.ts and mihb-stats.ts
         "minAffordable": 19, "bonusAffordable": 194, "bonusRevenue": "$37.0 million",
         "placebo": ev["placebo2018"], "yearlyShare": ev["yearlyShare"], "parcelOdds": ev["parcelOdds"],
-        "ucVsCore": ev["ucVsCore"],
+        "ucVsCore": ev["ucVsCore"], "zoning": ev["zoning"], "zuc": zuc,
     }
 
     js = "window.MIN=" + json.dumps({
-        "nums": nums, "overlay": overlay, "projects": projects, "core": core, "since": since,
+        "nums": nums, "overlay": overlay, "projects": zprojects, "core": zcore, "since": since,
         "delivered": delivered, "districts": districts, "built": built,
         "ucd": outline(DATA / "ucd_boundary.geojson"),
         "ccCore": outline(DATA / "cc_core_boundary.geojson"),

@@ -7,15 +7,14 @@
   const sg = (n) => (n < 0 ? `−${Math.abs(n)}` : String(n));
   const C = { min: "#931010", cmp: "#3566B0", core: "#3566B0", gray: "#8a847c", green: "#00844D", blue: "#3566B0", ochre: "#B07A1F" };
 
-  const p = N.main.projects, u = N.main.units, uc = N.ucVsCore.projects;
-  const b = N.built, share = (l) => N.yearlyShare.find((y) => y.label === l);
-  const early = N.yearlyShare.filter((y) => ["2012–13", "2013–14", "2014–15", "2015–16", "2016–17", "2017–18"].includes(y.label));
-  const boomMax = Math.max(...N.yearlyShare.filter((y) => !y.underMin).map((y) => y.share));
-  const under3 = ["2022–23", "2023–24", "2024–25"].map((l) => share(l).share);
+  const Z = N.zoning, zu = Z.main.units, zp = Z.main.projects, zuc = Z.ucVsCore.units, sp = N.main.projects;
+  const b = N.built, share = (l) => Z.yearlyShare.find((y) => y.label === l);
+  const before = Z.yearlyShare.filter((y) => ["2017–18", "2018–19", "2019–20", "2020–21", "2021–22"].includes(y.label));
+  const gt = (x) => `${sg(x.gap)} points (${sg(x.gapLow)} to ${x.gapHigh})`;
   const delivered = M.delivered.features.map((f) => f.properties);
   const affAll = delivered.reduce((s, d) => s + d.aff, 0);
 
-  const bars = N.yearlyShare.map((y) => `<div style="display:grid;grid-template-columns:52px 1fr 30px;gap:6px;align-items:center;font-size:11.5px">
+  const bars = Z.yearlyShare.map((y) => `<div style="display:grid;grid-template-columns:52px 1fr 30px;gap:6px;align-items:center;font-size:11.5px">
       <span style="color:var(--muted)">${y.label}</span>
       <span style="height:11px;width:${y.share * 2.4}%;background:${y.underMin ? C.min : "#b9b1a7"}"></span>
       <span>${y.share}%</span></div>`).join("");
@@ -75,19 +74,18 @@
       layers: ["overlay-faint", "since"],
     },
     {
-      id: "starts", k: "Construction overall",
-      h: "Starts fell about as much as elsewhere",
-      big: `−${pct(p.insideChg)}`, bigClass: "min", bigLabel: `project starts inside MIN; −${pct(p.controlChg)} in comparable areas`,
-      body: `<p>Housing construction slowed across Philadelphia after 2022. In the four years before the 2021 tax-abatement
-        rush, ${fmt(p.insideBase * 4)} projects of 10 or more homes started inside MIN. In its first four years,
-        ${fmt(p.insidePost * 4)} did. In neighborhoods outside MIN with similar home prices, starts fell from
-        ${fmt(p.controlBase * 4)} to ${fmt(p.controlPost * 4)}.</p>
-        <p>The gap is ${p.gap} percentage points, with a 95% range of ${sg(p.gapLow)} to ${p.gapHigh}. Counted in homes it is
-        ${u.gap} points (${sg(u.gapLow)} to ${u.gapHigh}). Both ranges include zero: across the overlay as a whole, the decline
-        cannot be told apart from the citywide slowdown. The same holds for District 3 (${N.d3.projects.gap} points,
-        ${sg(N.d3.projects.gapLow)} to ${N.d3.projects.gapHigh}) and District 7 (${N.d7.projects.gap} points,
-        ${sg(N.d7.projects.gapLow)} to ${N.d7.projects.gapHigh}).</p>`,
-      legend: [["dot", C.min, "Inside MIN, started July 2022 to July 2026"], ["ring", C.min, "Inside MIN, started July 2016 to July 2020"],
+      id: "starts", k: "Private building",
+      h: "Fewer homes proposed, most of all in West Philadelphia",
+      big: `−${pct(zu.insideChg)}`, bigClass: "min", bigLabel: `homes in zoning permits inside MIN; −${pct(zu.controlChg)} in comparable areas`,
+      body: `<p>MIN applies to projects whose zoning application was filed after July 18, 2022, so the test is the zoning
+        permit, the point where a developer decides to try. In the four years before the 2021 tax-abatement rush, zoning
+        permits inside MIN covered about ${fmt(zu.insideBase)} homes a year in projects of 10 or more. Under MIN, about
+        ${fmt(zu.insidePost)}. In neighborhoods outside MIN with similar home prices, the drop was ${pct(zu.controlChg)}.</p>
+        <p>The gap is ${gt(zu)} in homes and ${gt(zp)} in projects. Both ranges include zero, so across the overlay the
+        drop cannot yet be separated from the citywide slump. It is concentrated in District 3, West Philadelphia: a gap of
+        ${gt(Z.district3.units)} in homes. In District 7, Kensington to Frankford, the drop matches comparable areas.</p>
+        <p>Counted by construction start instead, which includes projects zoned before MIN, the gap is ${sp.gap} points.</p>`,
+      legend: [["dot", C.min, "Inside MIN, zoning permit July 2022 to July 2026"], ["ring", C.min, "Inside MIN, July 2016 to July 2020"],
         ["dot", C.cmp, "Comparable areas, July 2022 to July 2026"], ["ring", C.cmp, "Comparable areas, July 2016 to July 2020"]],
       note: "Comparable areas: census tracts outside MIN whose home sale prices before 2020 fall in the range of the tracts inside it.",
       view: { center: [-75.16, 39.975], zoom: 11.2 },
@@ -95,33 +93,34 @@
     },
     {
       id: "boom", k: "Before MIN",
-      h: "A boom, then back to normal",
-      body: `<p>MIN neighborhoods had a building boom of their own just before the overlay. From 2012 to 2018 they had
-        ${Math.min(...early.map((y) => y.share))}% to ${Math.max(...early.map((y) => y.share))}% of the project starts in MIN and
-        comparable areas combined. From 2018 to 2022 that rose as high as ${boomMax}%. Under MIN it went back to between
-        ${Math.min(...under3)}% and ${Math.max(...under3)}% for three years, then fell to ${share("2025–26").share}% in the year to
-        July 2026, when ${share("2025–26").inside} projects started inside MIN.</p>
+      h: "A boom, then a slide",
+      body: `<p>MIN neighborhoods were booming just before the overlay. From 2016&ndash;18 to 2018&ndash;20, projects in zoning
+        permits rose ${Z.placebo2018.insideProjects}% inside MIN and fell ${pct(Z.placebo2018.controlProjects)} in comparable
+        areas, so part of the later drop may be that boom ending.</p>
+        <p>From 2017 to 2022, MIN neighborhoods had ${Math.min(...before.map((y) => y.share))}% to
+        ${Math.max(...before.map((y) => y.share))}% of the large-project zoning permits in MIN and comparable areas. Under MIN
+        the share was ${share("2022–23").share}% in the first year, when many permits had been applied for under the old rules,
+        then ${share("2023–24").share}% and ${share("2024–25").share}%, and ${share("2025–26").share}% in the year to July 2026, with
+        only ${share("2025–26").inside} projects. One year proves little, but the share has fallen, not recovered.</p>
         <div style="display:flex;flex-direction:column;gap:3px;margin:12px 0 4px">${bars}</div>
-        <p class="note">Share of project starts of 10+ homes in MIN and comparable areas that were inside MIN, by year from July. Red: under MIN.</p>`,
-      legend: [["dot", C.min, "Inside MIN, started July 2022 to July 2026"], ["ring", C.min, "Inside MIN, started July 2016 to July 2020"],
+        <p class="note">Share of zoning permits for projects of 10+ homes in MIN and comparable areas that were inside MIN, by year from July. Red: under MIN.</p>`,
+      legend: [["dot", C.min, "Inside MIN, zoning permit July 2022 to July 2026"], ["ring", C.min, "Inside MIN, July 2016 to July 2020"],
         ["dot", C.cmp, "Comparable areas, July 2022 to July 2026"], ["ring", C.cmp, "Comparable areas, July 2016 to July 2020"]],
       view: { center: [-75.16, 39.975], zoom: 11.2 },
       layers: ["overlay-faint", "starts"],
     },
     {
-      id: "uc", k: "The exception",
+      id: "uc", k: "The sharpest drop",
       h: "University City stopped tracking Center City",
-      big: `−${pct(uc.insideChg)}`, bigClass: "min", bigLabel: `project starts in University City; −${pct(uc.controlChg)} in the Center City core`,
+      big: `−${pct(zuc.insideChg)}`, bigClass: "min", bigLabel: `homes in zoning permits in University City; −${pct(zuc.controlChg)} in the Center City core`,
       body: `<p>University City is the one place outside Center City where high-rise housing has been built in volume, and it
-        is inside MIN. In the four years before the abatement rush, ${N.uc.uc.before.projects} projects of 10 or more homes
-        started there, with ${fmt(N.uc.uc.before.homes)} homes. In four years under MIN, ${N.uc.uc.underMin.projects} have, with
-        ${fmt(N.uc.uc.underMin.homes)}. The Center City core went from ${N.uc.core.before.projects} projects to
-        ${N.uc.core.underMin.projects}.</p>
-        <p>The gap is ${uc.gap} points (${sg(uc.gapLow)} to ${uc.gapHigh}), and ${N.ucVsCore.units.gap} points in homes
-        (${sg(N.ucVsCore.units.gapLow)} to ${N.ucVsCore.units.gapHigh}). This is the one comparison where the range clears
-        zero. The counts are small, and other causes, such as the wave of laboratory building in University City after 2021,
-        have not been tested.</p>`,
-      legend: [["dot", C.min, "University City, July 2022 to July 2026"], ["ring", C.min, "University City, July 2016 to July 2020"],
+        is inside MIN. In the four years before the abatement rush, zoning permits there covered ${N.zuc.uc.before.projects}
+        projects of 10 or more homes, with ${fmt(N.zuc.uc.before.homes)} homes. In four years under MIN, ${N.zuc.uc.underMin.projects},
+        with ${fmt(N.zuc.uc.underMin.homes)}. The Center City core went from ${fmt(N.zuc.core.before.homes)} homes to
+        ${fmt(N.zuc.core.underMin.homes)}.</p>
+        <p>The gap in homes is ${gt(zuc)}, a range that clears zero. The counts are small, and other causes, such as the wave
+        of laboratory building in University City after 2021, have not been tested.</p>`,
+      legend: [["dot", C.min, "University City, zoning permit July 2022 to July 2026"], ["ring", C.min, "University City, July 2016 to July 2020"],
         ["dot", C.core, "Center City core, July 2022 to July 2026"], ["ring", C.core, "Center City core, July 2016 to July 2020"],
         ["line", "#1a1a1a", "University City District; Center City core"]],
       view: { center: [-75.188, 39.954], zoom: 13.1 },
@@ -131,7 +130,9 @@
       id: "cost", k: "The choice",
       h: "Fund it, or repeal it",
       big: `$${fmt(N.subsidy2br)}`, bigLabel: "a month to rent one new 2-bedroom at MIN&rsquo;s 40% of area median income",
-      body: `<p>MIN puts the whole cost of its affordable homes on the developer. In the average MIN neighborhood, renting a new
+      body: `<p>Whether or not MIN is what slowed private building, it has produced ${N.minAffordable} affordable homes in four
+        years, so keeping it as it is buys neither housing nor affordability.</p>
+        <p>MIN puts the whole cost of its affordable homes on the developer. In the average MIN neighborhood, renting a new
         2-bedroom at MIN&rsquo;s limit instead of at market costs about $${fmt(N.subsidy2br)} a month, $${fmt(N.subsidy2br * 12)} a
         year. The City can pay that difference, as Portland now does with tax exemptions, or drop the requirement.</p>
         <p>The voluntary bonus, which asks less and pays for itself with extra floor area, has produced far more:
@@ -152,12 +153,14 @@
     sc.appendChild(el);
   }
   document.getElementById("method").innerHTML = [
-    `Projects are Build Philly Now&rsquo;s grouping of City permits into developments of 10 or more homes. Repeat records on the
-     same parcel or address within three years are one project. A project starts on the date of its first permit.`,
-    `Inside MIN means inside the boundary in force when the project started. Ranges are 95% ranges from resampling census
-     tracts 3,000 times.`,
-    `Corrected December 15, 2026: an earlier version of this analysis missed 266 permit records whose parcel accounts the City
-     retired after lots were merged. With them restored, the overall gap fell from 14 points to ${p.gap}.`,
+    `Projects are zoning permits for new buildings or additions with 10 or more homes. Repeat permits on the same parcel
+     within three years are one project, dated by the first permit. Homes come from the permit text or, where it gives none,
+     Build Philly Now&rsquo;s project records.`,
+    `Inside MIN means inside the boundary in force on the permit date. Ranges are 95% ranges from resampling census tracts
+     3,000 times.`,
+    `Revised December 15, 2026: an earlier version counted construction starts and missed 266 permit records whose parcel
+     accounts the City retired after lots were merged. With them restored, the gap in starts is ${sp.gap} points. MIN
+     applies at the zoning stage, so zoning permits are now the main measure.`,
     `Finished buildings: every building of 10+ homes with a certificate of occupancy since July 18, 2022 inside MIN, from City
      permits. Affordable homes are from the City&rsquo;s 2023 to 2025 Mixed Income Housing Program Reports.`,
     `Data as of ${N.asOf}. Full method, every test and the code: the Data and methods page.`,
@@ -227,7 +230,7 @@
         if (id === "built-circle") t += `, finished ${q.y}<br>${q.n}`;
         else if (id === "since-circle") t += `<br>${stageName[q.s] || q.s}`;
         else if (id === "delivered-circle") t += `, ${q.aff} affordable<br>${q.prog}`;
-        else t += `, started ${q.y}`;
+        else t += `, zoning permit ${q.y}`;
         tip.innerHTML = t; tip.style.display = "block";
         tip.style.left = `${e.point.x + 12}px`; tip.style.top = `${e.point.y + 12}px`;
         map.getCanvas().style.cursor = "pointer";

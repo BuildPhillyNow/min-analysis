@@ -312,7 +312,8 @@ export const ZONING_COLLAPSE = [
 // ===== Data Files =====
 
 export const DATA_FILES = [
-  { name: "project_starts_cohort.csv", rows: 1482, cols: 25, description: "Housing projects of 10+ homes citywide that started 2012–2026, with start date, homes, stage, location, whether each is inside MIN, and how many City records were merged into it, and the retired parcel account on the permit where the City has since merged the lot. The basis of the project-start comparisons." },
+  { name: "zoning_filings_cohort.csv", rows: 1429, cols: 21, description: "Housing projects of 10+ homes citywide with a zoning permit for new construction or an addition, 2016–2026, dated by the first zoning permit, with homes and where the count came from, location, council district and whether each is inside MIN. The basis of the main comparison." },
+  { name: "project_starts_cohort.csv", rows: 1482, cols: 25, description: "Housing projects of 10+ homes citywide that started 2012–2026, with start date, homes, stage, location, whether each is inside MIN, and how many City records were merged into it, and the retired parcel account on the permit where the City has since merged the lot. The basis of the construction-start comparisons." },
   { name: "zoning_cohort.csv", rows: 13154, cols: 21, description: "Parcels with a development zoning permit since March 2020, with homes where known, the date of any later building permit, and whether the permit's parcel account has been retired. The basis of the zoning-to-building-permit comparison." },
   { name: "min_permits_enriched_2025.csv", rows: 11431, cols: 18, description: "Earlier analysis: all permits in Council Districts 3 and 7 (2019–2025) with MIN classification and unit counts" },
   { name: "frozen_parcels_inside_min.csv", rows: 1741, cols: null, description: "Earlier analysis: addresses inside MIN with no development activity after MIN took effect" },

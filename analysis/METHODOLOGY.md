@@ -4,14 +4,27 @@
 > disagree with each other, and the result changes sign with the outlier trim. City unit counts on alterations are
 > also missing before the March 2020 permit-system change, so conversion comparisons that reach back past 2020 are unreliable.
 >
-> The current analysis is in four scripts, each of which states its method at the top and writes every result:
+> The current analysis is in five scripts, each of which states its method at the top and writes every result. Since
+> December 15 the main measure is `zoning_filings.py`: MIN applies only to zoning applications filed on or after July 18,
+> 2022, so projects are counted by zoning permit date. Construction starts (`project_starts.py`) are the second check.
 >
 > | Script | Question | Headline |
 > |---|---|---|
+> | `zoning_filings.py` | Did zoning permits for 10+ home projects fall more inside MIN than in comparable areas? (main measure) | Homes: −64% vs −41% (gap 22 points, 95% range −7 to 49; 94% of resamples above zero). Projects: −50% vs −44% (gap 7, −18 to 27). First six months under MIN left out: homes gap 23 (−10 to 50). District 3 homes: −76% vs −41% (gap 35, 2 to 63). District 7: no difference. University City vs Center City core, homes: −87% vs −36% (gap 50, 5 to 146). Before MIN, 2016–18 to 2018–20: projects +31% inside vs −15% outside |
 > | `project_starts.py` | Did 10+ unit project starts fall more inside MIN than in comparable areas? | Overlay-wide: −66% vs −60% in projects (gap 6 points, 95% range −11 to 22); −70% vs −58% in homes (gap 12, range −17 to 33). District 3: gap 8 (−13 to 32). District 7: gap 8 (−31 to 28). University City vs Center City core: −65% vs −25% (gap 40, range 5 to 78; homes 64, range 27 to 130) |
 > | `zoning_conversion.py` | Do zoning permits under MIN convert to building permits less often? | No: 49% vs 53% within 24 months |
 > | `parcel_odds.py` | Site by site, did MIN parcels become less likely to be developed? | Odds ratio 0.49 in price-matched tracts (0.25 to 0.96); 0.43 citywide (0.22 to 0.84); 0.91 within 1,500 ft of the boundary (0.36 to 2.33) |
 > | `matched_control.py` | The building-permit version, by period and project type | New construction −29% vs −23% from a 2016–2020 baseline (gap 6, range −92 to 69) |
+>
+> **Main measure moved to zoning permits, December 15, 2026.** A building permit issued after July 18, 2022 can belong
+> to a project zoned years earlier under the old rules, so counting construction starts mixes in projects MIN never
+> reached. `zoning_filings.py` pulls zoning permits for new construction or additions from 2016 on, including the legacy
+> permit types used before March 2020 (ZP_ZON/USE and ZP_ZONING; NEWCON and ADD), merges repeat permits on a parcel within
+> three years, and takes homes from the permit text or, failing that, BPN's project records. Weak points: the data give
+> the permit's issue date, not the application date (2520 N Front St got its zoning permit in October 2022 and still
+> provided MIN units); permits before 2020 usually state a unit count and later ones seldom do, so the source of unit
+> counts changes in 2020 (with 2020–22 as the before period, all in the current system, the homes gap is 15, −6 to 32);
+> conversions needing only a change-of-use permit are left out; and MIN areas were booming just before the overlay.
 >
 > `export_site_data.py` collects the figures the site shows into `src/data/generated/min-evidence.json`.
 > `project_starts.py` uses BPN project groupings (a derived cohort file is committed); `parcel_odds.py` needs the BPN parcel cache.

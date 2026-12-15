@@ -13,7 +13,8 @@ overlay than in comparable parts of the city?
 
 | Script (`analysis/`) | Question |
 |---|---|
-| `project_starts.py` | Did project starts fall more inside MIN than in comparable areas? Includes District 3 and 7, University City against Center City, the boundary test at several widths and by district, a placebo and leave-one-out checks. |
+| `zoning_filings.py` | The main measure: did zoning permits for projects of 10+ homes fall more inside MIN than in comparable areas? MIN applies at the zoning stage. Includes District 3 and 7, University City against Center City and a check of the trend before MIN. |
+| `project_starts.py` | Second check: did construction starts fall more inside MIN than in comparable areas? Includes District 3 and 7, University City against Center City, the boundary test at several widths and by district, a placebo and leave-one-out checks. |
 | `parcel_odds.py` | Site by site, did parcels zoned for 10+ homes become less likely to get a project inside MIN? |
 | `zoning_conversion.py` | Do zoning permits issued under MIN reach a building permit as often as elsewhere? |
 | `matched_control.py` | The same comparison from City building permits alone, by period and project type. |
@@ -27,10 +28,13 @@ made so far and the known weak points.
 ## What the evidence shows
 
 - MIN has produced 19 affordable units in four years, and its payment option has raised nothing (City program reports).
-- Housing project starts fell about as much inside MIN as in comparable areas. The overlay-wide gap, and the gap in each
-  council district, has a 95% range that includes zero.
-- University City, inside MIN, fell far more than Center City: a gap of 40 points in projects (5 to 78) against the
-  Center City core.
+- MIN applies only to zoning applications filed on or after July 18, 2022, so the main measure counts projects of 10+
+  homes by zoning permit date (`analysis/zoning_filings.py`). Homes in zoning permits fell 64% inside MIN against 41% in
+  comparable areas: a gap of 22 points whose 95% range (−7 to 49) includes zero.
+- The drop is concentrated in West Philadelphia's part of MIN (District 3: a gap of 35 points in homes, 2 to 63), above all
+  University City (−87% against −36% in the Center City core). In District 7 the change matches comparable areas.
+- Counted by construction start instead, which mixes in projects zoned before MIN, the gap is smaller: 6 points in projects
+  (−11 to 22).
 - Site by site, parcels zoned for 10+ homes inside MIN became about half as likely to get a project, but not near the
   boundary.
 
@@ -39,7 +43,8 @@ Results that cut against a MIN effect, all on the site and in `analysis/*_result
 - Within 1,500 feet of the MIN boundary there is no difference between inside and outside.
 - Projects that get zoning permits under MIN reach building permits at the same rate as elsewhere.
 - Counting only projects with new residential construction, there is no gap.
-- MIN areas boomed from 2018 to 2022, so part of the decline is a return from that boom.
+- MIN areas boomed just before the overlay: from 2016–18 to 2018–20, projects in zoning permits rose 31% inside MIN and
+  fell 15% in comparable areas, so part of the decline may be that boom ending.
 
 Corrected December 15, 2026: the November version dropped 266 permit records whose parcel accounts the City had
 retired, which overstated the gap (14 points then, 6 now). See `analysis/METHODOLOGY.md`.

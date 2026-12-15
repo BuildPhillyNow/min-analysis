@@ -2,12 +2,15 @@ import { PageHero } from "@/components/layout/PageHero";
 import { PageSection } from "@/components/layout/PageSection";
 import { DataTable } from "@/components/ui/DataTable";
 import { DATA_FILES } from "@/data/min-stats";
-import { E, drop, sg, spansZero } from "@/data/evidence";
+import { E, drop, sg, spansZero, gapText } from "@/data/evidence";
 import calc from "@/data/generated/min-calculator.json";
 
 const z = (r: { gapLow: number; gapHigh: number }) => (spansZero(r) ? "; the range includes zero" : "");
 
 const fmt = (n: number) => n.toLocaleString();
+const Z = E.zoning;
+const zr = (x: { insideChg: number; controlChg: number; gap: number; gapLow: number; gapHigh: number }) =>
+  `−${drop(x.insideChg)} against −${drop(x.controlChg)}; gap ${gapText(x)}${z(x)}`;
 
 export default function DataPage() {
   return (
@@ -25,9 +28,9 @@ export default function DataPage() {
           </h2>
           <p className="text-gray-700 mb-6">
             The datasets behind the comparisons on this site are available for
-            download. The first two were built in November 2026 from City permit
-            records and are the basis of the current findings. The last three belong
-            to the earlier version of the analysis and are kept for reference.
+            download. The first three were built from City permit records in November
+            and December 2026 and are the basis of the current findings. The last three
+            belong to the earlier version of the analysis and are kept for reference.
           </p>
           <a
             href="https://github.com/BuildPhillyNow/min-analysis"
@@ -90,11 +93,34 @@ export default function DataPage() {
             Methodology
           </h2>
           <p className="text-gray-700 mb-4">
-            The analysis was rebuilt in November 2026 and corrected on December 15, 2026
+            The analysis was rebuilt in November 2026 and revised on December 15, 2026
             (see Limitations). It asks one question: after MIN
             took effect, did housing projects of 10 or more homes become scarcer inside
-            the overlay than in comparable parts of the city?
+            the overlay than in comparable parts of the city? MIN applies only to zoning
+            applications filed on or after July 18, 2022, so the main measure counts
+            projects when they receive their zoning permit. Construction starts, counted
+            by building permit, are a second check.
           </p>
+
+          <h3 className="font-(family-name:--font-display) text-lg font-bold mt-6 mb-3">
+            Main measure: zoning permits
+          </h3>
+          <DataTable
+            headers={["Element", "Detail"]}
+            rows={[
+              ["Permits", "City zoning permits for new construction or an addition: the current types (New construction, addition, GFA change; Combined Lot Line Relocation and New Development) and, before the City's March 2020 permit system, the legacy types (ZP_ZON/USE and ZP_ZONING, NEWCON and ADD). Conversions that need only a change-of-use permit are not included."],
+              ["Projects", "Zoning permits on the same parcel within three years of each other are one project, dated by the first"],
+              ["Homes per project", "The largest dwelling-unit count written on the project's zoning permits; if none, the largest unit count in Build Philly Now's project records for the parcel. Projects of 10+ homes only."],
+              ["Before, rush and under MIN", `${E.baseline}; July 2020 to July 2022 (the abatement rush, shown but not used); ${E.post}`],
+              ["Inside MIN", "The permit's location is inside the MIN boundary in force on the permit date"],
+              ["Comparable areas, uncertainty", "As for construction starts, below"],
+              ["Projects under MIN", `${Z.main.nInsidePost} inside MIN, ${Z.main.nControlPost} in comparable areas`],
+            ]}
+          />
+
+          <h3 className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">
+            Second check: construction starts
+          </h3>
 
           <DataTable
             headers={["Element", "Detail"]}
@@ -116,7 +142,16 @@ export default function DataPage() {
           <DataTable
             headers={["Test", "Result"]}
             rows={[
-              ["Project starts, MIN against comparable areas", `−${drop(E.main.projects.insideChg)} against −${drop(E.main.projects.controlChg)}; gap ${E.main.projects.gap} points (${sg(E.main.projects.gapLow)} to ${E.main.projects.gapHigh}); the range includes zero`],
+              ["Homes in zoning permits, MIN against comparable areas", zr(Z.main.units)],
+              ["Projects in zoning permits", zr(Z.main.projects)],
+              ["Zoning permits, leaving out the first six months under MIN", `Homes: gap ${gapText(Z.excludeFirstSixMonths.units)}; projects: ${gapText(Z.excludeFirstSixMonths.projects)}`],
+              ["Zoning permits, against all areas outside MIN", `Homes: gap ${gapText(Z.allOutside.units)}; projects: ${gapText(Z.allOutside.projects)}`],
+              ["Zoning permits, current permit system only (2020–22 as the before period)", `Homes: gap ${gapText(Z.since2020.units)}; projects: ${gapText(Z.since2020.projects)}`],
+              ["Zoning permits, District 3", `Homes: ${zr(Z.district3.units)}; projects: gap ${gapText(Z.district3.projects)}`],
+              ["Zoning permits, University City against the Center City core", `Homes: ${zr(Z.ucVsCore.units)}; projects: gap ${gapText(Z.ucVsCore.projects)}`],
+              ["Zoning permits, District 3 outside University City", `Homes: gap ${gapText(Z.d3OutsideUc.units)}; projects: ${gapText(Z.d3OutsideUc.projects)}`],
+              ["Zoning permits, District 7", `Homes: −${drop(Z.district7.units.insideChg)} against −${drop(Z.district7.units.controlChg)}; no difference. Too few projects before 2020 for a usable range.`],
+              ["Construction starts, MIN against comparable areas", `−${drop(E.main.projects.insideChg)} against −${drop(E.main.projects.controlChg)}; gap ${E.main.projects.gap} points (${sg(E.main.projects.gapLow)} to ${E.main.projects.gapHigh}); the range includes zero`],
               ["Homes in those projects", `−${drop(E.main.units.insideChg)} against −${drop(E.main.units.controlChg)}; gap ${E.main.units.gap} points (${sg(E.main.units.gapLow)} to ${E.main.units.gapHigh})${z(E.main.units)}`],
               ["Four other definitions of comparable areas", `Gaps of ${E.gapRangeAcrossControls.projects[0]} to ${E.gapRangeAcrossControls.projects[1]} points (projects) and ${E.gapRangeAcrossControls.units[0]} to ${E.gapRangeAcrossControls.units[1]} (homes)`],
               ["Leaving out the first three months under MIN", `Gaps of ${E.excludeFirstThreeMonths.projects.gap} points (projects) and ${E.excludeFirstThreeMonths.units.gap} (homes)`],
@@ -154,13 +189,32 @@ export default function DataPage() {
             </li>
             <li>
               <strong>Trends before MIN were not parallel.</strong> From 2016&ndash;18 to
-              2018&ndash;20, project starts rose {E.placebo2018.insideProjects}% inside MIN and{" "}
-              {E.placebo2018.controlProjects}% in comparable areas. Some of the decline under MIN is a return from that boom.
+              2018&ndash;20, projects in zoning permits rose {Z.placebo2018.insideProjects}% inside
+              MIN and changed {sg(Z.placebo2018.controlProjects)}% in comparable areas (homes:{" "}
+              {sg(Z.placebo2018.insideHomes)}% and {sg(Z.placebo2018.controlHomes)}%). Construction starts
+              show the same pattern ({E.placebo2018.insideProjects}% and {E.placebo2018.controlProjects}%).
+              Some of the decline under MIN may be a return from that boom.
             </li>
             <li>
-              <strong>Small numbers.</strong> About {Math.round(E.main.projects.insidePost * 4)}{" "}
-              projects of 10+ homes have started inside MIN since July 2022. A few
+              <strong>Small numbers.</strong> {Z.main.nInsidePost} projects of 10+ homes have
+              received zoning permits inside MIN since July 2022, and about{" "}
+              {Math.round(E.main.projects.insidePost * 4)} have started construction. A few
               projects either way move every figure, which is why ranges are shown.
+            </li>
+            <li>
+              <strong>Permit date, not application date.</strong> MIN applies by the date
+              a zoning application was filed. The data give the date the permit was
+              issued, weeks to months later, so permits issued soon after July 18, 2022
+              were mostly applied for under the old rules. The results table shows the
+              gap with the first six months left out. The line is not clean: 2520 N Front
+              St received its zoning permit in October 2022 and still provided MIN units.
+            </li>
+            <li>
+              <strong>Unit counts in zoning permits.</strong> Permits from before March
+              2020 usually state the number of homes; the City&rsquo;s current system
+              seldom does, so later counts come mostly from Build Philly Now&rsquo;s
+              project records. The same rule applies inside and outside MIN. Zoning
+              permits with no unit count either way are left out.
             </li>
             <li>
               <strong>Renovations.</strong> A renovation of an existing apartment
@@ -201,9 +255,11 @@ export default function DataPage() {
               lots are merged, the City retires the old accounts, and the November 2026
               version of this analysis dropped 266 records that named a retired account.
               They are now located through the City&rsquo;s address service (AIS), which
-              gives each address&rsquo;s current account. The overlay-wide gap in project
+              gives each address&rsquo;s current account. The overlay-wide gap in construction
               starts fell from 14 points to {E.main.projects.gap}, and the District 3 gap
-              from 25 to {E.district3.projects.gap}.
+              from 25 to {E.district3.projects.gap}. The same day, the main measure moved
+              from construction starts to zoning permits, because MIN applies at the zoning
+              stage.
             </li>
             <li>
               <strong>Earlier estimates withdrawn.</strong> Earlier versions of this

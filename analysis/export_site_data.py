@@ -1,6 +1,6 @@
 """
 Collect the figures the site shows into src/data/generated/min-evidence.json, so no
-number on the site is typed by hand. Reads the outputs of project_starts.py,
+number on the site is typed by hand. Reads the outputs of zoning_filings.py, project_starts.py,
 zoning_conversion.py and parcel_odds.py, plus the project cohort.
 
 Run from the repo root, after those scripts:
@@ -134,6 +134,40 @@ def main():
                        "near2500": odds("within 2,500 ft of the MIN boundary"),
                        "near1500": odds("within 1,500 ft of the MIN boundary")},
     }
+    # Main measure since December 15, 2026: projects counted by zoning permit date (zoning_filings.py),
+    # because MIN applies only to zoning applications filed on or after July 18, 2022.
+    zf = json.load(open(HERE / "zoning_filings_results.json"))
+    zrows = zf["rows"]
+
+    def zpack(r):
+        def side(k):
+            x = r[k]
+            return {"insideBase": x["inside_per_yr"][0], "insideRush": x["inside_per_yr"][1], "insidePost": x["inside_per_yr"][2],
+                    "controlBase": x["control_per_yr"][0], "controlRush": x["control_per_yr"][1], "controlPost": x["control_per_yr"][2],
+                    "insideChg": round(x["inside_chg_pct"]), "controlChg": round(x["control_chg_pct"]),
+                    "gap": round(x["gap_pp"]), "gapLow": round(x["gap_ci95"][0]), "gapHigh": round(x["gap_ci95"][1]),
+                    "sharePositive": x["share_positive"]}
+        return {"nInsidePost": r["n_inside_post"], "nControlPost": r["n_control_post"],
+                "projects": side("projects"), "units": side("homes")}
+
+    zl = lambda label: zpack(row(zrows, label))
+    pl = zf["placebo_2018"]
+    out["zoning"] = {
+        "main": zl("all 10+ home projects"),
+        "excludeFirstSixMonths": zl("drop the first 6 months"),
+        "allOutside": zl("comparison: all outside"),
+        "since2020": zl("current permit system only"),
+        "district3": zl("District 3 inside MIN"),
+        "district7": zl("District 7 inside MIN"),
+        "ucVsCore": zl("University City vs Center City core"),
+        "d3OutsideUc": zl("District 3 outside University City"),
+        "placebo2018": {"insideProjects": round(pl["inside_projects_chg"]), "controlProjects": round(pl["control_projects_chg"]),
+                        "insideHomes": round(pl["inside_homes_chg"]), "controlHomes": round(pl["control_homes_chg"])},
+        "yearlyShare": [{"label": f"{y['year_to_july'] - 1}–{y['year_to_july'] % 100:02d}",
+                         "underMin": y["year_to_july"] >= 2023, "inside": y["inside"], "control": y["comparison"],
+                         "share": round(y["share"] * 100)} for y in zf["yearly"]],
+    }
+    out["asOf"] = "December 2026"
     OUT.write_text(json.dumps(out, indent=1))
     print(json.dumps({k: out[k] for k in ("main", "ucShare", "conversion", "parcelOdds", "gapRangeAcrossControls")}, indent=1)[:3500])
 
