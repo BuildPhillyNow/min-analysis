@@ -249,10 +249,9 @@ export default function DataPage() {
               shown below).
             </li>
             <li>
-              <strong>New-building rent.</strong> Area rent × {HOODS.method.factor2br} for a 2-bedroom. The factor comes
-              from Build Philly Now&rsquo;s pro forma: it converts the all-unit index to a 1,000 sq ft 2-bedroom in a
-              new building, including a 15% premium for new construction and rent growth to the year the building
-              would open. The model&rsquo;s assumptions are listed with the calculator; its code is not public.
+              <strong>New-building rent.</strong> Area rent adjusted up to what a new 2-bedroom would rent for: Zillow&rsquo;s
+              index covers every rental, old and new, so a new building rents above it. The adjustment is Build Philly
+              Now&rsquo;s estimate; the model behind it is not public.
             </li>
             <li>
               <strong>MIN rent.</strong> ${fmt(HOODS.method.cityGross40_2br)} a month, the City&rsquo;s gross rent limit
@@ -266,7 +265,7 @@ export default function DataPage() {
           </ol>
           <RentRungsChart />
           <DataTable
-            headers={["Neighborhood", "ZIP (share of its MIN area)", "Zillow index", `× ${HOODS.method.factor2br}`, `− $${fmt(HOODS.afford2)}`, "Gap a month", "Gap a year"]}
+            headers={["Neighborhood", "ZIP (share of its MIN area)", "Zillow index", "New 2-bedroom rent", `− $${fmt(HOODS.afford2)}`, "Gap a month", "Gap a year"]}
             rows={HOODS.rows.filter((r) => r.zip).map((r) => [
               r.name, `${r.zip} (${Math.round((r.zipShare ?? 0) * 100)}%)`, `$${fmt(r.zori!)}`, `$${fmt(r.rent2!)}`,
               `$${fmt(HOODS.afford2)}`, `$${fmt(r.gap2!)}`, `$${fmt(r.gap2! * 12)}`,
@@ -274,8 +273,8 @@ export default function DataPage() {
           />
           <p className="text-sm text-gray-600 mt-3 mb-2">
             Zillow&rsquo;s index covers every rental, old and new, and Zillow does not split it by bedroom, so the
-            factor carries the most weight. A different factor would move every gap up or down together without
-            changing their order.
+            new-building adjustment carries the most weight. A different adjustment would move every gap up or down together
+            without changing their order.
           </p>
 
           <h3 id="conversions" className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">
@@ -429,28 +428,15 @@ export default function DataPage() {
           />
 
           <h3 id="calculator" className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3 scroll-mt-24">
-            The rent calculator&rsquo;s assumptions
+            The rent calculator
           </h3>
           <p className="text-gray-700 mb-3">
             The self-finance zone in the rent calculator comes from Build Philly Now&rsquo;s pro forma for one typical new
-            building. The model&rsquo;s code is not public; its inputs and results are. The rent a new building needs, per
-            market-rate unit, with no affordable units:
-          </p>
-          <DataTable
-            headers={["Unit size", "Land at $50 a sq ft", "Land at $150 a sq ft", "MIN rent cap (40% of area median income, less utilities)"]}
-            rows={(["studio", "one_br", "two_br"] as const).map((t) => [
-              { studio: "Studio", one_br: "1-bedroom", two_br: "2-bedroom" }[t],
-              `$${calc.breakEven[t].low.toLocaleString()}`,
-              `$${calc.breakEven[t].high.toLocaleString()}`,
-              `$${Math.round(calc.cityGross40[t] * (1 - calc.utilityAllowance)).toLocaleString()}`,
-            ])}
-          />
-          <div className="mt-4" />
-          <DataTable headers={["Assumption", "Value"]} rows={calc.assumptions.map(([k, v]) => [k, v])} />
-          <p className="text-sm text-gray-600 mt-3 mb-3">
-            Neighborhood rents are Zillow&rsquo;s {calc.zoriMonth} rent index by ZIP, multiplied by{" "}
-            {calc.newBuildingFactor.studio}, {calc.newBuildingFactor.one_br} and {calc.newBuildingFactor.two_br} for a new
-            studio, 1-bedroom and 2-bedroom. All inputs are in analysis/data/calculator_inputs.json in the code repository.
+            building. The model&rsquo;s code and assumptions are not public. The inputs you can check are the
+            neighborhood rents, which are Zillow&rsquo;s {calc.zoriMonth} rent index by ZIP adjusted to a new building, and
+            the affordable rents, which are the City&rsquo;s 2026 gross limits (Table 1 of the June 3, 2026 Mixed Income
+            Housing Compliance Overview) less a {Math.round(calc.utilityAllowance * 100)}% utility allowance. It is a
+            model estimate, not a count of what has been built.
           </p>
 
           <h3 className="font-(family-name:--font-display) text-lg font-bold mt-8 mb-3">

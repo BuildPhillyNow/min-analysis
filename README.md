@@ -20,7 +20,7 @@ overlay than in comparable parts of the city?
 | `matched_control.py` | The same comparison from City building permits alone, by period and project type. |
 | `export_site_data.py` | Collects the results into `src/data/generated/min-evidence.json`. No figure on the site is typed by hand. |
 | `build_map_data.py` | Builds the map of MIN's boundary over time and the projects zoned under it. |
-| `build_calculator_data.py` | Inputs for the rent calculator and rent-gap chart: Zillow ZORI (Oct 2026), the City's 2026 rent limits and break-even rents that are outputs of BPN's pro forma (the model's code is not published; its assumptions are, in `analysis/data/calculator_inputs.json` and on the Data page). |
+| `build_calculator_data.py` | Inputs for the rent calculator and rent-gap chart: Zillow ZORI (Oct 2026), the City's 2026 rent limits and break-even rents that are outputs of BPN's pro forma (the model's code and assumptions are not published; the inputs file is kept out of this repository). |
 
 Each script states its method at the top. `analysis/METHODOLOGY.md` has the current status, the corrections
 made so far and the known weak points.

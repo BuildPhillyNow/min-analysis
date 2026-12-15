@@ -28,7 +28,6 @@ calc = {
     "asOf": "December 2026", "zoriMonth": "October 2026",
     "cityGross40": CITY_40_GROSS, "utilityAllowance": 0.10,
     "breakEven": inp["breakEven"],
-    "assumptions": inp["assumptions"],
     "newBuildingFactor": inp["newBuildingRentFactor"],
     # Rent a new building of each unit size would get in each ZIP, from the ZIP's all-unit ZORI.
     "newBuildingRent": {t: {z: round(zori[z] * f) for z in HOODS} for t, f in inp["newBuildingRentFactor"].items()},

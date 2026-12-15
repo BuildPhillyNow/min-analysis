@@ -53,12 +53,10 @@
 > **Neighborhoods and the rent gap** (`neighborhoods.py`). Projects are placed in the City's neighborhood map (OpenDataPhilly,
 > MAPNAME) and counted for the four years before MIN and the four years under it, plain counts with no ranges. Rent gap per
 > month for a 2-bedroom = new-building rent minus MIN rent. New-building rent = the Zillow Observed Rent Index (all homes plus
-> multifamily, smoothed, October 31, 2026) for the neighborhood's ZIP × 1.3834, a factor from BPN's pro forma that converts
-> the all-unit index to a new 2-bedroom, including a 15% new-construction premium and rent growth to the year a building would
-> open. MIN rent = $1,104, the City's 40% of area median income gross rent for a 2-bedroom (2026 Mixed Income Housing
+> multifamily, smoothed, October 31, 2026) for the neighborhood's ZIP, adjusted up to a new 2-bedroom by BPN's estimate (the
+> index covers old and new rentals alike). MIN rent = $1,104, the City's 40% of area median income gross rent for a 2-bedroom (2026 Mixed Income Housing
 > Compliance Overview, June 3, 2026, Table 1), less a 10% utility allowance (our assumption) = $994. A neighborhood takes the ZIP
-> covering most of its area inside MIN. The pro forma's assumptions are in `analysis/data/calculator_inputs.json`; its code is
-> not public. The gap is not highest where building fell most: East Kensington ($1,638) and West Kensington ($1,609) exceed
+> covering most of its area inside MIN. The pro forma's code and assumptions are not public. The gap is not highest where building fell most: East Kensington ($1,638) and West Kensington ($1,609) exceed
 > University City ($1,318), and West Kensington held up.
 >
 > **Year-by-year map** (`map_co_dates.py`, `map_pipeline_years.py`). Completion dates are the earliest certificate of
@@ -106,7 +104,7 @@
 > its range includes zero at every width.
 > Comparison areas in this test are not price-matched and the counts are small.
 >
-> Rent calculator, December 2026: break-even rents are outputs of BPN's pro forma (the model's code is not public; its assumptions are, in `data/calculator_inputs.json`, reproduced December 15); market rents are Zillow ZORI for October 2026; affordable rents are the City's 2026 gross limits less a 10%
+> Rent calculator, December 2026: break-even rents are outputs of BPN's pro forma (the model's code and assumptions are not public); market rents are Zillow ZORI for October 2026; affordable rents are the City's 2026 gross limits less a 10%
 > utility allowance. The earlier calculator used a different model's break-even band.
 >
 > Known weak points, all shown on the site: the overlay-wide gap in project starts, and the gap in each council district,

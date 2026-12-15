@@ -74,7 +74,7 @@ def main():
     out = {"periods": {"before": "July 18, 2016 to July 17, 2020", "under": "July 18, 2022 to July 17, 2026"},
            "afford2": afford2, "showMinBefore": SHOW_MIN_BEFORE,
            "method": {"cityGross40_2br": calc["cityGross40"]["two_br"], "utilityAllowance": calc["utilityAllowance"],
-                      "factor2br": calc["newBuildingFactor"]["two_br"], "zoriMonth": calc["zoriMonth"],
+                      "zoriMonth": calc["zoriMonth"],
                       "sources": calc["sources"]},
            "comparison": {"projectsChg": main_row["projects"]["control_chg_pct"],
                           "homesChg": main_row["homes"]["control_chg_pct"]},

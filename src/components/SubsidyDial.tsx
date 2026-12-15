@@ -231,16 +231,14 @@ export const SubsidyDial = () => {
         </div>
         <p className="text-xs text-bpn-muted mt-3">
           Model estimate, one typical building. The self-finance zone is the rent at which a new mid-rise, priced
-          by BPN&rsquo;s pro forma, reaches the return it needs to be built (the model&rsquo;s &ldquo;pencils&rdquo; line),
-          across a range of land costs; the market-rate units carry the affordable discount. Land is the part
+          by BPN&rsquo;s pro forma, reaches the return it needs to be built, across a range of land costs; the market-rate units carry the affordable discount. Land is the part
           that varies by neighborhood, and it rises with rents, so one band runs generous to the mandate in the
           priciest areas. Neighborhood rents are Zillow&rsquo;s {calc.zoriMonth} rent index by ZIP, adjusted to what
           a new building of that unit size would rent for. Affordable rents are the City&rsquo;s 2026 gross limits for the
-          chosen AMI (MIN: 40%) less a 10% utility allowance. The &ldquo;pencils&rdquo; line is a 6.0% yield on cost,
-          below the model&rsquo;s 6.46% exit cap rate, so a lender may want more:{" "}
+          chosen AMI (MIN: 40%) less a 10% utility allowance. The return it needs is a bare minimum, so a lender may want more:{" "}
           <strong>the rents shown are a floor</strong>, and even neighborhoods that clear the zone may not attract
           financing.{" "}
-          <a href="/data/#calculator" className="underline text-bpn-green-dark">Every assumption behind the model</a>.
+          <a href="/data/#calculator" className="underline text-bpn-green-dark">How the calculator works</a>.
         </p>
       </div>
     </div>

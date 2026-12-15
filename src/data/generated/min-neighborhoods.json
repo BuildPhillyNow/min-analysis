@@ -8,7 +8,6 @@
  "method": {
   "cityGross40_2br": 1104,
   "utilityAllowance": 0.1,
-  "factor2br": 1.3834,
   "zoriMonth": "October 2026",
   "sources": {
    "zori": "Zillow Observed Rent Index (ZORI), all homes plus multifamily, smoothed, October 2026, by ZIP",
