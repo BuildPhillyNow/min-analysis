@@ -126,6 +126,16 @@ def load(gap_years=GAP_YEARS):
     po, pc, pk, pcore, pgr = prep(orig), prep(cur), prep(corr), prep(core), prep(greater)
     pucd = prep(geom("ucd_boundary.geojson"))
     pts = [Point(x, y) for x, y in zip(d.lng, d.lat)]
+    # BPN's project table leaves council_district blank for some projects (13 in the cohort,
+    # 5 of them inside MIN after it took effect), which dropped them from the District 3 and
+    # District 7 results. Fill the blanks from the City's 2024 Council district map
+    # (analysis/data/council_districts_2024.geojson, ArcGIS Council_Districts_2024).
+    districts = [(int(f["properties"]["district"]), prep(shape(f["geometry"]).buffer(0)))
+                 for f in json.load(open(DATA / "council_districts_2024.geojson"))["features"]]
+    d["council_district"] = pd.to_numeric(d.council_district, errors="coerce")
+    blank = d.council_district.isna().to_numpy()
+    d.loc[blank, "council_district"] = [next((n for n, g in districts if g.contains(p)), np.nan)
+                                        for p, b in zip(pts, blank) if b]
     d["in_min_current"] = [pc.contains(p) for p in pts]
     d["in_min_original"] = [po.contains(p) for p in pts]
     d["in_corridor_2023"] = [pk.contains(p) for p in pts]
