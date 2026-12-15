@@ -36,7 +36,7 @@ export const MIN_BILLS: MinBill[] = [
     sponsors: "Gauthier, Quiñones Sánchez, Johnson",
     kind: "Created",
     summary:
-      "Created /MIN in West Philadelphia and University City (including Mantua), Kensington–Fairhill, Frankford–Oxford Circle, Hunting Park and near District 7 El stations.",
+      "Created /MIN in West Philadelphia and University City (including Mantua), Kensington–Fairhill, Frankford, Hunting Park and near District 7 El stations.",
     url: "https://civus.org/legislation/210633-A",
   },
   {

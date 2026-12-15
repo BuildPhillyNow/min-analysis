@@ -87,13 +87,12 @@ export default function HomePage() {
       <PageSection id="what" background="cream" heading="What is MIN?">
         <p className="text-gray-700 mb-4 max-w-3xl">
           The Mixed Income Neighborhoods overlay (/MIN, Zoning Code §14-533) took effect on July 18, 2022. Inside it,
-          any new project of 10 or more homes must make 20% of them affordable: rentals to households earning up to
-          40% of the area median income, homes for sale up to 60%. At least 15% must be on site. The City adds no
-          money toward those units.
+          any project that develops 10 or more homes must make 20% of them affordable: rentals to households earning
+          up to 40% of the area median income, homes for sale up to 60%. At least 15% must be on site. The ordinance
+          provides no money toward those units.
         </p>
         <p className="text-gray-700 max-w-3xl">
-          It covers West Philadelphia and University City, Kensington and Fairhill, Frankford and Oxford Circle,
-          part of Hunting Park, and lots near the El in Council District 7. Council has amended it seven times and
+          It covers West Philadelphia and University City, Kensington and Fairhill, Frankford, part of Hunting Park, and lots near the El in Council District 7. Council has amended it seven times and
           enlarged it twice.{" "}
           <Link href="/faq/" className="text-bpn-green hover:underline font-medium">
             Every bill, the exemptions and how it interacts with other bonuses

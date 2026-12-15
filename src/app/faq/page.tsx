@@ -24,14 +24,16 @@ const REQUIREMENTS: Faq[] = [
     a: (
       <>
         <p>
-          Any new project of 10 or more homes, or 20 or more single rooms, that sits wholly or partly in the overlay
-          must make 20% of them affordable (§14-533(3)). Rentals must cost no more than 30% of the income of a
+          Any project that develops 10 or more homes, or 20 or more single rooms, and sits wholly or partly in the
+          overlay must make 20% of them affordable (§14-533(2) and (3)). Since November 2022 this covers conversions
+          as well as new buildings: Bill 220418 changed the trigger from &ldquo;construction&rdquo; to
+          &ldquo;development.&rdquo; Rentals must cost no more than 30% of the income of a
           household earning 40% of the area median income and must go to such households. Homes for sale are priced
           for, and sold to, households earning up to 60%.
         </p>
         <p>
           At least 15% must be on the same site, with no exceptions. Only the last 5 percentage points can be met
-          another way (next question). The City provides no subsidy for any of the affordable units.
+          another way (next question). The ordinance itself provides no money for the affordable units.
         </p>
       </>
     ),
@@ -145,7 +147,7 @@ const MAP: Faq[] = [
     a: (
       <p>
         In West Philadelphia and University City, including Mantua, which has been in the overlay since 2021; in
-        Kensington and Fairhill; in Frankford and Oxford Circle; in part of Hunting Park; and on lots near the
+        Kensington and Fairhill; in Frankford, Northwood, Mayfair and Wissinoming; in part of Hunting Park; and on lots near the
         Market-Frankford El in Council District 7 (§14-533(1)).
       </p>
     ),
