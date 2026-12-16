@@ -21,7 +21,7 @@ const SECTIONS = [
   { id: "q3", label: "Can it work?" },
   { id: "q4", label: "Voluntary bonus" },
   { id: "q5", label: "H.O.M.E." },
-  { id: "close", label: "Takeaway" },
+  { id: "close", label: "Recommendations" },
 ];
 
 const isHome = (p: string) => p === "/" || p === "";
