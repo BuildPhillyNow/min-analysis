@@ -244,6 +244,19 @@ def main():
     hoods = json.loads((ROOT / "src" / "data" / "generated" / "min-neighborhoods.json").read_text())
     hrow = {r["name"]: r for r in hoods["rows"]}
     minb = _shape(json.loads((DATA / "min_boundary_post230007.geojson").read_text())["features"][0]["geometry"]).buffer(0)
+    # Self-finance line (the dial on the main site): the rent a new unit needs for MIN (20% of homes at 40% of area median
+    # income) to pay for itself with no subsidy, as a range across land costs, from min-calculator.json.
+    SA = 0.2
+    fin = {}
+    for bed in ["studio", "one_br", "two_br"]:
+        aff = round(calc["cityGross40"][bed] * (1 - calc["utilityAllowance"]))
+        need = lambda be: round((be - SA * aff) / (1 - SA))
+        low, high = need(calc["breakEven"][bed]["low"]), need(calc["breakEven"][bed]["high"])
+        zr = sorted(({"zip": z["zip"], "hood": z["hood"], "rent": calc["newBuildingRent"][bed][z["zip"]]} for z in calc["zips"]),
+                    key=lambda q: -q["rent"])
+        fin[bed] = {"aff": aff, "low": low, "high": high, "zips": zr,
+                    "clear": sum(q["rent"] >= low for q in zr), "nearly": sum(q["rent"] >= high for q in zr)}
+    LINE2 = fin["two_br"]["low"]
     hfeat = []
     for f in json.loads((DATA / "phila_neighborhoods.geojson").read_text())["features"]:
         r = hrow.get(f["properties"]["MAPNAME"])
@@ -254,7 +267,8 @@ def main():
             continue
         hfeat.append({"type": "Feature", "geometry": rounded(json.loads(json.dumps(mapping(g)))),
                       "properties": {"n": r["name"], "hb": r["homesBefore"], "hu": r["homesUnder"],
-                                     "chg": (round(r["homesUnder"] / r["homesBefore"] - 1, 2) if r["homesBefore"] else 1)}})
+                                     "chg": (round(r["homesUnder"] / r["homesBefore"] - 1, 2) if r["homesBefore"] else 1),
+                                     "sh": (max(LINE2 - r["rent2"], 0) if r.get("rent2") else None)}})
     rents = list(calc["newBuildingRent"]["two_br"].values())
     avg2 = round(sum(rents) / len(rents))
     subsidy = max(avg2 - round(calc["cityGross40"]["two_br"] * (1 - calc["utilityAllowance"])), 0)
@@ -263,6 +277,17 @@ def main():
         return max(round(sum(r) / len(r)) - round(calc["cityGross40"][bed] * (1 - calc["utilityAllowance"])), 0)
     subsidy_by_bed = {bed: gap(bed) for bed in ["studio", "one_br", "two_br"]}
     calc_small = {k: calc[k] for k in ["newBuildingRent", "cityGross40", "utilityAllowance"]}
+
+    # /TOC stations: homes zoning allows on underused lots within a quarter mile, and how many are inside MIN
+    # (Build Philly Now's /TOC analysis; the same figures as src/data/toc-gate.ts).
+    ts = (ROOT / "src" / "data" / "toc-gate.ts").read_text()
+    tgate = {m.group(1): int(m.group(2).replace("_", "")) for m in re.finditer(r"^\s+(allowed|behind|lotsBehind|overlayParcels|overlayParcelsInMin|allStationsAllowed|allStationsBehind): ([\d_]+),", ts, re.M)}
+    trows = {m.group(1): (int(m.group(2)), int(m.group(3))) for m in re.finditer(r'name: "([^"]+)", allowed: (\d+), behind: (\d+)', ts)}
+    stn = json.loads((DATA / "toc_stations_mfl.json").read_text())["stations"]
+    tocf = fc([{"type": "Feature", "geometry": {"type": "Point", "coordinates": [q["lng"], q["lat"]]},
+                "properties": {"n": q["name"], "a": trows[q["name"]][0], "b": trows[q["name"]][1],
+                               "sh": round(trows[q["name"]][1] / trows[q["name"]][0], 2)}} for q in stn])
+    assert len(tocf["features"]) == 13
 
     zon = [f for f in since["features"] if f["properties"]["s"] == "zoning"]
     nums = {
@@ -281,6 +306,7 @@ def main():
         "placebo": ev["placebo2018"], "yearlyShare": ev["yearlyShare"], "parcelOdds": ev["parcelOdds"],
         "ucVsCore": ev["ucVsCore"], "zoning": ev["zoning"], "zuc": zuc,
         "hoods": {k: hoods[k] for k in ("rows", "comparison", "afford2", "showMinBefore", "periods")},
+        "fin": fin, "toc": tgate,
     }
 
     js = "window.MIN=" + json.dumps({
@@ -290,6 +316,7 @@ def main():
         "ccCore": outline(DATA / "cc_core_boundary.geojson"),
         "labels": mp["labels"],
         "hoods": fc(hfeat),
+        "tocStations": tocf,
     }, separators=(",", ":")) + ";\n"
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(js)

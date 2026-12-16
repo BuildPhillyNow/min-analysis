@@ -35,12 +35,36 @@
     projectsUnder: hRest.reduce((a, r) => a + r.projectsUnder, 0), gap2: null }]);
   const hMax = Math.max(...hRows.map((r) => Math.max(r.homesBefore, r.homesUnder)));
   const hRow = (r) => `<div style="font-size:11.5px;margin-bottom:5px"><div style="display:flex;justify-content:space-between;gap:6px">
-      <span><b>${r.name}</b></span><span style="color:var(--muted)">${r.gap2 ? `gap $${fmt(r.gap2)}/mo` : ""}</span></div>
+      <span><b>${r.name}</b></span><span></span></div>
       <div style="display:grid;grid-template-columns:1fr 44px;gap:2px 6px;align-items:center">
       <span style="height:8px;width:${(r.homesBefore / hMax) * 100}%;background:#b9b1a7"></span><span>${fmt(r.homesBefore)}</span>
       <span style="height:8px;width:${(r.homesUnder / hMax) * 100}%;min-width:${r.homesUnder ? 2 : 0}px;background:${C.min}"></span><span><b>${fmt(r.homesUnder)}</b></span></div></div>`;
   const hoodBars = hRows.map(hRow).join("");
   const hUC = H.rows.find((r) => r.name === "University City");
+  // Self-finance line and /TOC stations (data.js: N.fin, N.toc, M.tocStations)
+  const F = N.fin, F2 = F.two_br, T = N.toc;
+  const line = (bed) => `$${fmt(F[bed].low)} to $${fmt(F[bed].high)}`;
+  const RMAX = 3000;
+  const rentRow = (q) => `<div style="display:grid;grid-template-columns:104px 1fr 44px;gap:6px;align-items:center;font-size:11.5px">
+      <span style="color:var(--muted)">${q.hood}</span>
+      <span style="position:relative;height:11px"><span style="position:absolute;left:${(F2.low / RMAX) * 100}%;width:${((F2.high - F2.low) / RMAX) * 100}%;top:-3px;bottom:-3px;background:rgba(147,16,16,.15);border-left:1px solid rgba(147,16,16,.5);border-right:1px solid rgba(147,16,16,.5)"></span>
+      <span style="position:absolute;left:0;top:0;bottom:0;width:${(q.rent / RMAX) * 100}%;background:#b9b1a7"></span></span>
+      <span>$${fmt(q.rent)}</span></div>`;
+  const rentBars = F2.zips.map(rentRow).join("");
+  const short = (r) => Math.max(F2.low - r.rent2, 0);
+  const sRows = hBig.filter((r) => r.rent2).sort((a, b) => short(a) - short(b));
+  const sRow = (r) => `<div style="font-size:11.5px;margin-bottom:5px"><div style="display:flex;justify-content:space-between;gap:6px">
+      <span><b>${r.name}</b></span><span style="color:${C.min};font-weight:700">$${fmt(short(r))} short</span></div>
+      <div style="display:grid;grid-template-columns:1fr 44px;gap:2px 6px;align-items:center">
+      <span style="height:8px;width:${(r.homesBefore / hMax) * 100}%;background:#b9b1a7"></span><span>${fmt(r.homesBefore)}</span>
+      <span style="height:8px;width:${(r.homesUnder / hMax) * 100}%;min-width:${r.homesUnder ? 2 : 0}px;background:${C.min}"></span><span><b>${fmt(r.homesUnder)}</b></span></div></div>`;
+  const shortBars = sRows.map(sRow).join("");
+  const hShort = (zip) => short(H.rows.find((r) => r.zip === zip));
+  const sizeRow = ([bed, label]) => `<tr><td>${label}</td><td>$${fmt(F[bed].aff)}</td><td>${line(bed)}</td><td>$${fmt(F[bed].zips[0].rent)}</td><td><b>${F[bed].clear} of ${F[bed].zips.length}</b></td></tr>`;
+  const tocRows = M.tocStations.features.map((f) => f.properties).sort((a, b) => b.sh - a.sh);
+  const tocBar = (q) => `<div style="display:grid;grid-template-columns:128px 1fr 34px;gap:6px;align-items:center;font-size:11.5px">
+      <span style="color:var(--muted)">${q.n}</span><span style="height:11px;width:${q.sh * 100}%;min-width:${q.sh ? 2 : 0}px;background:${C.min}"></span><span><b>${Math.round(q.sh * 100)}%</b></span></div>`;
+  const tocBars = tocRows.map(tocBar).join("");
 
   const STEPS = [
     {
@@ -142,13 +166,77 @@
       big: `${hUC.projectsBefore} → ${hUC.projectsUnder}`, bigClass: "min",
       bigLabel: "projects of 10+ homes zoned in University City, four years before MIN and four years after it",
       body: `<p>The drop is uneven. Homes in zoning permits for projects of 10+, <span style="color:#8a847c">2016&ndash;20</span>
-        against <b style="color:${C.min}">2022&ndash;26</b>, with the monthly gap between a new 2-bedroom&rsquo;s market rent and MIN&rsquo;s rent:</p>
+        against <b style="color:${C.min}">2022&ndash;26</b>:</p>
         <div style="margin:8px 0 10px">${hoodBars}</div>
-        <p>Comparable areas fell <b>${Math.abs(Math.round(H.comparison.homesChg))}%</b>. The gap is $1,300+ a month in the four
-        neighborhoods that fell most; Frankford, where it is smallest, gained. Plain counts; most neighborhoods are too small for a statistical range.</p>`,
+        <p>Comparable areas fell <b>${Math.abs(Math.round(H.comparison.homesChg))}%</b>. Plain counts; most neighborhoods are too small
+        for a statistical range.</p>`,
       legend: [["fill", C.min, "Fell more than comparable areas"], ["fill", "#b9b1a7", "Fell less, or grew"]],
       view: { center: [-75.175, 39.968], zoom: 11.6 },
       layers: ["overlay-faint", "hoods"],
+    },
+    {
+      id: "line", k: "The break-even",
+      h: "No MIN neighborhood rents high enough for the mandate to pay for itself",
+      big: `${F2.clear} of ${F2.zips.length}`, bigClass: "min",
+      bigLabel: `MIN ZIP codes where a new 2-bedroom rents for the ${line("two_br")} a month MIN needs`,
+      body: `<p>MIN comes with no public money, so a building pays for the affordable homes out of its market-rate homes. With 20% of
+        homes at 40% of area median income, a new 2-bedroom has to rent for about <b>${line("two_br")}</b> a month, against an
+        affordable rent of <b>$${fmt(F2.aff)}</b>. What a new 2-bedroom rents for, by ZIP code:</p>
+        <div style="display:flex;flex-direction:column;gap:5px;margin:10px 0 8px">${rentBars}</div>
+        <p class="note">Shaded band: the rent MIN needs, across land costs. One typical building, not a forecast for any site.</p>`,
+      legend: [["fill", C.ochre, "Under $150 a month short"], ["fill", "#d98b84", "$150 to $500 short"], ["fill", C.min, "More than $500 short"]],
+      view: { center: [-75.175, 39.968], zoom: 11.6 },
+      layers: ["overlay-faint", "hoods-short"],
+    },
+    {
+      id: "short", k: "Distance to the line",
+      h: "Distance from the line does not sort the neighborhoods",
+      body: `<p>East Kensington and West Kensington come within <b>$${fmt(hShort("19125"))}</b> and <b>$${fmt(hShort("19122"))}</b> a month of the line.
+        The university neighborhoods are <b>$${fmt(hShort("19104"))}</b> short. Frankford, the furthest at <b>$${fmt(hShort("19124"))}</b>, gained
+        projects. Homes in zoning permits, <span style="color:#8a847c">2016&ndash;20</span> against <b style="color:${C.min}">2022&ndash;26</b>:</p>
+        <div style="margin:8px 0 10px">${shortBars}</div>
+        <p class="note">Short: the distance between a new 2-bedroom&rsquo;s market rent in the neighborhood&rsquo;s main ZIP code and the low end of the band. Plain counts.</p>`,
+      legend: [["fill", C.ochre, "Under $150 a month short"], ["fill", "#d98b84", "$150 to $500 short"], ["fill", C.min, "More than $500 short"]],
+      view: { center: [-75.175, 39.968], zoom: 11.6 },
+      layers: ["overlay-faint", "hoods-short"],
+    },
+    {
+      id: "sizes", k: "By unit size",
+      h: "Studios and one-bedrooms fall short too",
+      body: `<p>The same test for each unit size, with 20% of homes at 40% of area median income:</p>
+        <table class="gap"><tr><th></th><th>Affordable rent</th><th>Rent needed</th><th>Highest ZIP</th><th>ZIPs that clear</th></tr>
+        ${[["studio", "Studio"], ["one_br", "1 bedroom"], ["two_br", "2 bedrooms"]].map(sizeRow).join("")}</table>
+        <p>No ZIP code clears the line for any unit size. The calculator on the main site shows the same test for other shares and depths of affordability.</p>`,
+      view: { center: [-75.175, 39.968], zoom: 11.6 },
+      layers: ["overlay-faint", "hoods-short"],
+    },
+    {
+      id: "toc", k: "Transit",
+      h: "MIN gates the City&rsquo;s transit bonus",
+      big: `${Math.round((T.behind / T.allowed) * 100)}%`, bigClass: "min",
+      bigLabel: "of the homes zoning allows on underused lots near the 13 designated stations are inside MIN",
+      body: `<p>The Transit-Oriented Communities bills (June 2026) give projects near 13 Market-Frankford Line stations a 30% floor-area
+        bonus, except inside MIN (&sect;14-513). MIN has its own, higher limit, and a project gets it only by renting 20% of its homes at 40%
+        of area median income. Share of the homes allowed near each station that are inside MIN:</p>
+        <div style="display:flex;flex-direction:column;gap:4px;margin:8px 0 10px">${tocBars}</div>
+        <p class="note">Homes zoning allows on underused lots within a quarter mile: ${fmt(T.behind)} of ${fmt(T.allowed)} inside MIN. Not homes lost, and not a forecast.</p>`,
+      legend: [["dot", C.min, "Half or more inside MIN"], ["dot", "#d98b84", "20% to 50%"], ["dot", "#b9b1a7", "Under 20%"]],
+      view: { center: [-75.16, 39.985], zoom: 11.3 },
+      layers: ["overlay-faint", "toc"],
+    },
+    {
+      id: "tocmore", k: "Transit",
+      h: "About half the transit overlay is inside MIN",
+      big: `${Math.round((T.overlayParcelsInMin / T.overlayParcels) * 100)}%`, bigClass: "min",
+      bigLabel: `of the parcels in the designated transit overlay are inside MIN (${fmt(T.overlayParcelsInMin)} of ${fmt(T.overlayParcels)})`,
+      body: `<p>MIN covers the West Philadelphia stations and the Kensington stations near Frankford. In District 3, 93% of the homes allowed
+        near rail are inside MIN. Spring Garden is outside MIN and gets the full bonus. Across all 98 rail stations the share is
+        <b>${Math.round((T.allStationsBehind / T.allStationsAllowed) * 100)}%</b>.</p>
+        <p>The CMX-1 reform bill (260516), still in committee, is mostly outside MIN: 4% of CMX-1 parcels are inside the overlay.</p>
+        <p class="note">The overall drop in building is not assigned to the transit zones.</p>`,
+      legend: [["dot", C.min, "Half or more inside MIN"], ["dot", "#d98b84", "20% to 50%"], ["dot", "#b9b1a7", "Under 20%"]],
+      view: { center: [-75.16, 39.985], zoom: 11.3 },
+      layers: ["overlay-faint", "toc"],
     },
     {
       id: "cost", k: "The choice",
@@ -224,10 +312,11 @@
     overlay: ["overlay-fill", "overlay-line"], "overlay-faint": ["overlay-faint"], districts: ["districts-line"],
     delivered: ["delivered-circle", "delivered-num", "delivered-circle-a", "delivered-num-a", "delivered-circle-b", "delivered-num-b"], built: ["built-circle"], since: ["since-circle"],
     then: ["starts-before"], now: ["starts-under"], uc: ["uc-under", "ucd-line", "core-line"], hoods: ["hoods-fill", "hoods-line"],
+    "hoods-short": ["hoods-short-fill", "hoods-line"], toc: ["toc-circle", "toc-label"],
   };
 
   map.on("load", () => {
-    for (const k of ["overlay", "districts", "delivered", "built", "since", "projects", "core", "ucd", "ccCore"]) {
+    for (const k of ["overlay", "districts", "delivered", "built", "since", "projects", "core", "ucd", "ccCore", "tocStations"]) {
       map.addSource(k, { type: "geojson", data: M[k] });
     }
     const vis = { layout: { visibility: "none" } };
@@ -263,7 +352,16 @@
     const fellMore = ["<", ["get", "chg"], H.comparison.homesChg / 100];
     map.addLayer({ id: "hoods-fill", type: "fill", source: "hoods", ...vis,
       paint: { "fill-color": ["case", fellMore, C.min, "#b9b1a7"], "fill-opacity": ["case", fellMore, 0.55, 0.45] } });
+    map.addLayer({ id: "hoods-short-fill", type: "fill", source: "hoods", ...vis, filter: ["!=", ["get", "sh"], null],
+      paint: { "fill-color": ["step", ["get", "sh"], C.ochre, 150, "#d98b84", 500, C.min], "fill-opacity": 0.6 } });
     map.addLayer({ id: "hoods-line", type: "line", source: "hoods", ...vis, paint: { "line-color": "#fff", "line-width": 1 } });
+    map.addLayer({ id: "toc-circle", type: "circle", source: "tocStations", ...vis, paint: {
+      "circle-radius": ["interpolate", ["linear"], ["sqrt", ["get", "a"]], 24, 6, 70, 16],
+      "circle-color": ["step", ["get", "sh"], "#b9b1a7", 0.2, "#d98b84", 0.5, C.min],
+      "circle-opacity": 0.85, "circle-stroke-color": "#fff", "circle-stroke-width": 1.2 } });
+    map.addLayer({ id: "toc-label", type: "symbol", source: "tocStations", ...vis,
+      layout: { visibility: "none", "text-field": ["get", "n"], "text-size": 10.5, "text-font": ["Noto Sans Bold"], "text-offset": [0, 1.6], "text-anchor": "top", "text-allow-overlap": false },
+      paint: { "text-color": "#1a1a1a", "text-halo-color": "#fff", "text-halo-width": 1.4 } });
     // Buildings 1 and 2 stand about 40 m apart, so their markers collide until the map is zoomed in.
     // Spread them sideways on screen at wide zooms and let them settle onto their true points up close.
     const spread = (dx) => ["interpolate", ["linear"], ["zoom"], 12, ["literal", [dx, 0]], 16, ["literal", [dx, 0]], 17.5, ["literal", [0, 0]]];

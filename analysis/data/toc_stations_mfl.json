@@ -1,0 +1,70 @@
+{
+ "source": "SEPTA GTFS, via Build Philly Now's /TOC analysis (toc_anchors.json, enacted_mfl)",
+ "stations": [
+  {
+   "name": "Frankford Transit Center",
+   "lat": 40.02293,
+   "lng": -75.07786
+  },
+  {
+   "name": "Erie-Torresdale",
+   "lat": 40.00583,
+   "lng": -75.0964
+  },
+  {
+   "name": "Tioga",
+   "lat": 40.00029,
+   "lng": -75.10644
+  },
+  {
+   "name": "Kensington-Allegheny",
+   "lat": 39.99647,
+   "lng": -75.11344
+  },
+  {
+   "name": "Somerset",
+   "lat": 39.99142,
+   "lng": -75.12249
+  },
+  {
+   "name": "Huntingdon",
+   "lat": 39.9888,
+   "lng": -75.12727
+  },
+  {
+   "name": "Berks",
+   "lat": 39.97863,
+   "lng": -75.13345
+  },
+  {
+   "name": "Spring Garden",
+   "lat": 39.96053,
+   "lng": -75.14034
+  },
+  {
+   "name": "46th Street",
+   "lat": 39.95862,
+   "lng": -75.21403
+  },
+  {
+   "name": "52nd Street",
+   "lat": 39.95998,
+   "lng": -75.22489
+  },
+  {
+   "name": "56th Street",
+   "lat": 39.96096,
+   "lng": -75.23286
+  },
+  {
+   "name": "60th Street",
+   "lat": 39.96196,
+   "lng": -75.24076
+  },
+  {
+   "name": "63rd Street",
+   "lat": 39.96271,
+   "lng": -75.24677
+  }
+ ]
+}

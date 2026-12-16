@@ -12,7 +12,7 @@ import { ProductionDeclineChart } from "@/components/ProductionDeclineChart";
 import { FinancingByYearChart } from "@/components/FinancingByYearChart";
 import { FilingTimelineChart } from "@/components/FilingTimelineChart";
 import { ShareByYearChart } from "@/components/ShareByYearChart";
-import { NeighborhoodChart } from "@/components/NeighborhoodChart";
+import { SpikyPermitsChart } from "@/components/SpikyPermitsChart";
 import HOODS from "@/data/generated/min-neighborhoods.json";
 import { UNIT_LOSS, MIN_PIPELINE, INSIDE_MIN_BUILT } from "@/data/min-stats";
 import { MIH_2025_REPORT, CUMULATIVE_COMPARISON } from "@/data/mihb-stats";
@@ -38,7 +38,6 @@ const zLatest = zShare("2025–26");
 const zMin = Math.min(...ZS.map((y) => y.share));
 const zTied = ZS.filter((y) => y.label !== "2025–26" && y.share === zLatest.share).map((y) => y.label);
 const hoodUC = HOODS.rows.find((r) => r.name === "University City")!;
-const hoodGap = (zip: string) => HOODS.rows.find((r) => r.zip === zip)?.gap2 ?? 0;
 const zLowText =
   zLatest.share > zMin
     ? `above the low of ${zMin}%`
@@ -290,16 +289,13 @@ export default function HomePage() {
           and West Powelton held up better, and Frankford gained.
         </p>
         <div className="mb-4">
-          <NeighborhoodChart />
+          <SpikyPermitsChart />
         </div>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-6">
-          Where building fell most, MIN costs a developer more per affordable home: the gap between a new 2-bedroom&rsquo;s
-          market rent and MIN&rsquo;s rent is <strong>${fmt(hoodGap("19125"))} a month</strong> in East Kensington and{" "}
-          <strong>${fmt(hoodGap("19104"))}</strong> around the universities, against{" "}
-          <strong>${fmt(hoodGap("19124"))}</strong> in Frankford, which gained. West Kensington has a gap as large ($
-          {fmt(hoodGap("19122"))}) and held up, so rent alone does not explain the pattern. The largest University City project started
-          before MIN had {E.ucSize.uc.before.largest} homes; the largest started under it has{" "}
-          {E.ucSize.uc.underMin.largest}. The counts are small, and other explanations, such as the wave of laboratory
+          Inside MIN, projects of 10 or more homes now arrive a few at a time. Since July 2022 one quarter had no permits
+          at all, and the largest recent quarter, a few hundred homes in late 2024, is mostly one project. The largest
+          University City project started before MIN had {E.ucSize.uc.before.largest} homes; the largest started under it
+          has {E.ucSize.uc.underMin.largest}. The counts are small, and other explanations, such as the wave of laboratory
           construction in University City after 2021, have not been tested.
         </p>
 
