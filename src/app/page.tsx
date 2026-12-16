@@ -77,8 +77,9 @@ export default function HomePage() {
       {/* 0 — HOOK */}
       <ReportHeader
         id="top"
-        tag="Research · December 2026"
-        title="The Mixed Income Neighborhoods Overlay"
+        tag="Build Philly Now · Research · December 2026"
+        title="Four Years of MIN"
+        cover
         links={[
           { href: "/memo/", label: "Memo to Council" },
           { href: "/faq/", label: "Questions and answers" },
@@ -86,6 +87,9 @@ export default function HomePage() {
           { href: "/BPN_MIN_Memo.pdf", label: "PDF" },
         ]}
       >
+          <p className="font-(family-name:--font-display) text-[20px] md:text-[26px] leading-snug text-bpn-ink max-w-[30ch] mb-8">
+            The Mixed Income Neighborhoods overlay, July 2022 to December 2026: what it built, what it held back, and what it would cost to fix.
+          </p>
           <p className="text-[18px] leading-relaxed max-w-[60ch] mb-3">
             MIN was meant to produce affordable housing through private development. In four years it has produced{" "}
             <strong>{UNIT_LOSS.affordableUnitsProduced} affordable units</strong>.

@@ -6,14 +6,16 @@ interface ReportHeaderProps {
   children?: React.ReactNode;
   links?: { href: string; label: string }[];
   id?: string;
+  /** Larger title block for a report's cover. */
+  cover?: boolean;
 }
 
 /** The title block of a buildphillynow.org report: logo, green tag, title, lede, links, then a heavy rule. */
-export const ReportHeader = ({ tag, title, children, links, id }: ReportHeaderProps) => (
+export const ReportHeader = ({ tag, title, children, links, id, cover }: ReportHeaderProps) => (
   <header id={id} className="border-b-[3px] border-bpn-ink">
-    <div className="max-w-5xl mx-auto px-4 pt-9 pb-6">
+    <div className={`max-w-5xl mx-auto px-4 pb-6 ${cover ? "pt-12 md:pt-16" : "pt-9"}`}>
       <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-bpn-green">{tag}</p>
-      <h1 className="font-(family-name:--font-display) text-[28px] md:text-[40px] leading-[1.1] text-bpn-ink mt-1.5 mb-2">
+      <h1 className={`font-(family-name:--font-display) ${cover ? "text-[46px] md:text-[80px] leading-[1.02] mt-3 mb-4" : "text-[28px] md:text-[40px] leading-[1.1] mt-1.5 mb-2"} text-bpn-ink`}>
         {title}
       </h1>
       {children}

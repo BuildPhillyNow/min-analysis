@@ -20,7 +20,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "The MIN Overlay: Housing Proposals and Affordable Units | Build Philly Now",
+  title: "Four Years of MIN | Build Philly Now",
   description:
     `Philadelphia's Mixed Income Neighborhoods overlay has produced 19 affordable units in four years, and its payment option has raised nothing. Since it took effect, only ${evidence.zoning.kpi.private} privately financed projects of 10 or more homes filed under its rules have received zoning permits inside it. Homes in zoning permits there fell more than in comparable parts of the city, most of all in University City. An analysis by Build Philly Now.`,
 };

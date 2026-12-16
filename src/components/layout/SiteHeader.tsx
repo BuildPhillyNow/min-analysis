@@ -70,7 +70,7 @@ export const SiteHeader = () => {
           </a>
           <span aria-hidden className="h-5 w-px bg-bpn-border shrink-0" />
           <Link href="/" className="font-(family-name:--font-display) text-[15px] leading-tight text-bpn-ink truncate hover:text-bpn-green-dark">
-            Mixed Income Neighborhoods
+            Four Years of MIN
           </Link>
         </div>
 
