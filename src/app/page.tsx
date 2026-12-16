@@ -453,9 +453,9 @@ export default function HomePage() {
           the mandate as free, or waiting to see.
         </p>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
-          Portland shows what paying does. Its 2017 mandate, with little funding behind it, pushed developers to build
-          just under the 20-home threshold, and after the City and Multnomah County expanded a ten-year property tax
-          exemption in 2024, that behavior returned to normal. In March 2026 Oregon passed SB 1521, which requires
+          Portland shows what paying does. Its 2017 mandate came with only a modest property tax break, and the share of
+          projects built just under the 20-home threshold doubled to almost half. After the City and Multnomah County expanded the ten-year property tax
+          exemption in 2024, that share returned to normal. In March 2026 Oregon passed SB 1521, which requires
           inclusionary mandates in the Portland area to be fully paid for. Sightline Institute:{" "}
           <a href="https://www.sightline.org/2025/11/25/portlands-inclusionary-zoning-program-is-finally-performing-new-data-suggests/" className="underline" target="_blank" rel="noopener noreferrer">Portland&rsquo;s program is performing</a>
           {" "}and{" "}
