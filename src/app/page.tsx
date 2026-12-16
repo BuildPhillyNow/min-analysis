@@ -18,6 +18,8 @@ import { UNIT_LOSS, MIN_PIPELINE, INSIDE_MIN_BUILT } from "@/data/min-stats";
 import { MIH_2025_REPORT, CUMULATIVE_COMPARISON } from "@/data/mihb-stats";
 import calc from "@/data/generated/min-calculator.json";
 import { MinMap } from "@/components/MinMap";
+import { TocGateChart } from "@/components/TocGateChart";
+import { TOC_GATE } from "@/data/toc-gate";
 import mapData from "@/data/generated/min-map.json";
 import { E, drop, sg, r100, spansZero, gapText } from "@/data/evidence";
 import { StatTiles, SubHead, Note } from "@/components/data/DataParts";
@@ -389,19 +391,49 @@ export default function HomePage() {
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-6">
           The Parker administration&rsquo;s {HOME.total} H.O.M.E. Initiative aims to create and preserve{" "}
           {HOME.homes} homes, {HOME.newUnits} of them new construction, financed partly by an {HOME.bond} bond.
-          MIN works against it three ways.
+          MIN works against it in three ways.
         </p>
-        <div className="grid md:grid-cols-3 gap-4">
+        <div className="grid md:grid-cols-2 gap-4 mb-10">
           <Callout variant="warning" title="Supply">
             <p>The plan counts on {HOME.newUnits} new homes. University City, the one place outside Center City where high-rise housing has been built in volume, is inside MIN, and homes in its zoning permits are down {drop(Z.ucVsCore.units.insideChg)} from before 2020, against {drop(Z.ucVsCore.units.controlChg)} in the Center City core.</p>
           </Callout>
           <Callout variant="warning" title="Money">
             <p>The plan relies on an {HOME.bond} bond, which the City must repay. MIN&rsquo;s narrow fee-in-lieu option has raised {CUMULATIVE_COMPARISON.min.revenueLabel} since 2022. The voluntary bonus has brought the Housing Trust Fund {CUMULATIVE_COMPARISON.mihb.revenueLabel}, which needs no repayment.</p>
           </Callout>
-          <Callout variant="warning" title="Transit">
-            <p>Inside the overlay, the larger buildings the zoning code allows near transit (Table 14-533-4) come only with the 20% requirement. Transit-oriented zoning adds homes there only where a project can carry the mandate.</p>
-          </Callout>
         </div>
+
+        <SubHead>Transit: more than half the room near the stations sits behind MIN</SubHead>
+        <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
+          City Council enacted the transit-oriented zoning bills on June 11, 2026, for 13 Market-Frankford Line stations.
+          Inside MIN, the 30% floor-area bonus does not apply (Bill 260517, §14-513). MIN has its own, higher
+          floor-area table, available only to projects that meet its 20%-at-40%-of-area-median-income requirement.
+        </p>
+        <StatTiles
+          tiles={[
+            { big: "59%", red: true, label: "of the homes zoning allows on underused lots near the 13 stations are inside MIN", sub: `${TOC_GATE.behind.toLocaleString("en-US")} of ${TOC_GATE.allowed.toLocaleString("en-US")} homes, ${TOC_GATE.lotsBehind} lots` },
+            { big: "52%", red: true, label: "of the parcels in the transit overlay are inside MIN", sub: `${TOC_GATE.overlayParcelsInMin.toLocaleString("en-US")} of ${TOC_GATE.overlayParcels.toLocaleString("en-US")} parcels` },
+            { big: "100%", red: true, label: "at 46th Street, and 98% at 52nd Street", sub: "0% at Spring Garden, 15% at Erie-Torresdale" },
+            { big: "22%", label: "across all 98 rail stations, including the Broad Street Line and Regional Rail", sub: `${TOC_GATE.allStationsBehind.toLocaleString("en-US")} of ${TOC_GATE.allStationsAllowed.toLocaleString("en-US")} homes` },
+          ]}
+        />
+        <div className="mt-8">
+          <TocGateChart />
+        </div>
+        <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mt-6 mb-4">
+          The overlap follows the West Philadelphia stretch of the line and the Kensington stations around Frankford.
+          In District 3, 93% of the homes zoning allows near rail are inside MIN. Spring Garden, outside MIN, gets the
+          full bonus.
+        </p>
+        <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
+          The CMX-1 reform bill (260516) is mostly outside MIN: about 250 of the roughly 5,700 CMX-1 parcels, or 4%, are
+          inside the overlay.
+        </p>
+        <Note>
+          These are zoning capacity figures: homes the rules allow on underused lots, not homes lost and not a forecast
+          of what will be built. An underused lot uses less than about a third of what zoning allows and is under 20,000
+          sq ft. Inside MIN the 50% unit bonus is counted as zero because those homes would carry MIN&rsquo;s
+          requirement. The overlay-wide drop in building measured above is not apportioned to the transit zones.
+        </Note>
       </PageSection>
 
       {/* 6 — CLOSE */}
