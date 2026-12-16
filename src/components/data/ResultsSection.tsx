@@ -1,9 +1,14 @@
-import { E, sg } from "@/data/evidence";
+import { E, drop, r100, sg, spansZero } from "@/data/evidence";
 import { Prose, SectionHead, SubHead } from "./DataParts";
 import { ResultCard, ResultHeads, TextCard } from "./ResultParts";
 import { SpikyPermitsChart } from "@/components/SpikyPermitsChart";
 
 const Z = E.zoning;
+const U = Z.main.units;
+const UNITS_SHORT = 4 * (U.insideBase * (1 + U.controlChg / 100) - U.insidePost);
+const UNITS_LOW = (4 * U.insideBase * U.gapLow) / 100;
+const UNITS_HIGH = (4 * U.insideBase * U.gapHigh) / 100;
+const range100 = (n: number) => (n < 0 ? `−${r100(Math.abs(n))}` : r100(n));
 const fmt = (n: number) => n.toLocaleString("en-US");
 
 type Pair = { units: Parameters<typeof ResultCard>[0]["lines"][number]["r"]; projects: Parameters<typeof ResultCard>[0]["lines"][number]["r"] };
@@ -56,6 +61,14 @@ export const ResultsSection = () => (
       note="All of MIN against census tracts outside it with similar home prices before MIN."
       lines={both(Z.main)}
     />
+    <Prose>
+      In homes: had zoning permits inside MIN fallen as much as in comparable areas ({drop(Z.main.units.controlChg)}), the
+      four years under MIN would have held about <strong>{r100(UNITS_SHORT)} more homes</strong> in zoning permits than they
+      did, roughly {r100(UNITS_SHORT / 4)} a year. The 95% range on that estimate runs from about {range100(UNITS_LOW)} to{" "}
+      {range100(UNITS_HIGH)}
+      {spansZero(Z.main.units) ? ", so it includes zero" : ""}. We cannot rule out chance, and we do not claim a
+      particular number of homes was deterred.
+    </Prose>
     <Prose>
       The counts are uneven from quarter to quarter, because each quarter holds only a handful of projects. Inside MIN, 3
       of the 24 quarters before MIN had fewer than 100 homes in zoning permits, against 9 of the 17 since. One quarter
