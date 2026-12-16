@@ -16,13 +16,13 @@ const range = (r: { gapLow: number; gapHigh: number }) =>
 
 const TILES = [
   {
-    big: String(Z.main.units.gap),
-    label: `points further down in homes: zoning permits fell ${drop(Z.main.units.insideChg)} inside MIN, ${drop(Z.main.units.controlChg)} in comparable areas`,
+    big: `${Z.main.units.gap} points`,
+    label: `larger drop in homes in zoning permits: ${drop(Z.main.units.insideChg)} inside MIN, ${drop(Z.main.units.controlChg)} in comparable areas`,
     sub: range(Z.main.units),
   },
   {
-    big: String(Z.main.projects.gap),
-    label: `points further down in projects: ${drop(Z.main.projects.insideChg)} against ${drop(Z.main.projects.controlChg)}`,
+    big: `${Z.main.projects.gap} points`,
+    label: `larger drop in projects: ${drop(Z.main.projects.insideChg)} against ${drop(Z.main.projects.controlChg)}`,
     sub: range(Z.main.projects),
   },
   {
