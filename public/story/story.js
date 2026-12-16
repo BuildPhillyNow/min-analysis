@@ -63,8 +63,7 @@
   const hShort = (zip) => short(H.rows.find((r) => r.zip === zip));
   const sizeRow = ([bed, label]) => `<tr><td>${label}</td><td>$${fmt(F[bed].aff)}</td><td>${line(bed)}</td><td>$${fmt(F[bed].zips[0].rent)}</td><td><b>${F[bed].clear} of ${F[bed].zips.length}</b></td></tr>`;
   const tocRows = M.tocStations.features.map((f) => f.properties).sort((a, b) => b.sh - a.sh);
-  const tocBar = (q) => `<div style="display:grid;grid-template-columns:128px 1fr 34px;gap:6px;align-items:center;font-size:11.5px">
-      <span style="color:var(--muted)">${q.n}</span><span style="height:11px;width:${q.sh * 100}%;min-width:${q.sh ? 2 : 0}px;background:${C.min}"></span><span><b>${Math.round(q.sh * 100)}%</b></span></div>`;
+  const tocBar = (q) => `<div style="font-size:12px"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:2px"><span style="color:var(--muted)">${q.n}</span><b>${Math.round(q.sh * 100)}%</b></div><div style="height:9px;background:#eceae6"><span style="display:block;height:9px;width:${q.sh * 100}%;min-width:${q.sh ? 2 : 0}px;background:${C.min}"></span></div></div>`;
   const tocBars = tocRows.map(tocBar).join("");
 
   const STEPS = [
@@ -192,7 +191,7 @@
       body: `<p>The Transit-Oriented Communities bills (June 2026) give projects near 13 Market-Frankford Line stations a 30% floor-area
         bonus, except inside MIN (&sect;14-513). MIN has its own, higher limit, and a project gets it only by renting 20% of its homes at 40%
         of area median income. Share of the homes allowed near each station that are inside MIN:</p>
-        <div style="display:flex;flex-direction:column;gap:4px;margin:8px 0 10px">${tocBars}</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin:10px 0 12px">${tocBars}</div>
         <p class="note">Homes zoning allows on underused lots within a quarter mile: ${fmt(T.behind)} of ${fmt(T.allowed)} inside MIN. Not homes lost, and not a forecast.</p>`,
       legend: [["dot", C.min, "Half or more inside MIN"], ["dot", "#d98b84", "20% to 50%"], ["dot", "#b9b1a7", "Under 20%"]],
       view: { center: [-75.16, 39.985], zoom: 11.3 },
