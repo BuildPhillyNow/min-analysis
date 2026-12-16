@@ -54,7 +54,7 @@ export const PipelineStrip = ({ selected, onSelect }: { selected: number; onSele
         <span className="sm:hidden">
           Comparable areas, newly zoned (projects): {cmp.slice(0, -1).map((y) => y.newZoning).join(" → ")}.{" "}
         </span>
-        Both groups are slow to finish: {pct(last.completedHomes, last.totalHomes)}% of the homes zoned inside MIN since
+        Both groups are slow to finish: {pct(last.completedHomes, last.totalHomes)}% of the homes with zoning approval inside MIN since
         July 2022 are complete, and {pct(lastC.completedHomes, lastC.totalHomes)}% in the comparable areas. The
         difference is how many start: projects newly zoned fell from {ins[0].newZoning} a year to{" "}
         {ins[ins.length - 2].newZoning} inside MIN, and from {cmp[0].newZoning} to {cmp[cmp.length - 2].newZoning} in the

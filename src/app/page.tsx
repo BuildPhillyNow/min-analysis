@@ -418,10 +418,10 @@ export default function HomePage() {
         </p>
         <StatTiles
           tiles={[
-            { big: "59%", red: true, label: "of the homes allowed near the 13 stations are inside MIN", sub: `${TOC_GATE.behind.toLocaleString("en-US")} of ${TOC_GATE.allowed.toLocaleString("en-US")} homes on underused lots` },
-            { big: "52%", red: true, label: "of the parcels in the transit overlay are inside MIN", sub: `${TOC_GATE.overlayParcelsInMin.toLocaleString("en-US")} of ${TOC_GATE.overlayParcels.toLocaleString("en-US")} parcels` },
+            { big: `${Math.round((TOC_GATE.behind / TOC_GATE.allowed) * 100)}%`, red: true, label: "of the homes allowed near the 13 stations are inside MIN", sub: `${TOC_GATE.behind.toLocaleString("en-US")} of ${TOC_GATE.allowed.toLocaleString("en-US")} homes on underused lots` },
+            { big: `${Math.round((TOC_GATE.overlayParcelsInMin / TOC_GATE.overlayParcels) * 100)}%`, red: true, label: "of the parcels in the transit overlay are inside MIN", sub: `${TOC_GATE.overlayParcelsInMin.toLocaleString("en-US")} of ${TOC_GATE.overlayParcels.toLocaleString("en-US")} parcels` },
             { big: "100%", red: true, label: "at 46th Street; 98% at 52nd Street", sub: "Spring Garden 0%, Erie-Torresdale 15%" },
-            { big: "22%", label: "across all 98 rail stations", sub: `${TOC_GATE.allStationsBehind.toLocaleString("en-US")} of ${TOC_GATE.allStationsAllowed.toLocaleString("en-US")} homes` },
+            { big: `${Math.round((TOC_GATE.allStationsBehind / TOC_GATE.allStationsAllowed) * 100)}%`, label: "across all 98 rail stations", sub: `${TOC_GATE.allStationsBehind.toLocaleString("en-US")} of ${TOC_GATE.allStationsAllowed.toLocaleString("en-US")} homes` },
           ]}
         />
         <div className="mt-8">
