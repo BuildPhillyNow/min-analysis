@@ -71,10 +71,10 @@
     },
     {
       id: "built", k: "Everything finished",
-      h: `${b.all.buildings} buildings, ${fmt(b.all.homes)} homes`,
-      body: `<p>That is every building of 10 or more homes finished inside MIN since it took effect. Most were planned
-        before it: ${N.filedBefore} of them filed their zoning applications before July 18, 2022, and so were not
-        covered.</p>
+      h: `Cranes are still up, but they are finishing the pre-MIN pipeline`,
+      body: `<p>${b.all.buildings} buildings of 10 or more homes (${fmt(b.all.homes)} homes) have been finished inside MIN since it took effect.
+        ${N.filedBefore} of them filed their zoning applications before July 18, 2022, and so were not covered. Only
+        ${b.all.buildings - N.filedBefore} were filed after.</p>
         <p>${b.bonus.buildings} of those used the voluntary bonus instead: extra floor area in exchange for affordable homes kept
         for 50 years, at least 10% of the total, rented at 50% or 60% of area median income, or a payment to the Housing Trust
         Fund. ${b.subsidy.buildings} are subsidized housing. ${b.all.buildings - N.filedBefore} were filed after MIN took
