@@ -435,7 +435,7 @@ export default function HomePage() {
       </PageSection>
 
       {/* 6 — CLOSE */}
-      <PageSection id="close" background="cream" kicker="The takeaway" heading="Recommendations">
+      <PageSection id="close" background="cream" kicker="Conclusion" heading="Recommendations">
         <p className="font-(family-name:--font-display) text-[26px] md:text-[32px] leading-tight text-min-red mb-5">Fund it, or repeal it.</p>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
           MIN puts the whole cost of its affordable units on the developer. Where rents cannot cover that cost, the
