@@ -242,7 +242,7 @@
       id: "cost", k: "The choice",
       h: "Fund it, or repeal it",
       big: `$${fmt(N.subsidyByBed.two_br * 12)}`, bigLabel: "a year, per affordable 2-bedroom, to rent it at MIN&rsquo;s limit instead of market",
-      body: `<p>MIN puts the whole cost of its affordable homes on the developer. In the average MIN neighborhood, the gap
+      body: `<p>MIN has no public money behind it: the market-rate homes in the same building carry the cost of the affordable ones. In the average MIN neighborhood, the gap
         between a new apartment&rsquo;s market rent and MIN&rsquo;s limit (40% of area median income) is:</p>
         <table class="gap"><tr><th></th><th>A month</th><th>A year</th></tr>
         <tr><td>1 bedroom</td><td>$${fmt(N.subsidyByBed.one_br)}</td><td><b>$${fmt(N.subsidyByBed.one_br * 12)}</b></td></tr>

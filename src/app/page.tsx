@@ -438,8 +438,8 @@ export default function HomePage() {
       <PageSection id="close" background="cream" kicker="Conclusion" heading="Recommendations">
         <p className="font-(family-name:--font-display) text-[26px] md:text-[32px] leading-tight text-min-red mb-5">Fund it, or repeal it.</p>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
-          MIN puts the whole cost of its affordable units on the developer. Where rents cannot cover that cost, the
-          building is not built. Whether or not MIN is what slowed private building, it has produced almost nothing
+          MIN has no public money behind it. The market-rate homes in the same building have to carry the cost of the
+          affordable ones, so their renters pay for it. Where rents cannot cover that cost, the building is not built. Whether or not MIN is what slowed private building, it has produced almost nothing
           on its own, so keeping it unchanged buys neither housing nor affordability. The City has two ways to make it
           work: pay for the affordable units, or drop the requirement. What the evidence does not support is treating
           the mandate as free, or waiting to see.
