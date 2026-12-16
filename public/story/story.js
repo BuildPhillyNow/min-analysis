@@ -61,8 +61,9 @@
       big: String(N.minAffordable), bigLabel: "affordable homes under MIN&rsquo;s requirement, July 2022 to 2025",
       body: `<p>Four buildings have been finished under MIN, all in Kensington and Frankford. The City&rsquo;s 2025 Mixed
         Income Housing Program Report counts ${N.minAffordable} MIN affordable homes in them.</p>
-        <p>Two of the four also used the City&rsquo;s voluntary density bonus, so they have some extra affordable homes. The
-        report gives one total for each of those buildings and does not say how many came from each program.</p>
+        <p>Two of the four, 300&ndash;10 W Norris St and 2520 N Front St, also earned the City&rsquo;s voluntary density bonus.
+        MIN allows that only for affordable homes beyond the ones MIN requires (&sect;14-533(8)). The report gives one
+        affordable total for each of those buildings and does not say how many homes came from each program.</p>
         <ol class="al">${delivered.map((d) => `<li><b>${d.n}</b><span>${d.a}</span><em>${d.u} homes, ${d.aff} affordable &middot; ${d.prog} &middot; finished ${String(d.co).slice(0, 4)}</em></li>`).join("")}</ol>`,
       bigClass: "",
       view: { fit: "delivered" },
@@ -220,7 +221,7 @@
   const r = (homesExpr, k) => ["interpolate", ["linear"], ["sqrt", homesExpr], 3, 3 * k, 10, 7 * k, 22, 15 * k];
   const LAYERS = {
     overlay: ["overlay-fill", "overlay-line"], "overlay-faint": ["overlay-faint"], districts: ["districts-line"],
-    delivered: ["delivered-circle", "delivered-num"], built: ["built-circle"], since: ["since-circle"],
+    delivered: ["delivered-circle", "delivered-num", "delivered-circle-a", "delivered-num-a", "delivered-circle-b", "delivered-num-b"], built: ["built-circle"], since: ["since-circle"],
     then: ["starts-before"], now: ["starts-under"], uc: ["uc-under", "ucd-line", "core-line"], hoods: ["hoods-fill", "hoods-line"],
   };
 
@@ -262,15 +263,26 @@
     map.addLayer({ id: "hoods-fill", type: "fill", source: "hoods", ...vis,
       paint: { "fill-color": ["case", fellMore, C.min, "#b9b1a7"], "fill-opacity": ["case", fellMore, 0.55, 0.45] } });
     map.addLayer({ id: "hoods-line", type: "line", source: "hoods", ...vis, paint: { "line-color": "#fff", "line-width": 1 } });
-    map.addLayer({ id: "delivered-circle", type: "circle", source: "delivered", ...vis, paint: {
-      "circle-radius": 11, "circle-color": C.green, "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
-    map.addLayer({ id: "delivered-num", type: "symbol", source: "delivered", ...vis,
-      layout: { visibility: "none", "text-field": ["to-string", ["get", "n"]], "text-size": 12, "text-font": ["Noto Sans Bold"], "text-allow-overlap": true },
-      paint: { "text-color": "#fff" } });
+    // Buildings 1 and 2 stand about 40 m apart, so their markers collide until the map is zoomed in.
+    // Spread them sideways on screen at wide zooms and let them settle onto their true points up close.
+    const spread = (dx) => ["interpolate", ["linear"], ["zoom"], 12, ["literal", [dx, 0]], 16, ["literal", [dx, 0]], 17.5, ["literal", [0, 0]]];
+    const groups = [
+      ["", ["!", ["in", ["get", "n"], ["literal", [1, 2]]]], [0, 0]],
+      ["-a", ["==", ["get", "n"], 1], -14],
+      ["-b", ["==", ["get", "n"], 2], 14],
+    ];
+    for (const [suffix, filter, dx] of groups) {
+      const shift = Array.isArray(dx) ? dx : spread(dx);
+      map.addLayer({ id: `delivered-circle${suffix}`, type: "circle", source: "delivered", filter, ...vis, paint: {
+        "circle-radius": 11, "circle-color": C.green, "circle-stroke-color": "#fff", "circle-stroke-width": 2, "circle-translate": shift } });
+      map.addLayer({ id: `delivered-num${suffix}`, type: "symbol", source: "delivered", filter, ...vis,
+        layout: { visibility: "none", "text-field": ["to-string", ["get", "n"]], "text-size": 12, "text-font": ["Noto Sans Bold"], "text-allow-overlap": true },
+        paint: { "text-color": "#fff", "text-translate": shift } });
+    }
 
     // hover
     const tip = document.getElementById("tip");
-    const hover = ["built-circle", "since-circle", "starts-before", "starts-under", "uc-before", "uc-under", "delivered-circle"];
+    const hover = ["built-circle", "since-circle", "starts-before", "starts-under", "uc-before", "uc-under", "delivered-circle", "delivered-circle-a", "delivered-circle-b"];
     const stageName = { zoning: "Zoning permit only", building: "Building permit", complete: "Finished" };
     for (const id of hover) {
       map.on("mousemove", id, (e) => {
@@ -278,7 +290,7 @@
         let t = `<b>${q.a}</b><br>${fmt(q.u)} homes`;
         if (id === "built-circle") t += `, finished ${q.y}<br>${q.n}`;
         else if (id === "since-circle") t += `<br>${stageName[q.s] || q.s}`;
-        else if (id === "delivered-circle") t += `, ${q.aff} affordable<br>${q.prog}`;
+        else if (id.startsWith("delivered-circle")) t += `, ${q.aff} affordable<br>${q.prog}`;
         else t += `, zoning permit ${q.y}`;
         tip.innerHTML = t; tip.style.display = "block";
         tip.style.left = `${e.point.x + 12}px`; tip.style.top = `${e.point.y + 12}px`;
