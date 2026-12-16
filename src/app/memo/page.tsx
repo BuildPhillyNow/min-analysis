@@ -43,7 +43,11 @@ const RENT_ROWS = UNIT_SIZES.map(({ id, label }) => {
   const rents = Object.values(calc.newBuildingRent[id]);
   const avgNew = Math.round(rents.reduce((sum, v) => sum + v, 0) / rents.length);
   const aff = Math.round(calc.cityGross40[id] * (1 - calc.utilityAllowance));
-  return { label, avgNew, aff, total: rents.length, subsidy: Math.max(avgNew - aff, 0) };
+  const need = (be: number) => (be - SET_ASIDE * aff) / (1 - SET_ASIDE);
+  const needLow = need(calc.breakEven[id].low);
+  const needHigh = need(calc.breakEven[id].high);
+  const clear = rents.filter((r) => r >= needLow).length;
+  return { label, avgNew, aff, needLow, needHigh, clear, total: rents.length, subsidy: Math.max(avgNew - aff, 0) };
 });
 const TWO_BR = RENT_ROWS[2];
 
@@ -412,16 +416,18 @@ export default function MemoPage() {
           </p>
           <DataTable
             caption={`Rent for a new unit, by size: what MIN needs against the average in the eight MIN ZIP codes (${calc.zoriMonth})`}
-            headers={["Unit", "Affordable rent at 40% AMI", "Average new-building rent", "Cost to fund per affordable unit"]}
+            headers={["Unit", "Affordable rent at 40% AMI", "Market rent needed to self-finance", "Average new-building rent", "ZIP codes that clear it", "Cost to fund per affordable unit"]}
             rows={RENT_ROWS.map((r) => [
               r.label,
               `${usd(r.aff)} a month`,
+              `${usd(r.needLow)} to ${usd(r.needHigh)}`,
               usd(r.avgNew),
+              `${r.clear} of ${r.total}`,
               `${usd(r.subsidy)} a month (${usd(r.subsidy * 12)} a year)`,
             ])}
           />
           <p className="text-bpn-ink text-[15px] leading-relaxed mt-4">
-            At MIN&rsquo;s settings the affordable rent is below a new unit&rsquo;s market rent in every size. Funding
+            At MIN&rsquo;s settings no ZIP code clears the line for any unit size. Funding
             the affordable units instead would take roughly {usd(TWO_BR.subsidy)} a month
             ({usd(TWO_BR.subsidy * 12)} a year) for each affordable 2-bedroom, the gap
             between what a new one rents for and the affordable rent. The interactive
@@ -429,7 +435,8 @@ export default function MemoPage() {
             sizes and depths of affordability.
           </p>
           <p className="text-[13px] leading-relaxed text-bpn-muted mt-3">
-            Market rents are Zillow&rsquo;s index adjusted to a new building by BPN; affordable rents are the
+            This is a model estimate for one typical building, and it measures cost break-even, not the return a
+            lender may require. Break-even rents are shown as a range across land costs; affordable rents are the
             City&rsquo;s 2026 gross limits less a 10% utility allowance.</p>
         </div>
       </PageSection>
