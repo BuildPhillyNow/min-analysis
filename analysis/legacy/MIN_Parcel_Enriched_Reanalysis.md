@@ -1,5 +1,7 @@
 # The Mixed-Income Neighborhoods Overlay: A Parcel-Level Impact Analysis
 
+> **Superseded.** This is the March 2026 analysis, kept for the record. Its estimates (including the 86% drop) were replaced by the method on the report site: https://buildphillynow.org/research/mixed-income-housing/. Do not cite the figures below.
+
 **Build Philly Now | March 2026**
 
 ---
