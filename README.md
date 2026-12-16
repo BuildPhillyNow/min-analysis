@@ -1,6 +1,6 @@
 # MIN overlay analysis
 
-Source for [min-analysis.netlify.app](https://min-analysis.netlify.app), Build Philly Now's analysis of
+Source for [Four Years of MIN](https://buildphillynow.org/research/mixed-income-housing/), Build Philly Now's analysis of
 Philadelphia's Mixed-Income Neighborhoods (/MIN) overlay, and the scripts behind every figure on it.
 
 We publish the code and data so others can check the numbers. If you find an error, open an issue or write
@@ -45,8 +45,8 @@ Results that cut against a MIN effect, all on the site and in `analysis/*_result
 - Within 1,500 feet of the MIN boundary there is no difference between inside and outside.
 - Projects that get zoning permits under MIN reach building permits at the same rate as elsewhere.
 - Counting only projects with new residential construction, there is no gap.
-- MIN areas boomed just before the overlay: from 2016–18 to 2018–20, projects in zoning permits rose 31% inside MIN and
-  fell 15% in comparable areas, so part of the decline may be that boom ending.
+- MIN areas boomed just before the overlay: from 2016–18 to 2018–20, projects in zoning permits rose 32% inside MIN and
+  fell 14% in comparable areas, so part of the decline may be that boom ending.
 
 Corrected December 15, 2026: the November version dropped 266 permit records whose parcel accounts the City had
 retired, which overstated the gap (14 points then, 6 now). The same day the 5-point site merge (the City re-numbers lots when they are consolidated, so one
