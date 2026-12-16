@@ -1,14 +1,13 @@
-import { E, drop, r100, sg, spansZero } from "@/data/evidence";
+import { E, drop, r100, sg } from "@/data/evidence";
 import { Prose, SectionHead, SubHead } from "./DataParts";
 import { ResultCard, ResultHeads, TextCard } from "./ResultParts";
 import { SpikyPermitsChart } from "@/components/SpikyPermitsChart";
+import HR from "@/data/generated/min-homes-range.json";
 
 const Z = E.zoning;
 const U = Z.main.units;
+const fmt100 = (n: number) => (n < 0 ? `−${r100(Math.abs(n))}` : r100(n));
 const UNITS_SHORT = 4 * (U.insideBase * (1 + U.controlChg / 100) - U.insidePost);
-const UNITS_LOW = (4 * U.insideBase * U.gapLow) / 100;
-const UNITS_HIGH = (4 * U.insideBase * U.gapHigh) / 100;
-const range100 = (n: number) => (n < 0 ? `−${r100(Math.abs(n))}` : r100(n));
 const fmt = (n: number) => n.toLocaleString("en-US");
 
 type Pair = { units: Parameters<typeof ResultCard>[0]["lines"][number]["r"]; projects: Parameters<typeof ResultCard>[0]["lines"][number]["r"] };
@@ -63,11 +62,12 @@ export const ResultsSection = () => (
     />
     <Prose>
       In homes: had zoning permits inside MIN fallen as much as in comparable areas ({drop(Z.main.units.controlChg)}), the
-      four years under MIN would have held about <strong>{r100(UNITS_SHORT)} more homes</strong> in zoning permits than they
-      did, roughly {r100(UNITS_SHORT / 4)} a year. The 95% range on that estimate runs from about {range100(UNITS_LOW)} to{" "}
-      {range100(UNITS_HIGH)}
-      {spansZero(Z.main.units) ? ", so it includes zero" : ""}. We cannot rule out chance, and we do not claim a
-      particular number of homes was deterred.
+      four years under MIN would have yielded about <strong>{r100(UNITS_SHORT)} more homes</strong> than were proposed,
+      roughly {r100(UNITS_SHORT / 4)} a year. Across 3,000 resamples of census tracts, the middle 80% of
+      estimates run from about {fmt100(HR.ci80[0])} to {fmt100(HR.ci80[1])} homes, the middle 90% from about{" "}
+      {fmt100(HR.ci90[0])} to {fmt100(HR.ci90[1])}, and the middle 95% from about {fmt100(HR.ci95[0])} to{" "}
+      {fmt100(HR.ci95[1])}, so only the widest range includes zero. In {Math.round(HR.shareShort * 100)} of every 100
+      resamples, MIN areas fell further than comparable areas. We do not claim a particular number of homes was deterred.
     </Prose>
     <Prose>
       The counts are uneven from quarter to quarter, because each quarter holds only a handful of projects. Inside MIN, 3
