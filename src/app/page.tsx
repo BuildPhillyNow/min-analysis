@@ -435,7 +435,8 @@ export default function HomePage() {
       </PageSection>
 
       {/* 6 — CLOSE */}
-      <PageSection id="close" background="cream" kicker="Recommendations" heading="Fund it, or repeal it.">
+      <PageSection id="close" background="cream" kicker="The takeaway" heading="Recommendations">
+        <p className="font-(family-name:--font-display) text-[26px] md:text-[32px] leading-tight text-min-red mb-5">Fund it, or repeal it.</p>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
           MIN puts the whole cost of its affordable units on the developer. Where rents cannot cover that cost, the
           building is not built. Whether or not MIN is what slowed private building, it has produced almost nothing
