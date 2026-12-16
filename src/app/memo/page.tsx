@@ -64,7 +64,7 @@ export default function MemoPage() {
             </span>
           </div>
           <div className="text-[11px] font-bold text-bpn-green uppercase tracking-[0.14em] mb-3">
-            Memorandum
+            Memorandum &middot; Companion to Four Years of MIN
           </div>
           <div className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm text-bpn-ink text-[15px] leading-relaxed mb-6">
             <span className="font-bold">TO:</span>
