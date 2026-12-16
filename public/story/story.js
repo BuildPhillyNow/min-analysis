@@ -61,8 +61,8 @@
       big: String(N.minAffordable), bigLabel: "affordable homes under MIN&rsquo;s requirement, July 2022 to 2025",
       body: `<p>Four buildings have been finished under MIN, all in Kensington and Frankford. The City&rsquo;s 2025 Mixed
         Income Housing Program Report counts ${N.minAffordable} MIN affordable homes in them.</p>
-        <p>Two of the four, 300&ndash;10 W Norris St and 2520 N Front St, also earned the City&rsquo;s voluntary density bonus.
-        MIN bars counting the same homes twice: the bonus applies only to affordable homes beyond the ones MIN requires (&sect;14-533(8)). The report gives one
+        <p>Two of the four, 300&ndash;10 W Norris St and 2520 N Front St, also earned the City&rsquo;s voluntary density bonus, and the City&rsquo;s report lists both as met with on-site
+        affordable homes. MIN bars counting the same homes twice: the bonus applies only to affordable homes beyond the ones MIN requires (&sect;14-533(8)). The report gives one
         affordable total for each of those buildings and does not say how many homes came from each program.</p>
         <ol class="al">${delivered.map((d) => `<li><b>${d.n}</b><span>${d.a}</span><em>${d.u} homes, ${d.aff} affordable &middot; ${d.prog} &middot; finished ${String(d.co).slice(0, 4)}</em></li>`).join("")}</ol>`,
       bigClass: "",
