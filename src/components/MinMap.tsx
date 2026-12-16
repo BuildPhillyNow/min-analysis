@@ -97,15 +97,18 @@ export const MinMap = () => {
   const shown = (mapData.projects as Project[]).filter((p) => p.zp < end);
   const inside = shown.filter((p) => p.inside);
   const order: Status[] = ["waiting", "building", "completed"];
+  const lastEnd = YEARS[YEARS.length - 1].end;
+  const allInside = (mapData.projects as Project[]).filter((p) => p.inside && p.zp < lastEnd);
+  const allDone = allInside.filter((p) => statusOn(p, lastEnd) === "completed").length;
   const sorted = [...inside].sort((a, b) => order.indexOf(statusOn(a, end)) - order.indexOf(statusOn(b, end)));
 
   return (
     <div className="bpn-card">
       <div className="text-sm font-semibold text-bpn-ink">
-        Projects of 10+ homes zoned inside MIN since it took effect, and how far each had gone
+        Projects keep getting approved, but only {allDone} of {allInside.length} are finished
       </div>
       <div className="text-xs text-bpn-muted mb-3">
-        Pick a year. Circles are projects of 10+ homes, sized by homes, shown at their status at the end of that year; only
+        Projects of 10+ homes zoned inside MIN since it took effect. Pick a year. Circles are projects of 10+ homes, sized by homes, shown at their status at the end of that year; only
         completed ones are solid. Counts are all inside MIN, except where marked.
       </div>
 

@@ -88,11 +88,13 @@
     },
     {
       id: "pipeline", k: "Still in line",
-      h: "What has been approved since",
+      h: `Projects keep getting approved, but only ${N.since.complete} are finished`,
       body: `<p>Since July 2022, ${N.since.zoning + N.since.building + N.since.complete} projects of 10 or more homes inside MIN
         have received zoning permits. ${N.since.complete} are finished and ${N.since.building} have building permits.
-        ${N.since.zoning} have only a zoning permit, holding ${fmt(N.zoningOnlyHomes)} homes. Some of these were filed before MIN
-        and are not covered by it.</p>`,
+        ${N.since.zoning} have only a zoning permit, holding ${fmt(N.zoningOnlyHomes)} homes.</p>
+        <p>${N.sinceFiled.before} of the ${N.since.zoning + N.since.building + N.since.complete} filed their zoning applications before
+        July 18, 2022, so MIN does not cover them. ${N.sinceFiled.around} filed around that date, which the permit numbers
+        cannot settle, and ${N.sinceFiled.after} filed after.</p>`,
       legend: [["dot", C.green, `Finished (${N.since.complete})`], ["dot", C.ochre, `Building permit (${N.since.building})`], ["dot", C.min, `Zoning permit only (${N.since.zoning})`]],
       view: { center: [-75.175, 39.975], zoom: 11.6 },
       layers: ["overlay-faint", "since"],

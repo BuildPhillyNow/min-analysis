@@ -208,6 +208,17 @@ def main():
         "properties": {"s": p["stage"], "u": p["units"], "a": p["address"]},
     } for p in mp["projects"] if p["inside"]])
 
+    # When each of those projects filed its zoning application: the permit number dates it (ZP-2022-008000 is about
+    # July 18, 2022; 008000 to 008999 is "around" that date, which the numbers cannot settle).
+    cohort = pd.read_csv(DATA / "zoning_cohort.csv")
+    cohort = cohort[cohort.units.notna()].copy()
+    cohort["k"] = cohort.address.str.title() + "|" + cohort.lng.round(5).astype(str) + "|" + cohort.units.astype(int).astype(str)
+    permit_of = cohort.drop_duplicates("k").set_index("k").permitnumber
+    since_filed = {"before": 0, "around": 0, "after": 0}
+    for q in (q for q in mp["projects"] if q["inside"]):
+        yr, seq = map(int, re.match(r"ZP-(\d{4})-(\d{6})", permit_of[f'{q["address"]}|{q["lng"]}|{q["units"]}']).groups())
+        since_filed["before" if yr < 2022 or (yr == 2022 and seq < 8000) else "around" if yr == 2022 and seq < 9000 else "after"] += 1
+
     by_addr = {p["address"]: p for p in mp["projects"]}
     delivered = fc([{
         "type": "Feature",
@@ -261,6 +272,7 @@ def main():
         "ucVsGreater": ev["ucVsGreater"], "boundary": ev["boundaryTable"],
         "acres2022": mp["stages"][0]["acres"], "acres2023": mp["stages"][1]["acres"],
         "since": {s_: sum(f["properties"]["s"] == s_ for f in since["features"]) for s_ in ["zoning", "building", "complete"]},
+        "sinceFiled": since_filed,
         "zoningOnlyHomes": sum(f["properties"]["u"] for f in zon),
         "subsidy2br": subsidy, "subsidyByBed": subsidy_by_bed, "calc": calc_small,
         "built": builtNums,
