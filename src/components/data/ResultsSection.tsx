@@ -63,8 +63,8 @@ export const ResultsSection = () => (
     />
     <Prose>
       In homes: had zoning permits inside MIN fallen as much as in comparable areas ({drop(Z.main.units.controlChg)}), the
-      four years under MIN would have held about <strong>{r100(UNITS_SHORT)} more homes</strong> in zoning permits than they
-      did, roughly {r100(UNITS_SHORT / 4)} a year. The 95% range on that estimate runs from about {range100(UNITS_LOW)} to{" "}
+      four years under MIN would have yielded about <strong>{r100(UNITS_SHORT)} more homes</strong> than were proposed,
+      roughly {r100(UNITS_SHORT / 4)} a year. The 95% range on that estimate runs from about {range100(UNITS_LOW)} to{" "}
       {range100(UNITS_HIGH)}
       {spansZero(Z.main.units) ? ", so it includes zero" : ""}. We cannot rule out chance, and we do not claim a
       particular number of homes was deterred.
