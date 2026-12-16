@@ -1,7 +1,7 @@
 """
 Completion dates for the projects on the home-page map.
 
-zoning_cohort.csv records only whether a project's building permit has a certificate of occupancy (CO), not when.
+zoning_cohort_map.csv records only whether a project's building permit has a certificate of occupancy (CO), not when.
 The map steps through time (July 2023, July 2024, ...), so it needs the date: a project counts as completed at a step
 only if its CO was issued by then. This pulls the earliest CO date on a new-construction or addition building permit
 issued on or after the project's zoning permit, by parcel account or address, from the City's permits table (Carto).
@@ -22,7 +22,7 @@ MIN_DATE = pd.Timestamp("2022-07-18", tz="UTC")
 
 
 def main():
-    z = pd.read_csv(HERE / "data" / "zoning_cohort.csv", parse_dates=["zp_date", "bp_date"], dtype={"opa": str})
+    z = pd.read_csv(HERE / "data" / "zoning_cohort_map.csv", parse_dates=["zp_date", "bp_date"], dtype={"opa": str})
     z = z[(z.units >= 10) & (z.zp_date >= MIN_DATE) & z.co.astype(bool)]
     out = []
     for r in z.itertuples():

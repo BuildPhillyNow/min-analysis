@@ -208,16 +208,15 @@ def main():
         "properties": {"s": p["stage"], "u": p["units"], "a": p["address"]},
     } for p in mp["projects"] if p["inside"]])
 
-    # When each of those projects filed its zoning application: the permit number dates it (ZP-2022-008000 is about
-    # July 18, 2022; 008000 to 008999 is "around" that date, which the numbers cannot settle).
-    cohort = pd.read_csv(DATA / "zoning_cohort.csv")
-    cohort = cohort[cohort.units.notna()].copy()
-    cohort["k"] = cohort.address.str.title() + "|" + cohort.lng.round(5).astype(str) + "|" + cohort.units.astype(int).astype(str)
-    permit_of = cohort.drop_duplicates("k").set_index("k").permitnumber
-    since_filed = {"before": 0, "around": 0, "after": 0}
+    # When each of those projects filed its zoning application: the permit number dates it. ZP-2022-008600 is about
+    # July 18, 2022 (zoning_filings.py, FILED_CUTOFF), the same line the Data page uses.
+    permit_of = pd.read_csv(DATA / "zoning_cohort_map.csv")
+    permit_of["k"] = permit_of.address.str.title() + "|" + permit_of.lng.round(5).astype(str) + "|" + permit_of.units.astype(int).astype(str)
+    permit_of = permit_of.drop_duplicates("k").set_index("k").permitnumber
+    since_filed = {"before": 0, "after": 0}
     for q in (q for q in mp["projects"] if q["inside"]):
         yr, seq = map(int, re.match(r"ZP-(\d{4})-(\d{6})", permit_of[f'{q["address"]}|{q["lng"]}|{q["units"]}']).groups())
-        since_filed["before" if yr < 2022 or (yr == 2022 and seq < 8000) else "around" if yr == 2022 and seq < 9000 else "after"] += 1
+        since_filed["before" if yr < 2022 or (yr == 2022 and seq < 8600) else "after"] += 1
 
     by_addr = {p["address"]: p for p in mp["projects"]}
     delivered = fc([{

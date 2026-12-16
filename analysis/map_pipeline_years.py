@@ -11,7 +11,7 @@ Adds to src/data/generated/min-map.json (written by build_map_data.py), without 
     citywide: new zoning permits, new building permits, and at the year's end, projects waiting (zoning permit only),
     building (building permit, no certificate of occupancy) and completed since July 2022.
 Counts cover projects of 10+ homes that got a zoning permit on or after July 18, 2022, from
-analysis/data/zoning_cohort.csv (zoning_conversion.py). Run from the repo root after build_map_data.py.
+analysis/data/zoning_cohort_map.csv (zoning_conversion.py). Run from the repo root after build_map_data.py.
 """
 import json
 import sys
@@ -69,7 +69,7 @@ def main():
     co_addr = dict(zip(co.address.str.upper(), co.co_date))
     co_opa = dict(zip(co.opa.str.zfill(9), co.co_date))
 
-    z = pd.read_csv(HERE / "data" / "zoning_cohort.csv", parse_dates=["zp_date", "bp_date"], dtype={"opa": str})
+    z = pd.read_csv(HERE / "data" / "zoning_cohort_map.csv", parse_dates=["zp_date", "bp_date"], dtype={"opa": str})
     z = z[(z.units >= 10) & (z.zp_date >= pd.Timestamp(MIN_DATE, tz="UTC"))].copy()
     z["zp"] = z.zp_date.dt.date.astype(str)
     z["key"] = z.address.str.upper() + "|" + z.zp

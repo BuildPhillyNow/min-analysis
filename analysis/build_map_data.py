@@ -16,7 +16,7 @@ Two things go on the map:
 2. Housing projects of 10+ homes that received a development zoning permit on or
    after July 18, 2022, inside the overlay and around it, and how far each has gone:
    zoning permit only, building permit issued, or certificate of occupancy. Taken from
-   analysis/data/zoning_cohort.csv (run zoning_conversion.py first). Inside MIN is
+   analysis/data/zoning_cohort_map.csv (run zoning_conversion.py first). Inside MIN is
    tested against the boundary in force on the zoning permit date.
 
 Run from the repo root:
@@ -109,11 +109,11 @@ def main():
 
     # ---- projects ----
     # Projects of 10+ homes with a development zoning permit on or after the effective
-    # date, from analysis/data/zoning_cohort.csv (written by zoning_conversion.py; units
+    # date, from analysis/data/zoning_cohort_map.csv (written by zoning_conversion.py; units
     # from BPN project groupings). Stage: zoning permit only, building permit, or
     # certificate of occupancy.
     import pandas as pd
-    z = pd.read_csv(HERE / "data" / "zoning_cohort.csv", parse_dates=["zp_date", "bp_date"])
+    z = pd.read_csv(HERE / "data" / "zoning_cohort_map.csv", parse_dates=["zp_date", "bp_date"])
     z = z[(z.units >= 10) & (z.zp_date >= MIN_DATE)]
     x0, y0, x1, y1 = BBOX
     z = z[(z.lng > x0) & (z.lng < x1) & (z.lat > y0) & (z.lat < y1)]

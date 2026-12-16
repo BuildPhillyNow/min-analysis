@@ -93,8 +93,7 @@
         have received zoning permits. ${N.since.complete} are finished and ${N.since.building} have building permits.
         ${N.since.zoning} have only a zoning permit, holding ${fmt(N.zoningOnlyHomes)} homes.</p>
         <p>${N.sinceFiled.before} of the ${N.since.zoning + N.since.building + N.since.complete} filed their zoning applications before
-        July 18, 2022, so MIN does not cover them. ${N.sinceFiled.around} filed around that date, which the permit numbers
-        cannot settle, and ${N.sinceFiled.after} filed after.</p>`,
+        July 18, 2022, so MIN does not cover them. ${N.sinceFiled.after} filed after.</p>`,
       legend: [["dot", C.green, `Finished (${N.since.complete})`], ["dot", C.ochre, `Building permit (${N.since.building})`], ["dot", C.min, `Zoning permit only (${N.since.zoning})`]],
       view: { center: [-75.175, 39.975], zoom: 11.6 },
       layers: ["overlay-faint", "since"],
@@ -141,7 +140,7 @@
       id: "uc", k: "The sharpest drop",
       h: "Where MIN bites",
       big: `${hUC.projectsBefore} → ${hUC.projectsUnder}`, bigClass: "min",
-      bigLabel: "projects of 10+ homes zoned in University City, four years before MIN against four years under it",
+      bigLabel: "projects of 10+ homes zoned in University City, four years before MIN and four years after it",
       body: `<p>The drop is uneven. Homes in zoning permits for projects of 10+, <span style="color:#8a847c">2016&ndash;20</span>
         against <b style="color:${C.min}">2022&ndash;26</b>, with the monthly gap between a new 2-bedroom&rsquo;s market rent and MIN&rsquo;s rent:</p>
         <div style="margin:8px 0 10px">${hoodBars}</div>

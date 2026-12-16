@@ -66,7 +66,7 @@ export const ResultsSection = () => (
     />
     <ResultCard
       q="What if we count only applications filed under MIN?"
-      note={`The permit number dates the application. ${Z.filedBefore.inside} of ${Z.filedBefore.insidePost} projects inside MIN and ${Z.filedBefore.control} of ${Z.filedBefore.controlPost} in comparable areas were filed before July 18, 2022.`}
+      note={`The permit number dates the application. ${Z.filedBefore.inside} of ${Z.filedBefore.insidePost} projects inside MIN and ${Z.filedBefore.control} of ${Z.filedBefore.controlPost} in comparable areas were filed before July 18, 2022. The year-by-year maps count projects through December 2026, so they list two more projects inside MIN than this test (one has no tract price to place it in the comparison, one was zoned after July 2026). Counted the same way, 15 of the maps’ 40 were filed before July 18, 2022.`}
       vs="Comparable areas"
       lines={both(Z.filedOnly)}
     />
