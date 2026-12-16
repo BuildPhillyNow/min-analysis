@@ -1,6 +1,7 @@
 import { E, sg } from "@/data/evidence";
 import { Prose, SectionHead, SubHead } from "./DataParts";
 import { ResultCard, ResultHeads, TextCard } from "./ResultParts";
+import { SpikyPermitsChart } from "@/components/SpikyPermitsChart";
 
 const Z = E.zoning;
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -55,6 +56,15 @@ export const ResultsSection = () => (
       note="All of MIN against census tracts outside it with similar home prices before MIN."
       lines={both(Z.main)}
     />
+    <Prose>
+      The counts are uneven from quarter to quarter, because each quarter holds only a handful of projects. Inside MIN, 3
+      of the 24 quarters before MIN had fewer than 100 homes in zoning permits, against 9 of the 17 since. One quarter
+      since MIN took effect had none, and the largest recent quarter (340 homes, late 2024) is mostly one project,
+      4401 Holden St (327 homes). That is why the ranges on these cards are wide.
+    </Prose>
+    <div className="mb-6">
+      <SpikyPermitsChart />
+    </div>
 
     <SubHead>Does the answer hold up under different choices?</SubHead>
     <ResultHeads vs="Comparison" />
