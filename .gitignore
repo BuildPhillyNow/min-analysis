@@ -33,3 +33,6 @@ next-env.d.ts
 
 # BPN database export (92 MB, not for publication)
 analysis/data/bpn_parcel_project.csv
+
+# BPN pro forma inputs: kept private
+analysis/data/calculator_inputs.json

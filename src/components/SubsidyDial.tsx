@@ -76,29 +76,29 @@ export const SubsidyDial = () => {
   const nonBinding = aff >= be.high;
 
   const barColor = (st: string) =>
-    st === "clears" ? "bg-bpn-green/80" : st === "borderline" ? "bg-amber-400/80" : "bg-min-red/70";
+    st === "clears" ? "bg-bpn-green/80" : st === "borderline" ? "bg-bpn-ochre/80" : "bg-min-red/70";
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
-      <div className="bg-bpn-dark text-white px-6 py-4">
-        <h3 className="font-(family-name:--font-display) font-black text-xl">
+    <div className="bpn-card !p-0 !pb-10 overflow-hidden">
+      <div className="px-6 pt-5 pb-3">
+        <h3 className="font-(family-name:--font-display) text-xl text-bpn-ink">
           How high would rents have to go for the mandate to work?
         </h3>
-        <p className="text-gray-300 text-sm mt-1">
-          With no public subsidy, an IZ mandate only pencils once market rents reach the{" "}
-          <span className="text-white font-semibold">self-finance zone</span>, where the market-rate
+        <p className="text-bpn-muted text-sm mt-1">
+          With no public subsidy, an inclusionary mandate covers its costs only once market rents reach the{" "}
+          <span className="text-bpn-ink font-semibold">self-finance zone</span>, where the market-rate
           units can carry the affordable ones. The dials set the mandate: which unit size, how deep, how many.
           The bars are what a new building would rent for in each neighborhood, and they don&rsquo;t move
           with the mandate.
         </p>
       </div>
 
-      <div className="px-6 pt-5 pb-4 grid sm:grid-cols-3 gap-x-6 gap-y-4 border-b border-gray-100">
+      <div className="px-6 pt-5 pb-4 grid sm:grid-cols-3 gap-x-6 gap-y-4 border-b border-bpn-border">
         <div>
-          <label className="flex justify-between text-sm font-semibold text-gray-700 mb-2">
+          <label className="flex justify-between text-sm font-semibold text-bpn-ink mb-2">
             <span>Unit size</span>
           </label>
-          <div className="inline-flex rounded-lg border border-gray-200 overflow-hidden" role="group" aria-label="Unit size">
+          <div className="inline-flex rounded-lg border border-bpn-border overflow-hidden" role="group" aria-label="Unit size">
             {BEDROOMS.map((b) => (
               <button
                 key={b.id}
@@ -106,7 +106,7 @@ export const SubsidyDial = () => {
                 onClick={() => setBed(b.id)}
                 aria-pressed={bed === b.id}
                 className={`px-3 py-1.5 text-sm font-medium ${
-                  bed === b.id ? "bg-min-red text-white" : "bg-white text-gray-700 hover:bg-gray-50"
+                  bed === b.id ? "bg-min-red text-white" : "bg-bpn-card text-bpn-ink hover:bg-bpn-cream"
                 }`}
               >
                 {b.label}
@@ -115,16 +115,16 @@ export const SubsidyDial = () => {
           </div>
         </div>
         <div>
-          <label className="flex justify-between text-sm font-semibold text-gray-700 mb-2">
+          <label className="flex justify-between text-sm font-semibold text-bpn-ink mb-2">
             <span>Depth of affordability</span>
             <span className="text-min-red">{ami}% AMI{ami === MIN_AMI ? " · MIN" : ""}</span>
           </label>
           <input type="range" min={30} max={150} step={5} value={ami}
             onChange={(e) => setAmi(Number(e.target.value))} className="w-full accent-min-red" />
-          <div className="text-xs text-gray-400 mt-1">Mandate depth &middot; 40% = MIN&rsquo;s target &middot; 80&ndash;120% = workforce</div>
+          <div className="text-xs text-bpn-muted mt-1">Mandate depth &middot; 40% = MIN&rsquo;s target &middot; 80&ndash;120% = workforce</div>
         </div>
         <div>
-          <label className="flex justify-between text-sm font-semibold text-gray-700 mb-2">
+          <label className="flex justify-between text-sm font-semibold text-bpn-ink mb-2">
             <span>Share of units required affordable</span>
             <span className="text-min-red">{setAside}%{setAside === MIN_SETASIDE ? " · MIN" : ""}</span>
           </label>
@@ -133,8 +133,8 @@ export const SubsidyDial = () => {
         </div>
       </div>
 
-      <div className="px-6 py-3 bg-bpn-cream text-sm">
-        <span className="font-bold text-gray-900">
+      <div className="px-6 py-3 bg-bpn-cream/70 text-sm">
+        <span className="font-bold text-bpn-ink">
           {isMIN ? "MIN today (20% @ 40% AMI):" : `At ${setAside}% @ ${ami}% AMI:`}
         </span>{" "}
         an unfunded mandate self-finances only where a new {bedLabel} rents for about{" "}
@@ -145,7 +145,7 @@ export const SubsidyDial = () => {
       </div>
 
       {nonBinding && (
-        <div className="px-6 pb-3 -mt-1 bg-bpn-cream text-xs text-gray-500">
+        <div className="px-6 pb-3 -mt-1 bg-bpn-cream/70 text-xs text-bpn-muted">
           At {ami}% AMI the required rent already meets a developer&rsquo;s break-even, so the mandate no
           longer discounts anything, and the zone is now plain market-rate feasibility. Neighborhoods still
           short of it are limited by rents rather than the mandate: their market rents don&rsquo;t cover new
@@ -156,56 +156,56 @@ export const SubsidyDial = () => {
       <div className="px-4 sm:px-6 py-5 space-y-2">
         {rows.map((r) => (
           <div key={r.hood} className="flex items-center gap-2 sm:gap-3">
-            <div className="w-20 sm:w-32 shrink-0 text-xs sm:text-sm text-gray-700 truncate">{r.hood}</div>
-            <div className="flex-1 h-6 sm:h-7 rounded bg-gray-100 relative overflow-hidden">
-              <div className="absolute top-0 bottom-0 bg-gray-300/50 border-x border-gray-400/60"
+            <div className="w-20 sm:w-32 shrink-0 text-xs sm:text-sm text-bpn-ink truncate">{r.hood}</div>
+            <div className="flex-1 h-6 sm:h-7 rounded bg-bpn-border/60 relative overflow-hidden">
+              <div className="absolute top-0 bottom-0 bg-[#d8d4cf]/50 border-x border-[#b9b1a7]/60"
                 style={{ left: `${lowPct}%`, width: `${Math.max(highPct - lowPct, 0)}%` }} />
               <div className={`h-full rounded ${barColor(r.state)} relative`}
                 style={{ width: `${Math.min((r.rent / MAXRENT) * 100, 100)}%` }} />
             </div>
-            <div className="w-12 sm:w-16 shrink-0 text-right text-xs sm:text-sm font-semibold text-gray-700">{usd(r.rent)}</div>
+            <div className="w-12 sm:w-16 shrink-0 text-right text-xs sm:text-sm font-semibold text-bpn-ink">{usd(r.rent)}</div>
             <div className="hidden sm:block w-32 shrink-0 text-right text-xs">
               {r.state === "clears" ? (
                 <span className="text-bpn-green font-bold">✓ breaks even</span>
               ) : r.state === "borderline" ? (
-                <span className="text-amber-600 font-semibold">borderline</span>
+                <span className="text-bpn-ochre-dark font-semibold">borderline</span>
               ) : (
-                <span className="text-min-red">+{usd(r.gap)} <span className="text-gray-400">(+{r.pct.toFixed(0)}%)</span></span>
+                <span className="text-min-red">+{usd(r.gap)} <span className="text-bpn-muted">(+{r.pct.toFixed(0)}%)</span></span>
               )}
             </div>
           </div>
         ))}
         {/* mobile-only color key (the status column is hidden below sm) */}
-        <div className="flex sm:hidden flex-wrap gap-x-3 gap-y-1 pt-1 text-[11px] text-gray-500">
+        <div className="flex sm:hidden flex-wrap gap-x-3 gap-y-1 pt-1 text-[11px] text-bpn-muted">
           <span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-sm bg-bpn-green/80" /> breaks even</span>
-          <span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-sm bg-amber-400/80" /> borderline</span>
+          <span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-sm bg-bpn-ochre/80" /> borderline</span>
           <span className="flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-sm bg-min-red/70" /> falls short</span>
         </div>
-        <div className="flex items-center gap-2 sm:gap-3 pt-1 text-xs text-gray-400">
+        <div className="flex items-center gap-2 sm:gap-3 pt-1 text-xs text-bpn-muted">
           <div className="w-20 sm:w-32 shrink-0" />
           <div className="flex-1 flex items-center gap-2">
-            <span className="inline-block w-6 h-3 bg-gray-300/60 border-x border-gray-400/60" /> self-finance zone ≈ {usd(thrLow)}&ndash;{usd(thrHigh)}/mo ({bedLabel})
+            <span className="inline-block w-6 h-3 bg-[#d8d4cf]/60 border-x border-[#b9b1a7]/60" /> self-finance zone ≈ {usd(thrLow)}&ndash;{usd(thrHigh)}/mo ({bedLabel})
           </div>
         </div>
       </div>
 
       <div className="px-6 pb-4">
-        <div className="rounded-lg border border-gray-200 bg-white px-4 py-3">
-          <div className="text-sm font-semibold text-gray-800">
+        <div className="rounded-md border border-bpn-border bg-bpn-cream/50 px-4 py-3">
+          <div className="text-sm font-semibold text-bpn-ink">
             What it would cost to fund it instead: about{" "}
             <span className="text-min-red">{subsidy > 0 ? usd(subsidy) : "about $0"} a month</span>
             {subsidy > 0 && <span className="text-min-red"> ({usd(subsidy * 12)} a year)</span>} per
             affordable {bedLabel}
           </div>
-          <div className="text-xs text-gray-500 mt-1">
+          <div className="text-xs text-bpn-muted mt-1">
             A new {bedLabel} rents for about {usd(avgNew)} in the average MIN neighborhood; the affordable rent at{" "}
             {ami}% AMI is {usd(aff)}. The gap is the subsidy a funded program would pay.
           </div>
           <div className="grid grid-cols-4 gap-2 mt-3 text-center">
             {[40, 50, 60, 80].map((level) => (
-              <div key={level} className={`rounded-md px-2 py-1.5 ${level === ami ? "bg-min-red-light border border-red-200" : "bg-gray-50"}`}>
-                <div className="text-[11px] text-gray-500">{level}% AMI{level === MIN_AMI ? " · MIN" : ""}</div>
-                <div className="text-sm font-bold text-gray-800">{subsidyAt(level) > 0 ? usd(subsidyAt(level)) : "$0"}<span className="text-[10px] font-normal text-gray-400">/mo</span></div>
+              <div key={level} className={`rounded-md px-2 py-1.5 ${level === ami ? "bg-min-red-light border border-min-red/25" : "bg-bpn-cream"}`}>
+                <div className="text-[11px] text-bpn-muted">{level}% AMI{level === MIN_AMI ? " · MIN" : ""}</div>
+                <div className="text-sm font-bold text-bpn-ink">{subsidyAt(level) > 0 ? usd(subsidyAt(level)) : "$0"}<span className="text-[10px] font-normal text-bpn-muted">/mo</span></div>
               </div>
             ))}
           </div>
@@ -213,7 +213,7 @@ export const SubsidyDial = () => {
       </div>
 
       <div className="px-6 pb-5">
-        <div className="rounded-lg bg-min-red-light border border-red-200 px-4 py-2.5 text-sm text-gray-700">
+        <div className="rounded-lg bg-min-red-light border border-min-red/25 px-4 py-2.5 text-sm text-bpn-ink">
           MIN assumes <strong>high and rising rents.</strong>{" "}
           {isMIN
             ? `At its real settings (20% @ 40% AMI), ${nClears} of ${rows.length} neighborhoods clear the zone for a ${bedLabel}.`
@@ -221,16 +221,24 @@ export const SubsidyDial = () => {
           The mandate is a bet that these neighborhoods keep climbing toward the rents new buildings need;
           if rents stall, it stops producing.
         </div>
-        <p className="text-xs text-gray-400 mt-3">
+        <div className="rounded-lg bg-bpn-card border border-bpn-border px-4 py-2.5 text-sm text-bpn-ink mt-3">
+          <strong>Then how did four buildings provide MIN units?</strong> They had help the mandate itself does not
+          give. The first leased all five of its affordable homes to housing voucher holders; a voucher can pay more
+          than MIN&rsquo;s rent cap, and in all eight MIN ZIP codes studied here the federal payment standard is above it. Two others
+          used the voluntary density bonus, whose extra floor area adds market-rate homes. All four are small, 33 or fewer
+          homes each, and two are conversions of existing buildings, which skip much of the land and construction cost of
+          the new building modeled here.
+        </div>
+        <p className="text-xs text-bpn-muted mt-3">
           Model estimate, one typical building. The self-finance zone is the rent at which a new mid-rise, priced
-          by BPN&rsquo;s pro forma, reaches the return it needs to be built (the model&rsquo;s &ldquo;pencils&rdquo; line),
-          across a range of land costs; the market-rate units carry the affordable discount. Land is the part
+          by BPN&rsquo;s pro forma, reaches the return it needs to be built, across a range of land costs; the market-rate units carry the affordable discount. Land is the part
           that varies by neighborhood, and it rises with rents, so one band runs generous to the mandate in the
           priciest areas. Neighborhood rents are Zillow&rsquo;s {calc.zoriMonth} rent index by ZIP, adjusted to what
           a new building of that unit size would rent for. Affordable rents are the City&rsquo;s 2026 gross limits for the
-          chosen AMI (MIN: 40%) less a 10% utility allowance. This is{" "}
-          <strong>cost break-even, not a bankable return</strong>: a lender may want more, so even
-          &ldquo;breaks even&rdquo; neighborhoods may not attract financing.
+          chosen AMI (MIN: 40%) less a 10% utility allowance. The return it needs is a bare minimum, so a lender may want more:{" "}
+          <strong>the rents shown are a floor</strong>, and even neighborhoods that clear the zone may not attract
+          financing.{" "}
+          <a href="/data/#calculator" className="underline text-bpn-green-dark">How the calculator works</a>.
         </p>
       </div>
     </div>

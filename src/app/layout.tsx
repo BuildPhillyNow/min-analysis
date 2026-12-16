@@ -1,25 +1,28 @@
 import type { Metadata } from "next";
-import { Outfit, DM_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import evidence from "@/data/generated/min-evidence.json";
 import "./globals.css";
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["400", "600", "700", "800", "900"],
-  variable: "--font-outfit",
+// BPN brand fonts (brand-kit SKILL.md): Brother 1816 Bold for titles, Plus Jakarta Sans for text.
+const brother = localFont({
+  src: "../fonts/Brother1816-Bold.otf",
+  weight: "700",
+  variable: "--font-brother",
 });
 
-const dmSans = DM_Sans({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-dm-sans",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
 });
 
 export const metadata: Metadata = {
-  title: "The MIN Overlay: A Parcel-Level Impact Analysis | Build Philly Now",
+  title: "Four Years of MIN | Build Philly Now",
   description:
-    "Philadelphia's Mixed-Income Neighborhoods overlay has produced 19 affordable units in four years. Over the same period, housing project starts inside it fell 61%, against 47% in comparable parts of the city, and 79% in its West Philadelphia half. An analysis by Build Philly Now.",
+    `Philadelphia's Mixed Income Neighborhoods overlay has produced 19 affordable units in four years, and its payment option has raised nothing. Since it took effect, only ${evidence.zoning.kpi.private} privately financed projects of 10 or more homes filed under its rules have received zoning permits inside it. Homes in zoning permits there fell more than in comparable parts of the city, most of all in University City. An analysis by Build Philly Now.`,
 };
 
 export default function RootLayout({
@@ -28,8 +31,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${dmSans.variable}`}>
-      <body className="font-(family-name:--font-body) bg-white text-gray-900 antialiased">
+    <html lang="en" className={`${brother.variable} ${jakarta.variable}`}>
+      <body className="font-(family-name:--font-body) bg-bpn-cream text-bpn-ink antialiased">
         <SiteHeader />
         <main className="min-h-screen">{children}</main>
         <SiteFooter />

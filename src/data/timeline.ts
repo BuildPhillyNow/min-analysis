@@ -1,82 +1,111 @@
 /**
- * Key policy events for the MIN timeline chart annotations.
+ * Every enacted bill that amends § 14-533 (/MIN, Mixed Income Neighborhoods
+ * Overlay District), by date passed by Council.
  *
- * Sources:
- * - Philadelphia City Council legislation records
- * - Bisnow Philadelphia (2025)
- * - Philadelphia Inquirer (Jan 2023)
- * - Axios Philadelphia (Jan 2022)
+ * Source: Philadelphia City Council Legistar, via BPN's Council legislation
+ * archive (titles, actions and certified bill text) and Civus (civus.org),
+ * checked Dec. 15, 2026. Same list as the BPN graphic in
+ * buildphillynow/deliverables/MIN_BILLS_2026-12.
+ *
+ * Left out: zoning cleanup bills that only mention /MIN in passing (220418,
+ * 250523, 250810). Bill 260517 only renamed /TOD to /TOC inside § 14-533;
+ * /MIN's boundaries did not change, so it is not an expansion.
  */
 
-export interface TimelineEvent {
-  quarter: string;
-  label: string;
-  description: string;
-  type: "policy" | "market" | "expansion";
+export type MinBillKind =
+  | "Created"
+  | "Map expansion"
+  | "Map update"
+  | "Rule change"
+  | "Exemption"
+  | "Rename";
+
+export interface MinBill {
+  file: string;
+  passed: string;
+  sponsors: string;
+  kind: MinBillKind;
+  summary: string;
+  url: string;
 }
 
-export const TIMELINE_EVENTS: TimelineEvent[] = [
+export const MIN_BILLS: MinBill[] = [
   {
-    quarter: "2020Q4",
-    label: "Abatement deadline (original)",
-    description:
-      "Original Dec 31, 2020 deadline for 100% 10-year tax abatement applications. Extended to 2021 due to COVID.",
-    type: "market",
+    file: "210633-A",
+    passed: "Dec. 16, 2021",
+    sponsors: "Gauthier, Quiñones Sánchez, Johnson",
+    kind: "Created",
+    summary:
+      "Created /MIN in West Philadelphia and University City (including Mantua), Kensington–Fairhill, Frankford, Hunting Park and near District 7 L stations.",
+    url: "https://civus.org/legislation/210633-A",
   },
   {
-    quarter: "2021Q2",
-    label: "MIN introduced",
-    description:
-      "June 24, 2021 — CMs Gauthier and Quiñones Sánchez introduce the Mixed Income Neighborhoods Overlay Bill.",
-    type: "policy",
+    file: "230007",
+    passed: "Apr. 13, 2023",
+    sponsors: "Gauthier, Jones",
+    kind: "Map expansion",
+    summary: "Extended the West Philadelphia area along Market Street to 63rd Street, into Haddington (District 4).",
+    url: "https://civus.org/legislation/230007",
   },
   {
-    quarter: "2021Q4",
-    label: "Abatement rush + MIN passes",
-    description:
-      "Dec 31, 2021 — Extended abatement deadline. Developers flood L&I with permits. Dec 16 — MIN bill receives final Council approval (Bill 220519).",
-    type: "market",
+    file: "230323",
+    passed: "June 8, 2023",
+    sponsors: "Gauthier",
+    kind: "Rule change",
+    summary:
+      "District 3 only: a developer can meet the affordable requirement by giving part of the lot to the City for affordable homes.",
+    url: "https://civus.org/legislation/230323",
   },
   {
-    quarter: "2022Q1",
-    label: "New abatement rules take effect",
-    description:
-      "Jan 1, 2022 — Tax abatement reduced to 10%/year phase-down. 1% construction tax imposed on all new permits.",
-    type: "market",
+    file: "240058",
+    passed: "June 13, 2024",
+    sponsors: "Gauthier, Landau, O'Rourke, Brooks, Squilla",
+    kind: "Rule change",
+    summary: "Payment-in-lieu money is to be spent within five years in the same Council district.",
+    url: "https://civus.org/legislation/240058",
   },
   {
-    quarter: "2022Q3",
-    label: "MIN takes effect",
-    description:
-      "July 18, 2022 — MIN overlay becomes effective. 20% affordability mandate at 40% AMI on 10+ unit projects, no public subsidy.",
-    type: "policy",
+    file: "240333",
+    passed: "Apr. 10, 2025",
+    sponsors: "Lozada",
+    kind: "Map update",
+    summary: "Redrew the illustrative maps to match the new Council district lines.",
+    url: "https://civus.org/legislation/240333",
   },
   {
-    quarter: "2022Q2",
-    label: "Gauthier TOD stations + AHP",
-    description:
-      "May 2022 — Bill 220452 designates 52nd, 56th, 60th, 63rd St as TOD stations. Affordable Housing Preservation overlay (AHP) also passes.",
-    type: "expansion",
+    file: "250372",
+    passed: "June 5, 2025",
+    sponsors: "Gauthier",
+    kind: "Map expansion",
+    summary: "Added blocks near 49th Street and Woodland Avenue.",
+    url: "https://civus.org/legislation/250372",
   },
   {
-    quarter: "2023Q1",
-    label: "MIN expansion: Market St corridor",
-    description:
-      "Jan 2023 — CMs Gauthier and Jones introduce bill to add Market St (54th–63rd) and surrounding blocks to MIN overlay.",
-    type: "expansion",
+    file: "250291",
+    passed: "June 12, 2025",
+    sponsors: "Gauthier",
+    kind: "Exemption",
+    summary:
+      "Exempted deed-restricted homeownership programs for first-time buyers up to 100% of area median income.",
+    url: "https://civus.org/legislation/250291",
   },
   {
-    quarter: "2024Q4",
-    label: "MIN expansion: Buckius/Tioga",
-    description:
-      "Dec 2024 — Bill to expand MIN into Buckius St and Tioga St areas (Kensington/Northeast portions).",
-    type: "expansion",
+    file: "260517",
+    passed: "June 11, 2026",
+    sponsors: "Johnson",
+    kind: "Rename",
+    summary:
+      "Renamed /TOD to /TOC, which changes which /MIN lots get /TOC rules; /MIN's boundaries did not change.",
+    url: "https://civus.org/legislation/260517",
   },
 ];
 
-/** The quarter where MIN takes effect — used to draw the dividing line */
-export const MIN_EFFECTIVE_QUARTER = "2022Q3";
-
-/** Abatement rush window */
-export const ABATEMENT_RUSH_START = "2021Q4";
-export const ABATEMENT_RUSH_END = "2022Q1";
+/** Introduced but not enacted. */
+export const MIN_BILLS_NOT_ENACTED = [
+  {
+    file: "240248",
+    sponsors: "Driscoll",
+    status: "Withdrawn",
+    summary: "Would have added blocks near Buckius and Tioga streets.",
+  },
+];

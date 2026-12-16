@@ -8,17 +8,15 @@ Two things go on the map:
      reconstructed in reconstruct_vintages.py).
    - 2023: the 54th-63rd Street corridor added by Bill 230007 (April 25, 2023)
      (analysis/data/min_corridor_230007.geojson).
-   - 2026: Bill 260517 (June 12, 2026) widened the /TOC overlay to a quarter mile,
-     and section 14-533(1)(b) puts every /TOC lot in the 7th Council District in
-     MIN. The City's published /MIN layer has not been redrawn for this, so the
-     area is derived here as (City /TOC layer in District 7) minus (City /MIN layer).
-     It is approximate.
+   Bill 260517 (June 2026) only renamed /TOD to /TOC inside section 14-533; it did
+   not change /MIN's boundaries, so it is not drawn as a stage. Full bill list:
+   src/data/timeline.ts.
    Bill 250372 (2025, 49th and Woodland) is a small swap and is not drawn.
 
 2. Housing projects of 10+ homes that received a development zoning permit on or
    after July 18, 2022, inside the overlay and around it, and how far each has gone:
    zoning permit only, building permit issued, or certificate of occupancy. Taken from
-   analysis/data/zoning_cohort.csv (run zoning_conversion.py first). Inside MIN is
+   analysis/data/zoning_cohort_map.csv (run zoning_conversion.py first). Inside MIN is
    tested against the boundary in force on the zoning permit date.
 
 Run from the repo root:
@@ -44,7 +42,6 @@ ARC = "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services"
 CARTO = "https://phl.carto.com/api/v2/sql"
 MIN_DATE = "2022-07-18"
 B230007 = "2023-04-25"
-B260517 = "2026-06-12"
 # Map window: both halves of the overlay with a little margin.
 BBOX = (-75.262, 39.930, -75.050, 40.045)
 ACRES_PER_DEG2 = 111.0 * 85.0 * 247.105  # close enough at 40 N for a label
@@ -103,26 +100,20 @@ def main():
     original = local("min_boundary_2022_original.geojson")
     corridor = local("min_corridor_230007.geojson")
     city_min = unary_union([g for _, g in arc("Zoning_Overlays", "overlay_symbol='/MIN'")])
-    toc = unary_union([g for _, g in arc("Zoning_Overlays", "overlay_symbol LIKE '/TO%'")])
-    districts = {str(p["district"]).strip(): g for p, g in arc("Council_Districts_2024", "1=1")}
-    toc_d7 = toc.intersection(districts["7"]).difference(city_min.buffer(0.00003))
-    toc_d7 = unary_union([g for g in getattr(toc_d7, "geoms", [toc_d7]) if g.area * ACRES_PER_DEG2 > 0.5])
 
     def boundary_on(day):
         g = original
         if day >= B230007:
             g = city_min
-        if day >= B260517:
-            g = unary_union([city_min, toc_d7])
         return g
 
     # ---- projects ----
     # Projects of 10+ homes with a development zoning permit on or after the effective
-    # date, from analysis/data/zoning_cohort.csv (written by zoning_conversion.py; units
+    # date, from analysis/data/zoning_cohort_map.csv (written by zoning_conversion.py; units
     # from BPN project groupings). Stage: zoning permit only, building permit, or
     # certificate of occupancy.
     import pandas as pd
-    z = pd.read_csv(HERE / "data" / "zoning_cohort.csv", parse_dates=["zp_date", "bp_date"])
+    z = pd.read_csv(HERE / "data" / "zoning_cohort_map.csv", parse_dates=["zp_date", "bp_date"])
     z = z[(z.units >= 10) & (z.zp_date >= MIN_DATE)]
     x0, y0, x1, y1 = BBOX
     z = z[(z.lng > x0) & (z.lng < x1) & (z.lat > y0) & (z.lat < y1)]
@@ -167,9 +158,6 @@ def main():
              "note": "Original overlay", "acres": acres(original), "polygons": rings(original)},
             {"id": "2023", "date": B230007, "label": "April 2023", "bill": "230007",
              "note": "54th to 63rd Street corridor added", "acres": acres(corridor), "polygons": rings(corridor)},
-            {"id": "2026", "date": B260517, "label": "June 2026", "bill": "260517",
-             "note": "Transit overlay lots in District 7 (approximate)", "acres": acres(toc_d7),
-             "polygons": rings(toc_d7)},
         ],
         "greaterCenterCity": rings(greater_cc, 0.0002),
         "labels": [

@@ -2,12 +2,12 @@
 
 import { useMemo, useState } from "react";
 import mapData from "@/data/generated/min-map.json";
+import { PipelineStrip, PIPE_COLORS } from "@/components/PipelineStrip";
 
 /**
- * Map of the MIN overlay as it has grown, with housing projects of 10+ homes that
- * received a zoning permit since MIN took effect. Self-contained SVG: boundaries,
- * background streets and projects all come from src/data/generated/min-map.json
- * (analysis/build_map_data.py). No map tiles or outside services.
+ * Map of the MIN overlay and the comparable areas, with housing projects of 10+ homes that received a zoning
+ * permit since MIN took effect, each shown at its status at the end of the chosen year. Self-contained SVG; data
+ * from src/data/generated/min-map.json (analysis/build_map_data.py, then map_pipeline_years.py).
  */
 
 type Ring = number[][];
@@ -21,6 +21,8 @@ interface Project {
   bp: string | null;
   stage: string;
   inside: boolean;
+  co?: string | null;
+  cmp?: boolean;
 }
 
 const [X0, Y0, X1, Y1] = mapData.bbox;
@@ -37,57 +39,87 @@ const polyPath = (polys: Polygon[]) => polys.map((p) => p.map(ringPath).join("")
 const linePath = (line: number[][]) =>
   line.map(([x, y], i) => `${i ? "L" : "M"}${px(x).toFixed(1)},${py(y).toFixed(1)}`).join("");
 
-const STEPS = [
-  { label: "July 2022", date: "2022-07-18" },
-  { label: "July 2023", date: "2023-07-18" },
-  { label: "July 2024", date: "2024-07-18" },
-  { label: "July 2025", date: "2025-07-18" },
-  { label: "July 2026", date: "2026-07-18" },
-  { label: "Today", date: mapData.pulled },
-];
+const YEARS = mapData.years.inside;
+const CMP_YEARS = mapData.years.comparable;
 
-const STAGE_STYLE: Record<string, { fill: string; stroke: string; label: string }> = {
-  zoning: { fill: "#ffffff", stroke: "#c0392b", label: "Zoning permit only" },
-  building: { fill: "#f5b041", stroke: "#b9770e", label: "Building permit issued" },
-  complete: { fill: "#27ae60", stroke: "#1e8449", label: "Completed" },
+type Status = "waiting" | "building" | "completed";
+/** A project's status on a given day, from its permit and completion dates (not today's status). */
+const statusOn = (p: Project, day: string): Status =>
+  p.co && p.co < day ? "completed" : p.bp && p.bp < day ? "building" : "waiting";
+
+const STATUS_LABEL: Record<Status, string> = {
+  waiting: "Zoning permit only",
+  building: "Building permit, not finished",
+  completed: "Completed",
 };
 const AREA_STYLE = [
-  { fill: "#c0392b", opacity: 0.14, stroke: "#c0392b", dash: undefined as string | undefined },
-  { fill: "#e67e22", opacity: 0.32, stroke: "#ca6f1e", dash: undefined as string | undefined },
-  { fill: "#8e44ad", opacity: 0.22, stroke: "#7d3c98", dash: "4 3" as string | undefined },
+  { fill: "#931010", opacity: 0.12, stroke: "#931010" },
+  { fill: "#931010", opacity: 0.12, stroke: "#931010" },
 ];
 
 const radius = (units: number) => 1.6 + Math.sqrt(units) * 0.85;
 const fmtDate = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { month: "short", year: "numeric" });
 
+const fmt = (n: number) => n.toLocaleString("en-US");
+
+const Dot = ({ p, s, onPick }: { p: Project; s: Status; onPick: () => void }) => {
+  const r = radius(p.units);
+  const common = { cx: px(p.lng), cy: py(p.lat), onMouseEnter: onPick, onClick: onPick, style: { cursor: "pointer" } };
+  if (s === "completed")
+    return <circle {...common} r={r + 1.5} fill={PIPE_COLORS.completed} stroke="#ffffff" strokeWidth={2.5} />;
+  if (s === "building")
+    return <circle {...common} r={r} fill="#ffffff" fillOpacity={0.6} stroke={PIPE_COLORS.building} strokeWidth={2.4} />;
+  return <circle {...common} r={r} fill="#ffffff" fillOpacity={0.4} stroke="#931010" strokeWidth={1.3} strokeOpacity={0.75} />;
+};
+
+const Tile = ({ label, projects, homes, sub, green }: { label: string; projects: number; homes: number; sub: string; green?: boolean }) => (
+  <div className="bg-white/70 border border-bpn-border rounded p-2.5">
+    <div className="text-[11px] text-bpn-muted leading-tight min-h-[2.4em]">{label}</div>
+    <div className={`font-(family-name:--font-display) text-2xl leading-tight ${green ? "text-[#00844D]" : "text-bpn-ink"}`}>
+      {projects} <span className="text-xs font-semibold text-bpn-muted">{projects === 1 ? "project" : "projects"}</span>
+    </div>
+    <div className="text-xs font-semibold text-bpn-ink">{fmt(homes)} homes</div>
+    <div className="text-[11px] text-bpn-muted leading-tight mt-0.5">{sub}</div>
+  </div>
+);
+
 export const MinMap = () => {
-  const [step, setStep] = useState(STEPS.length - 1);
+  const [step, setStep] = useState(YEARS.length - 1);
   const [picked, setPicked] = useState<Project | null>(null);
-  const asOf = STEPS[step].date;
+  const y = YEARS[step];
+  const c = CMP_YEARS[step];
+  const end = y.end;
 
   const streets = useMemo(() => (mapData.streets as number[][][]).map(linePath).join(""), []);
-  const centerCity = useMemo(() => polyPath(mapData.greaterCenterCity as Polygon[]), []);
-  const stages = mapData.stages.filter((s) => s.date <= asOf);
-  const shown = (mapData.projects as Project[]).filter((p) => p.zp <= asOf);
+  const comparable = useMemo(() => polyPath(mapData.comparable as Polygon[]), []);
+  const stages = mapData.stages.filter((s) => s.date < end);
+  const shown = (mapData.projects as Project[]).filter((p) => p.zp < end);
   const inside = shown.filter((p) => p.inside);
-  const count = (k: string) => inside.filter((p) => p.stage === k).length;
-  const homes = inside.reduce((s, p) => s + p.units, 0);
+  const order: Status[] = ["waiting", "building", "completed"];
+  const lastEnd = YEARS[YEARS.length - 1].end;
+  const allInside = (mapData.projects as Project[]).filter((p) => p.inside && p.zp < lastEnd);
+  const allDone = allInside.filter((p) => statusOn(p, lastEnd) === "completed").length;
+  const sorted = [...inside].sort((a, b) => order.indexOf(statusOn(a, end)) - order.indexOf(statusOn(b, end)));
 
   return (
-    <div className="bg-white rounded-xl p-4 md:p-5 shadow-sm">
-      <div className="text-sm font-semibold text-gray-700 mb-3">
-        Where MIN applies, and the housing projects of 10+ homes that have received zoning permits since it took effect
+    <div className="bpn-card">
+      <div className="text-sm font-semibold text-bpn-ink">
+        Projects keep getting approved, but only {allDone} of {allInside.length} are finished
+      </div>
+      <div className="text-xs text-bpn-muted mb-3">
+        Projects of 10+ homes with zoning approval inside MIN since it took effect. Pick a year. Circles are projects of 10+ homes, sized by homes, shown at their status at the end of that year; only
+        completed ones are solid. Counts are all inside MIN, except where marked.
       </div>
 
       <div className="flex flex-wrap gap-1.5 mb-3">
-        {STEPS.map((s, i) => (
+        {YEARS.map((s, i) => (
           <button
             key={s.label}
             type="button"
             onClick={() => setStep(i)}
             className={`px-2.5 py-1 rounded text-xs font-medium border transition-colors ${
-              i === step ? "bg-bpn-dark text-white border-bpn-dark" : "bg-white text-gray-600 border-gray-300 hover:border-gray-500"
+              i === step ? "bg-bpn-green text-white border-bpn-green" : "bg-bpn-card text-bpn-ink border-bpn-border hover:border-bpn-green"
             }`}
           >
             {s.label}
@@ -95,88 +127,87 @@ export const MinMap = () => {
         ))}
       </div>
 
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded border border-gray-200" role="img"
-        aria-label="Map of the Mixed-Income Neighborhoods overlay and housing projects of ten or more homes">
-        <rect width={W} height={H} fill="#f8f9fa" />
-        <path d={streets} fill="none" stroke="#dfe3e8" strokeWidth={1} />
-        <path d={centerCity} fill="none" stroke="#64748b" strokeWidth={1.2} strokeDasharray="6 4" />
-        {stages.map((s) => {
-          const st = AREA_STYLE[mapData.stages.findIndex((x) => x.id === s.id)];
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-3">
+        <Tile label={`Newly zoned, ${y.label}`} projects={y.newZoning} homes={y.newZoningHomes}
+          sub={`comparable areas: ${c.newZoning} · ${fmt(c.newZoningHomes)}`} />
+        <Tile label="Newly issued a building permit" projects={y.newBuilding} homes={y.newBuildingHomes}
+          sub={`comparable areas: ${c.newBuilding} · ${fmt(c.newBuildingHomes)}`} />
+        <Tile label="Under construction, zoned in an earlier year" projects={y.buildingEarlier} homes={y.buildingEarlierHomes}
+          sub={`comparable areas: ${c.buildingEarlier} · ${fmt(c.buildingEarlierHomes)}`} />
+        <Tile label="Completed since July 2022" projects={y.completed} homes={y.completedHomes} green
+          sub={`of ${y.total} projects · ${fmt(y.totalHomes)} homes zoned`} />
+      </div>
+
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded border border-bpn-border" role="img"
+        aria-label={`Map of MIN and housing projects of ten or more homes at the end of ${y.label}: ${y.completed} completed of ${y.total}`}>
+        <rect width={W} height={H} fill="#F5F3F1" />
+        <path d={comparable} fill="#3566B0" fillOpacity={0.13} stroke="none" fillRule="evenodd" />
+        <path d={streets} fill="none" stroke="#E3DED8" strokeWidth={1} />
+        {stages.map((s, i) => {
+          const st = AREA_STYLE[i] ?? AREA_STYLE[0];
           return (
             <path key={s.id} d={polyPath(s.polygons as Polygon[])} fill={st.fill} fillOpacity={st.opacity}
-              stroke={st.stroke} strokeWidth={1.2} strokeDasharray={st.dash} fillRule="evenodd" />
+              stroke={st.stroke} strokeWidth={1.2} fillRule="evenodd" />
           );
         })}
-        {shown.filter((p) => !p.inside).map((p) => (
-          <circle key={`${p.address}${p.zp}`} cx={px(p.lng)} cy={py(p.lat)} r={radius(p.units)} fill="#64748b"
-            fillOpacity={0.28} stroke="#64748b" strokeOpacity={0.5} strokeWidth={0.8}
+        {shown.filter((p) => p.cmp).map((p) => (
+          <circle key={`${p.address}${p.zp}`} cx={px(p.lng)} cy={py(p.lat)} r={radius(p.units)} fill="#5c5853"
+            fillOpacity={0.22} stroke="#5c5853" strokeOpacity={0.45} strokeWidth={0.8}
             onMouseEnter={() => setPicked(p)} onClick={() => setPicked(p)} style={{ cursor: "pointer" }} />
         ))}
-        {inside.map((p) => {
-          const st = STAGE_STYLE[p.stage];
-          return (
-            <circle key={`${p.address}${p.zp}`} cx={px(p.lng)} cy={py(p.lat)} r={radius(p.units)} fill={st.fill}
-              fillOpacity={0.9} stroke={st.stroke} strokeWidth={2}
-              onMouseEnter={() => setPicked(p)} onClick={() => setPicked(p)} style={{ cursor: "pointer" }} />
-          );
-        })}
+        {sorted.map((p) => (
+          <Dot key={`${p.address}${p.zp}`} p={p} s={statusOn(p, end)} onPick={() => setPicked(p)} />
+        ))}
         {mapData.labels.map((l) => (
           <text key={l.name} x={px(l.lng)} y={py(l.lat)} textAnchor="middle" fontSize={15} fontWeight={600}
-            fill="#334155" stroke="#f8f9fa" strokeWidth={3.5} paintOrder="stroke" style={{ pointerEvents: "none" }}>
+            fill="#1a1a1a" stroke="#F5F3F1" strokeWidth={3.5} paintOrder="stroke" style={{ pointerEvents: "none" }}>
             {l.name}
           </text>
         ))}
       </svg>
 
-      <div className="mt-3 text-sm text-gray-700 min-h-[2.5rem]">
+      <div className="mt-3 text-sm text-bpn-ink min-h-[2.5rem]">
         {picked ? (
           <span>
             <strong>{picked.address}</strong>: {picked.units} homes. Zoning permit {fmtDate(picked.zp)}
-            {picked.bp ? `; building permit ${fmtDate(picked.bp)}` : "; no building permit"}.{" "}
-            {picked.inside ? `${STAGE_STYLE[picked.stage].label}, inside MIN.` : "Outside MIN."}
+            {picked.bp ? `; building permit ${fmtDate(picked.bp)}` : "; no building permit yet"}
+            {picked.co ? `; completed ${fmtDate(picked.co)}` : ""}.{" "}
+            {picked.inside ? "Inside MIN." : "Comparable area outside MIN."}
           </span>
         ) : (
-          <span className="text-gray-400">Point at or tap a circle for the project.</span>
+          <span className="text-bpn-muted">Point at or tap a circle for the project.</span>
         )}
       </div>
 
-      <div className="mt-2 text-sm text-gray-700">
-        Inside MIN by {STEPS[step].label.toLowerCase() === "today" ? "today" : STEPS[step].label}:{" "}
-        <strong>{inside.length} projects, {homes.toLocaleString()} homes</strong>. {count("zoning")} with a zoning
-        permit only, {count("building")} with a building permit, {count("complete")} completed.
-      </div>
-
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-gray-600 mt-3">
-        {Object.values(STAGE_STYLE).map((s) => (
-          <span key={s.label} className="flex items-center gap-1">
-            <span className="inline-block w-3 h-3 rounded-full" style={{ background: s.fill, border: `2px solid ${s.stroke}` }} />
-            {s.label}
-          </span>
-        ))}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-bpn-muted mt-1">
         <span className="flex items-center gap-1">
-          <span className="inline-block w-3 h-3 rounded-full" style={{ background: "#64748b", opacity: 0.4 }} />
-          Project outside MIN
+          <span className="inline-block w-3 h-3 rounded-full" style={{ background: "#fff", border: "1.5px solid #931010" }} />
+          {STATUS_LABEL.waiting}
         </span>
         <span className="flex items-center gap-1">
-          <span className="inline-block w-2 h-2 rounded-full border border-gray-500" />
-          <span className="inline-block w-4 h-4 rounded-full border border-gray-500" />
+          <span className="inline-block w-3 h-3 rounded-full" style={{ background: "#fff", border: `2.5px solid ${PIPE_COLORS.building}` }} />
+          {STATUS_LABEL.building}
+        </span>
+        <span className="flex items-center gap-1">
+          <span className="inline-block w-3.5 h-3.5 rounded-full" style={{ background: PIPE_COLORS.completed }} />
+          {STATUS_LABEL.completed}
+        </span>
+        <span className="flex items-center gap-1">
+          <span className="inline-block w-3.5 h-3 rounded-sm" style={{ background: "#931010", opacity: 0.3 }} />
+          MIN
+        </span>
+        <span className="flex items-center gap-1">
+          <span className="inline-block w-3.5 h-3 rounded-sm" style={{ background: "#3566B0", opacity: 0.35 }} />
+          Comparable areas (gray circles: their projects)
+        </span>
+        <span className="flex items-center gap-1">
+          <span className="inline-block w-2 h-2 rounded-full border border-bpn-muted" />
+          <span className="inline-block w-4 h-4 rounded-full border border-bpn-muted" />
           10 to 300+ homes
         </span>
       </div>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-gray-600 mt-1.5">
-        {mapData.stages.map((s, i) => (
-          <span key={s.id} className="flex items-center gap-1">
-            <span className="inline-block w-3.5 h-3 rounded-sm" style={{
-              background: AREA_STYLE[i].fill, opacity: AREA_STYLE[i].opacity + 0.25,
-              border: `1px ${AREA_STYLE[i].dash ? "dashed" : "solid"} ${AREA_STYLE[i].stroke}` }} />
-            {s.label}: {s.note.charAt(0).toLowerCase() + s.note.slice(1)}, about {(Math.round(s.acres / 10) * 10).toLocaleString()} acres
-          </span>
-        ))}
-        <span className="flex items-center gap-1">
-          <span className="inline-block w-4 border-t border-dashed border-gray-500" />
-          Greater Center City
-        </span>
-      </div>
+
+      <PipelineStrip selected={step} onSelect={setStep} />
     </div>
   );
 };

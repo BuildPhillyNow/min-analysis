@@ -1,20 +1,89 @@
-> **Status, November 2026: sections 2 and 3 below are superseded.**
+> **Status, December 15, 2026: sections 2 and 3 below are superseded.**
 > The matched-control estimate described in section 2 (about 400 to 500 new-construction units; 1,000 to 1,400 with
 > conversions) could not be reproduced. The script that produced it was never saved, the two stored citywide files
 > disagree with each other, and the result changes sign with the outlier trim. City unit counts on alterations are
 > also missing before the March 2020 permit-system change, so conversion comparisons that reach back past 2020 are unreliable.
 >
-> The current analysis is in four scripts, each of which states its method at the top and writes every result:
+> The current analysis is in five scripts, each of which states its method at the top and writes every result. Since
+> December 15 the main measure is `zoning_filings.py`: MIN applies only to zoning applications filed on or after July 18,
+> 2022, so projects are counted by zoning permit date. Construction starts (`project_starts.py`) are the second check.
 >
 > | Script | Question | Headline |
 > |---|---|---|
-> | `project_starts.py` | Did 10+ unit project starts fall more inside MIN than in comparable areas? | Overlay-wide: −61% vs −47% in projects (gap 14 points, 95% range −5 to 35); −72% vs −46% in homes (gap 27, range −4 to 53). District 3: gap 31 (12 to 56). University City vs Center City core: −67% vs −18% (gap 48, range 15 to 94) |
-> | `zoning_conversion.py` | Do zoning permits under MIN convert to building permits less often? | No: 49% vs 51% within 24 months |
-> | `parcel_odds.py` | Site by site, did MIN parcels become less likely to be developed? | Odds ratio 0.48 in price-matched tracts (0.24 to 0.93); 0.42 citywide (0.22 to 0.81); 0.92 within 1,500 ft of the boundary (0.38 to 2.22) |
-> | `matched_control.py` | The building-permit version, by period and project type | New construction −40% vs −21% from a 2016–2020 baseline; range includes zero |
+> | `zoning_filings.py` | Did zoning permits for 10+ home projects fall more inside MIN than in comparable areas? (main measure) | Homes: −72% vs −45% (gap 27 points, −5 to 53). Projects: −60% vs −45% (gap 15 points, −8 to 35). Only applications filed under MIN: homes 23 points (−4 to 45), projects 18 points (−4 to 34). District 3 projects: −74% vs −45% (gap 28 points, 7 to 50); homes gap 34 points (−15 to 62). District 7: no difference. University City vs Center City core, homes: −92% vs −34% (gap 59 points, 14 to 197). 21 privately financed projects (690 homes) filed under MIN have zoning permits inside it |
+> | `project_starts.py` | Did 10+ unit project starts fall more inside MIN than in comparable areas? | Overlay-wide: −66% vs −60% in projects (gap 6 points, 95% range −11 to 22); −70% vs −58% in homes (gap 12, range −17 to 33). District 3: gap 8 (−13 to 32). District 7: gap 8 (−31 to 28). University City vs Center City core: −65% vs −25% (gap 40, range 5 to 78; homes 64, range 27 to 130) |
+> | `zoning_conversion.py` | Do zoning permits under MIN convert to building permits less often? | No: 49% vs 53% within 24 months |
+> | `parcel_odds.py` | Site by site, did MIN parcels become less likely to be developed? | Odds ratio 0.49 in price-matched tracts (0.25 to 0.96); 0.43 citywide (0.22 to 0.84); 0.91 within 1,500 ft of the boundary (0.36 to 2.33) |
+> | `matched_control.py` | The building-permit version, by period and project type | New construction −29% vs −23% from a 2016–2020 baseline (gap 6, range −92 to 69) |
+>
+> **Main measure moved to zoning permits, December 15, 2026.** A building permit issued after July 18, 2022 can belong
+> to a project zoned years earlier under the old rules, so counting construction starts mixes in projects MIN never
+> reached. `zoning_filings.py` pulls zoning permits for new construction or additions from 2016 on, including the legacy
+> permit types used before March 2020 (ZP_ZON/USE and ZP_ZONING; NEWCON and ADD), merges repeat permits on a parcel within
+> three years, and takes homes from the permit text or, failing that, BPN's project records. Weak points: the data give
+> the permit's issue date, not the application date (2520 N Front St got its zoning permit in October 2022 and still
+> provided MIN units); permits before 2020 usually state a unit count and later ones seldom do, so the source of unit
+> counts changes in 2020 (with 2020–22 as the before period, all in the current system, the homes gap is 15, −6 to 32);
+> conversions needing only a change-of-use permit are left out; and MIN areas were booming just before the overlay.
+>
+> **Cleanup, December 15, 2026 (later the same day).** The first zoning-permit count included permits that are not
+> housing (cell antennas, canopies, awnings, a cellar infill) that borrowed a unit count from a BPN project on the same
+> parcel, sometimes years apart, and counted a stalled project's extension as a new project. Now: permits whose text is
+> plainly not housing are dropped; a BPN unit count is borrowed only from a project active within a year of the zoning
+> permit; extensions, renewals and reinstatements merge into the earlier project, while a new application counts as a new
+> project (MIN exempts only a "valid zoning permit application" filed before its effective date, Bill 210633-A §2); one
+> hand-read merge (4306 and 4312 Market St); a BPN count is dropped when the parcel's own new-construction building
+> permit is plainly non-residential (3300 Chestnut St, a Penn performing arts center, and five sites outside MIN). The overall homes gap moved from 22 to 24 points, the projects gap from 7 to
+> 14; District 3's range now clears zero in projects, not homes.
+>
+> **Site merge, December 15, 2026 (evening).** The City assigns a new 881xxxxxx parcel account when lots are consolidated for a
+> project, so one building could appear as two projects, each with its own zoning permit. `zoning_filings.py` now merges repeat
+> permits within three years by site (the street address as well as the parcel account). It merged 25 duplicates, among them
+> 2739 N 5th St, 1952-58 N Front St, 2009 N Howard St, 4050 Ludlow St, 4415 Chestnut St and 510 N Broad St (410 homes), and
+> changed the homes count on three permits (3315 N 13th St 23→28, 3952-54 Lancaster Ave 12→15, 642 Moore St 48→52). Effect:
+> main homes gap 24→27 points, projects 14→15; District 3 projects 28 (7 to 50), homes 34 (−15 to 62); University City against
+> the core unchanged; filed under MIN only, homes 23 (−4 to 45), projects 18 (−4 to 34); projects inside MIN under MIN 39→38.
+>
+> **Comparable areas** (`comparable_areas.py`, `public/data/comparable_tracts.csv`). The comparison group is every project of
+> 10+ homes outside today's MIN boundary in a 2010 census tract whose median home sale price per square foot, July 2016 to
+> July 2020 (`tract_prices_pre_min.csv`), falls between the 5th and 95th percentile of the tracts where MIN projects sit
+> ($54 to $273): 213 tracts and 626 projects. Tracts priced above (Center City, Graduate Hospital, Northern Liberties) or
+> below (Haddington, Hartranft, Hunting Park) are left out. Four other definitions are in the results table.
+>
+> **Neighborhoods and the rent gap** (`neighborhoods.py`). Projects are placed in the City's neighborhood map (OpenDataPhilly,
+> MAPNAME) and counted for the four years before MIN and the four years under it, plain counts with no ranges. Rent gap per
+> month for a 2-bedroom = new-building rent minus MIN rent. New-building rent = the Zillow Observed Rent Index (all homes plus
+> multifamily, smoothed, October 31, 2026) for the neighborhood's ZIP, adjusted up to a new 2-bedroom by BPN's estimate (the
+> index covers old and new rentals alike). MIN rent = $1,104, the City's 40% of area median income gross rent for a 2-bedroom (2026 Mixed Income Housing
+> Compliance Overview, June 3, 2026, Table 1), less a 10% utility allowance (our assumption) = $994. A neighborhood takes the ZIP
+> covering most of its area inside MIN. The pro forma's code and assumptions are not public. The gap is not highest where building fell most: East Kensington ($1,638) and West Kensington ($1,609) exceed
+> University City ($1,318), and West Kensington held up.
+>
+> **Year-by-year map** (`map_co_dates.py`, `map_pipeline_years.py`). Completion dates are the earliest certificate of
+> occupancy on a new-construction or addition building permit issued on or after the zoning permit, by parcel account or
+> address (City permits table). A project's status at a year's end uses those dates. Only projects zoned on or after July 18,
+> 2022 are counted; projects zoned earlier that finished since are not.
+>
+> **Filing dates** (`filing_timeline.py`). A permit number dates its filing: ZP-2022 numbers below 8600 and all earlier years
+> were filed before July 18, 2022. Policy dates marked: the full 10-year abatement's last day, December 31, 2021 (Bill 200366,
+> signed December 15, 2020; applications from January 1, 2022 phase down 10% a year); MIN's effective date; the April 25, 2023
+> corridor (Bill 230007).
 >
 > `export_site_data.py` collects the figures the site shows into `src/data/generated/min-evidence.json`.
 > `project_starts.py` uses BPN project groupings (a derived cohort file is committed); `parcel_odds.py` needs the BPN parcel cache.
+>
+> **Correction, December 15, 2026: retired parcel accounts.** `project_starts.py` located each project through the
+> parcel account on its permits, then dropped projects with no location. When lots are merged the City retires the old
+> accounts, so 266 records (many of them finished buildings) were dropped. They are now located through the City's
+> address service, AIS (`analysis/ais.py`, cached in `data/ais_projects.csv`), which gives each address's current account,
+> point and census tract; the current account is swapped in before repeat records are merged. `zoning_conversion.py` and
+> `matched_control.py` had the smaller form of the same gap (missing census tracts) and now fill tracts the same way;
+> `zoning_conversion.py` also finds building permits filed under the new account (3 of 13 such projects had one, among
+> them 4245 Sansom St). The cohort grew from 1,214 to 1,454 projects. The overlay-wide gap fell from 14 points to 6, the
+> homes gap from 27 to 12, and the District 3 gap from 25 to 8; all now have ranges that include zero. University City
+> against the Center City core moved from 48 to 40 points and still excludes zero. The 2018 placebo (pretending MIN took
+> effect July 2018) now shows starts rising 83% inside MIN against 26% in comparable areas, up from 30% against 26%: the
+> restored projects show a boom in MIN areas just before the overlay.
 >
 > Two corrections made on November 24, 2026:
 >
@@ -30,17 +99,18 @@
 >
 > Boundary test, December 2026: the test now runs at 1,000, 1,500, 2,500 and 5,000 feet, with an outer-ring version that skips
 > the strip along the line, overall and by district (District 3's part of MIN is compared with the area nearest it, District 7's
-> likewise). Overall the gap grows with width (2 points at 1,500 feet, 19 at 2,500). In District 7 there is no gap at any width,
-> and the strip outside MIN fell as much as MIN did. In District 3 the gap is large and its range excludes zero beyond 1,500 feet.
+> likewise). After the December 15 correction, overall the gap is 3 points at 1,500 feet and 8 at 2,500 and 5,000. In District 7
+> there is no gap at any width because the strip outside MIN fell as much as MIN did: the whole area is in a slump, which is not the same as MIN neighborhoods doing well. In District 3 the gap is 22 to 29 points, but
+> its range includes zero at every width.
 > Comparison areas in this test are not price-matched and the counts are small.
 >
-> Rent calculator, December 2026: break-even rents are outputs of BPN's pro forma (the model and its assumptions are not
-> published); market rents are Zillow ZORI for October 2026; affordable rents are the City's 2026 gross limits less a 10%
+> Rent calculator, December 2026: break-even rents are outputs of BPN's pro forma (the model's code and assumptions are not public); market rents are Zillow ZORI for October 2026; affordable rents are the City's 2026 gross limits less a 10%
 > utility allowance. The earlier calculator used a different model's break-even band.
 >
-> Known weak points, all shown on the site: the overlay-wide gap in project starts could be chance; near the MIN boundary
-> the gap disappears; pre-2020 trends were not parallel; the District 7 range includes zero; projects that include new
-> construction alone give a smaller, less certain gap; renovations of existing apartment buildings count as projects.
+> Known weak points, all shown on the site: the overlay-wide gap in project starts, and the gap in each council district,
+> could be chance; near the MIN boundary the gap disappears; pre-2020 trends were not parallel (MIN areas boomed from 2018);
+> projects that include new construction alone show no gap; renovations of existing apartment buildings count as projects;
+> the site-by-site model finds a larger effect than the project count, and the two have not been reconciled.
 
 # MIN Overlay Impact Analysis — Methodology & Robustness
 
@@ -62,7 +132,7 @@ This document records how the analysis was built, every way we stress-tested it,
 
 **Dating: when did MIN actually apply?** The city's own rule (§14-533, confirmed in the 2024 MIR report) is that MIN attaches to projects whose **zoning-permit application was filed after July 18, 2022** — an *entitlement-date* trigger, not a building-permit date. We therefore date each project two ways and report both: by **building-permit date** (when construction was permitted) and by **entitlement date** (earliest development zoning permit at the parcel — the city's legal trigger). This distinction turns out to matter a great deal (§2).
 
-**Boundary vintages.** MIN's boundary was amended five times (Bills 210633-A, 220418, 230007, 240333, 250372). We reconstructed dated boundary vintages (`reconstruct_vintages.py`) and verified that **no amendment misclassifies a single project in the analysis** — the one substantive geometry change (Bill 230007's 54th→63rd El-corridor extension) contains one large project, entitled in 2020, i.e. pre-MIN regardless. Details in the boundary appendix.
+**Boundary vintages.** MIN's boundary was amended five times (Bills 210633-A, 220418, 230007, 240333, 250372). We reconstructed dated boundary vintages (`reconstruct_vintages.py`) and verified that **no amendment misclassifies a single project in the analysis** — the one substantive geometry change (Bill 230007's 54th→63rd L corridor extension) contains one large project, entitled in 2020, i.e. pre-MIN regardless. Details in the boundary appendix.
 
 **Reproduction gate.** Before changing anything, we confirmed the rebuilt pipeline reproduces the published legacy-window figures to the decimal: new-construction ≥10u DiD 27.7→8.7 inside / 6.8→4.6 outside; 64 lost permits (122 expected − 58 actual); per-project size estimators mean 60.4 / trimmed 46.6 / median 30.0. The machinery is faithful; what follows is about *interpretation*, not arithmetic.
 
@@ -174,3 +244,22 @@ A MIN amendment lets project-based vouchers count toward the affordability requi
 ## Reproduce
 
 `build_permits.py` (pull + spatial join) → `compute_stats.py {legacy|symmetric}` (DiD figures) → `classify_projects.py` (market-rate vs subsidized) → `pressure_test.py` (completions, unit-weighting, spillover, threshold) → `reconstruct_vintages.py` (boundary vintages). Independent cross-check: `analysis/r/min_did.R` (+ `_diag`, `_rush`). All intermediate CSVs in `analysis/data/`.
+
+> **Financing by year** (`financing_by_year.py`, December 15, 2026): homes in zoning permits for 10+ home projects inside
+> today's MIN boundary by calendar year, split into market rate, voluntary bonus (City 2025 Mixed Income Housing Program
+> Report), MIN-compliant (privately financed, filed on or after July 18, 2022) and tax credit or nonprofit (PHFA 9% awards
+> 2021-2025, HUD's LIHTC database new construction placed in service through 2024, and projects read by hand). No public
+> City DHCD production list (new construction and unoccupied rehab, complete or under construction) added December 15, 2026: it moved
+> 3701 Brown St (Triangle Senior, 2022) and 118-60 E Indiana Ave (the Mill, Impact Services, 2019) to nonprofit and found no
+> MIN-era tax-credit deals. PHFA has published no 2026 9% award list (latest: October 2025); 4% deals appear only in board agendas,
+> and the 41 agendas from 2023 to 2026, plus PAID agendas, list only rehab and preservation in Philadelphia (Mid City, Beury,
+> Mary Field, 801 Residence, Westpark, The Pavilion), none new construction in MIN. Recent tax-credit projects can still be missed.
+>
+> **Conversions** (`conversions.py`, `data/conversions_hand_read.csv`). 3,614 change-of-use permits that add housing were in scope;
+> 449 of 629 checked stated no unit count, so we read 159 by hand: the 76 counted at 10+ homes and 83 unknowns left after screening
+> (rules in the script), with every other permit and rental license on the parcel. Homes added = homes after minus homes before.
+> Confirmed 10+ homes: inside MIN before MIN 2 (47 homes), under MIN 0; comparable areas before 8 (332 homes), under MIN 6 (136).
+> Cannot tell from City records: 4 and 12 inside MIN, 28 and 33 in comparable areas (the City's current permit system records only
+> "Multi-Family"). Some inside-MIN unknowns are use permits on new buildings already counted (118 E Indiana, 4014 Ludlow,
+> 620 N 37th, 2009 N Howard). 508-14 S 42nd St may be +26 to +48. 4902-06 Chestnut St is listed among the 11-unit unknowns with its
+> prior use unknown.

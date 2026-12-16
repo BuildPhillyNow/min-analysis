@@ -22,6 +22,11 @@
    "high": 2526
   }
  },
+ "newBuildingFactor": {
+  "studio": 0.9345,
+  "one_br": 1.1232,
+  "two_br": 1.3834
+ },
  "newBuildingRent": {
   "studio": {
    "19133": 1392,

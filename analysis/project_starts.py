@@ -28,6 +28,11 @@ Inputs
                                          analysis/data/project_starts_cohort.csv is used.
   analysis/data/tract_prices_pre_min.csv written by matched_control.py
   City OPA table (Carto) for parcel location, tract and zoning.
+  City address service (AIS) for projects whose permit names a parcel account the City has
+  since retired, usually because lots were merged for the project. AIS gives the address's
+  current account (analysis/data/ais_projects.csv caches the lookups). Without this step
+  those projects had no location and dropped out: 266 records, most of them from before
+  2020, since older projects are likelier to have merged lots (fixed December 15, 2026).
 
 Run from the repo root:
   uv run --no-project --with shapely --with requests --with pandas --with numpy \
@@ -42,6 +47,8 @@ import pandas as pd
 import requests
 from shapely.geometry import Point, shape
 from shapely.prepared import prep
+
+from ais import ais_accounts
 
 HERE = Path(__file__).parent
 DATA = HERE / "data"
@@ -113,10 +120,27 @@ def load(gap_years=GAP_YEARS):
     d["opa"] = d.opa_number.astype(str).str.zfill(9)
     d = d[d.opa.str.fullmatch(r"\d{9}")]
     d["records"] = 1
+    # A permit can name a parcel account the City later retired (lots merged for the project).
+    # Swap in the address's current account from AIS, so the project is located and so it
+    # merges with other filings on the same parcel below.
+    o = opa_attrs(d.opa.unique())
+    gone = ~d.opa.isin(o.parcel_number[o.lng.notna()])
+    a = ais_accounts(d.address[gone].unique()).set_index("address")
+    d["retired_opa"] = np.where(gone, d.opa, None)
+    new = d.address.map(a.ais_opa).where(gone)
+    d.loc[new.notna(), "opa"] = new[new.notna()].astype(str).str.zfill(9)
     if gap_years is not None:
         d = collapse(collapse(d, "opa", gap_years), "address", gap_years)
     o = opa_attrs(d.opa.unique())
-    d = d.merge(o, left_on="opa", right_on="parcel_number", how="left").dropna(subset=["lng", "lat"])
+    d = d.merge(o, left_on="opa", right_on="parcel_number", how="left")
+    # Still no OPA row (an account AIS knows but the OPA extract lacks): use the AIS point and tract.
+    for c in ("lng", "lat", "census_tract"):
+        d[c] = pd.to_numeric(d[c], errors="coerce")
+    miss = d.lng.isna()
+    d.loc[miss, "lng"] = pd.to_numeric(d.address[miss].map(a.ais_lng), errors="coerce")
+    d.loc[miss, "lat"] = pd.to_numeric(d.address[miss].map(a.ais_lat), errors="coerce")
+    d.loc[miss, "census_tract"] = pd.to_numeric(d.address[miss].map(a.ais_tract), errors="coerce") / 100
+    d = d.dropna(subset=["lng", "lat"])
     d["census_tract"] = pd.to_numeric(d.census_tract, errors="coerce")
     t = pd.read_csv(DATA / "tract_prices_pre_min.csv").rename(columns={"ppsf": "tract_ppsf"})
     t["census_tract"] = pd.to_numeric(t.census_tract, errors="coerce")
@@ -126,6 +150,16 @@ def load(gap_years=GAP_YEARS):
     po, pc, pk, pcore, pgr = prep(orig), prep(cur), prep(corr), prep(core), prep(greater)
     pucd = prep(geom("ucd_boundary.geojson"))
     pts = [Point(x, y) for x, y in zip(d.lng, d.lat)]
+    # BPN's project table leaves council_district blank for some projects (13 in the cohort,
+    # 5 of them inside MIN after it took effect), which dropped them from the District 3 and
+    # District 7 results. Fill the blanks from the City's 2024 Council district map
+    # (analysis/data/council_districts_2024.geojson, ArcGIS Council_Districts_2024).
+    districts = [(int(f["properties"]["district"]), prep(shape(f["geometry"]).buffer(0)))
+                 for f in json.load(open(DATA / "council_districts_2024.geojson"))["features"]]
+    d["council_district"] = pd.to_numeric(d.council_district, errors="coerce")
+    blank = d.council_district.isna().to_numpy()
+    d.loc[blank, "council_district"] = [next((n for n, g in districts if g.contains(p)), np.nan)
+                                        for p, b in zip(pts, blank) if b]
     d["in_min_current"] = [pc.contains(p) for p in pts]
     d["in_min_original"] = [po.contains(p) for p in pts]
     d["in_corridor_2023"] = [pk.contains(p) for p in pts]
@@ -141,7 +175,10 @@ def load(gap_years=GAP_YEARS):
     d["new_res"] = d.work_types.fillna("").str.contains("New Residential")
     keep = ["project_id", "opa", "address", "start", "units", "stage", "origin_stage", "is_stalled", "work_types",
             "new_res", "council_district", "zoning", "lng", "lat", "census_tract", "tract_ppsf", "in_min_current",
-            "in_min_original", "in_corridor_2023", "in_cc_core", "in_cc_greater", "in_ucd", "dist_boundary_ft", "records"]
+            "in_min_original", "in_corridor_2023", "in_cc_core", "in_cc_greater", "in_ucd", "dist_boundary_ft", "records",
+            "retired_opa"]
+    # An account with an OPA record but no map location is not retired: blank it
+    d.loc[d.retired_opa.astype(str) == d.opa.astype(str), "retired_opa"] = None
     if gap_years == GAP_YEARS:
         d[keep].to_csv(cohort, index=False)
     return d[keep]

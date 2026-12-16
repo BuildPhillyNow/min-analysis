@@ -7,13 +7,13 @@
    "cohort": "2020-22 (before MIN)",
    "projects": 97,
    "units": 5820,
-   "ever_bp": 0.897,
-   "ever_bp_units": 0.896,
-   "bp_12m": 0.691,
+   "ever_bp": 0.907,
+   "ever_bp_units": 0.898,
+   "bp_12m": 0.701,
    "n_12m": 97,
-   "bp_18m": 0.763,
+   "bp_18m": 0.773,
    "n_18m": 97,
-   "bp_24m": 0.814,
+   "bp_24m": 0.825,
    "n_24m": 97
   },
   {
@@ -35,31 +35,31 @@
    "size": "10+ units",
    "group": "matched control",
    "cohort": "2020-22 (before MIN)",
-   "projects": 257,
-   "units": 14062,
-   "ever_bp": 0.879,
-   "ever_bp_units": 0.878,
-   "bp_12m": 0.646,
-   "n_12m": 257,
-   "bp_18m": 0.743,
-   "n_18m": 257,
-   "bp_24m": 0.782,
-   "n_24m": 257
+   "projects": 267,
+   "units": 14828,
+   "ever_bp": 0.876,
+   "ever_bp_units": 0.88,
+   "bp_12m": 0.644,
+   "n_12m": 267,
+   "bp_18m": 0.738,
+   "n_18m": 267,
+   "bp_24m": 0.779,
+   "n_24m": 267
   },
   {
    "size": "10+ units",
    "group": "matched control",
    "cohort": "2022-26 (under MIN)",
-   "projects": 166,
-   "units": 9184,
-   "ever_bp": 0.627,
-   "ever_bp_units": 0.689,
-   "bp_12m": 0.385,
-   "n_12m": 148,
-   "bp_18m": 0.489,
-   "n_18m": 133,
-   "bp_24m": 0.508,
-   "n_24m": 120
+   "projects": 172,
+   "units": 9360,
+   "ever_bp": 0.634,
+   "ever_bp_units": 0.693,
+   "bp_12m": 0.383,
+   "n_12m": 154,
+   "bp_18m": 0.482,
+   "n_18m": 139,
+   "bp_24m": 0.528,
+   "n_24m": 125
   },
   {
    "size": "10+ units",
@@ -82,13 +82,13 @@
    "cohort": "2022-26 (under MIN)",
    "projects": 267,
    "units": 16665,
-   "ever_bp": 0.629,
-   "ever_bp_units": 0.675,
+   "ever_bp": 0.637,
+   "ever_bp_units": 0.678,
    "bp_12m": 0.413,
    "n_12m": 235,
    "bp_18m": 0.512,
    "n_18m": 205,
-   "bp_24m": 0.556,
+   "bp_24m": 0.567,
    "n_24m": 180
   },
   {
@@ -125,31 +125,31 @@
    "size": "50+ units",
    "group": "matched control",
    "cohort": "2020-22 (before MIN)",
-   "projects": 84,
-   "units": 9655,
-   "ever_bp": 0.857,
-   "ever_bp_units": 0.873,
-   "bp_12m": 0.56,
-   "n_12m": 84,
-   "bp_18m": 0.679,
-   "n_18m": 84,
-   "bp_24m": 0.738,
-   "n_24m": 84
+   "projects": 86,
+   "units": 10190,
+   "ever_bp": 0.86,
+   "ever_bp_units": 0.88,
+   "bp_12m": 0.57,
+   "n_12m": 86,
+   "bp_18m": 0.686,
+   "n_18m": 86,
+   "bp_24m": 0.744,
+   "n_24m": 86
   },
   {
    "size": "50+ units",
    "group": "matched control",
    "cohort": "2022-26 (under MIN)",
-   "projects": 49,
-   "units": 6444,
-   "ever_bp": 0.571,
-   "ever_bp_units": 0.698,
-   "bp_12m": 0.318,
-   "n_12m": 44,
-   "bp_18m": 0.421,
-   "n_18m": 38,
-   "bp_24m": 0.444,
-   "n_24m": 36
+   "projects": 50,
+   "units": 6522,
+   "ever_bp": 0.58,
+   "ever_bp_units": 0.701,
+   "bp_12m": 0.333,
+   "n_12m": 45,
+   "bp_18m": 0.436,
+   "n_18m": 39,
+   "bp_24m": 0.459,
+   "n_24m": 37
   },
   {
    "size": "50+ units",
@@ -215,31 +215,31 @@
    "size": "units unknown",
    "group": "matched control",
    "cohort": "2020-22 (before MIN)",
-   "projects": 490,
+   "projects": 504,
    "units": 0,
-   "ever_bp": 0.431,
+   "ever_bp": 0.419,
    "ever_bp_units": null,
-   "bp_12m": 0.404,
-   "n_12m": 490,
-   "bp_18m": 0.416,
-   "n_18m": 490,
-   "bp_24m": 0.42,
-   "n_24m": 490
+   "bp_12m": 0.393,
+   "n_12m": 504,
+   "bp_18m": 0.405,
+   "n_18m": 504,
+   "bp_24m": 0.409,
+   "n_24m": 504
   },
   {
    "size": "units unknown",
    "group": "matched control",
    "cohort": "2022-26 (under MIN)",
-   "projects": 1045,
+   "projects": 1064,
    "units": 0,
-   "ever_bp": 0.307,
+   "ever_bp": 0.304,
    "ever_bp_units": null,
-   "bp_12m": 0.339,
-   "n_12m": 774,
-   "bp_18m": 0.382,
-   "n_18m": 644,
-   "bp_24m": 0.392,
-   "n_24m": 564
+   "bp_12m": 0.334,
+   "n_12m": 791,
+   "bp_18m": 0.375,
+   "n_18m": 661,
+   "bp_24m": 0.384,
+   "n_24m": 580
   },
   {
    "size": "units unknown",
@@ -275,32 +275,32 @@
  "bootstrap_18m_under_MIN": {
   "10+ units": {
    "inside": 0.419,
-   "control": 0.489,
+   "control": 0.482,
    "n_inside": 43,
-   "n_control": 133,
+   "n_control": 139,
    "gap_ci95": [
-    -0.146,
-    0.298
+    -0.17,
+    0.26
    ]
   },
   "50+ units": {
    "inside": 0.545,
-   "control": 0.421,
+   "control": 0.436,
    "n_inside": 11,
-   "n_control": 38,
+   "n_control": 39,
    "gap_ci95": [
-    -0.439,
-    0.332
+    -0.456,
+    0.258
    ]
   },
   "units unknown": {
    "inside": 0.182,
-   "control": 0.382,
+   "control": 0.375,
    "n_inside": 77,
-   "n_control": 644,
+   "n_control": 661,
    "gap_ci95": [
-    0.065,
-    0.305
+    0.074,
+    0.308
    ]
   }
  }

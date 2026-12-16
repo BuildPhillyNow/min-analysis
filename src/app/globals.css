@@ -5,17 +5,53 @@
   --color-bpn-green-dark: #006B3E;
   --color-bpn-cream: #EAE7E4;
   --color-bpn-card: #F5F3F1;
-  --color-bpn-dark: #1a1a2e;
-  --color-min-red: #c0392b;
-  --color-min-red-dark: #962d22;
-  --color-min-red-light: #fdf2f2;
+  /* BPN brand kit (tokens/brand.css): ink ground, brick for MIN, series blue/ochre/plum */
+  --color-bpn-dark: #141A17;
+  --color-bpn-muted: #5c5853;
+  --color-bpn-blue: #3566B0;
+  --color-bpn-ochre: #C0841A;
+  --color-bpn-ochre-dark: #8A5E12;
+  --color-bpn-plum: #8E4FA5;
+  --color-min-red: #931010;
+  --color-min-red-dark: #6E0C0C;
+  --color-min-red-light: #F6EBEA;
+  --color-min-red-on-ink: #E5604D;
+  /* report chrome, matching buildphillynow.org/research (Housing Pipeline site.css) */
+  --color-bpn-ink: #1a1a1a;
+  --color-bpn-border: #d8d4cf;
+  --color-bpn-logo-gray: #b9b1a7;
 
-  --font-display: var(--font-outfit), system-ui, sans-serif;
-  --font-body: var(--font-dm-sans), system-ui, sans-serif;
+  --font-display: var(--font-brother), var(--font-jakarta), system-ui, sans-serif;
+  --font-body: var(--font-jakarta), system-ui, sans-serif;
 }
 
 /* Offset anchor jumps so section headers clear the sticky nav (h-16 = 4rem). */
 html {
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6.5rem;
   scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bpn-cream);
+  color: var(--color-bpn-ink);
+}
+
+/* Chart and table cards, as on buildphillynow.org reports: card ground with the gray
+   BPN icon in the corner, so a phone screenshot carries the brand. */
+.bpn-card {
+  position: relative;
+  background: var(--color-bpn-card);
+  border-radius: 8px;
+  padding: 16px 18px 40px;
+}
+.bpn-card::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  width: 38px;
+  height: 23px;
+  background: var(--color-bpn-logo-gray);
+  -webkit-mask: url("/images/bpn-icon-black.svg") center / contain no-repeat;
+  mask: url("/images/bpn-icon-black.svg") center / contain no-repeat;
 }
