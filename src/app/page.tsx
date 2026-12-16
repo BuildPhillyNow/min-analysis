@@ -453,10 +453,17 @@ export default function HomePage() {
           the mandate as free, or waiting to see.
         </p>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
-          Portland shows what paying does. Its 2017 mandate, with little funding behind it, pushed developers to build
-          just under the 20-home threshold, and after the City and Multnomah County expanded a ten-year property tax
-          exemption in 2024, that behavior returned to normal. In March 2026 Oregon passed SB 1521, which requires
-          inclusionary mandates in the Portland area to be fully paid for.
+          Portland shows what paying does. Its 2017 mandate came with only a modest property tax break, and the share of
+          projects built just under the 20-home threshold doubled to almost half. After the City and Multnomah County expanded the ten-year property tax
+          exemption in 2024, that share returned to normal. Sightline reports that the underfunded program likely slowed
+          building from 2017 to 2024, though not that building has since recovered. In March 2026 Oregon passed SB 1521
+          (Senate 21&ndash;6, House 32&ndash;21), which bars underfunded inclusionary mandates in the Portland area and
+          requires them to be fully offset. Supporters ran from the Community Alliance of Tenants to the Portland Metro
+          Chamber, and Portland City Councilor Mitch Green, who is affiliated with the Democratic Socialists of America,
+          backed it, saying unfunded programs produce &ldquo;19 units instead of 20.&rdquo; Sightline Institute:{" "}
+          <a href="https://www.sightline.org/2025/11/25/portlands-inclusionary-zoning-program-is-finally-performing-new-data-suggests/" className="underline" target="_blank" rel="noopener noreferrer">Portland&rsquo;s program is performing</a>
+          {" "}and{" "}
+          <a href="https://www.sightline.org/2026/03/05/oregons-new-path-to-inclusionary-housing-fully-funded-and-flexible/" className="underline" target="_blank" rel="noopener noreferrer">Oregon&rsquo;s new path</a>.
         </p>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
           The cost can be estimated. Renting a new 2-bedroom at MIN&rsquo;s 40% of AMI instead of at market takes roughly{" "}
