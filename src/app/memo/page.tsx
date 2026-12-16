@@ -75,7 +75,7 @@ export default function MemoPage() {
             <span>March 2026, revised December 2026</span>
             <span className="font-bold">RE:</span>
             <span>
-              The Mixed Income Neighborhoods Overlay: Housing Proposals, Affordable
+              Philadelphia&rsquo;s Mixed Income Neighborhoods Overlay: Housing Proposals, Affordable
               Units and Recommendations for Reform
             </span>
           </div>

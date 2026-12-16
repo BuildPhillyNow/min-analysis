@@ -153,6 +153,28 @@ const MAP: Faq[] = [
     ),
   },
   {
+    id: "origin",
+    q: "Who wrote MIN, and what do they say now?",
+    a: (
+      <p>
+        Councilmember Jamie Gauthier wrote the original law in tandem with then-Councilmember María Quiñones-Sánchez, and
+        Council passed it on Dec. 16, 2021. In January 2023 the Inquirer reported that Quiñones-Sánchez, by then a
+        mayoral candidate, had since expressed reservations because she feared it had depressed development in her
+        district (
+        <a
+          href="https://www.inquirer.com/real-estate/housing/zoning-jamie-gauthier-affordable-housing-20230119.html"
+          className="text-bpn-green-dark underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Inquirer, Jan. 19, 2023
+        </a>
+        ). The same story reported that developers argued MIN had chilled development in West Philadelphia, and that
+        Gauthier defended it.
+      </p>
+    ),
+  },
+  {
     id: "districts",
     q: "Why are parts of Districts 4 and 8 in MIN?",
     a: (
@@ -192,7 +214,7 @@ const FaqPage = () => (
   <>
     <PageHero
       title="MIN: Questions and Answers"
-      subtitle="The finer points of the Mixed Income Neighborhoods overlay: what it requires, who is exempt, how it interacts with other zoning bonuses, and every bill that has changed it."
+      subtitle="The finer points of Philadelphia&rsquo;s Mixed Income Neighborhoods overlay: what it requires, who is exempt, how it interacts with other zoning bonuses, and every bill that has changed it."
     />
     <PageSection heading="What it requires">
       <FaqGroup items={REQUIREMENTS} />

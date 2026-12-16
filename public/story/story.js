@@ -70,7 +70,7 @@
     {
       id: "overlay", k: "The rule",
       h: "Where MIN applies",
-      body: `<p>The Mixed Income Neighborhoods overlay took effect on July 18, 2022. Inside it, a development of 10 or more homes
+      body: `<p>Philadelphia&rsquo;s Mixed Income Neighborhoods overlay took effect on July 18, 2022. Inside it, a development of 10 or more homes
         must make 20% of them affordable: rentals to households earning up to 40% of the area median income, homes for sale up
         to 60%. At least 15% must be built on site. The ordinance provides no money toward those homes.</p>
         <p>It started at ${fmt(N.acres2022)} acres in parts of Council Districts 3 and 7. In April 2023 Council added the
