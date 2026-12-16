@@ -14,11 +14,11 @@ export const TocGateChart = () => {
       <p className="text-[13px] text-bpn-muted mt-1 mb-4">
         Underused lots within a quarter mile of the station.
       </p>
-      <div className="space-y-2">
+      <div className="divide-y divide-bpn-border/70 border-y border-bpn-border/70">
         {rows.map((s) => (
-          <div key={s.name} className="grid grid-cols-[8.5rem_1fr_3rem] sm:grid-cols-[13rem_1fr_3.5rem] items-center gap-3">
-            <span className="text-[13px] text-bpn-ink leading-tight">{s.name}</span>
-            <div className="relative h-4 bg-[#E4E0DB]">
+          <div key={s.name} className="grid grid-cols-[9rem_1fr_2.75rem] sm:grid-cols-[14rem_1fr_3.5rem] items-center gap-3 h-10">
+            <span className="text-[13px] text-bpn-ink leading-[1.15]">{s.name}</span>
+            <div className="relative h-5 bg-[#E4E0DB]">
               <div className="absolute inset-y-0 left-0 bg-min-red" style={{ width: `${share(s)}%` }} />
             </div>
             <span className="text-[13px] font-bold text-bpn-ink text-right tabular-nums">{share(s)}%</span>

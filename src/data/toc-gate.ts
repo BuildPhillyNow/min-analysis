@@ -9,7 +9,7 @@ export type TocStation = { name: string; allowed: number; behind: number };
 export const TOC_STATIONS: TocStation[] = [
   { name: "46th Street", allowed: 3527, behind: 3527 },
   { name: "52nd Street", allowed: 1436, behind: 1412 },
-  { name: "Frankford Transportation Center", allowed: 1981, behind: 1860 },
+  { name: "Frankford Transit Center", allowed: 1981, behind: 1860 },
   { name: "56th Street", allowed: 3984, behind: 3652 },
   { name: "Berks", allowed: 1016, behind: 907 },
   { name: "60th Street", allowed: 1329, behind: 735 },
