@@ -39,7 +39,8 @@
       <div style="display:grid;grid-template-columns:1fr 44px;gap:2px 6px;align-items:center">
       <span style="height:8px;width:${(r.homesBefore / hMax) * 100}%;background:#b9b1a7"></span><span>${fmt(r.homesBefore)}</span>
       <span style="height:8px;width:${(r.homesUnder / hMax) * 100}%;min-width:${r.homesUnder ? 2 : 0}px;background:${C.min}"></span><span><b>${fmt(r.homesUnder)}</b></span></div></div>`;
-  const hoodBars = hRows.map(hRow).join("");
+  const chg = (b, u) => (b ? `${u < b ? "&minus;" : "+"}${Math.abs(Math.round((u / b - 1) * 100))}%` : "&ndash;");
+  const hoodBars = `<table class="gap" style="font-size:13.5px"><tr><th></th><th>2016&ndash;20</th><th>2022&ndash;26</th><th>Change</th></tr>${hRows.map((r) => `<tr><td>${r.name}</td><td>${fmt(r.homesBefore)}</td><td><b>${fmt(r.homesUnder)}</b></td><td style="color:${r.homesUnder < r.homesBefore ? C.min : "inherit"};font-weight:700">${chg(r.homesBefore, r.homesUnder)}</td></tr>`).join("")}</table>`;
   const hUC = H.rows.find((r) => r.name === "University City");
   // Self-finance line and /TOC stations (data.js: N.fin, N.toc, M.tocStations)
   const F = N.fin, F2 = F.two_br, T = N.toc;
@@ -50,7 +51,7 @@
       <span style="position:relative;height:11px"><span style="position:absolute;left:${(F2.low / RMAX) * 100}%;width:${((F2.high - F2.low) / RMAX) * 100}%;top:-3px;bottom:-3px;background:rgba(147,16,16,.15);border-left:1px solid rgba(147,16,16,.5);border-right:1px solid rgba(147,16,16,.5)"></span>
       <span style="position:absolute;left:0;top:0;bottom:0;width:${(q.rent / RMAX) * 100}%;background:#b9b1a7"></span></span>
       <span>$${fmt(q.rent)}</span></div>`;
-  const rentBars = F2.zips.map(rentRow).join("");
+  const rentBars = `<table class="gap" style="font-size:13.5px"><tr><th>Neighborhood</th><th>New 2-bedroom rent</th><th>Short of the line</th></tr>${F2.zips.map((q) => `<tr><td>${q.hood}</td><td>$${fmt(q.rent)}</td><td style="color:${C.min};font-weight:700">$${fmt(Math.max(F2.low - q.rent, 0))}</td></tr>`).join("")}</table>`;
   const short = (r) => Math.max(F2.low - r.rent2, 0);
   const sRows = hBig.filter((r) => r.rent2).sort((a, b) => short(a) - short(b));
   const sRow = (r) => `<div style="font-size:11.5px;margin-bottom:5px"><div style="display:flex;justify-content:space-between;gap:6px">
@@ -160,20 +161,6 @@
       layers: ["overlay-faint", "now"],
     },
     {
-      id: "uc", k: "The sharpest drop",
-      h: "Where MIN bites",
-      big: `${hUC.projectsBefore} → ${hUC.projectsUnder}`, bigClass: "min",
-      bigLabel: "projects of 10+ homes zoned in University City, four years before MIN and four years after it",
-      body: `<p>The drop is uneven. Homes in zoning permits for projects of 10+, <span style="color:#8a847c">2016&ndash;20</span>
-        against <b style="color:${C.min}">2022&ndash;26</b>:</p>
-        <div style="margin:8px 0 10px">${hoodBars}</div>
-        <p>Comparable areas fell <b>${Math.abs(Math.round(H.comparison.homesChg))}%</b>. Plain counts; most neighborhoods are too small
-        for a statistical range.</p>`,
-      legend: [["fill", C.min, "Fell more than comparable areas"], ["fill", "#b9b1a7", "Fell less, or grew"]],
-      view: { center: [-75.175, 39.968], zoom: 11.6 },
-      layers: ["overlay-faint", "hoods"],
-    },
-    {
       id: "line", k: "The break-even",
       h: "No MIN neighborhood rents high enough for the mandate to pay for itself",
       big: `${F2.clear} of ${F2.zips.length}`, bigClass: "min",
@@ -181,20 +168,8 @@
       body: `<p>MIN comes with no public money, so a building pays for the affordable homes out of its market-rate homes. With 20% of
         homes at 40% of area median income, a new 2-bedroom has to rent for about <b>${line("two_br")}</b> a month, against an
         affordable rent of <b>$${fmt(F2.aff)}</b>. What a new 2-bedroom rents for, by ZIP code:</p>
-        <div style="display:flex;flex-direction:column;gap:5px;margin:10px 0 8px">${rentBars}</div>
-        <p class="note">Shaded band: the rent MIN needs, across land costs. One typical building, not a forecast for any site.</p>`,
-      legend: [["fill", C.ochre, "Under $150 a month short"], ["fill", "#d98b84", "$150 to $500 short"], ["fill", C.min, "More than $500 short"]],
-      view: { center: [-75.175, 39.968], zoom: 11.6 },
-      layers: ["overlay-faint", "hoods-short"],
-    },
-    {
-      id: "short", k: "Distance to the line",
-      h: "Distance from the line does not sort the neighborhoods",
-      body: `<p>East Kensington and West Kensington come within <b>$${fmt(hShort("19125"))}</b> and <b>$${fmt(hShort("19122"))}</b> a month of the line.
-        The university neighborhoods are <b>$${fmt(hShort("19104"))}</b> short. Frankford, the furthest at <b>$${fmt(hShort("19124"))}</b>, gained
-        projects. Homes in zoning permits, <span style="color:#8a847c">2016&ndash;20</span> against <b style="color:${C.min}">2022&ndash;26</b>:</p>
-        <div style="margin:8px 0 10px">${shortBars}</div>
-        <p class="note">Short: the distance between a new 2-bedroom&rsquo;s market rent in the neighborhood&rsquo;s main ZIP code and the low end of the band. Plain counts.</p>`,
+        ${rentBars}
+        <p class="note">Short of the line: the gap to the low end of the rent MIN needs, which varies with land cost. One typical building, not a forecast for any site.</p>`,
       legend: [["fill", C.ochre, "Under $150 a month short"], ["fill", "#d98b84", "$150 to $500 short"], ["fill", C.min, "More than $500 short"]],
       view: { center: [-75.175, 39.968], zoom: 11.6 },
       layers: ["overlay-faint", "hoods-short"],
