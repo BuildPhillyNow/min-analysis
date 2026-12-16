@@ -88,7 +88,7 @@ export default function HomePage() {
         ]}
       >
           <p className="font-(family-name:--font-display) text-[20px] md:text-[26px] leading-snug text-bpn-ink max-w-[30ch] mb-8">
-            The Mixed Income Neighborhoods overlay, July 2022 to December 2026: what it built, what it held back, and what it would cost to fix.
+            Philadelphia&rsquo;s Mixed Income Neighborhoods overlay, July 2022 to December 2026: what it built, what it held back, and what it would cost to fix.
           </p>
           <p className="text-[18px] leading-relaxed max-w-[60ch] mb-3">
             MIN was meant to produce affordable housing through private development. In four years it has produced{" "}
@@ -116,7 +116,7 @@ export default function HomePage() {
       {/* 0.5 — WHAT IS MIN */}
       <PageSection id="what" background="cream" kicker="Background" heading="What is MIN?">
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4 max-w-3xl">
-          The Mixed Income Neighborhoods overlay (/MIN, Zoning Code §14-533) took effect on July 18, 2022. Inside it,
+          Philadelphia&rsquo;s Mixed Income Neighborhoods overlay (/MIN, Zoning Code §14-533) took effect on July 18, 2022. Inside it,
           any project that develops 10 or more homes must make 20% of them affordable: rentals to households earning
           up to 40% of the area median income, homes for sale up to 60%. At least 15% must be on site. The ordinance
           provides no money toward those units.
