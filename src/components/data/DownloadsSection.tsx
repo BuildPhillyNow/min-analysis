@@ -3,6 +3,10 @@ import { Note, Prose, SectionHead, SubHead, TextLink } from "./DataParts";
 
 const EXTRA_FILES = [
   { name: "comparable_tracts.csv", description: "The census tracts we treat as comparable areas, with each tract's median home sale price per square foot and sale count, July 2016 to July 2020." },
+  { name: "zoning_projects_cleaned.csv", description: "The cleaned list of zoning permits for housing projects of 10+ homes that the main measure above is built from: homes checked against the zoning text, repeat permits for one site merged, extensions merged, non-housing dropped." },
+  { name: "zoning_projects_map.csv", description: "The projects on the year-by-year maps and the story map: zoning approval since July 18, 2022 inside MIN, with the date of each project's first later building permit and whether it has a certificate of occupancy." },
+  { name: "toc_stations_mfl.csv", description: "The 13 Market-Frankford Line stations: homes allowed on underused lots near each, and how many of those are inside MIN." },
+  { name: "neighborhoods_min.csv", description: "MIN neighborhoods: projects of 10+ homes zoned in the four years before MIN and the four years under it, the share of each inside MIN, and the monthly rent shortfall for a new 2-bedroom to reach the low end of the self-financing range." },
   { name: "conversions_hand_read.csv", description: "Every change-of-use permit we read by hand, with the evidence for the count of homes it added." },
 ];
 
