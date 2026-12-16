@@ -12,6 +12,7 @@ import { ProductionDeclineChart } from "@/components/ProductionDeclineChart";
 import { FinancingByYearChart } from "@/components/FinancingByYearChart";
 import { FilingTimelineChart } from "@/components/FilingTimelineChart";
 import { ShareByYearChart } from "@/components/ShareByYearChart";
+import { SelfFinanceTable } from "@/components/SelfFinanceTable";
 import { SpikyPermitsChart } from "@/components/SpikyPermitsChart";
 import HOODS from "@/data/generated/min-neighborhoods.json";
 import { UNIT_LOSS, MIN_PIPELINE, INSIDE_MIN_BUILT } from "@/data/min-stats";
@@ -357,6 +358,12 @@ export default function HomePage() {
           The dial below shows where each MIN neighborhood lands, for any mandate you set.
         </p>
         <SubsidyDial />
+        <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mt-6 mb-4">
+          The table shows the same test at other settings. The voluntary bonus does not ask for what MIN asks: half the
+          share of homes (10% against 20%) at shallower affordability (50% or 60% of area median income against 40%),
+          with extra floor area on top. The deeper and larger the requirement, the higher the rent a new building needs.
+        </p>
+        <SelfFinanceTable />
       </PageSection>
 
       {/* 4 — Q4 */}
@@ -371,6 +378,7 @@ export default function HomePage() {
             ["Affordable units built, since 2017", fmt(CUMULATIVE_COMPARISON.mihb.affordableCreated), fmt(CUMULATIVE_COMPARISON.min.affordableDelivered)],
             ["Contributed to the Housing Trust Fund", CUMULATIVE_COMPARISON.mihb.revenueLabel, CUMULATIVE_COMPARISON.min.revenueLabel],
             ["Mechanism", "Extra floor area in exchange for affordable units or a payment", "20% at 40% AMI required, no subsidy"],
+            ["Share and depth", "10% of homes at 50% or 60% AMI", "20% of homes at 40% AMI"],
             ["Fee-in-lieu option", "Available by right", "Last 5 of 20 points only, by waiver"],
           ]}
         />

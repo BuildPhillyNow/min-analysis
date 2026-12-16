@@ -248,7 +248,7 @@
         <tr><td>1 bedroom</td><td>$${fmt(N.subsidyByBed.one_br)}</td><td><b>$${fmt(N.subsidyByBed.one_br * 12)}</b></td></tr>
         <tr><td>2 bedrooms</td><td>$${fmt(N.subsidyByBed.two_br)}</td><td><b>$${fmt(N.subsidyByBed.two_br * 12)}</b></td></tr></table>
         <p>The City can pay that difference, as Portland now does with tax exemptions, or drop the requirement. In four years
-        MIN has produced <b>${N.minAffordable}</b> affordable homes; the voluntary bonus, which pays for itself with extra floor
+        MIN has produced <b>${N.minAffordable}</b> affordable homes; the voluntary bonus, which asks for 10% of homes at 50% or 60% of area median income and adds floor
         area, has produced <b>${N.bonusAffordable}</b> citywide since 2017.</p>
         <div class="calc" id="calc">
           <div class="calc-h">What would it cost the City?</div>
