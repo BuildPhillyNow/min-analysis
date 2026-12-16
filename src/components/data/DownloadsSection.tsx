@@ -19,8 +19,8 @@ const SOURCES = [
 
 const FileRow = ({ name, description, rows, cols, earlier }: { name: string; description: string; rows?: number; cols?: number | null; earlier?: boolean }) => (
   <div className="bpn-card !pb-4 flex items-start justify-between gap-4 !rounded-none border border-bpn-border">
-    <div>
-      <div className="font-mono text-[13px] font-semibold text-bpn-ink">
+    <div className="min-w-0">
+      <div className="font-mono text-[13px] font-semibold text-bpn-ink break-all">
         {name}
         {earlier && <span className="ml-2 text-[10px] font-bold uppercase tracking-[0.1em] text-bpn-muted border border-bpn-border px-1.5 py-0.5 align-middle">Earlier analysis</span>}
       </div>
