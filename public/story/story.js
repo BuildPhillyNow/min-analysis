@@ -406,9 +406,10 @@
       const xy = M[s.view.fit].features.map((f) => f.geometry.coordinates);
       const lo = [Math.min(...xy.map((c) => c[0])), Math.min(...xy.map((c) => c[1]))];
       const hi = [Math.max(...xy.map((c) => c[0])), Math.max(...xy.map((c) => c[1]))];
-      map.fitBounds([lo, hi], { padding: mobile ? 40 : 110, maxZoom: 14, duration });
+      map.fitBounds([lo, hi], { padding: mobile ? { top: 50, bottom: 80, left: 44, right: 54 } : 110, maxZoom: 14, duration });
     } else {
-      map.flyTo({ ...s.view, zoom: s.view.zoom - (mobile ? 0.8 : 0), duration });
+      if (mobile) map.fitBounds([[-75.262, 39.925], [-75.045, 40.048]], { padding: { top: 14, bottom: 70, left: 14, right: 14 }, maxZoom: 12.6, duration });
+      else map.flyTo({ ...s.view, duration });
     }
   };
 
