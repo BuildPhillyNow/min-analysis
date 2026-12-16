@@ -70,9 +70,9 @@
     {
       id: "overlay", k: "The rule",
       h: "Where MIN applies",
-      body: `<p>Philadelphia&rsquo;s Mixed Income Neighborhoods overlay took effect on July 18, 2022. Inside it, a development of 10 or more homes
-        must make 20% of them affordable: rentals to households earning up to 40% of the area median income, homes for sale up
-        to 60%. At least 15% must be built on site. The ordinance provides no money toward those homes.</p>
+      body: `<p>Philadelphia&rsquo;s Mixed Income Neighborhoods overlay took effect on July 18, 2022. Any development of 10 or more homes inside it
+        must make 20% of them affordable: rentals for households earning up to 40% of area median income, homes for sale up
+        to 60%. At least 15% must be built on site. The ordinance provides no money for them.</p>
         <p>It started at ${fmt(N.acres2022)} acres in parts of Council Districts 3 and 7. In April 2023 Council added the
         corridor from 54th to 63rd Street, another ${fmt(N.acres2023)} acres.</p>`,
       legend: [["fill", C.min, "MIN, July 2022"], ["fill", "#d98b84", "Added April 2023"], ["line", "#1a1a1a", "Council Districts 3 and 7"]],
@@ -85,9 +85,8 @@
       big: String(N.minAffordable), bigLabel: "affordable homes under MIN&rsquo;s requirement, July 2022 to 2025",
       body: `<p>Four buildings have been finished under MIN, all in Kensington and Frankford. The City&rsquo;s 2025 Mixed
         Income Housing Program Report counts ${N.minAffordable} MIN affordable homes in them.</p>
-        <p>Two of the four, 300&ndash;10 W Norris St and 2520 N Front St, also earned the City&rsquo;s voluntary density bonus, and the City&rsquo;s report lists both as met with on-site
-        affordable homes. MIN bars counting the same homes twice: the bonus applies only to affordable homes beyond the ones MIN requires (&sect;14-533(8)). The report gives one
-        affordable total for each of those buildings and does not say how many homes came from each program.</p>
+        <p>Two of the four, 300&ndash;10 W Norris St and 2520 N Front St, also earned the City&rsquo;s voluntary density bonus. MIN bars counting the same homes twice: the bonus applies only to affordable homes beyond the ones MIN requires (&sect;14-533(8)). The City&rsquo;s report lists both buildings as met with on-site
+        affordable homes and gives one affordable total for each, without saying how many came from each program.</p>
         <ol class="al">${delivered.map((d) => `<li><b>${d.n}</b><span>${d.a}</span><em>${d.u} homes, ${d.aff} affordable &middot; ${d.prog} &middot; finished ${String(d.co).slice(0, 4)}</em></li>`).join("")}</ol>`,
       bigClass: "",
       view: { fit: "delivered" },
@@ -264,8 +263,8 @@
     {
       id: "act", k: "What the evidence supports",
       h: "Pay for it, or drop it",
-      body: `<p>Whether or not MIN is what slowed private building, it has produced <b>${N.minAffordable}</b> affordable homes in four years, so keeping it unchanged buys neither housing nor affordability.</p>
-        <p>The City has two ways to make it work: <b>pay for the affordable homes</b>, or <b>drop the requirement</b>. The evidence does not support treating the mandate as free, or waiting to see.</p>
+      body: `<p>Whether or not MIN is what slowed private building, it has produced <b>${N.minAffordable}</b> affordable homes in four years, so leaving it unchanged buys neither housing nor affordability.</p>
+        <p>The City can <b>pay for the affordable homes</b> or <b>drop the requirement</b>. The evidence does not support treating the mandate as free, or waiting to see.</p>
         <p><b>Portland tried paying.</b> Its 2017 mandate came with only a modest property tax break, and the share of projects built just under the 20-home threshold doubled to almost half. After the City and Multnomah County expanded the ten-year tax exemption in 2024, that share returned to normal. In March 2026 Oregon passed SB 1521 (Senate 21&ndash;6, House 32&ndash;21), which bars underfunded inclusionary mandates in the Portland area. Backers ranged from tenant groups to the Portland Metro Chamber. Sightline Institute: <a href="https://www.sightline.org/2025/11/25/portlands-inclusionary-zoning-program-is-finally-performing-new-data-suggests/" target="_blank" rel="noopener">Portland&rsquo;s program is performing</a> and <a href="https://www.sightline.org/2026/03/05/oregons-new-path-to-inclusionary-housing-fully-funded-and-flexible/" target="_blank" rel="noopener">Oregon&rsquo;s new path</a>.</p>
         <p class="note">The full analysis, the tests and their limits, every number and the data files are on the other pages.</p>
         <p><a href="/">Read the analysis</a> &middot; <a href="/data/">Data and downloads</a> &middot; <a href="/memo/">Memo</a></p>`,
