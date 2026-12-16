@@ -264,7 +264,7 @@ export default function HomePage() {
         <SubHead>Many projects zoned, few finished, and fewer starting</SubHead>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
           Of the <strong>{MAPY.at(-1)!.total} projects</strong> of 10 or more homes (
-          {fmt(MAPY.at(-1)!.totalHomes)} homes) zoned inside MIN since it took effect, <strong>{MAPY.at(-1)!.completed} are
+          {fmt(MAPY.at(-1)!.totalHomes)} homes) with zoning approval inside MIN since it took effect, <strong>{MAPY.at(-1)!.completed} are
           finished</strong> ({MAPY.at(-1)!.completedHomes} homes). Newly zoned projects there fell from{" "}
           <strong>{MAPY[0].newZoning}</strong> ({fmt(MAPY[0].newZoningHomes)} homes) in MIN&rsquo;s first year to{" "}
           <strong>{MAPY.at(-2)!.newZoning}</strong> ({fmt(MAPY.at(-2)!.newZoningHomes)} homes) in its fourth.

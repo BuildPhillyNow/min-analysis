@@ -108,7 +108,7 @@ export const MinMap = () => {
         Projects keep getting approved, but only {allDone} of {allInside.length} are finished
       </div>
       <div className="text-xs text-bpn-muted mb-3">
-        Projects of 10+ homes zoned inside MIN since it took effect. Pick a year. Circles are projects of 10+ homes, sized by homes, shown at their status at the end of that year; only
+        Projects of 10+ homes with zoning approval inside MIN since it took effect. Pick a year. Circles are projects of 10+ homes, sized by homes, shown at their status at the end of that year; only
         completed ones are solid. Counts are all inside MIN, except where marked.
       </div>
 
