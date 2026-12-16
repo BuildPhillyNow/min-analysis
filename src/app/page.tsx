@@ -95,10 +95,10 @@ export default function HomePage() {
             <strong>{UNIT_LOSS.affordableUnitsProduced} affordable units</strong>.
           </p>
           <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[62ch] mb-7">
-            The open question is whether it is also holding back private building, or whether the slump since 2022 would
-            have happened anyway. We count projects of 10 or more homes when they get their zoning permit. Homes in those
-            permits fell {drop(Z.main.units.insideChg)} inside MIN and {drop(Z.main.units.controlChg)} in comparable parts
-            of the city. The drop is concentrated in West Philadelphia, University City above all.
+            The open question is whether MIN is also holding back private building, or whether the slump since 2022 would
+            have happened anyway. Counting homes in zoning permits for projects of 10 or more, MIN areas fell{" "}
+            {drop(Z.main.units.insideChg)} and comparable parts of the city {drop(Z.main.units.controlChg)}. The drop is
+            concentrated in West Philadelphia, University City above all.
           </p>
           <StatTiles
             tiles={[
@@ -116,10 +116,10 @@ export default function HomePage() {
       {/* 0.5 — WHAT IS MIN */}
       <PageSection id="what" background="cream" kicker="Background" heading="What is MIN?">
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4 max-w-3xl">
-          Philadelphia&rsquo;s Mixed Income Neighborhoods overlay (/MIN, Zoning Code §14-533) took effect on July 18, 2022. Inside it,
-          any project that develops 10 or more homes must make 20% of them affordable: rentals to households earning
-          up to 40% of the area median income, homes for sale up to 60%. At least 15% must be on site. The ordinance
-          provides no money toward those units.
+          Philadelphia&rsquo;s Mixed Income Neighborhoods overlay (/MIN, Zoning Code §14-533) took effect on July 18, 2022. Any project of
+          10 or more homes inside it must make 20% of them affordable: rentals for households earning up to 40% of area
+          median income, homes for sale up to 60%. At least 15% must be on site. The ordinance provides no money for
+          them.
         </p>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch]">
           It covers West Philadelphia and University City, Kensington and Fairhill, Frankford, part of Hunting Park, and lots near the L in Council District 7. Council has amended it seven times and
@@ -134,12 +134,11 @@ export default function HomePage() {
       {/* 1 — Q1 */}
       <PageSection id="q1" kicker="Question 1" heading="Is MIN producing affordable housing?">
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
-          Since taking effect in July 2022, MIN has produced{" "}
-          <strong>{MIN_PIPELINE.delivered.affordableUnits} affordable units</strong> across{" "}
-          {MIN_PIPELINE.delivered.projects} completed developments, per the City&rsquo;s 2025 Mixed Income
-          Housing Program Report. Of the {MIH_2025_REPORT.affordableSince2017} affordable units the whole
-          mixed-income program (voluntary bonus included) has created citywide since 2017, MIN accounts for{" "}
-          {MIH_2025_REPORT.minAffordable}. The most recent completion in the City&rsquo;s records was in {INSIDE_MIN_BUILT.lastCompletion}.
+          Since July 2022, MIN has produced{" "}
+          <strong>{MIN_PIPELINE.delivered.affordableUnits} affordable units</strong> in{" "}
+          {MIN_PIPELINE.delivered.projects} completed developments, according to the City&rsquo;s 2025 Mixed Income
+          Housing Program Report. That is {MIH_2025_REPORT.minAffordable} of the {MIH_2025_REPORT.affordableSince2017}{" "}
+          affordable units the whole mixed-income program, voluntary bonus included, has created citywide since 2017. The most recent completion in the City&rsquo;s records was in {INSIDE_MIN_BUILT.lastCompletion}.
         </p>
         <Callout variant="info" title="Approved, not built">
           <p>
@@ -153,16 +152,16 @@ export default function HomePage() {
       {/* 2 — Q2 */}
       <PageSection id="q2" background="cream" kicker="Question 2" heading="Is it holding back private development?">
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
-          MIN applies only to zoning applications filed on or after July 18, 2022, so we count projects when they get
-          their zoning permit, the stage at which a developer decides to try. In the four years before the 2021
+          MIN covers only applications filed on or after July 18, 2022, so we count projects at the zoning permit,
+          when a developer decides to try. In the four years before the 2021
           tax-abatement rush, zoning permits inside MIN&rsquo;s boundaries covered about{" "}
           <strong>{r100(Z.main.units.insideBase)} homes a year</strong> in projects of 10 or more. Under MIN, about{" "}
           <strong>{r100(Z.main.units.insidePost)}</strong>: a <strong>{drop(Z.main.units.insideChg)} drop</strong>,
           against <strong>{drop(Z.main.units.controlChg)}</strong> in areas outside MIN with similar home prices.
         </p>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
-          Since MIN took effect, <strong>{Z.kpi.private} privately financed projects</strong> of 10 or more homes filed
-          under its rules have received zoning permits inside the overlay, with <strong>{fmt(Z.kpi.privateHomes)} homes</strong>.
+          <strong>{Z.kpi.private} privately financed projects</strong> of 10 or more homes filed under MIN&rsquo;s rules
+          have received zoning permits inside the overlay, with <strong>{fmt(Z.kpi.privateHomes)} homes</strong> in all.
           Another {Z.kpi.aroundCutoff} were filed within days of July 18, 2022, too close to place. The list is on the{" "}
           <Link href="/data/#kpi" className="text-bpn-green-dark underline font-medium">Data page</Link>.
         </p>
@@ -220,7 +219,7 @@ export default function HomePage() {
         />
         <Note className="mb-6">
           District 7 had few large projects before 2020, so its range is too wide to report. Its change matches the
-          comparable areas almost exactly because building fell sharply both inside MIN and in similarly priced areas outside it: no gap there means the whole area is slow, not that MIN neighborhoods are doing well. MIN also covers small parts of Districts 4 and 8.
+          comparable areas because building fell sharply on both sides of the line. No gap there means the whole area is slow, not that MIN neighborhoods are doing well. MIN also covers small parts of Districts 4 and 8.
         </Note>
 
         <Callout variant="warning" title="The trend before MIN">
@@ -328,9 +327,9 @@ export default function HomePage() {
           <p>
             <strong>Not yet provable:</strong> that MIN caused the overlay-wide decline. Interest rates, construction
             costs and the end of the full tax abatement hit the whole city, MIN neighborhoods were coming off a boom,
-            and the counts are small. In District 7 there is no gap, but only because building fell almost as much outside MIN as inside it, so the whole area is slow; near the MIN line the gap in starts is
-            small. Supporters who say MIN needs more time have a point only if the share of projects inside MIN
-            recovers; so far it has fallen.
+            and the counts are small. District 7 shows no gap because building fell almost as much outside MIN, and
+            near the MIN line the gap in starts is small. Supporters who say MIN needs more time have a point only if
+            the share of projects inside MIN recovers. So far it has fallen.
           </p>
         </Callout>
       </PageSection>
@@ -345,23 +344,23 @@ export default function HomePage() {
           Affordable housing in Philadelphia comes mainly through tax credits, vouchers and the voluntary bonus.
         </p>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-6">
-          Some MIN units rely on housing vouchers: the first completed MIN building leased all five of its affordable
-          units to voucher holders. A voucher can pay more than MIN&rsquo;s rent cap. In all eight MIN ZIP codes
-          studied here, the federal voucher payment standard is above the cap for every unit size.
+          Some MIN units rely on housing vouchers. The first completed MIN building leased all five of its affordable
+          units to voucher holders, and a voucher can pay more than MIN&rsquo;s rent cap: in all eight MIN ZIP codes
+          studied, the federal payment standard is above the cap for every unit size.
         </p>
 
         <RentGapChart />
 
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-6">
-          Without a voucher, an unfunded mandate can pay for the affordable units only out of the market-rate units
-          in the same building. That cross-subsidy works only where rents clear a break-even set by development cost.
-          The dial below shows where each MIN neighborhood lands, for any mandate you set.
+          Without a voucher, an unfunded mandate pays for the affordable units out of the market-rate units
+          in the same building. That works only where rents clear a break-even set by development cost.
+          The dial shows where each MIN neighborhood lands for any mandate you set.
         </p>
         <SubsidyDial />
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mt-6 mb-4">
-          The table shows the same test at other settings. The voluntary bonus does not ask for what MIN asks: half the
+          The table runs the same test at other settings. The voluntary bonus asks for half the
           share of homes (10% against 20%) at shallower affordability (50% or 60% of area median income against 40%),
-          with extra floor area on top. The deeper and larger the requirement, the higher the rent a new building needs.
+          and adds floor area on top. The deeper and larger the requirement, the higher the rent a new building needs.
         </p>
         <SelfFinanceTable />
       </PageSection>
@@ -383,14 +382,16 @@ export default function HomePage() {
           ]}
         />
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mt-4">
-          The incentive has produced roughly ten times the affordable units of the mandate, and funds the trust fund
-          the mandate does not. MIN does allow a payment in lieu, but only for part of the requirement. Under
-          &sect;14-533(3)(b)(.1), a developer can ask the Department of Planning and Development for a waiver to pay a
-          fee, or to build the units off site within half a mile, for the last 5 of the 20 points. The fee is $9 per
+          The voluntary bonus has produced roughly ten times the affordable units of the mandate, and it pays into the
+          Housing Trust Fund. MIN&rsquo;s payment option has raised nothing.
+        </p>
+        <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mt-4">
+          MIN allows a payment in lieu for only part of the requirement. Under &sect;14-533(3)(b)(.1), a developer can
+          ask the Department of Planning and Development for a waiver to pay a fee, or to build the units off site
+          within half a mile, for the last 5 of the 20 points. The first 15% must be built on site. The fee is $9 per
           square foot of the maximum floor area allowed in RM-2/3/4, RMX, IRMX and CMX-3/4/5 districts, and $10,900
-          per allowed unit in RM-1 and CMX-1/2/2.5. The first 15% must be built on site, with no buyout. The option
-          has raised nothing. The City&rsquo;s 2024 program report says no MIN project had been granted a waiver, and
-          its 2025 report lists no MIN payment.
+          per allowed unit in RM-1 and CMX-1/2/2.5. The City&rsquo;s 2024 program report says no MIN project had been
+          granted a waiver, and its 2025 report lists no MIN payment.
         </p>
       </PageSection>
 
@@ -446,36 +447,38 @@ export default function HomePage() {
       <PageSection id="close" background="cream" kicker="Conclusion" heading="Recommendations">
         <p className="font-(family-name:--font-display) text-[26px] md:text-[32px] leading-tight text-min-red mb-5">Fund it, or repeal it.</p>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
-          MIN has no public money behind it. The market-rate homes in the same building have to carry the cost of the
-          affordable ones, so their renters pay for it. Where rents cannot cover that cost, the building is not built. Whether or not MIN is what slowed private building, it has produced almost nothing
-          on its own, so keeping it unchanged buys neither housing nor affordability. The City has two ways to make it
-          work: pay for the affordable units, or drop the requirement. What the evidence does not support is treating
-          the mandate as free, or waiting to see.
+          MIN has no public money behind it. The market-rate homes in the same building carry the cost of the
+          affordable ones, so their renters pay for it. Where rents cannot cover that cost, the building is not built.
+          Whether or not MIN is what slowed private building, it has produced almost nothing, so leaving it unchanged
+          buys neither housing nor affordability. The City can pay for the affordable units or drop the requirement.
+          The evidence does not support treating the mandate as free, or waiting to see.
         </p>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
           Portland shows what paying does. Its 2017 mandate came with only a modest property tax break, and the share of
           projects built just under the 20-home threshold doubled to almost half. After the City and Multnomah County expanded the ten-year property tax
           exemption in 2024, that share returned to normal. Sightline reports that the underfunded program likely slowed
-          building from 2017 to 2024, though not that building has since recovered. In March 2026 Oregon passed SB 1521
-          (Senate 21&ndash;6, House 32&ndash;21), which bars underfunded inclusionary mandates in the Portland area and
-          requires them to be fully offset. Supporters ran from the Community Alliance of Tenants to the Portland Metro
-          Chamber, and Portland City Councilor Mitch Green, who is affiliated with the Democratic Socialists of America,
-          backed it, saying unfunded programs produce &ldquo;19 units instead of 20.&rdquo; Sightline Institute:{" "}
+          building from 2017 to 2024, but does not report that building has since recovered.
+        </p>
+        <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
+          In March 2026 Oregon passed SB 1521 (Senate 21&ndash;6, House 32&ndash;21), which requires inclusionary
+          mandates in the Portland area to be fully offset. Supporters ran from the Community Alliance of Tenants to the
+          Portland Metro Chamber. Portland City Councilor Mitch Green, who is affiliated with the Democratic Socialists
+          of America, backed it, saying unfunded programs produce &ldquo;19 units instead of 20.&rdquo; Sightline Institute:{" "}
           <a href="https://www.sightline.org/2025/11/25/portlands-inclusionary-zoning-program-is-finally-performing-new-data-suggests/" className="underline" target="_blank" rel="noopener noreferrer">Portland&rsquo;s program is performing</a>
           {" "}and{" "}
           <a href="https://www.sightline.org/2026/03/05/oregons-new-path-to-inclusionary-housing-fully-funded-and-flexible/" className="underline" target="_blank" rel="noopener noreferrer">Oregon&rsquo;s new path</a>.
         </p>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
-          The cost can be estimated. Renting a new 2-bedroom at MIN&rsquo;s 40% of AMI instead of at market takes roughly{" "}
-          <strong>{usd(subsidy2br40)} a month</strong> ({usd(subsidy2br40 * 12)} a year) in the average MIN neighborhood.
-          The calculator above shows the figure for each unit size and depth of affordability.
+          Renting a new 2-bedroom at MIN&rsquo;s 40% of area median income instead of at market takes roughly{" "}
+          <strong>{usd(subsidy2br40)} a month</strong> ({usd(subsidy2br40 * 12)} a year) in subsidy in the average MIN
+          neighborhood. The calculator above gives the figure for each unit size and depth of affordability.
         </p>
         <Callout variant="info" title="Other states pay for it">
           <p>
-            Florida requires cities and counties with inclusionary rules to fully offset their cost to developers. In
-            March 2026, Oregon barred cities and counties in the Portland region, other than Portland, from enforcing
-            them without offsetting their cost, starting in 2028 (SB 1521). Portland itself has offset its program with
-            tax exemptions since 2024.
+            Florida requires cities and counties with inclusionary rules to fully offset their cost to developers. Oregon&rsquo;s
+            SB 1521 (March 2026) bars cities and counties in the Portland region, other than Portland, from enforcing
+            them without offsetting the cost, starting in 2028. Portland has offset its program with tax exemptions
+            since 2024.
           </p>
         </Callout>
         <div className="flex flex-wrap gap-3 mt-8">

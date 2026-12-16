@@ -104,21 +104,21 @@ export default function MemoPage() {
             Executive Summary
           </h2>
           <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
-            Philadelphia&rsquo;s Mixed Income Neighborhoods (MIN) overlay requires 20%
-            of the homes in residential developments of 10 or more units to be affordable,
-            rented to households earning up to 40% of area median income (AMI), or sold to
-            households up to 60%, with no money from the ordinance, in portions of Council
-            Districts 3 and 7. It took effect July 18, 2022. Under the current council
+            Philadelphia&rsquo;s Mixed Income Neighborhoods (MIN) overlay covers parts of
+            Council Districts 3 and 7 and took effect July 18, 2022. Residential developments of
+            10 or more homes inside it must make 20% of the homes affordable: rented to
+            households earning up to 40% of area median income (AMI), or sold to households up
+            to 60%. The ordinance provides no money. Under the current council
             district map, about 1,340 of the overlay&rsquo;s roughly 38,500 parcels sit in
             District 4 and about 260 in District 8.
           </p>
           <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
             MIN has delivered {UNIT_LOSS.affordableUnitsProduced} affordable units in four
             years, all in District 7, and its payment option has raised nothing. This memo
-            asks whether it is also holding back private development. MIN applies only to
-            zoning applications filed on or after July 18, 2022, so the memo counts housing
-            projects of 10 or more homes when they receive their zoning permit, inside the
-            overlay and in comparable parts of the city, before and after MIN took effect.
+            asks whether it is also holding back private development. Because MIN covers only
+            applications filed on or after July 18, 2022, the memo counts projects of 10 or
+            more homes at the zoning permit, inside the overlay and in comparable parts of the
+            city, before and after MIN.
           </p>
           <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
             Homes in zoning permits fell {drop(Z.main.units.insideChg)} inside MIN and{" "}
@@ -129,11 +129,15 @@ export default function MemoPage() {
             <strong>{drop(Z.district3.projects.insideChg)}</strong> against {drop(Z.district3.projects.controlChg)}, a gap
             of {gapText(Z.district3.projects)}, and above all in University City, where{" "}
             {hoodUC.projectsBefore} projects of 10 or more homes were zoned in the four years before MIN and{" "}
-            {hoodUC.projectsUnder} in four years under it. In District 7 the change matches comparable areas because building fell about as much outside MIN as inside it: the whole area is slow, not thriving. MIN
-            neighborhoods were booming before the overlay, and the counts are small, so the
-            evidence does not prove MIN caused the overlay-wide decline. It does show that
-            MIN has produced almost nothing, and that private building fell most where a
-            mandate would bite. The City should fund the mandate or repeal it.
+            {hoodUC.projectsUnder} in four years under it.
+          </p>
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
+            In District 7 the change matches comparable areas because building fell about as much
+            outside MIN as inside it: the whole area is slow, not thriving. MIN neighborhoods were
+            booming before the overlay, and the counts are small, so the evidence does not prove
+            MIN caused the overlay-wide decline. It does show that MIN has produced almost
+            nothing, and that private building fell most where a mandate would bite.{" "}
+            <strong>The City should fund the mandate or repeal it.</strong>
           </p>
 
           <div className="my-8">
@@ -150,12 +154,12 @@ export default function MemoPage() {
           <p className="text-bpn-ink text-[15px] leading-relaxed">
             Near transit, the larger buildings the zoning code allows inside MIN come
             only with the 20% requirement, so transit-oriented zoning adds homes there
-            only where a project can carry the mandate. Meanwhile, the city&rsquo;s voluntary Mixed Income Housing Bonus
+            only where a project can carry the mandate. The city&rsquo;s voluntary Mixed Income Housing Bonus
             (MIHB), which trades extra floor area for affordable units or a payment, has
             produced {MIHB_CUMULATIVE.totalAffordableCreated} affordable units and{" "}
             {MIHB_CUMULATIVE.contributionsLabel} for the Housing Trust Fund. Portland,
             Oregon, has offset the cost of its inclusionary program with tax exemptions
-            since 2024, and in March 2026 Oregon barred the other cities and counties in
+            since 2024. In March 2026 Oregon barred the other cities and counties in
             the Portland region from enforcing such rules without offsetting their cost,
             starting in 2028.
           </p>
