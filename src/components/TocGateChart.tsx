@@ -3,16 +3,16 @@ import { TOC_STATIONS, TOC_GATE } from "@/data/toc-gate";
 const fmt = (n: number) => n.toLocaleString("en-US");
 const share = (s: { allowed: number; behind: number }) => Math.round((s.behind / s.allowed) * 100);
 
-/** Share of the homes zoning allows near each designated station that sit inside MIN. */
+/** Share of homes allowed near each station that are inside MIN. */
 export const TocGateChart = () => {
   const rows = [...TOC_STATIONS].sort((a, b) => share(b) - share(a));
   return (
     <div className="bpn-card">
       <p className="font-(family-name:--font-display) text-lg leading-snug text-bpn-ink">
-        Share of the homes zoning allows near each designated station that sit inside MIN
+        Share of homes allowed near each station that are inside MIN
       </p>
       <p className="text-[13px] text-bpn-muted mt-1 mb-4">
-        Underused lots within a quarter mile of the station. Homes allowed today, not a forecast.
+        Underused lots within a quarter mile of the station.
       </p>
       <div className="space-y-2">
         {rows.map((s) => (

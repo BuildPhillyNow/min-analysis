@@ -402,37 +402,35 @@ export default function HomePage() {
           </Callout>
         </div>
 
-        <SubHead>Transit: more than half the room near the stations sits behind MIN</SubHead>
+        <SubHead>MIN Undercuts the City&rsquo;s Transit-Oriented Communities Initiative</SubHead>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
-          City Council enacted the transit-oriented zoning bills on June 11, 2026, for 13 Market-Frankford Line stations.
-          Inside MIN, the 30% floor-area bonus does not apply (Bill 260517, §14-513). MIN has its own, higher
-          floor-area table, available only to projects that meet its 20%-at-40%-of-area-median-income requirement.
+          Council passed the Transit-Oriented Communities bills in June 2026. They give projects near 13
+          Market-Frankford Line stations a 30% floor-area bonus, except inside MIN. MIN has its own, higher limit, and a
+          project gets it only by renting 20% of its homes at 40% of area median income.
         </p>
         <StatTiles
           tiles={[
-            { big: "59%", red: true, label: "of the homes zoning allows on underused lots near the 13 stations are inside MIN", sub: `${TOC_GATE.behind.toLocaleString("en-US")} of ${TOC_GATE.allowed.toLocaleString("en-US")} homes, ${TOC_GATE.lotsBehind} lots` },
+            { big: "59%", red: true, label: "of the homes allowed near the 13 stations are inside MIN", sub: `${TOC_GATE.behind.toLocaleString("en-US")} of ${TOC_GATE.allowed.toLocaleString("en-US")} homes on underused lots` },
             { big: "52%", red: true, label: "of the parcels in the transit overlay are inside MIN", sub: `${TOC_GATE.overlayParcelsInMin.toLocaleString("en-US")} of ${TOC_GATE.overlayParcels.toLocaleString("en-US")} parcels` },
-            { big: "100%", red: true, label: "at 46th Street, and 98% at 52nd Street", sub: "0% at Spring Garden, 15% at Erie-Torresdale" },
-            { big: "22%", label: "across all 98 rail stations, including the Broad Street Line and Regional Rail", sub: `${TOC_GATE.allStationsBehind.toLocaleString("en-US")} of ${TOC_GATE.allStationsAllowed.toLocaleString("en-US")} homes` },
+            { big: "100%", red: true, label: "at 46th Street; 98% at 52nd Street", sub: "Spring Garden 0%, Erie-Torresdale 15%" },
+            { big: "22%", label: "across all 98 rail stations", sub: `${TOC_GATE.allStationsBehind.toLocaleString("en-US")} of ${TOC_GATE.allStationsAllowed.toLocaleString("en-US")} homes` },
           ]}
         />
         <div className="mt-8">
           <TocGateChart />
         </div>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mt-6 mb-4">
-          The overlap follows the West Philadelphia stretch of the line and the Kensington stations around Frankford.
-          In District 3, 93% of the homes zoning allows near rail are inside MIN. Spring Garden, outside MIN, gets the
-          full bonus.
+          MIN covers the West Philadelphia stations and the Kensington stations near Frankford. In District 3, 93% of the
+          homes allowed near rail are inside MIN. Spring Garden is outside MIN and gets the full bonus.
         </p>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
-          The CMX-1 reform bill (260516) is mostly outside MIN: about 250 of the roughly 5,700 CMX-1 parcels, or 4%, are
-          inside the overlay.
+          The CMX-1 reform bill (260516) is mostly outside MIN: 4% of CMX-1 parcels are inside the overlay.
         </p>
         <Note>
-          These are zoning capacity figures: homes the rules allow on underused lots, not homes lost and not a forecast
-          of what will be built. An underused lot uses less than about a third of what zoning allows and is under 20,000
-          sq ft. Inside MIN the 50% unit bonus is counted as zero because those homes would carry MIN&rsquo;s
-          requirement. The overlay-wide drop in building measured above is not apportioned to the transit zones.
+          The figures count homes zoning allows on underused lots, not homes lost or homes that will be built. An
+          underused lot uses less than a third of what zoning allows and is under 20,000 square feet. Inside MIN, the 50%
+          unit bonus is counted as zero, since those homes would carry the same affordability requirement. The overall
+          drop in building shown above is not assigned to the transit zones.
         </Note>
       </PageSection>
 
