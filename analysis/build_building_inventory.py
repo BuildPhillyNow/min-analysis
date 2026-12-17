@@ -60,12 +60,15 @@ RENOVATIONS = {
 # Filing read by hand where the parcel's zoning permit can't be matched or the number is ambiguous
 FILED = {"3615 CHESTNUT ST": ("ZP-2022-005023", "before"),      # permit sits on a pre-consolidation parcel
          "1801-03 N HOWARD ST": ("ZP-2022-008232", "before")}  # issued July 15, 2022, so filed earlier
+# Filed after MIN but outside it: the City confirmed (2026-12-17) that a change of use with no new floor area is not
+# "development", so the building is not a Residential Housing Project.
+NOT_COVERED = {"4902-06 CHESTNUT ST"}
 MIN_REPORT = {"1615 FOULKROD ST", "1611-13 FOULKROD ST", "300 W NORRIS ST", "2520 N FRONT ST"}
 NOTES = {
     "3750 BROWN ST": "Brown Street Apartments, Women's Community Revitalization Project: all 32 homes low-income "
                      "with federal tax credits (PHFA 2022 award), so exempt from MIN",
-    # Held (2026-12-15): describe neutrally until the Department of Planning and Development has been asked
-    "4902-06 CHESTNUT ST": "Conversion to 11 apartments; zoning permit filed in 2023",
+    "4902-06 CHESTNUT ST": "Conversion to 11 apartments (zoning permit ZP-2023-009719, filed 2023). The City says it is "
+                           "not a MIN project: a change of use adds no floor area, so it is not \"development\"",
     "3615 CHESTNUT ST": "Zoning filed about May 2022 (ZP-2022-005023) using the voluntary bonus, low-income option",
     "1801-03 N HOWARD ST": "Conversion; zoning permit issued July 15, 2022, three days before MIN took effect",
     "2214 N FRONT ST": "Development zoning permit ZP-2022-004268 filed about April 2022",
@@ -144,6 +147,8 @@ def main():
             or s["address"] == "3750 BROWN ST"
         if s["address"] in MIN_REPORT:
             cat = "MIN units"
+        elif s["address"] in NOT_COVERED:
+            cat = "Not covered: change of use"
         elif timing == "after" and lihtc:
             cat = "Exempt: tax-credit housing"
         elif timing == "after":
@@ -171,7 +176,7 @@ def main():
     for k, (n, h) in sorted(by.items(), key=lambda x: -x[1][1]):
         print(f"  {k:45s} {n:3d} buildings {h:6,d} homes")
     for r in out:
-        if r["category"] in ("MIN units", "Filed under MIN: other", "Exempt: tax-credit housing") \
+        if r["category"] in ("MIN units", "Filed under MIN: other", "Exempt: tax-credit housing", "Not covered: change of use") \
                 or r["filed"] != "before":
             print("  ", r["completed"], r["address"], r["homes"], r["zoning_permit"], r["filed"], "|", r["category"])
 

@@ -102,9 +102,10 @@
         for 50 years, at least 10% of the total, rented at 50% or 60% of area median income, or a payment to the Housing Trust
         Fund. ${b.subsidy.buildings} are subsidized housing. ${b.all.buildings - N.filedBefore} were filed after MIN took
         effect: the four buildings on the last map, a 32-home building financed with housing tax credits, and an 11-home
-        conversion.</p>`,
+        conversion that the City says MIN does not cover, because a change of use adds no floor area.</p>`,
       legend: [["dot", C.gray, `Filed before MIN (${b.before.buildings})`], ["dot", C.green, `Filed before MIN, voluntary bonus (${b.bonus.buildings})`],
-        ["dot", C.blue, `Subsidized or tax-credit housing (${b.subsidy.buildings})`], ["dot", C.min, `Filed after MIN took effect, privately financed (${b.under.buildings})`]],
+        ["dot", C.blue, `Subsidized or tax-credit housing (${b.subsidy.buildings})`], ["dot", C.min, `Filed after MIN took effect, privately financed (${b.under.buildings})`],
+        ["dot", C.ochre, `Change of use, not covered by MIN (${b.notcovered.buildings})`]],
       note: "Circle size shows homes. Hover for each building. Filing dates are estimated from zoning permit numbers, or from the building permit where no zoning permit is on record.",
       view: { center: [-75.175, 39.975], zoom: 11.6 },
       layers: ["overlay-faint", "built"],
@@ -311,7 +312,7 @@
     map.addLayer({ id: "districts-line", type: "line", source: "districts", ...vis, paint: { "line-color": "#1a1a1a", "line-width": 1.4, "line-dasharray": [3, 2] } });
     map.addLayer({ id: "built-circle", type: "circle", source: "built", ...vis, paint: {
       "circle-radius": r(["get", "u"], 1),
-      "circle-color": ["match", ["get", "g"], "bonus", C.green, "subsidy", C.blue, "under", C.min, C.gray],
+      "circle-color": ["match", ["get", "g"], "bonus", C.green, "subsidy", C.blue, "under", C.min, "notcovered", C.ochre, C.gray],
       "circle-opacity": 0.8, "circle-stroke-color": "#fff", "circle-stroke-width": 1 } });
     map.addLayer({ id: "since-circle", type: "circle", source: "since", ...vis, paint: {
       "circle-radius": r(["get", "u"], 1),
