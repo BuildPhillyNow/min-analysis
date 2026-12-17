@@ -262,4 +262,5 @@ A MIN amendment lets project-based vouchers count toward the affordability requi
 > Cannot tell from City records: 4 and 12 inside MIN, 28 and 33 in comparable areas (the City's current permit system records only
 > "Multi-Family"). Some inside-MIN unknowns are use permits on new buildings already counted (118 E Indiana, 4014 Ludlow,
 > 620 N 37th, 2009 N Howard). 508-14 S 42nd St may be +26 to +48. 4902-06 Chestnut St is listed among the 11-unit unknowns with its
-> prior use unknown.
+> prior use unknown. The City has since said it is not a MIN project: a change of use with no new floor area is not
+> "development," so it is not a Residential Housing Project.

@@ -41,7 +41,7 @@ DELIVERED = [
 
 
 # Inventory category -> story map group. MIN-unit buildings and the one other building filed under MIN
-# share a group; the held building (4902-06 Chestnut) is described only neutrally.
+# share a group; 4902-06 Chestnut, a change of use the City says MIN does not cover, has its own.
 BUILT_GROUP = {
     "Filed before MIN": "before",
     "Filed before MIN: voluntary bonus": "bonus",
@@ -49,10 +49,11 @@ BUILT_GROUP = {
     "Exempt: tax-credit housing": "subsidy",
     "MIN units": "under",
     "Filed under MIN: other": "under",
+    "Not covered: change of use": "notcovered",
 }
 BUILT_NOTE = {
     "3750 BROWN ST": "Filed after MIN took effect. All 32 homes low-income, financed with federal housing tax credits",
-    "4902-06 CHESTNUT ST": "Conversion to 11 apartments, filed after MIN took effect",
+    "4902-06 CHESTNUT ST": "Conversion to 11 apartments. The City says MIN does not cover it: a change of use adds no floor area",
     "1635 N 5TH ST": "Philadelphia Housing Authority development",
     "3701 BROWN ST": "Filed before MIN; tax-credit housing (PHFA)",
     # Voluntary bonus: how the City's 2023-2025 program reports record each building
@@ -192,7 +193,7 @@ def main():
     bu = pd.Series([f["properties"]["u"] for f in built["features"]])
     builtNums = {g: {"buildings": int((bg == g).sum()), "homes": int(bu[bg == g].sum())} for g in BUILT_GROUP.values()}
     builtNums["all"] = {"buildings": len(b), "homes": int(b.homes.astype(int).sum())}
-    assert builtNums["under"]["buildings"] == 5, builtNums
+    assert builtNums["under"]["buildings"] == 4 and builtNums["notcovered"]["buildings"] == 1, builtNums
 
     # --- overlay as it grew
     overlay = fc([{

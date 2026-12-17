@@ -46,7 +46,7 @@ address,homes,completed,new_construction,council_district,owner,lng,lat,building
 2733 N FRONT ST,15,2024-05-23,True,7,2733 FRONT ST ASSOCIATES LLC,-75.13042,39.99179,CP-2021-006151,ZP-2021-007179,before,Filed before MIN,
 2214 N FRONT ST,14,2024-05-28,True,7,ANTERIOR REALTY QOB LLC,-75.13265,39.98377,CP-2022-004713,ZP-2022-004268,before,Filed before MIN,Development zoning permit ZP-2022-004268 filed about April 2022
 1810-34 E HAGERT ST,139,2024-06-27,False,7,COMLY COMMONS REDEVELOPMENT LLC,-75.13059,39.9862,CP-2021-000897,ZP-2020-009393,before,Filed before MIN,
-4902-06 CHESTNUT ST,11,2024-07-03,False,3,4902-06 CHESTNUT LLC,-75.21956,39.95751,CP-2023-005238,ZP-2023-009719,after,Filed under MIN: other,Conversion to 11 apartments; zoning permit filed in 2023
+4902-06 CHESTNUT ST,11,2024-07-03,False,3,4902-06 CHESTNUT LLC,-75.21956,39.95751,CP-2023-005238,ZP-2023-009719,after,Not covered: change of use,"Conversion to 11 apartments (zoning permit ZP-2023-009719, filed 2023). The City says it is not a MIN project: a change of use adds no floor area, so it is not ""development"""
 1833 N HOWARD ST,35,2024-07-23,False,7,1813 N HOWARD LLC,-75.13437,39.97836,CP-2020-000899,ZP-2020-000122,before,Filed before MIN,
 4224-26 BALTIMORE AVE,132,2024-07-25,True,3,CLARKMORE RESIDENTIAL LLC,-75.20856,39.94934,948913,,before,Filed before MIN,
 1615 FOULKROD ST,23,2024-08-23,False,7,YARN LOFTS LLC,-75.08164,40.01782,CP-2023-001351,ZP-2022-013016,after,MIN units,
