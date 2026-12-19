@@ -278,8 +278,11 @@ the scripts print how many permits they still cannot place. Of the 1,450, 839 ar
 
 Not done: the published cohort files and figures are **not regenerated**. A full rebuild needs
 `analysis/data/bpn_parcel_project.csv`, which is not in this repository. 63 of the 1,450 permits state 10 or more
-homes, 24 of them placed by address and 39 not. 13 of the 63 were issued after MIN took effect, among them 3600 and
-4006 Chestnut St, 4401 Holden St, 620 N 40th St and 601 N 37th St. Until the cohort is rebuilt, the post-MIN counts on the
-site are lower bounds, and University City is where most of the missing permits are.
+homes, 24 of them placed by address and 39 not. 13 of the 63 were issued after MIN took effect, among them 4006
+Chestnut St, 4401 Holden St (LIHTC), 620 N 40th St and 601 N 37th St. Not all 13 are inside MIN, and the rebuild will say
+which are. 3600 Chestnut St (443 homes) is on the list but is not new housing: it is Greystar and Penn's renovation of
+the existing Sansom Place West tower (3650 Chestnut), and should not be counted as a new project. Until the cohort is
+rebuilt, the post-MIN counts on the site are probably lower bounds. The 39 stated-10+ permits that address lookup cannot
+place (address ranges, "subdivided portion" addresses, blank addresses) are still missing and need a different match.
 
 Also: `ais.py` no longer caches a failed request as a miss, and looks addresses up in parallel.
