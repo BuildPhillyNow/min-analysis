@@ -264,3 +264,22 @@ A MIN amendment lets project-based vouchers count toward the affordability requi
 > 620 N 37th, 2009 N Howard). 508-14 S 42nd St may be +26 to +48. 4902-06 Chestnut St is listed among the 11-unit unknowns with its
 > prior use unknown. The City has since said it is not a MIN project: a change of use with no new floor area is not
 > "development," so it is not a Residential Housing Project.
+
+## Zoning permits with no parcel account (found December 19, 2026)
+
+`zoning_filings.py`, `conversions.py` and `zoning_conversion.py` each kept only permits with a parcel account and a map
+point. A permit filed on a lot the City has since merged or split has neither, so it dropped out without a count. Of the
+25,348 zoning permits pulled for the main measure, 1,498 were dropped this way, 1,450 of them housing-type
+(`analysis/data/zoning_permits_without_parcel.csv` lists each one, with the address-service match where there is one).
+
+Fix: `ais.fill_location` now looks the account and point up by address (City address service) before the filter, and
+the scripts print how many permits they still cannot place. Of the 1,450, 839 are placed by address and 611 are not
+(blank addresses, address ranges the service cannot match, and parks, campuses and similar sites).
+
+Not done: the published cohort files and figures are **not regenerated**. A full rebuild needs
+`analysis/data/bpn_parcel_project.csv`, which is not in this repository. 63 of the 1,450 permits state 10 or more
+homes, 24 of them placed by address and 39 not. 13 of the 63 were issued after MIN took effect, among them 3600 and
+4006 Chestnut St, 4401 Holden St, 620 N 40th St and 601 N 37th St. Until the cohort is rebuilt, the post-MIN counts on the
+site are lower bounds, and University City is where most of the missing permits are.
+
+Also: `ais.py` no longer caches a failed request as a miss, and looks addresses up in parallel.

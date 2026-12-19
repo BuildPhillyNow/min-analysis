@@ -36,7 +36,7 @@ import pandas as pd
 from shapely.geometry import Point, shape
 from shapely.prepared import prep
 
-from ais import fill_tracts
+from ais import fill_location, fill_tracts
 from zoning_conversion import carto, parse_units
 
 HERE = Path(__file__).parent
@@ -158,7 +158,12 @@ def build(refresh=False):
         return pd.read_csv(OUT, parse_dates=["zp_date"])
     z = pull()
     z["zp_date"] = pd.to_datetime(z.permitissuedate, utc=True)
-    z = z[z.lng.notna() & z.opa_account_num.notna()].copy()
+    # A permit filed on a lot the City has since merged or split has no parcel account and often no map point.
+    # Look those up by address rather than drop them (ais.py); count what still cannot be placed.
+    z = fill_location(z)
+    unplaced = z.lng.isna() | z.opa_account_num.isna()
+    print(f"zoning permits placed by address: {int(z.loc_from_ais.sum())}; still unplaced and dropped: {int(unplaced.sum())}")
+    z = z[~unplaced].copy()
     z["opa"] = z.opa_account_num.astype(str).str.split(".").str[0].str.zfill(9)
     z = z[~z.approvedscopeofwork.map(not_housing)].copy()
     z["text_units"] = z.approvedscopeofwork.map(parse_units)

@@ -37,7 +37,7 @@ import requests
 from shapely.geometry import Point, shape
 from shapely.prepared import prep
 
-from ais import ais_accounts, fill_tracts
+from ais import ais_accounts, fill_location, fill_tracts
 
 HERE = Path(__file__).parent
 DATA = HERE / "data"
@@ -109,7 +109,9 @@ def build(refresh=False):
     zp, bp = pull()
     pulled = pd.Timestamp.now(tz="UTC")
     zp["zp_date"] = pd.to_datetime(zp.permitissuedate, utc=True)
-    zp = zp[(zp.zp_date >= START) & zp.opa_account_num.notna() & zp.lng.notna()].copy()
+    zp = zp[zp.zp_date >= START].copy()
+    zp = fill_location(zp)   # permits on lots the City has since merged have no account or point; look them up by address
+    zp = zp[zp.opa_account_num.notna() & zp.lng.notna()].copy()
     zp["opa"] = zp.opa_account_num.astype(str).str.split(".").str[0].str.zfill(9)
     zp["text_units"] = zp.approvedscopeofwork.map(parse_units)
     # one row per parcel: earliest zoning permit dates the project; unit count = largest parsed on any of them

@@ -64,6 +64,7 @@ def build(refresh=False):
         return pd.read_csv(OUT, parse_dates=["zp_date"])
     z = pull()
     z["zp_date"] = pd.to_datetime(z.permitissuedate, utc=True)
+    z = zf.fill_location(z)   # permits on lots the City has since merged have no account or point; look them up by address
     z = z[z.lng.notna() & z.opa_account_num.notna()].copy()
     z["opa"] = z.opa_account_num.astype(str).str.split(".").str[0].str.zfill(9)
     txt = z.approvedscopeofwork.fillna("")
