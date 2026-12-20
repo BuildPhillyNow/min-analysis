@@ -16,16 +16,16 @@
   }
  },
  "comparison": {
-  "projectsChg": -45.1,
-  "homesChg": -45.1
+  "projectsChg": -46.5,
+  "homesChg": -48.3
  },
  "rows": [
   {
    "name": "University City",
    "projectsBefore": 14,
-   "projectsUnder": 0,
+   "projectsUnder": 1,
    "homesBefore": 2947,
-   "homesUnder": 0,
+   "homesUnder": 33,
    "zip": "19104",
    "zipShare": 1.0,
    "zori": 1672,
@@ -74,9 +74,9 @@
   },
   {
    "name": "Old Kensington",
-   "projectsBefore": 6,
+   "projectsBefore": 7,
    "projectsUnder": 0,
-   "homesBefore": 337,
+   "homesBefore": 373,
    "homesUnder": 0,
    "zip": "19122",
    "zipShare": 1.0,
@@ -114,9 +114,9 @@
   {
    "name": "Mantua",
    "projectsBefore": 10,
-   "projectsUnder": 6,
+   "projectsUnder": 7,
    "homesBefore": 217,
-   "homesUnder": 224,
+   "homesUnder": 296,
    "zip": "19104",
    "zipShare": 1.0,
    "zori": 1672,
@@ -162,6 +162,19 @@
    "rent2": 2632,
    "gap2": 1638,
    "shareInMin": 0.03
+  },
+  {
+   "name": "Haddington",
+   "projectsBefore": 3,
+   "projectsUnder": 0,
+   "homesBefore": 87,
+   "homesUnder": 0,
+   "zip": "19139",
+   "zipShare": 1.0,
+   "zori": 1396,
+   "rent2": 1932,
+   "gap2": 938,
+   "shareInMin": 0.19
   },
   {
    "name": "Mill Creek",
@@ -240,19 +253,6 @@
    "rent2": 2116,
    "gap2": 1122,
    "shareInMin": 0.69
-  },
-  {
-   "name": "Haddington",
-   "projectsBefore": 2,
-   "projectsUnder": 0,
-   "homesBefore": 31,
-   "homesUnder": 0,
-   "zip": "19139",
-   "zipShare": 1.0,
-   "zori": 1396,
-   "rent2": 1932,
-   "gap2": 938,
-   "shareInMin": 0.19
   },
   {
    "name": "Fairhill",

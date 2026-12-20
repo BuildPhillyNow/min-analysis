@@ -51,6 +51,9 @@ B0, R0, MIN, END = (pd.Timestamp(x, tz="UTC") for x in ("2016-07-18", "2020-07-1
 B230007 = pd.Timestamp("2023-04-25", tz="UTC")
 YEARS = {"baseline": 4.0, "rush": 2.0, "post": 4.0}
 RNG = np.random.default_rng(20261215)
+# Renovations of existing buildings that carry a "new construction" zoning permit but add no homes. Sansom Place West
+# (3600-3650 Chestnut St, 443 of its 448 apartments in Penn's renovation) is a lot-line change plus infill.
+RENOVATIONS = {"3600 CHESTNUT ST", "3606 CHESTNUT ST"}
 FILED_CUTOFF = 8600  # ZP-2022 sequence number filed about July 18, 2022 (8000 and 9000 bracket it)
 
 
@@ -97,7 +100,7 @@ def nc_permits(d):
     """For each project, the City's new-construction building permits on its parcel issued from one year before to five
     years after its zoning permit: their largest unit count (0 if none stated) and whether any text is residential.
     Both NaN where there is no such permit."""
-    opas = sorted(set(d.opa))
+    opas = sorted(o for o in set(d.opa) if o.isdigit())
     rows = []
     for i in range(0, len(opas), 400):
         inlist = ",".join(f"'{o}'" for o in opas[i:i + 400])
@@ -123,7 +126,7 @@ def nc_permits(d):
 def bp_units(d):
     """Largest unit count on a new-construction or addition building permit for each project's parcel, issued from one
     year before to five years after its zoning permit; NaN where the parcel has no such permit."""
-    opas = sorted(set(d.opa))
+    opas = sorted(o for o in set(d.opa) if o.isdigit())
     rows = []
     for i in range(0, len(opas), 400):
         inlist = ",".join(f"'{o}'" for o in opas[i:i + 400])
@@ -158,8 +161,21 @@ def build(refresh=False):
         return pd.read_csv(OUT, parse_dates=["zp_date"])
     z = pull()
     z["zp_date"] = pd.to_datetime(z.permitissuedate, utc=True)
-    z = z[z.lng.notna() & z.opa_account_num.notna()].copy()
+    # A permit filed on a lot the City has since merged or split can lack a parcel account while still carrying a map
+    # point. Keep it, keyed by its address, rather than drop it (about 6% of zoning permits).
+    lost = int(z.lng.isna().sum())
+    print(f"zoning permits pulled: {len(z)}; dropped for no map point: {lost}; no parcel account but kept: {int((z.lng.notna() & z.opa_account_num.isna()).sum())}")
+    assert lost <= 0.02 * len(z), "more than 2% of zoning permits have no map point: check the pull before trusting the cohort"
+    z = z[z.lng.notna()].copy()
     z["opa"] = z.opa_account_num.astype(str).str.split(".").str[0].str.zfill(9)
+    # A permit with no parcel account takes the account of another permit at the same address when there is one (3935
+    # Ogden St: the 87-home permit has none, its lot-line permit does), so it can borrow BPN's unit count.
+    addr0 = z.address.fillna("").str.upper().str.replace(r"\s+", " ", regex=True).str.strip()
+    known = z[z.opa_account_num.notna()].assign(a=addr0).groupby("a").opa.first()
+    nopa = z.opa_account_num.isna()
+    z.loc[nopa, "opa"] = addr0[nopa].map(known)
+    z.loc[nopa & z.opa.isna(), "opa"] = "NOPA:" + z.address.fillna(z.permitnumber).astype(str).str.upper()
+    z = z[~z.address.fillna("").str.upper().isin(RENOVATIONS)].copy()
     z = z[~z.approvedscopeofwork.map(not_housing)].copy()
     z["text_units"] = z.approvedscopeofwork.map(parse_units)
     # A parcel can get a new OPA number between permits (2739 N 5th St: 885251905 in 2019, 881000064 in 2020), so
@@ -167,7 +183,7 @@ def build(refresh=False):
     z["_addr"] = z.address.fillna("").str.upper().str.replace(r"\s+", " ", regex=True).str.strip()
     site = z.groupby("_addr").opa.transform("first").where(z._addr != "", z.opa)
     z["site"] = site.groupby(z.opa).transform("first")
-    z = z.sort_values(["site", "zp_date"])
+    z = z.sort_values(["site", "zp_date", "permitnumber"], kind="mergesort")
     gap = z.groupby("site").zp_date.diff().dt.days
     z["_p"] = (gap.isna() | (gap > 3 * 365.25)).cumsum()
     g = z.groupby("_p")
