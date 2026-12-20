@@ -10,7 +10,7 @@
 >
 > | Script | Question | Headline |
 > |---|---|---|
-> | `zoning_filings.py` | Did zoning permits for 10+ home projects fall more inside MIN than in comparable areas? (main measure) | Homes: −72% vs −45% (gap 27 points, −5 to 53). Projects: −60% vs −45% (gap 15 points, −8 to 35). Only applications filed under MIN: homes 23 points (−4 to 45), projects 18 points (−4 to 34). District 3 projects: −74% vs −45% (gap 28 points, 7 to 50); homes gap 34 points (−15 to 62). District 7: no difference. University City vs Center City core, homes: −92% vs −34% (gap 59 points, 14 to 197). 21 privately financed projects (690 homes) filed under MIN have zoning permits inside it |
+> | `zoning_filings.py` | Did zoning permits for 10+ home projects fall more inside MIN than in comparable areas? (main measure) | Homes: −71% vs −48% (gap 23 points, −11 to 49). Projects: −59% vs −47% (gap 12 points, −12 to 32). Only applications filed under MIN: homes 21 points (−6 to 42), projects 17 points (−6 to 31). District 3 projects: −71% vs −47% (gap 24 points, 2 to 46); homes gap 29 points (−24 to 58). District 7: no difference. University City vs Center City core, homes: −92% vs −35% (gap 58 points, 14 to 190). 22 privately financed projects (723 homes) filed under MIN have zoning permits inside it |
 > | `project_starts.py` | Did 10+ unit project starts fall more inside MIN than in comparable areas? | Overlay-wide: −66% vs −60% in projects (gap 6 points, 95% range −11 to 22); −70% vs −58% in homes (gap 12, range −17 to 33). District 3: gap 8 (−13 to 32). District 7: gap 8 (−31 to 28). University City vs Center City core: −65% vs −25% (gap 40, range 5 to 78; homes 64, range 27 to 130) |
 > | `zoning_conversion.py` | Do zoning permits under MIN convert to building permits less often? | No: 49% vs 53% within 24 months |
 > | `parcel_odds.py` | Site by site, did MIN parcels become less likely to be developed? | Odds ratio 0.49 in price-matched tracts (0.25 to 0.96); 0.43 citywide (0.22 to 0.84); 0.91 within 1,500 ft of the boundary (0.36 to 2.33) |
@@ -43,6 +43,17 @@
 > changed the homes count on three permits (3315 N 13th St 23→28, 3952-54 Lancaster Ave 12→15, 642 Moore St 48→52). Effect:
 > main homes gap 24→27 points, projects 14→15; District 3 projects 28 (7 to 50), homes 34 (−15 to 62); University City against
 > the core unchanged; filed under MIN only, homes 23 (−4 to 45), projects 18 (−4 to 34); projects inside MIN under MIN 39→38.
+>
+> **Permits without a parcel account, December 19, 2026.** The City leaves the parcel account blank on some zoning permits,
+> usually on a lot it has since merged or split (1,498 of 25,348 permits in the pull, 6%, 1,343 of them with a map point).
+> The cohort dropped every one of them. `zoning_filings.py` now keeps a permit that has a map point: it takes the account of
+> another permit at the same address when there is one, so it can borrow BPN's unit count (3935 Ogden St), and otherwise is
+> keyed by its address. It also drops the 3600 and 3606 Chestnut St permits, which renovate the existing Sansom Place West
+> tower and add no homes (listed in `RENOVATIONS`). Effect: main homes gap 27→23 points (−11 to 49), projects 15→12
+> (−12 to 32); District 3 projects 28→24 (2 to 46); University City 14→1 projects zoned under MIN (4006 Chestnut St, 33 homes,
+> no building permit); privately financed projects filed under MIN 21→22 (690→723 homes); projects inside MIN under MIN
+> 38→39. Permits with neither a parcel account nor a map point (155) are still dropped, and the script prints how many
+> permits it drops.
 >
 > **Comparable areas** (`comparable_areas.py`, `public/data/comparable_tracts.csv`). The comparison group is every project of
 > 10+ homes outside today's MIN boundary in a 2010 census tract whose median home sale price per square foot, July 2016 to

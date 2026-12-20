@@ -29,12 +29,12 @@ made so far and the known weak points.
 
 - MIN has produced 19 affordable units in four years, and its payment option has raised nothing (City program reports).
 - MIN applies only to zoning applications filed on or after July 18, 2022, so the main measure counts projects of 10+
-  homes by zoning permit date (`analysis/zoning_filings.py`). Homes in zoning permits fell 72% inside MIN against 45% in
-  comparable areas: a gap of 27 points (−5 to 53) whose 95% range includes zero.
-- Since July 2022, 21 privately financed projects of 10+ homes filed under MIN have received zoning permits inside it.
-- The drop is concentrated in West Philadelphia's part of MIN (District 3: projects fell 74% against 45%, a gap of
-  28 points (7 to 50)), above all University City, where projects of 10+ homes zoned fell from 14 in the four years
-  before MIN to 0 under it (`analysis/neighborhoods.py`). In District 7 the change matches comparable areas because building fell about as much outside MIN as inside it: an area-wide slump, not healthy building.
+  homes by zoning permit date (`analysis/zoning_filings.py`). Homes in zoning permits fell 71% inside MIN against 48% in
+  comparable areas: a gap of 23 points (−11 to 49) whose 95% range includes zero.
+- Since July 2022, 22 privately financed projects of 10+ homes filed under MIN have received zoning permits inside it.
+- The drop is concentrated in West Philadelphia's part of MIN (District 3: projects fell 71% against 47%, a gap of
+  24 points (2 to 46)), above all University City, where projects of 10+ homes zoned fell from 14 in the four years
+  before MIN to 1 under it, and none of that project's 33 homes has a building permit (`analysis/neighborhoods.py`). In District 7 the change matches comparable areas because building fell about as much outside MIN as inside it: an area-wide slump, not healthy building.
 - Counted by construction start instead, which mixes in projects zoned before MIN, the gap is smaller: 6 points in projects
   (−11 to 22).
 - Site by site, parcels zoned for 10+ homes inside MIN became about half as likely to get a project, but not near the
@@ -50,8 +50,9 @@ Results that cut against a MIN effect, all on the site and in `analysis/*_result
 
 Corrected December 15, 2026: the November version dropped 266 permit records whose parcel accounts the City had
 retired, which overstated the gap (14 points then, 6 now). The same day the 5-point site merge (the City re-numbers lots when they are consolidated, so one
-building looked like two projects; 25 duplicates merged) moved the homes gap to 27 points and the projects gap to 15. See
-`analysis/METHODOLOGY.md`.
+building looked like two projects; 25 duplicates merged) moved the homes gap to 27 points and the projects gap to 15. On December 19 the cohort also began to keep zoning permits
+that have a map point but no parcel account (6% of permits; the City leaves the account blank when it has merged or split
+the lot), which moved the homes gap to 23 points and the projects gap to 12. See `analysis/METHODOLOGY.md`.
 
 ## Data
 

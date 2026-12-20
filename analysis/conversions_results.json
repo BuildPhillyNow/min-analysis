@@ -1,91 +1,48 @@
 {
- "table": {
-  "MIN_before": {
-   "big": 2,
-   "bigHomes": 47,
-   "small": 7,
-   "unknown": 4
+ "main": {
+  "projects": {
+   "inside_per_yr": [
+    2.0,
+    3.0,
+    1.0
+   ],
+   "control_per_yr": [
+    10.5,
+    8.5,
+    5.5
+   ],
+   "inside_chg_pct": -50.0,
+   "control_chg_pct": -47.6,
+   "gap_pp": 2.4,
+   "gap_ci95": [
+    -90.0,
+    55.3
+   ],
+   "share_positive": 0.511
   },
-  "MIN_under": {
-   "big": 0,
-   "bigHomes": 0,
-   "small": 3,
-   "unknown": 12
-  },
-  "comparable_before": {
-   "big": 8,
-   "bigHomes": 332,
-   "small": 38,
-   "unknown": 28
-  },
-  "comparable_under": {
-   "big": 6,
-   "bigHomes": 136,
-   "small": 18,
-   "unknown": 33
+  "homes": {
+   "inside_per_yr": [
+    46.5,
+    139.5,
+    25.2
+   ],
+   "control_per_yr": [
+    531.2,
+    435.5,
+    373.8
+   ],
+   "inside_chg_pct": -45.7,
+   "control_chg_pct": -29.6,
+   "gap_pp": 16.1,
+   "gap_ci95": [
+    -99.7,
+    154.4
+   ],
+   "share_positive": 0.567
   }
  },
- "read": 159,
- "minUnderUnknown": [
-  {
-   "permit": "ZP-2023-009719",
-   "address": "4902-06 CHESTNUT ST",
-   "date": "2023-09-26"
-  },
-  {
-   "permit": "ZP-2023-010143",
-   "address": "5245 OXFORD AVE",
-   "date": "2024-04-17"
-  },
-  {
-   "permit": "ZP-2023-012949",
-   "address": "620 N 37TH ST",
-   "date": "2024-04-24"
-  },
-  {
-   "permit": "ZP-2024-001465",
-   "address": "4619-27 WOODLAND AVE",
-   "date": "2024-05-15"
-  },
-  {
-   "permit": "ZP-2024-004792",
-   "address": "4014 LUDLOW ST",
-   "date": "2024-05-29"
-  },
-  {
-   "permit": "ZP-2024-004876",
-   "address": "5145-47 DELANCEY ST",
-   "date": "2024-10-30"
-  },
-  {
-   "permit": "ZP-2025-001278",
-   "address": "4711 CHESTER AVE",
-   "date": "2025-02-28"
-  },
-  {
-   "permit": "ZP-2025-004130",
-   "address": "508-14 S 42ND ST",
-   "date": "2025-05-06"
-  },
-  {
-   "permit": "ZP-2025-008748",
-   "address": "4628 SPRUCE ST",
-   "date": "2025-09-24"
-  },
-  {
-   "permit": "ZP-2025-008769",
-   "address": "2009 N HOWARD ST",
-   "date": "2026-02-04"
-  },
-  {
-   "permit": "ZP-2026-001822",
-   "address": "118 E INDIANA AVE",
-   "date": "2026-04-22"
-  },
-  {
-   "permit": "ZP-2026-001110",
-   "address": "4704 HAZEL AVE",
-   "date": "2026-07-08"
-  }
- ]
+ "unknown": {
+  "total": 1598,
+  "inside": 241
+ }
 }
