@@ -138,9 +138,6 @@ export const INSIDE_MIN_BUILT = {
   projects: 59,
   unitsPermitted: 2833,
   unitsCompleted: 996, // certificate of occupancy issued
-  /** Affordable units by source: subsidized (LIHTC/public) vs. the MIN mandate itself */
-  affordableSubsidized: 466,
-  affordableMandate: 89,
   /** Most recent completed MIN development — 2520 N Front St, CO 2025-09-17 (CARTO). No MIN CO since. */
   lastCompletion: "September 2025",
 };

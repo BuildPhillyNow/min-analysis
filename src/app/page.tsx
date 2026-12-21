@@ -351,11 +351,9 @@ export default function HomePage() {
       {/* 3 — Q3 */}
       <PageSection id="q3" kicker="Question 3" heading="Is the mandate necessary, and can it work on its own?">
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
-          Most affordable units in large projects inside the overlay come from subsidy, not the mandate. Building
-          permits issued since July 2022 for projects of 10 or more homes inside MIN include{" "}
-          <strong>{INSIDE_MIN_BUILT.affordableSubsidized} affordable units from subsidized developments</strong>{" "}
-          (Low-Income Housing Tax Credit or public housing) and <strong>{INSIDE_MIN_BUILT.affordableMandate} that meet MIN&rsquo;s requirement</strong>.
-          Affordable housing in Philadelphia comes mainly through tax credits, vouchers and the voluntary bonus.
+          MIN has produced few affordable homes: {MIN_PIPELINE.delivered.affordableUnits}, in the four finished MIN
+          projects, by the City&rsquo;s count. Affordable housing in Philadelphia comes mainly through tax credits,
+          vouchers and the voluntary bonus.
         </p>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-6">
           Some MIN units rely on housing vouchers. The first completed MIN building leased all five of its affordable
