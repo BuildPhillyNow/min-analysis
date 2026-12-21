@@ -131,7 +131,7 @@ export const RECORD_EVENTS: RecordEvent[] = [
       },
       {
         side: "record",
-        text: "Two developers tell Bisnow the requirement makes projects hard to finance. One says his firm “just stopped looking at deals” and moved its offices out of her district. The same article notes that multifamily construction fell citywide over the period.",
+        text: "Two developers tell Bisnow the requirement makes projects hard to finance. One, the president of Haverford Square Properties, says the firm “just stopped looking at deals” and moved its offices out of her district. The same article notes that multifamily construction fell citywide over the period.",
         sources: [{ label: "Bisnow, Nov. 13, 2025", url: "https://www.bisnow.com/news/philadelphia/multifamily/mixed-income-neighborhood-overlay-west-philly-jamie-gauthier-131878" }],
       },
     ],
