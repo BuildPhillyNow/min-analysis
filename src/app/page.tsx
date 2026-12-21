@@ -275,7 +275,9 @@ export default function HomePage() {
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
           Of the <strong>{MAPY.at(-1)!.total} projects</strong> of 10 or more homes (
           {fmt(MAPY.at(-1)!.totalHomes)} homes) with zoning approval inside MIN since it took effect, <strong>{MAPY.at(-1)!.completed} are
-          finished</strong> ({MAPY.at(-1)!.completedHomes} homes). Newly zoned projects there fell from{" "}
+          finished</strong> ({MAPY.at(-1)!.completedHomes} homes), but only {MIN_PIPELINE.delivered.projects} of those are MIN projects: the
+          other {MAPY.at(-1)!.completed - MIN_PIPELINE.delivered.projects} were filed before MIN took effect, used the voluntary bonus, or are
+          tax-credit housing. Newly zoned projects there fell from{" "}
           <strong>{MAPY[0].newZoning}</strong> ({fmt(MAPY[0].newZoningHomes)} homes) in MIN&rsquo;s first year to{" "}
           <strong>{MAPY.at(-2)!.newZoning}</strong> ({fmt(MAPY.at(-2)!.newZoningHomes)} homes) in its fourth.
         </p>
@@ -283,8 +285,9 @@ export default function HomePage() {
           <MinMap />
         </div>
         <Note className="mb-6">
-          Projects of 10+ homes with a zoning permit issued since July 18, 2022, from City permit records; completed
-          means a certificate of occupancy. Projects zoned before MIN that finished since are not counted. MIN has been
+          Projects of 10+ homes with a zoning permit issued since July 18, 2022, from City permit records; finished
+          means a certificate of occupancy, whether or not the building is a MIN project. Projects whose zoning permit was
+          issued before July 18, 2022 are not counted. MIN has been
           enlarged twice: the 54th to 63rd Street corridor in April 2023, and a few blocks near 49th Street and Woodland
           Avenue in June 2025 (too small to draw here). See{" "}
           <Link href="/faq/#bills" className="text-bpn-green-dark underline">every bill that has changed MIN</Link>.{" "}

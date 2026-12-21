@@ -32,7 +32,7 @@ const TILES = [
   },
   {
     big: `${NOW.completed} of ${NOW.total}`,
-    label: "projects of 10+ homes with zoning approval inside MIN since July 2022 are finished",
+    label: "projects of 10+ homes with zoning approval inside MIN since July 2022 are finished (4 of them MIN projects)",
     sub: `${NOW.completedHomes} of ${NOW.totalHomes.toLocaleString()} homes`,
   },
 ];

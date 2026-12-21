@@ -82,6 +82,14 @@ def main():
     missing = [p["address"] for p in m["projects"] if p["stage"] == "complete" and not p["co"]]
     assert not missing, missing
 
+    # A finished building is a MIN project only if the City counts its affordable homes under MIN. The rest were
+    # filed before MIN took effect, used the voluntary bonus, or are tax-credit housing.
+    inv = pd.read_csv(HERE / "data" / "min_buildings_completed.csv", keep_default_na=False)
+    min_addr = {a.upper() for a in inv.address[inv.category == "MIN units"]}
+    for p in m["projects"]:
+        if p["co"] and p["inside"]:
+            p["cls"] = "min" if p["address"].upper() in min_addr else "other"
+
     # comparable areas citywide, same cohort file
     cz = z[(z.in_min_current.astype(str) != "True") & z.tract_ppsf.between(lo, hi)]
     cmp_projects = [{
