@@ -33,8 +33,8 @@ export const RecommendationsList = ({ text = "text-[15px]" }: { text?: string })
     <Item n={1} title="Fund the gap." text={text}>
       The City should pay the difference between market and affordable rent on every MIN home. In this model that is
       about <strong>{usd(GAP_40)} a month</strong> ({usd(GAP_40 * 12)} a year) for each affordable 2-bedroom. Portland
-      covers its gap with a ten-year property tax exemption, and Baltimore with a property tax credit for the rent it
-      costs. Philadelphia could use the Housing Trust Fund, tax exemptions or payments in lieu of taxes.
+      and Baltimore use property tax breaks. Philadelphia could use those, the Housing Trust Fund or payments in lieu
+      of taxes.
     </Item>
     <Item n={2} title="Set the rates and ratios in line with the peer cities." text={text}>
       Median gross rent in Philadelphia is {usd(PEER_RENTS.philadelphia)}. It is within about $150 of Baltimore (
@@ -46,9 +46,8 @@ export const RecommendationsList = ({ text = "text-[15px]" }: { text?: string })
       points and needs a discretionary waiver.
     </Item>
     <Item n={3} title="Pass a state law that bars the unfunded version." text={text}>
-      In March 2026 Oregon enacted SB 1521, which bars cities in the Portland region from enforcing inclusionary rules
-      unless they offset the cost. Florida has required full offsets since 2019. Pennsylvania should adopt a similar
-      law, so that no city can require affordable homes without paying for them.
+      Oregon (2026) and Florida (since 2019) already require cities to offset the cost. Pennsylvania should adopt a
+      similar law, so that no city can require affordable homes without paying for them.
     </Item>
     <Item n={4} title="Review the program every two years" text={text}>
       against construction costs and market rents, and publish the results.
