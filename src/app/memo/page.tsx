@@ -391,6 +391,12 @@ export default function MemoPage() {
               ["Geography", "Citywide", "Parts of Districts 3 and 7; about 1,600 parcels now in Districts 4 and 8"],
             ]}
           />
+          <p className="text-[12px] text-bpn-muted mt-2">
+            MIN figures are at MIN&rsquo;s required 40% of area median income, the count the City&rsquo;s
+            2025 text gives; its appendix lists 24 including units at the 50% limit. The MIN pipeline is
+            the City&rsquo;s figure for five projects; we count four, with 20 affordable homes, because one
+            has 3 homes, lies outside the overlay and was zoned in May 2022, before MIN took effect.
+          </p>
           <p className="text-bpn-ink text-[15px] leading-relaxed mt-4">
             MIN lets a developer pay a fee for only the last 5 of its 20 points, and only
             with a Planning and Development waiver (&sect;14-533(3)(b)(.1)). The fee is
@@ -465,7 +471,9 @@ export default function MemoPage() {
             Projects subject to MIN&rsquo;s requirement, from Build Philly Now&rsquo;s review of City
             permits. &ldquo;Stalled&rdquo; means 18 months or more since the zoning permit with no
             building permit. None of the 19 projects is in the City&rsquo;s inventory of subsidized
-            housing.
+            housing. The City&rsquo;s 2024 report says the five affordable homes in the first completed
+            project were leased to households using Housing Choice Vouchers; it does not report that for
+            the other 14.
           </p>
         </div>
       </PageSection>

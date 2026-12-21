@@ -145,7 +145,9 @@ export default function HomePage() {
           developments. We count only the {MIN_PIPELINE.delivered.affordableUnits} at MIN&rsquo;s required
           40% of area median income, the figure the City&rsquo;s own text gives for MIN. Two of the four
           developments (W Norris Street and N Front Street) also carry units at the 50% limit of the voluntary
-          bonus, which do not count toward MIN&rsquo;s requirement.
+          bonus, which do not count toward MIN&rsquo;s requirement. The City&rsquo;s 2024 report says the first of the four to
+          finish, 1615 Foulkrod St, leased all five of its affordable homes to households using Housing Choice
+          Vouchers; the City does not report that for the homes finished in 2025.
         </p>
         <Callout variant="info" title="Approved, not built">
           <p>
