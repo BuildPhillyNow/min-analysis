@@ -27,7 +27,10 @@ const REQUIREMENTS: Faq[] = [
           Any project that develops 10 or more homes, or 20 or more single rooms, and sits wholly or partly in the
           overlay must make 20% of them affordable (§14-533(2) and (3)). Since November 2022 this covers conversions
           as well as new buildings: Bill 220418 changed the trigger from &ldquo;construction&rdquo; to
-          &ldquo;development.&rdquo; Rentals must cost no more than 30% of the income of a
+          &ldquo;development.&rdquo;
+        </p>
+        <p>
+          Rentals must cost no more than 30% of the income of a
           household earning 40% of the area median income and must go to such households. Homes for sale are priced
           for, and sold to, households earning up to 60%.
         </p>
@@ -61,13 +64,23 @@ const REQUIREMENTS: Faq[] = [
     id: "exempt",
     q: "Who is exempt?",
     a: (
+      <>
       <p>
-        Projects where at least 51% of the homes meet the City&rsquo;s definition of affordable housing; projects
-        already bound by a recorded affordability agreement; and, since June 2025, projects in which every home is
-        part of a City-certified program for first-time buyers earning up to 100% of the area median income (Bill
-        250291). Dormitories built by schools, personal care homes and buildings less than a quarter residential are
+        Three kinds of projects are exempt:
+      </p>
+      <ul className="list-disc pl-5 space-y-1 text-bpn-ink text-[15px] leading-relaxed mb-3">
+        <li>Projects where at least 51% of the homes meet the City&rsquo;s definition of affordable housing.</li>
+        <li>Projects already bound by a recorded affordability agreement.</li>
+        <li>
+          Since June 2025, projects in which every home is part of a City-certified program for first-time buyers
+          earning up to 100% of the area median income (Bill 250291).
+        </li>
+      </ul>
+      <p>
+        Dormitories built by schools, personal care homes and buildings less than a quarter residential are
         not counted as housing projects at all.
       </p>
+      </>
     ),
   },
   {
@@ -124,14 +137,19 @@ const BONUSES: Faq[] = [
           Yes, and the voucher can lift the rent above MIN&rsquo;s cap. The Department of Planning and
           Development&rsquo;s MIN fact sheet (version 2023-4) says that when an affordable unit is rented to a
           household with a Section 8 Housing Choice Voucher, the contract rent may exceed the maximum rent for as long
-          as the voucher is in effect. That rule is not in any bill: none of the bills that created or amended MIN
-          mentions vouchers. It appears to be City administrative policy rather than law Council passed.
+          as the voucher is in effect.
+        </p>
+        <p>
+          That rule is not in any bill: none of the bills that created or amended MIN mentions vouchers. It appears to
+          be City administrative policy rather than law Council passed.
         </p>
         <p>
           It matters for whether MIN units cover their costs. In all eight MIN ZIP codes this site studies, the federal voucher
           payment standard for a two-bedroom is above MIN&rsquo;s rent cap (see the{" "}
-          <Link href="/#q3" className="text-bpn-green-dark underline">rent chart on the home page</Link>). The
-          first completed MIN project leased all five of its affordable units to voucher holders, according to the
+          <Link href="/#q3" className="text-bpn-green-dark underline">rent chart on the home page</Link>).
+        </p>
+        <p>
+          The first completed MIN project leased all five of its affordable units to voucher holders, according to the
           City&rsquo;s 2024 Mixed Income Housing Program Report. In 2025, about 28% of households in all
           mixed-income units, MIN and the voluntary bonus together, used a voucher.
         </p>
@@ -156,9 +174,13 @@ const MAP: Faq[] = [
     id: "origin",
     q: "Who wrote MIN, and what do they say now?",
     a: (
+      <>
       <p>
         Councilmember Jamie Gauthier wrote the original law in tandem with then-Councilmember María Quiñones-Sánchez, and
-        Council passed it on Dec. 16, 2021. In January 2023 the Inquirer reported that Quiñones-Sánchez, by then a
+        Council passed it on Dec. 16, 2021.
+      </p>
+      <p>
+        In January 2023 the Inquirer reported that Quiñones-Sánchez, by then a
         mayoral candidate, had since expressed reservations because she feared it had depressed development in her
         district (
         <a
@@ -172,19 +194,25 @@ const MAP: Faq[] = [
         ). The same story reported that developers argued MIN had chilled development in West Philadelphia, and that
         Gauthier defended it.
       </p>
+      </>
     ),
   },
   {
     id: "districts",
     q: "Why are parts of Districts 4 and 8 in MIN?",
     a: (
+      <>
       <p>
         Except for the District 7 rule, MIN&rsquo;s edges are drawn by street, not by Council district, so they did
         not move when the district lines did. Council passed MIN on Dec. 16, 2021, and redrew the districts on Feb. 10,
-        2022 (Bill 220003). Part of Hunting Park from the original overlay now sits in District 8. Haddington, in
+        2022 (Bill 220003).
+      </p>
+      <p>
+        Part of Hunting Park from the original overlay now sits in District 8. Haddington, in
         District 4, came in with the April 2023 extension along Market Street, which District 4&rsquo;s Curtis Jones
         co-sponsored. A 2025 bill redrew MIN&rsquo;s illustrative maps to the new district lines (Bill 240333).
       </p>
+      </>
     ),
   },
   {
