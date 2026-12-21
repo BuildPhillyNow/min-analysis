@@ -13,6 +13,13 @@
   const gt = (x) => `${sg(x.gap)} points (${sg(x.gapLow)} to ${x.gapHigh})`;
   const delivered = M.delivered.features.map((f) => f.properties);
   const affAll = delivered.reduce((s, d) => s + d.aff, 0);
+  // The City's five MIN developments approved for construction and not yet built (2025 Mixed Income Housing
+  // Program Report, Appendix Table 2). Points are the building or zoning permit locations in City permit records.
+  const PIPE = { type: "FeatureCollection", features: [
+    ["1450 Grays Ferry Ave", 3, 1, 3, 2022, -75.209966, 39.941069], ["1931\u201333 N 2nd St", 21, 5, 7, 2024, -75.137006, 39.979999],
+    ["239\u201343 S Farragut St", 17, 4, 3, 2025, -75.214659, 39.954124], ["2301 Jasper St", 15, 3, 7, 2025, -75.131951, 39.984669],
+    ["5001\u201305 Frankford Ave", 39, 8, 7, 2025, -75.080002, 40.020299],
+  ].map(([a, u, aff, cd, y, lng, lat]) => ({ type: "Feature", properties: { a, u, aff, cd, y }, geometry: { type: "Point", coordinates: [lng, lat] } })) };
 
   const bars = Z.yearlyShare.map((y) => `<div style="display:grid;grid-template-columns:52px 1fr 30px;gap:6px;align-items:center;font-size:11.5px">
       <span style="color:var(--muted)">${y.label}</span>
@@ -88,9 +95,10 @@
       big: String(N.minAffordable), bigLabel: "affordable homes under MIN&rsquo;s requirement, July 2022 to 2025",
       body: `<p>Four buildings have been finished under MIN, all in Kensington and Frankford. The City&rsquo;s 2025 Mixed
         Income Housing Program Report counts ${N.minAffordable} MIN affordable homes in them.</p>
-        <p>Two of the four, 300&ndash;10 W Norris St and 2520 N Front St, also earned the City&rsquo;s voluntary density bonus. MIN bars counting the same homes twice: the bonus applies only to affordable homes beyond the ones MIN requires (&sect;14-533(8)). The City&rsquo;s report lists both buildings as met with on-site
-        affordable homes and gives one affordable total for each, without saying how many came from each program. Its appendix
-        adds up to ${affAll} affordable homes in the four buildings; the ${N.minAffordable} are the ones its text counts under MIN, at the required 40% limit.</p>
+        <p>Two of the four, 300&ndash;10 W Norris St and 2520 N Front St, also earned the City&rsquo;s voluntary density bonus. The bonus pays
+        only for affordable homes beyond the ones MIN already requires. By our arithmetic, MIN&rsquo;s 20% is 7 of Norris&rsquo;s 33 homes
+        and 4 of Front&rsquo;s 18. The other 3 and 2 are extra homes, at 50% of area median income, that earned the bonus. The City&rsquo;s
+        appendix lists all of them together, which is why it adds up to ${affAll} while the MIN count is ${N.minAffordable}.</p>
         <p>The City&rsquo;s 2024 report says the first of the four to finish, 1615 Foulkrod St, leased all five of its affordable homes
         to households using Housing Choice Vouchers. The City does not report that for the homes finished in 2025.</p>
         <ol class="al">${delivered.map((d) => `<li><b>${d.n}</b><span>${d.a}</span><em>${d.u} homes, ${d.aff} affordable &middot; ${d.prog} &middot; finished ${String(d.co).slice(0, 4)}</em></li>`).join("")}</ol>`,
@@ -124,13 +132,15 @@
         ${N.since.zoning} have only a zoning permit, holding ${fmt(N.zoningOnlyHomes)} homes.</p>
         <p>${N.sinceFiled.before} of the ${N.since.zoning + N.since.building + N.since.complete} filed their zoning applications before
         July 18, 2022, so MIN does not cover them. ${N.sinceFiled.after} filed after.</p>
-        <p>The City&rsquo;s 2025 report, which covers only projects in the Mixed Income Housing program, lists five MIN developments as approved for construction and not yet built, holding 21
-        affordable homes: 1450 Grays Ferry Ave and 239&ndash;43 S Farragut St in District 3, and 1931&ndash;33 N 2nd St,
-        2301 Jasper St and 5001&ndash;05 Frankford Ave in District 7. In February 2024 the Councilmember&rsquo;s progress report
-        counted 160-plus affordable homes in three tiers, the largest labeled &ldquo;permit applications.&rdquo;</p>`,
-      legend: [["dot", C.green, `Finished (${N.since.complete})`], ["dot", C.ochre, `Building permit (${N.since.building})`], ["dot", C.min, `Zoning permit only (${N.since.zoning})`]],
+        <p>The City&rsquo;s 2025 report, which covers only projects in the Mixed Income Housing program, tags five developments as MIN, approved for
+        construction and not yet built, holding 21 affordable homes. Four are inside the overlay: 239&ndash;43 S Farragut St in District 3,
+        and 1931&ndash;33 N 2nd St, 2301 Jasper St and 5001&ndash;05 Frankford Ave in District 7. The fifth, 1450 Grays Ferry Ave (3 homes, 1
+        affordable), lies outside the overlay map and got its zoning permit in May 2022, before MIN took effect. In February 2024 the
+        Councilmember&rsquo;s progress report counted 160-plus affordable homes in three tiers, the largest labeled &ldquo;permit applications.&rdquo;</p>`,
+      legend: [["dot", C.green, `Finished (${N.since.complete})`], ["dot", C.ochre, `Building permit (${N.since.building})`], ["dot", C.min, `Zoning permit only (${N.since.zoning})`],
+        ["ring", "#1a1a1a", "On the City&rsquo;s approved-not-built list (5)"]],
       view: { center: [-75.175, 39.975], zoom: 11.6 },
-      layers: ["overlay-faint", "since"],
+      layers: ["overlay-faint", "since", "pipe"],
     },
     {
       id: "then", k: "Before MIN",
@@ -305,7 +315,7 @@
   const r = (homesExpr, k) => ["interpolate", ["linear"], ["sqrt", homesExpr], 3, 3 * k, 10, 7 * k, 22, 15 * k];
   const LAYERS = {
     overlay: ["overlay-fill", "overlay-line"], "overlay-faint": ["overlay-faint"], districts: ["districts-line"],
-    delivered: ["delivered-circle", "delivered-num", "delivered-circle-a", "delivered-num-a", "delivered-circle-b", "delivered-num-b"], built: ["built-circle"], since: ["since-circle"],
+    delivered: ["delivered-circle", "delivered-num", "delivered-circle-a", "delivered-num-a", "delivered-circle-b", "delivered-num-b"], built: ["built-circle"], since: ["since-circle"], pipe: ["pipe-circle"],
     then: ["starts-before"], now: ["starts-under"], uc: ["uc-under", "ucd-line", "core-line"], hoods: ["hoods-fill", "hoods-line"],
     "hoods-short": ["hoods-short-fill", "hoods-line"], toc: ["toc-circle", "toc-label"],
   };
@@ -314,6 +324,7 @@
     for (const k of ["overlay", "districts", "delivered", "built", "since", "projects", "core", "ucd", "ccCore", "tocStations"]) {
       map.addSource(k, { type: "geojson", data: M[k] });
     }
+    map.addSource("pipe", { type: "geojson", data: PIPE });
     const vis = { layout: { visibility: "none" } };
     map.addLayer({ id: "overlay-fill", type: "fill", source: "overlay", ...vis,
       paint: { "fill-color": ["match", ["get", "id"], "2023", "#d98b84", C.min], "fill-opacity": 0.32 } });
@@ -328,6 +339,8 @@
       "circle-radius": r(["get", "u"], 1),
       "circle-color": ["match", ["get", "s"], "complete", C.green, "building", C.ochre, C.min],
       "circle-opacity": 0.8, "circle-stroke-color": "#fff", "circle-stroke-width": 1 } });
+    map.addLayer({ id: "pipe-circle", type: "circle", source: "pipe", ...vis, paint: {
+      "circle-radius": 11, "circle-color": "rgba(255,255,255,0.35)", "circle-stroke-color": "#1a1a1a", "circle-stroke-width": 2 } });
     const ring = (id, src, filter, color) => map.addLayer({ id, type: "circle", source: src, filter, ...vis, paint: {
       "circle-radius": r(["get", "u"], 0.8), "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": color, "circle-stroke-width": 1.2, "circle-stroke-opacity": 0.6 } });
     const dot = (id, src, filter, color) => map.addLayer({ id, type: "circle", source: src, filter, ...vis, paint: {
@@ -376,13 +389,14 @@
 
     // hover
     const tip = document.getElementById("tip");
-    const hover = ["built-circle", "since-circle", "starts-before", "starts-under", "uc-before", "uc-under", "delivered-circle", "delivered-circle-a", "delivered-circle-b"];
+    const hover = ["pipe-circle", "built-circle", "since-circle", "starts-before", "starts-under", "uc-before", "uc-under", "delivered-circle", "delivered-circle-a", "delivered-circle-b"];
     const stageName = { zoning: "Zoning permit only", building: "Building permit", complete: "Finished" };
     for (const id of hover) {
       map.on("mousemove", id, (e) => {
         const q = e.features[0].properties;
         let t = `<b>${q.a}</b><br>${fmt(q.u)} homes`;
-        if (id === "built-circle") t += `, finished ${q.y}<br>${q.n}`;
+        if (id === "pipe-circle") t += `, ${q.aff} affordable<br>District ${q.cd} &middot; building permit ${q.y}, not yet built (City, 2025)`;
+        else if (id === "built-circle") t += `, finished ${q.y}<br>${q.n}`;
         else if (id === "since-circle") t += `<br>${stageName[q.s] || q.s}`;
         else if (id.startsWith("delivered-circle")) t += `, ${q.aff} affordable<br>${q.prog}`;
         else t += `, zoning permit ${q.y}`;
