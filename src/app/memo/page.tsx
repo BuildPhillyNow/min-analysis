@@ -258,8 +258,10 @@ export default function MemoPage() {
             Drexel, <strong>{hoodUC.projectsBefore} projects</strong> of 10 or more homes ({fmt(hoodUC.homesBefore)}{" "}
             homes) got zoning permits in the four years before MIN, and <strong>{hoodUC.projectsUnder}</strong> in four
             years under it. Spruce Hill, East Kensington and Old Kensington also fell by more than comparable areas
-            ({Math.round(HOODS.comparison.homesChg)}% in homes); West Kensington, Mantua and West Powelton held up better,
-            and Frankford gained. The gap between a new 2-bedroom&rsquo;s market rent and MIN&rsquo;s rent is $1,318 to
+            ({Math.round(HOODS.comparison.homesChg)}% in homes). West Kensington, Mantua and West Powelton held up better,
+            and Frankford gained.</p>
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-4">
+            The gap between a new 2-bedroom&rsquo;s market rent and MIN&rsquo;s rent is $1,318 to
             $1,638 a month in University City, Spruce Hill, East Kensington and Old Kensington; in Frankford, which gained, it is $729. West Kensington has a
             gap as large and held up, so rent alone does not explain the pattern.
           </p>
@@ -300,10 +302,12 @@ export default function MemoPage() {
             {Z.placebo2018.insideProjects}% inside MIN&rsquo;s boundaries and fell{" "}
             {Math.abs(Z.placebo2018.controlProjects)}% in comparable areas; homes rose{" "}
             {Z.placebo2018.insideHomes}% and {Z.placebo2018.controlHomes}%. Some of the
-            decline since 2022 may be that boom ending. MIN areas&rsquo; share of the large-project
+            decline since 2022 may be that boom ending.</p>
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
+            MIN areas&rsquo; share of the large-project
             zoning permits in MIN and comparable areas was {zBeforeLow}% to {zBeforeHigh}%
             from 2017 to 2022. Under MIN it was {zShare("2022–23").share}% in the first year,
-            when many permits had been applied for under the old rules, then{" "}
+            when many permits had been applied for under the old rules. It was then{" "}
             {zShare("2023–24").share}% and {zShare("2024–25").share}%, and {zLatest.share}% in the
             year to July 2026, with only {zLatest.inside} projects. The share has fallen, not
             recovered.
@@ -313,13 +317,16 @@ export default function MemoPage() {
             strip is compared.</strong> This test uses construction starts. In District 7 there is no gap at any distance:
             project starts fell {drop(D7_2500.insideChg)} inside MIN and{" "}
             {drop(D7_2500.controlChg)} in the strip within 2,500 feet outside it, so the
-            slump there looks neighborhood-wide, not specific to MIN. No gap does not mean building is going well; it fell sharply both inside and outside. In District 3 starts
+            slump there looks neighborhood-wide, not specific to MIN. No gap does not mean building is going well; it fell sharply both inside and outside.</p>
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
+            In District 3 starts
             fell {drop(D3_2500.insideChg)} inside MIN and {drop(D3_2500.controlChg)} in the
             same-width strip outside it, a gap of {D3_2500.gap} points ({sg(D3_2500.gapLow)} to{" "}
-            {D3_2500.gapHigh}), with a range that includes zero at every width. Overall,
-            within 1,500 feet of the line the gap is {E.boundary1500.projects.gap} points
+            {D3_2500.gapHigh}), with a range that includes zero at every width.</p>
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
+            Overall, within 1,500 feet of the line the gap is {E.boundary1500.projects.gap} points
             ({drop(E.boundary1500.projects.insideChg)} inside, {drop(E.boundary1500.projects.controlChg)}{" "}
-            outside), and it grows to {ALL_2500.gap} points at 2,500 feet, with ranges that
+            outside). It grows to {ALL_2500.gap} points at 2,500 feet, with ranges that
             include zero. A narrow strip next to MIN may be affected by MIN itself, if
             projects moved across the line, and the neighborhoods next to it, such as
             Fishtown, had their own slump.

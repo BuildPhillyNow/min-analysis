@@ -254,8 +254,8 @@ export default function HomePage() {
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
           <strong>Construction starts.</strong> Counted by building permit date instead, which includes projects zoned
           before MIN, housing starts fell {drop(E.main.projects.insideChg)} inside MIN and{" "}
-          {drop(E.main.projects.controlChg)} in comparable areas, a gap of {gapText(E.main.projects)} in projects and{" "}
-          {gapText(E.main.units)} in homes. The gap is smaller because many projects that started construction
+          {drop(E.main.projects.controlChg)} in comparable areas. The gap is {gapText(E.main.projects)} in projects and{" "}
+          {gapText(E.main.units)} in homes. It is smaller because many projects that started construction
           under MIN were zoned before it took effect.
         </p>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
@@ -307,7 +307,7 @@ export default function HomePage() {
         </div>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-6">
           Inside MIN, projects of 10 or more homes now arrive a few at a time. Since July 2022 one quarter had no permits
-          at all, and the largest recent quarter, a few hundred homes in late 2024, is mostly one project. The largest
+          at all. The largest recent quarter, a few hundred homes in late 2024, is mostly one project. The largest
           University City project started before MIN had {E.ucSize.uc.before.largest} homes; the largest started under it
           has {E.ucSize.uc.underMin.largest}. The counts are small, and other explanations, such as the wave of laboratory
           construction in University City after 2021, have not been tested.
@@ -359,7 +359,7 @@ export default function HomePage() {
         </p>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-6">
           Some MIN units rely on housing vouchers. The first completed MIN building leased all five of its affordable
-          units to voucher holders, and a voucher can pay more than MIN&rsquo;s rent cap: in all eight MIN ZIP codes
+          units to voucher holders. A voucher can pay more than MIN&rsquo;s rent cap: in all eight MIN ZIP codes
           studied, the federal payment standard is above the cap for every unit size.
         </p>
 
@@ -402,10 +402,12 @@ export default function HomePage() {
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mt-4">
           MIN allows a payment in lieu for only part of the requirement. Under &sect;14-533(3)(b)(.1), a developer can
           ask the Department of Planning and Development for a waiver to pay a fee, or to build the units off site
-          within half a mile, for the last 5 of the 20 points. The first 15% must be built on site. The fee is $9 per
-          square foot of the maximum floor area allowed in RM-2/3/4, RMX, IRMX and CMX-3/4/5 districts, and $10,900
-          per allowed unit in RM-1 and CMX-1/2/2.5. The City&rsquo;s 2024 program report says no MIN project had been
-          granted a waiver, and its 2025 report lists no MIN payment.
+          within half a mile, for the last 5 of the 20 points. The first 15% must be built on site.
+        </p>
+        <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mt-4">
+          The fee is $9 per square foot of the maximum floor area allowed in RM-2/3/4, RMX, IRMX and CMX-3/4/5
+          districts, and $10,900 per allowed unit in RM-1 and CMX-1/2/2.5. The City&rsquo;s 2024 program report says
+          no MIN project had been granted a waiver. Its 2025 report lists no MIN payment.
         </p>
       </PageSection>
 
@@ -463,21 +465,28 @@ export default function HomePage() {
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
           MIN has no public money behind it. The market-rate homes in the same building carry the cost of the
           affordable ones, so their renters pay for it. Where rents cannot cover that cost, the building is not built.
-          Whether or not MIN is what slowed private building, it has produced almost nothing, so leaving it unchanged
-          buys neither housing nor affordability. The City can pay for the affordable units or drop the requirement.
-          The evidence does not support treating the mandate as free, or waiting to see.
         </p>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
-          Portland shows what paying does. Its 2017 mandate came with only a modest property tax break, and the share of
-          projects built just under the 20-home threshold doubled to almost half. After the City and Multnomah County expanded the ten-year property tax
-          exemption in 2024, that share returned to normal. Sightline reports that the underfunded program likely slowed
-          building from 2017 to 2024, but does not report that building has since recovered.
+          Whether or not MIN is what slowed private building, it has produced almost nothing. Leaving it unchanged
+          buys neither housing nor affordability.
         </p>
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
-          In March 2026 Oregon passed SB 1521 (Senate 21&ndash;6, House 32&ndash;21), which requires inclusionary
-          mandates in the Portland area to be fully offset. Supporters ran from the Community Alliance of Tenants to the
-          Portland Metro Chamber. Portland City Councilor Mitch Green, who is affiliated with the Democratic Socialists
-          of America, backed it, saying unfunded programs produce &ldquo;19 units instead of 20.&rdquo; Sightline Institute:{" "}
+          The City can pay for the affordable units or drop the requirement. The evidence does not support treating
+          the mandate as free, or waiting to see.
+        </p>
+        <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
+          Portland shows what happens when a city pays. Its 2017 mandate came with only a modest property tax break.
+          The share of projects built just under the 20-home threshold doubled to almost half. The City and Multnomah
+          County expanded the ten-year property tax exemption in 2024, and that share returned to normal. Sightline
+          reports that the underfunded program likely slowed building from 2017 to 2024. It does not report that
+          building has since recovered.
+        </p>
+        <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
+          In March 2026 Oregon passed SB 1521 (Senate 21&ndash;6, House 32&ndash;21). It requires inclusionary
+          mandates in the Portland area to be fully offset. Supporters included the Community Alliance of Tenants and
+          the Portland Metro Chamber. Portland City Councilor Mitch Green, who is affiliated with the Democratic
+          Socialists of America, also backed it. Green said unfunded programs produce &ldquo;19 units instead of
+          20.&rdquo; Sightline Institute:{" "}
           <a href="https://www.sightline.org/2025/11/25/portlands-inclusionary-zoning-program-is-finally-performing-new-data-suggests/" className="underline" target="_blank" rel="noopener noreferrer">Portland&rsquo;s program is performing</a>
           {" "}and{" "}
           <a href="https://www.sightline.org/2026/03/05/oregons-new-path-to-inclusionary-housing-fully-funded-and-flexible/" className="underline" target="_blank" rel="noopener noreferrer">Oregon&rsquo;s new path</a>.
