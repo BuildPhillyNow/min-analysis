@@ -372,7 +372,7 @@
       "circle-color": ["step", ["get", "sh"], "#b9b1a7", 0.2, "#d98b84", 0.5, C.min],
       "circle-opacity": 0.85, "circle-stroke-color": "#fff", "circle-stroke-width": 1.2 } });
     map.addLayer({ id: "toc-label", type: "symbol", source: "tocStations", ...vis,
-      layout: { visibility: "none", "text-field": ["get", "n"], "text-size": 10.5, "text-font": ["Noto Sans Bold"], "text-offset": [0, 1.6], "text-anchor": "top", "text-allow-overlap": false },
+      layout: { visibility: "none", "text-field": ["get", "n"], "text-size": window.innerWidth >= 1100 ? 13 : 10.5, "text-font": ["Noto Sans Bold"], "text-offset": [0, 1.6], "text-anchor": "top", "text-allow-overlap": false },
       paint: { "text-color": "#1a1a1a", "text-halo-color": "#fff", "text-halo-width": 1.4 } });
     // Buildings 1 and 2 stand about 40 m apart, so their markers collide until the map is zoomed in.
     // Spread them sideways on screen at wide zooms and let them settle onto their true points up close.
@@ -387,7 +387,7 @@
       map.addLayer({ id: `delivered-circle${suffix}`, type: "circle", source: "delivered", filter, ...vis, paint: {
         "circle-radius": 11, "circle-color": C.green, "circle-stroke-color": "#fff", "circle-stroke-width": 2, "circle-translate": shift } });
       map.addLayer({ id: `delivered-num${suffix}`, type: "symbol", source: "delivered", filter, ...vis,
-        layout: { visibility: "none", "text-field": ["to-string", ["get", "n"]], "text-size": 12, "text-font": ["Noto Sans Bold"], "text-allow-overlap": true },
+        layout: { visibility: "none", "text-field": ["to-string", ["get", "n"]], "text-size": window.innerWidth >= 1100 ? 14 : 12, "text-font": ["Noto Sans Bold"], "text-allow-overlap": true },
         paint: { "text-color": "#fff", "text-translate": shift } });
     }
 

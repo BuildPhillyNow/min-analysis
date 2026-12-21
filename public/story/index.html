@@ -77,6 +77,35 @@ ol.al em{font-style:normal;color:var(--muted);font-size:12.5px}
  header{padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line)}header img{height:22px}
  .end{padding:8vh 18px 10vh}
 }
+/* Desktop: wider text column and larger type. Phones (<=800px) keep the original layout. */
+@media(min-width:1100px){
+ body{font-size:18px}
+ .wrap{grid-template-columns:minmax(520px,46%) 1fr}
+ .scroll{padding:0 48px 0 56px}
+ header a{font-size:12.5px}header img{height:32px}
+ .hero .tag{font-size:14px}
+ .hero h1{font-size:clamp(44px,4.6vw,72px)}
+ .hero p{font-size:21px;max-width:40ch}
+ .cue{font-size:14px}
+ .card{max-width:50ch}
+ .k{font-size:13px}
+ .card h2{font-size:38px}
+ .big{font-size:78px}
+ .big+span{font-size:16px}
+ table.gap{font-size:17px}
+ .calc{font-size:16px}.calc-h{font-size:21px}.calc-out .tot{font-size:23px}
+ .note{font-size:14.5px}
+ ol.al{font-size:16px}ol.al em{font-size:14.5px}ol.al b{width:26px;height:26px;font-size:14px}ol.al li{grid-template-columns:32px 1fr}
+ .card [style*="font-size:11.5px"]{font-size:14.5px !important}
+ .card [style*="font-size:13.5px"]{font-size:16px !important}
+ .card [style*="font-size:12px"]{font-size:14.5px !important}
+ .card [style*="height:11px"]{height:14px !important}
+ .card [style*="height:8px"]{height:10px !important}
+ .legend{font-size:14.5px;max-width:360px;padding:12px 14px;gap:7px}.lg i{width:15px;height:15px}
+ .src{font-size:12px;max-width:52ch}
+ .tip{font-size:14.5px;max-width:300px;padding:7px 10px}
+ .end h3{font-size:36px}.end p,.end li{font-size:17px;max-width:80ch}.end .links a{font-size:16px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 </style></head><body>
 <div class="bar" id="bar"></div>
@@ -98,5 +127,5 @@ ol.al em{font-style:normal;color:var(--muted);font-size:12.5px}
 <ul id="method"></ul>
 <p>Build Philly Now is a Philadelphia housing nonprofit. Code and data: <a href="https://github.com/BuildPhillyNow/min-analysis">github.com/BuildPhillyNow/min-analysis</a>. Questions or corrections: <a href="mailto:jon@buildphillynow.org">jon@buildphillynow.org</a>.</p>
 </section>
-<script src="./story.js?v=20261221d"></script>
+<script src="./story.js?v=20261221e"></script>
 </body></html>
