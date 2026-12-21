@@ -140,6 +140,13 @@ export default function HomePage() {
           Housing Program Report. That is {MIH_2025_REPORT.minAffordable} of the {MIH_2025_REPORT.affordableSince2017}{" "}
           affordable units the whole mixed-income program, voluntary bonus included, has created citywide since 2017. The most recent completion in the City&rsquo;s records was in {INSIDE_MIN_BUILT.lastCompletion}.
         </p>
+        <p className="text-[13px] text-bpn-muted max-w-[68ch] mb-4">
+          Note on the count: the City&rsquo;s 2025 appendix lists 24 affordable units across the same four
+          developments. We count only the {MIN_PIPELINE.delivered.affordableUnits} at MIN&rsquo;s required
+          40% of area median income, the figure the City&rsquo;s own text gives for MIN. Two of the four
+          developments (W Norris Street and N Front Street) also carry units at the 50% limit of the voluntary
+          bonus, which do not count toward MIN&rsquo;s requirement.
+        </p>
         <Callout variant="info" title="Approved, not built">
           <p>
             The City&rsquo;s 2025 report lists {MIN_PIPELINE.cityPipeline2025.projects} more MIN developments
