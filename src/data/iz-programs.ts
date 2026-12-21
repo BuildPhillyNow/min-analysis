@@ -65,7 +65,7 @@ export const IZ_PROGRAMS: IzProgram[] = [
     since: "Since 2019; expanded 2023",
     appliesTo: "20 or more homes in overlay districts (Lawrenceville, Bloomfield, Polish Hill, part of Oakland)",
     required: "10% of homes at 50% of median income (rentals), for 35 years",
-    offset: "None found",
+    offset: "None",
     type: "Mandatory",
   },
   {
