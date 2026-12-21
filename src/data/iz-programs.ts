@@ -5,6 +5,8 @@ export interface IzProgram {
   appliesTo: string;
   required: string;
   offset: string;
+  /** "Mandatory" or "Voluntary". */
+  type: "Mandatory" | "Voluntary";
   isMin?: boolean;
 }
 
@@ -15,7 +17,16 @@ export const IZ_PROGRAMS: IzProgram[] = [
     appliesTo: "10 or more homes inside the overlay",
     required: "20% of homes at 40% of area median income (rentals)",
     offset: "None",
+    type: "Mandatory",
     isMin: true,
+  },
+  {
+    program: "Philadelphia voluntary bonus",
+    since: "Mixed Income Housing Bonus",
+    appliesTo: "Projects that choose it, in zones where it applies",
+    required: "At least 10% of homes at 50% or 60% of median income, kept for 50 years, or a payment to the Housing Trust Fund",
+    offset: "Extra floor area",
+    type: "Voluntary",
   },
   {
     program: "Portland",
@@ -23,6 +34,7 @@ export const IZ_PROGRAMS: IzProgram[] = [
     appliesTo: "20 or more homes, citywide",
     required: "20% at 80% of median income, or 10% at 60%",
     offset: "Property tax exemption; Sightline puts it at about $220,000 per affordable home",
+    type: "Mandatory",
   },
   {
     program: "Baltimore",
@@ -30,6 +42,7 @@ export const IZ_PROGRAMS: IzProgram[] = [
     appliesTo: "20 or more rental homes that get City aid, including tax credits, or a land-use approval",
     required: "10% of homes: half at 50% of median income, half at 60%",
     offset: "Property tax credit for the rent lost",
+    type: "Mandatory",
   },
   {
     program: "Chicago",
@@ -37,6 +50,7 @@ export const IZ_PROGRAMS: IzProgram[] = [
     appliesTo: "10 or more homes that get a zoning change or City aid",
     required: "20% downtown and in gentrifying areas, 10% elsewhere, at an average of 60% of median income",
     offset: "None required; developers may pay a fee for up to half the units",
+    type: "Mandatory",
   },
   {
     program: "Minneapolis",
@@ -44,6 +58,7 @@ export const IZ_PROGRAMS: IzProgram[] = [
     appliesTo: "20 or more homes in most of the city",
     required: "8% of homes at 60% of median income, or 4% at 30%, or a fee",
     offset: "Optional tax increment financing if 20% are set aside at 50% for 30 years",
+    type: "Mandatory",
   },
   {
     program: "Pittsburgh",
@@ -51,6 +66,7 @@ export const IZ_PROGRAMS: IzProgram[] = [
     appliesTo: "20 or more homes in overlay districts (Lawrenceville, Bloomfield, Polish Hill, part of Oakland)",
     required: "10% of homes at 50% of median income (rentals), for 35 years",
     offset: "None found",
+    type: "Mandatory",
   },
   {
     program: "Detroit",
@@ -58,6 +74,7 @@ export const IZ_PROGRAMS: IzProgram[] = [
     appliesTo: "20 or more rental homes that get City subsidy or City land",
     required: "20% of homes at 80% of median income",
     offset: "The City subsidy or land the project receives",
+    type: "Mandatory",
   },
 ];
 

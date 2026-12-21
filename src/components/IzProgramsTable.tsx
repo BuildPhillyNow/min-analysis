@@ -10,10 +10,10 @@ export const IzProgramsTable = () => (
       Mandatory inclusionary programs in seven big cities: who must build affordable homes, how many, at what income
       limit, and who pays the difference.
     </p>
-    <table className="w-full text-[13.5px] border-collapse min-w-[640px]">
+    <table className="w-full text-[13.5px] border-collapse min-w-[720px]">
       <thead>
         <tr className="border-b-2 border-bpn-ink">
-          {["Program", "Applies to", "Affordable homes required", "Public offset for the cost"].map((h) => (
+          {["Program", "Type", "Applies to", "Affordable homes required", "Public offset for the cost"].map((h) => (
             <th key={h} className="px-2 py-1.5 text-left text-[11px] font-bold text-bpn-muted align-bottom">
               {h}
             </th>
@@ -27,6 +27,7 @@ export const IzProgramsTable = () => (
               {r.program}
               <div className="text-[12px] font-normal text-bpn-muted">{r.since}</div>
             </td>
+            <td className="px-2 py-2 align-top">{r.type}</td>
             <td className="px-2 py-2 align-top">{r.appliesTo}</td>
             <td className="px-2 py-2 align-top">{r.required}</td>
             <td className="px-2 py-2 align-top">{r.offset}</td>
