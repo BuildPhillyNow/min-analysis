@@ -175,7 +175,9 @@ export const MIN_PIPELINE = {
       { address: "2301 Jasper St", units: 15, affordable: 3, cd: 7, bpYear: 2025 },
       { address: "5001-05 Frankford Ave", units: 39, affordable: 8, cd: 7, bpYear: 2025 },
     ],
-    note: "First CD3 MIN projects appear here (Grays Ferry, Farragut) — completed MIN remains 100% CD7.",
+    note: "The City tags 1450 Grays Ferry Ave as MIN, but it has 3 homes (MIN covers 10 or more), sits outside the overlay and got its zoning permit in May 2022, before MIN took effect. We count the other four: 92 homes, 20 affordable. Farragut is the one District 3 project; completed MIN remains 100% CD7.",
+    /** Our count: the City's list minus 1450 Grays Ferry Ave */
+    ours: { projects: 4, affordableUnits: 20, homes: 92 },
   },
   underConstruction: {
     projects: 3,
