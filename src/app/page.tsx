@@ -13,6 +13,7 @@ import { FinancingByYearChart } from "@/components/FinancingByYearChart";
 import { FilingTimelineChart } from "@/components/FilingTimelineChart";
 import { ShareByYearChart } from "@/components/ShareByYearChart";
 import { SelfFinanceTable } from "@/components/SelfFinanceTable";
+import { IzProgramsTable } from "@/components/IzProgramsTable";
 import { SpikyPermitsChart } from "@/components/SpikyPermitsChart";
 import HOODS from "@/data/generated/min-neighborhoods.json";
 import { UNIT_LOSS, MIN_PIPELINE, INSIDE_MIN_BUILT } from "@/data/min-stats";
@@ -489,6 +490,7 @@ export default function HomePage() {
           {" "}and{" "}
           <a href="https://www.sightline.org/2026/03/05/oregons-new-path-to-inclusionary-housing-fully-funded-and-flexible/" className="underline" target="_blank" rel="noopener noreferrer">Oregon&rsquo;s new path</a>.
         </p>
+        <IzProgramsTable />
         <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
           Renting a new 2-bedroom at MIN&rsquo;s 40% of area median income instead of at market takes roughly{" "}
           <strong>{usd(subsidy2br40)} a month</strong> ({usd(subsidy2br40 * 12)} a year) in subsidy in the average MIN

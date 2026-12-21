@@ -3,6 +3,7 @@
 import { StatTiles } from "@/components/data/DataParts";
 import { PageSection } from "@/components/layout/PageSection";
 import { DataTable } from "@/components/ui/DataTable";
+import { IzProgramsTable } from "@/components/IzProgramsTable";
 import { UNIT_LOSS, MIN_PIPELINE } from "@/data/min-stats";
 import { MIHB_CUMULATIVE, CUMULATIVE_COMPARISON } from "@/data/mihb-stats";
 import { E, drop, sg, r100, spansZero, gapText } from "@/data/evidence";
@@ -549,6 +550,7 @@ export default function MemoPage() {
           <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
             <strong>Florida.</strong> The state has required full offsets since 2019.
           </p>
+          <IzProgramsTable />
           <p className="text-bpn-ink text-[15px] leading-relaxed mb-4">
             MIN sets aside 20% of homes at 40% of area median income and offsets nothing. It would meet none of
             these standards.
