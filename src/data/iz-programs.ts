@@ -38,13 +38,34 @@ export const IZ_PROGRAMS: IzProgram[] = [
     required: "20% downtown and in gentrifying areas, 10% elsewhere, at an average of 60% of median income",
     offset: "None required; developers may pay a fee for up to half the units",
   },
+  {
+    program: "Minneapolis",
+    since: "Since 2020",
+    appliesTo: "20 or more homes in most of the city",
+    required: "8% of homes at 60% of median income, or 4% at 30%, or a fee",
+    offset: "Optional tax increment financing if 20% are set aside at 50% for 30 years",
+  },
+  {
+    program: "Pittsburgh",
+    since: "Since 2019; expanded 2023",
+    appliesTo: "20 or more homes in overlay districts (Lawrenceville, Bloomfield, Polish Hill, part of Oakland)",
+    required: "10% of homes at 50% of median income (rentals), for 35 years",
+    offset: "None found",
+  },
+  {
+    program: "Detroit",
+    since: "Since 2017; amended 2023",
+    appliesTo: "20 or more rental homes that get City subsidy or City land",
+    required: "20% of homes at 80% of median income",
+    offset: "The City subsidy or land the project receives",
+  },
 ];
 
 export const IZ_PROGRAMS_NOTE =
-  "Baltimore and Chicago apply only to projects that get a City benefit. In Baltimore that includes by-right tax credits most large projects use; in Chicago, a zoning change or public financing. MIN and Portland apply to every project above the size threshold.";
+  "Baltimore, Chicago and Detroit apply only to projects that get a City benefit; in Baltimore that includes by-right tax credits most large projects use. MIN and Pittsburgh apply only inside overlay areas.";
 
 export const IZ_PROGRAMS_SOURCE =
-  "City of Philadelphia MIN fact sheet; Portland Housing Bureau; Baltimore Department of Housing and Community Development; City of Chicago ARO rules (2021); Sightline Institute for Portland's cost estimate. Checked December 2026.";
+  "City of Philadelphia MIN fact sheet; Portland Housing Bureau; Baltimore Department of Housing and Community Development; City of Chicago ARO rules (2021); City of Minneapolis Community Planning and Economic Development; City of Pittsburgh Department of City Planning; City of Detroit Housing and Revitalization Department; Sightline Institute for Portland's cost estimate. Checked December 2026.";
 
 /** ACS 2025 1-year median gross rent, Census Bureau table B25064, cities over 250,000 people. */
 export const PEER_RENTS = {

@@ -4,10 +4,10 @@ import { IZ_PROGRAMS, IZ_PROGRAMS_NOTE, IZ_PROGRAMS_SOURCE } from "@/data/iz-pro
 export const IzProgramsTable = () => (
   <div className="bpn-card overflow-x-auto my-6">
     <div className="text-[14.5px] font-bold text-bpn-ink mb-1">
-      Portland and Baltimore offset the cost of their mandates. MIN does not.
+      Portland, Baltimore and Minneapolis offset the cost of their mandates. MIN does not.
     </div>
     <p className="text-[12.5px] text-bpn-muted mb-3">
-      Mandatory inclusionary programs in four big cities: who must build affordable homes, how many, at what income
+      Mandatory inclusionary programs in seven big cities: who must build affordable homes, how many, at what income
       limit, and who pays the difference.
     </p>
     <table className="w-full text-[13.5px] border-collapse min-w-[640px]">
