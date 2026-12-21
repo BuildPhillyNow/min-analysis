@@ -19,7 +19,6 @@ import { SpikyPermitsChart } from "@/components/SpikyPermitsChart";
 import HOODS from "@/data/generated/min-neighborhoods.json";
 import { UNIT_LOSS, MIN_PIPELINE, INSIDE_MIN_BUILT } from "@/data/min-stats";
 import { MIH_2025_REPORT, CUMULATIVE_COMPARISON } from "@/data/mihb-stats";
-import calc from "@/data/generated/min-calculator.json";
 import { MinMap } from "@/components/MinMap";
 import { TocGateChart } from "@/components/TocGateChart";
 import { TOC_GATE } from "@/data/toc-gate";
@@ -50,18 +49,9 @@ const zLowText =
 
 const fmt = (n: number) => n.toLocaleString();
 const pts = (n: number) => `${sg(n)} ${Math.abs(n) === 1 ? "point" : "points"}`;
-const usd = (n: number) => `$${Math.round(n).toLocaleString()}`;
 
 // Q5 — Mayor Parker's H.O.M.E. Initiative (phila.gov, Mar 2025 / Mar 2026)
 const HOME = { total: "$2 billion", homes: "30,000", newUnits: "13,500", bond: "$800 million" };
-
-// Close — monthly subsidy for a new 2BR at MIN's 40% AMI, from the same numbers as the calculator
-const newRents2br = Object.values(calc.newBuildingRent.two_br);
-const avgNew2br = Math.round(newRents2br.reduce((sum, v) => sum + v, 0) / newRents2br.length);
-const subsidy2br40 = Math.max(
-  avgNew2br - Math.round(calc.cityGross40.two_br * (1 - calc.utilityAllowance)),
-  0,
-);
 
 export default function HomePage() {
   // Deep links / cross-page nav land as "/#q1"; scroll after charts have sized the page.
@@ -492,19 +482,6 @@ export default function HomePage() {
           <a href="https://www.sightline.org/2026/03/05/oregons-new-path-to-inclusionary-housing-fully-funded-and-flexible/" className="underline" target="_blank" rel="noopener noreferrer">Oregon&rsquo;s new path</a>.
         </p>
         <IzProgramsTable />
-        <p className="text-[16px] leading-relaxed text-bpn-ink max-w-[68ch] mb-4">
-          Renting a new 2-bedroom at MIN&rsquo;s 40% of area median income instead of at market takes roughly{" "}
-          <strong>{usd(subsidy2br40)} a month</strong> ({usd(subsidy2br40 * 12)} a year) in subsidy in the average MIN
-          neighborhood. The calculator above gives the figure for each unit size and depth of affordability.
-        </p>
-        <Callout variant="info" title="Other states pay for it">
-          <p>
-            Florida requires cities and counties with inclusionary rules to fully offset their cost to developers. Oregon&rsquo;s
-            SB 1521 (March 2026) bars cities and counties in the Portland region, other than Portland, from enforcing
-            them without offsetting the cost, starting in 2028. Portland has offset its program with tax exemptions
-            since 2024.
-          </p>
-        </Callout>
         <h3 className="font-(family-name:--font-display) text-[22px] text-bpn-ink mt-8 mb-4">What we recommend</h3>
         <div className="max-w-[68ch]">
           <RecommendationsList text="text-[16px]" />
