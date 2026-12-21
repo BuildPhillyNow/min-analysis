@@ -3,6 +3,8 @@
 import { StatTiles } from "@/components/data/DataParts";
 import { PageSection } from "@/components/layout/PageSection";
 import { DataTable } from "@/components/ui/DataTable";
+import { IzProgramsTable } from "@/components/IzProgramsTable";
+import { RecommendationsList } from "@/components/RecommendationsList";
 import { UNIT_LOSS, MIN_PIPELINE } from "@/data/min-stats";
 import { MIHB_CUMULATIVE, CUMULATIVE_COMPARISON } from "@/data/mihb-stats";
 import { E, drop, sg, r100, spansZero, gapText } from "@/data/evidence";
@@ -549,6 +551,7 @@ export default function MemoPage() {
           <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
             <strong>Florida.</strong> The state has required full offsets since 2019.
           </p>
+          <IzProgramsTable />
           <p className="text-bpn-ink text-[15px] leading-relaxed mb-4">
             MIN sets aside 20% of homes at 40% of area median income and offsets nothing. It would meet none of
             these standards.
@@ -562,44 +565,12 @@ export default function MemoPage() {
           <h2 className="font-(family-name:--font-display) text-[26px] leading-tight text-bpn-ink mb-4">
             9. Recommendations
           </h2>
-          <div className="space-y-4">
-            <div className="flex gap-3">
-              <span className="font-(family-name:--font-display) text-xl text-bpn-green">1.</span>
-              <div>
-                <strong>Fund the gap.</strong> Pay the difference between market and
-                affordable rents, about {usd(TWO_BR.subsidy)} a month for each affordable
-                2-bedroom in this memo&rsquo;s model, from the Housing Trust Fund, tax
-                exemptions or payments in lieu of taxes, as Portland now does with tax
-                exemptions.
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <span className="font-(family-name:--font-display) text-xl text-bpn-green">2.</span>
-              <div>
-                <strong>Adjust rates and ratios.</strong> Align set-aside percentages
-                and AMI targets with what the market can deliver given available
-                funding. In central Portland, developers choose 10% at 60% AMI or 20% at 80% AMI.
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <span className="font-(family-name:--font-display) text-xl text-bpn-green">3.</span>
-              <div>
-                <strong>Broaden the fee-in-lieu waiver.</strong>{" "}
-                MIN&rsquo;s buyout reaches only the last 5 of its 20 points and needs a
-                discretionary waiver; it has raised {CUMULATIVE_COMPARISON.min.revenueLabel}{" "}
-                since 2022. Widening it, or pairing the mandate with subsidy,
-                would let projects that cannot carry 20% at 40% AMI contribute to the
-                Housing Trust Fund instead of not building at all.
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <span className="font-(family-name:--font-display) text-xl text-bpn-green">4.</span>
-              <div>
-                <strong>Require calibration studies.</strong> Review the program every
-                two years against construction costs and market rents.
-              </div>
-            </div>
-          </div>
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-4">
+            MIN asks a private building to pay the full cost of setting aside 20% of its homes at 40% of area median
+            income. No peer city in this memo requires 20% of homes at 40% of area median income. Three changes would bring Philadelphia
+            in line, and a fourth would keep it there.
+          </p>
+          <RecommendationsList />
         </div>
       </PageSection>
 
