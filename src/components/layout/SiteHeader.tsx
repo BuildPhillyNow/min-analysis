@@ -10,6 +10,7 @@ const PAGES = [
   { href: "/data/", label: "Data" },
   { href: "/memo/", label: "Memo" },
   { href: "/faq/", label: "FAQ" },
+  { href: "/timeline/", label: "Timeline" },
   { href: "/story/", label: "Story map", external: true },
 ];
 
