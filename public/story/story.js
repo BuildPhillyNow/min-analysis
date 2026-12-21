@@ -16,7 +16,7 @@
   // The City's five MIN developments approved for construction and not yet built (2025 Mixed Income Housing
   // Program Report, Appendix Table 2). Points are the building or zoning permit locations in City permit records.
   const PIPE = { type: "FeatureCollection", features: [
-    ["1450 Grays Ferry Ave", 3, 1, 3, 2022, -75.209966, 39.941069], ["1931\u201333 N 2nd St", 21, 5, 7, 2024, -75.137006, 39.979999],
+    ["1931\u201333 N 2nd St", 21, 5, 7, 2024, -75.137006, 39.979999],
     ["239\u201343 S Farragut St", 17, 4, 3, 2025, -75.214659, 39.954124], ["2301 Jasper St", 15, 3, 7, 2025, -75.131951, 39.984669],
     ["5001\u201305 Frankford Ave", 39, 8, 7, 2025, -75.080002, 40.020299],
   ].map(([a, u, aff, cd, y, lng, lat]) => ({ type: "Feature", properties: { a, u, aff, cd, y }, geometry: { type: "Point", coordinates: [lng, lat] } })) };
@@ -132,13 +132,13 @@
         ${N.since.zoning} have only a zoning permit, holding ${fmt(N.zoningOnlyHomes)} homes.</p>
         <p>${N.sinceFiled.before} of the ${N.since.zoning + N.since.building + N.since.complete} filed their zoning applications before
         July 18, 2022, so MIN does not cover them. ${N.sinceFiled.after} filed after.</p>
-        <p>The City&rsquo;s 2025 report, which covers only projects in the Mixed Income Housing program, tags five developments as MIN, approved for
-        construction and not yet built, holding 21 affordable homes. Four are inside the overlay: 239&ndash;43 S Farragut St in District 3,
-        and 1931&ndash;33 N 2nd St, 2301 Jasper St and 5001&ndash;05 Frankford Ave in District 7. The fifth, 1450 Grays Ferry Ave (3 homes, 1
-        affordable), lies outside the overlay map and got its zoning permit in May 2022, before MIN took effect. In February 2024 the
+        <p>The City&rsquo;s 2025 report lists five MIN developments as approved for construction and not yet built, holding 21 affordable
+        homes. We count four, holding 20: 239&ndash;43 S Farragut St in District 3, and 1931&ndash;33 N 2nd St, 2301 Jasper St and
+        5001&ndash;05 Frankford Ave in District 7. The fifth, 1450 Grays Ferry Ave, has 3 homes, below MIN&rsquo;s 10-home threshold, lies
+        outside the overlay and got its zoning permit in May 2022, before MIN took effect. In February 2024 the
         Councilmember&rsquo;s progress report counted 160-plus affordable homes in three tiers, the largest labeled &ldquo;permit applications.&rdquo;</p>`,
       legend: [["dot", C.green, `Finished (${N.since.complete})`], ["dot", C.ochre, `Building permit (${N.since.building})`], ["dot", C.min, `Zoning permit only (${N.since.zoning})`],
-        ["ring", "#1a1a1a", "On the City&rsquo;s approved-not-built list (5)"]],
+        ["ring", "#1a1a1a", "MIN, approved but not built, per the City (4)"]],
       view: { center: [-75.175, 39.975], zoom: 11.6 },
       layers: ["overlay-faint", "since", "pipe"],
     },

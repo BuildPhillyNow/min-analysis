@@ -151,7 +151,9 @@ export default function HomePage() {
           <p>
             The City&rsquo;s 2025 report lists {MIN_PIPELINE.cityPipeline2025.projects} more MIN developments
             as approved but not built, holding {MIN_PIPELINE.cityPipeline2025.affordableUnits} affordable units.
-            None of them has been completed.
+            None of them has been completed. We count four ({MIN_PIPELINE.cityPipeline2025.ours.affordableUnits} affordable
+            units): the fifth, 1450 Grays Ferry Ave, has 3 homes, below MIN&rsquo;s 10-home threshold, lies outside the
+            overlay and got its zoning permit in May 2022, before MIN took effect.
           </p>
         </Callout>
       </PageSection>
