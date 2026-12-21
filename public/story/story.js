@@ -74,7 +74,10 @@
         must make 20% of them affordable: rentals for households earning up to 40% of area median income, homes for sale up
         to 60%. At least 15% must be built on site. The ordinance provides no money for them.</p>
         <p>It started at ${fmt(N.acres2022)} acres in parts of Council Districts 3 and 7. In April 2023 Council added the
-        corridor from 54th to 63rd Street, another ${fmt(N.acres2023)} acres.</p>`,
+        corridor from 54th to 63rd Street, another ${fmt(N.acres2023)} acres.</p>
+        <p>Council passed the overlay on December 16, 2021, and has amended it seven times since, including a second map
+        expansion in June 2025 that added blocks near 49th Street and Woodland Avenue. The <a href="../timeline/">timeline</a>
+        lists every bill.</p>`,
       legend: [["fill", C.min, "MIN, July 2022"], ["fill", "#d98b84", "Added April 2023"], ["line", "#1a1a1a", "Council Districts 3 and 7"]],
       view: { center: [-75.175, 39.975], zoom: 11.2 },
       layers: ["overlay", "districts"],
@@ -86,7 +89,10 @@
       body: `<p>Four buildings have been finished under MIN, all in Kensington and Frankford. The City&rsquo;s 2025 Mixed
         Income Housing Program Report counts ${N.minAffordable} MIN affordable homes in them.</p>
         <p>Two of the four, 300&ndash;10 W Norris St and 2520 N Front St, also earned the City&rsquo;s voluntary density bonus. MIN bars counting the same homes twice: the bonus applies only to affordable homes beyond the ones MIN requires (&sect;14-533(8)). The City&rsquo;s report lists both buildings as met with on-site
-        affordable homes and gives one affordable total for each, without saying how many came from each program.</p>
+        affordable homes and gives one affordable total for each, without saying how many came from each program. Its appendix
+        adds up to ${affAll} affordable homes in the four buildings; the ${N.minAffordable} are the ones its text counts under MIN, at the required 40% limit.</p>
+        <p>The City&rsquo;s 2024 report says the first of the four to finish, 1615 Foulkrod St, leased all five of its affordable homes
+        to households using Housing Choice Vouchers. The City does not report that for the homes finished in 2025.</p>
         <ol class="al">${delivered.map((d) => `<li><b>${d.n}</b><span>${d.a}</span><em>${d.u} homes, ${d.aff} affordable &middot; ${d.prog} &middot; finished ${String(d.co).slice(0, 4)}</em></li>`).join("")}</ol>`,
       bigClass: "",
       view: { fit: "delivered" },
@@ -117,7 +123,11 @@
         have received zoning permits. ${N.since.complete} are finished and ${N.since.building} have building permits.
         ${N.since.zoning} have only a zoning permit, holding ${fmt(N.zoningOnlyHomes)} homes.</p>
         <p>${N.sinceFiled.before} of the ${N.since.zoning + N.since.building + N.since.complete} filed their zoning applications before
-        July 18, 2022, so MIN does not cover them. ${N.sinceFiled.after} filed after.</p>`,
+        July 18, 2022, so MIN does not cover them. ${N.sinceFiled.after} filed after.</p>
+        <p>The City&rsquo;s 2025 report, which covers only projects in the Mixed Income Housing program, lists five MIN developments as approved for construction and not yet built, holding 21
+        affordable homes: 1450 Grays Ferry Ave and 239&ndash;43 S Farragut St in District 3, and 1931&ndash;33 N 2nd St,
+        2301 Jasper St and 5001&ndash;05 Frankford Ave in District 7. In February 2024 the Councilmember&rsquo;s progress report
+        counted 160-plus affordable homes in three tiers, the largest labeled &ldquo;permit applications.&rdquo;</p>`,
       legend: [["dot", C.green, `Finished (${N.since.complete})`], ["dot", C.ochre, `Building permit (${N.since.building})`], ["dot", C.min, `Zoning permit only (${N.since.zoning})`]],
       view: { center: [-75.175, 39.975], zoom: 11.6 },
       layers: ["overlay-faint", "since"],
