@@ -23,6 +23,8 @@ interface Project {
   inside: boolean;
   co?: string | null;
   cmp?: boolean;
+  /** Finished buildings inside MIN: "min" if the City counts its affordable homes under MIN, else "other". */
+  cls?: "min" | "other";
 }
 
 const [X0, Y0, X1, Y1] = mapData.bbox;
@@ -50,7 +52,7 @@ const statusOn = (p: Project, day: string): Status =>
 const STATUS_LABEL: Record<Status, string> = {
   waiting: "Zoning permit only",
   building: "Building permit, not finished",
-  completed: "Completed",
+  completed: "Completed, a MIN project",
 };
 const AREA_STYLE = [
   { fill: "#931010", opacity: 0.12, stroke: "#931010" },
@@ -62,10 +64,13 @@ const fmtDate = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { month: "short", year: "numeric" });
 
 const fmt = (n: number) => n.toLocaleString("en-US");
+const CLS_NOTE = "Not a MIN project: filed before MIN took effect, used the voluntary bonus, or is tax-credit housing.";
 
 const Dot = ({ p, s, onPick }: { p: Project; s: Status; onPick: () => void }) => {
   const r = radius(p.units);
   const common = { cx: px(p.lng), cy: py(p.lat), onMouseEnter: onPick, onClick: onPick, style: { cursor: "pointer" } };
+  if (s === "completed" && p.cls === "other")
+    return <circle {...common} r={r + 1.5} fill={PIPE_COLORS.completed} fillOpacity={0.3} stroke={PIPE_COLORS.completed} strokeWidth={2.4} />;
   if (s === "completed")
     return <circle {...common} r={r + 1.5} fill={PIPE_COLORS.completed} stroke="#ffffff" strokeWidth={2.5} />;
   if (s === "building")
@@ -108,8 +113,9 @@ export const MinMap = () => {
         Projects keep getting approved, but only {allDone} of {allInside.length} are finished
       </div>
       <div className="text-xs text-bpn-muted mb-3">
-        Projects of 10+ homes with zoning approval inside MIN since it took effect. Pick a year. Circles are projects of 10+ homes, sized by homes, shown at their status at the end of that year; only
-        completed ones are solid. Counts are all inside MIN, except where marked.
+        Projects of 10+ homes with zoning approval inside MIN since it took effect. Pick a year. Circles are projects of 10+ homes, sized by homes, shown at their status at the end of that year. A
+        finished building is dark green only if it is a MIN project; the other finished buildings were filed before MIN, used the
+        voluntary bonus, or are tax-credit housing. Counts are all inside MIN, except where marked.
       </div>
 
       <div className="flex flex-wrap gap-1.5 mb-3">
@@ -134,12 +140,12 @@ export const MinMap = () => {
           sub={`comparable areas: ${c.newBuilding} · ${fmt(c.newBuildingHomes)}`} />
         <Tile label="Under construction, zoned in an earlier year" projects={y.buildingEarlier} homes={y.buildingEarlierHomes}
           sub={`comparable areas: ${c.buildingEarlier} · ${fmt(c.buildingEarlierHomes)}`} />
-        <Tile label="Completed since July 2022" projects={y.completed} homes={y.completedHomes} green
-          sub={`of ${y.total} projects · ${fmt(y.totalHomes)} homes zoned`} />
+        <Tile label="Finished since July 2022, any project" projects={y.completed} homes={y.completedHomes} green
+          sub={`${allInside.filter((p) => p.cls === "min" && statusOn(p, end) === "completed").length} are MIN projects · of ${y.total} zoned`} />
       </div>
 
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded border border-bpn-border" role="img"
-        aria-label={`Map of MIN and housing projects of ten or more homes at the end of ${y.label}: ${y.completed} completed of ${y.total}`}>
+        aria-label={`Map of MIN and housing projects of ten or more homes at the end of ${y.label}: ${y.completed} finished of ${y.total}, of which ${allInside.filter((p) => p.cls === "min" && statusOn(p, end) === "completed").length} are MIN projects`}>
         <rect width={W} height={H} fill="#F5F3F1" />
         <path d={comparable} fill="#3566B0" fillOpacity={0.13} stroke="none" fillRule="evenodd" />
         <path d={streets} fill="none" stroke="#E3DED8" strokeWidth={1} />
@@ -173,6 +179,8 @@ export const MinMap = () => {
             {picked.bp ? `; building permit ${fmtDate(picked.bp)}` : "; no building permit yet"}
             {picked.co ? `; completed ${fmtDate(picked.co)}` : ""}.{" "}
             {picked.inside ? "Inside MIN." : "Comparable area outside MIN."}
+            {picked.cls === "other" ? ` ${CLS_NOTE}` : ""}
+            {picked.cls === "min" ? " A MIN project: the City counts its affordable homes under MIN." : ""}
           </span>
         ) : (
           <span className="text-bpn-muted">Point at or tap a circle for the project.</span>
@@ -191,6 +199,10 @@ export const MinMap = () => {
         <span className="flex items-center gap-1">
           <span className="inline-block w-3.5 h-3.5 rounded-full" style={{ background: PIPE_COLORS.completed }} />
           {STATUS_LABEL.completed}
+        </span>
+        <span className="flex items-center gap-1">
+          <span className="inline-block w-3.5 h-3.5 rounded-full" style={{ background: "rgba(0,132,77,0.3)", border: `2px solid ${PIPE_COLORS.completed}` }} />
+          Completed, not a MIN project
         </span>
         <span className="flex items-center gap-1">
           <span className="inline-block w-3.5 h-3 rounded-sm" style={{ background: "#931010", opacity: 0.3 }} />
