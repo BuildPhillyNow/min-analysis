@@ -14,7 +14,7 @@ const SOURCES = [
   { name: "L&I building permits", source: "City of Philadelphia CARTO (permits table)", url: "https://phl.carto.com" },
   { name: "OPA property data", source: "City of Philadelphia CARTO (opa_properties_public table)", url: "https://phl.carto.com" },
   { name: "Zoning overlays", source: "Philadelphia City Planning Commission, via OpenDataPhilly", url: "https://opendataphilly.org" },
-  { name: "Council district boundaries", source: "City of Philadelphia ArcGIS (2024 redistricting boundaries)", url: "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/Council_Districts_2024" },
+  { name: "Council district boundaries", source: "City of Philadelphia ArcGIS (2024 redistricting boundaries)", url: "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/Council_Districts_2024/FeatureServer" },
   { name: "Affordable housing inventory", source: "City of Philadelphia (Affordable_Housing.csv)", url: "https://opendataphilly.org" },
   { name: "Mixed Income Housing Programs reports", source: "City of Philadelphia Department of Planning and Development (2019–2025)", url: "https://www.phila.gov/documents/mixed-income-housing-program-report/" },
   { name: "Portland inclusionary zoning data", source: "Sightline Institute; City of Portland Housing Bureau", url: "https://www.sightline.org/2025/11/25/portlands-inclusionary-zoning-program-is-finally-performing-new-data-suggests/" },
