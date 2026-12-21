@@ -567,7 +567,7 @@ export default function MemoPage() {
           </h2>
           <p className="text-bpn-ink text-[15px] leading-relaxed mb-4">
             MIN asks a private building to pay the full cost of setting aside 20% of its homes at 40% of area median
-            income. None of the peer cities in this memo does the same. Three changes would bring Philadelphia
+            income. No peer city in this memo requires 20% of homes at 40% of area median income. Three changes would bring Philadelphia
             in line, and a fourth would keep it there.
           </p>
           <RecommendationsList />

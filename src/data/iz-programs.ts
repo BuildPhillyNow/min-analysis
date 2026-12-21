@@ -47,9 +47,9 @@ export const IZ_PROGRAMS: IzProgram[] = [
   {
     program: "Chicago",
     since: "2021 rules",
-    appliesTo: "10 or more homes that get a zoning change or City aid",
-    required: "20% downtown and in gentrifying areas, 10% elsewhere, at an average of 60% of median income",
-    offset: "None required; developers may pay a fee for up to half the units",
+    appliesTo: "10 or more homes that get a zoning entitlement (including floor area bonuses), City land or City financing",
+    required: "Generally 20% of homes, at incomes up to about 60% of median income, for 30 years",
+    offset: "None required; developers may build on site, off site or pay a fee in lieu",
     type: "Mandatory",
   },
   {
@@ -69,6 +69,14 @@ export const IZ_PROGRAMS: IzProgram[] = [
     type: "Mandatory",
   },
   {
+    program: "Pittsburgh bonus program",
+    since: "Passed October 2026",
+    appliesTo: "Projects outside the overlay districts that opt in",
+    required: "10% of homes at 50% of median income (rentals) or 80% (for sale), for 20 years",
+    offset: "Bonus points toward a larger building",
+    type: "Voluntary",
+  },
+  {
     program: "Detroit",
     since: "Since 2017; amended 2023",
     appliesTo: "20 or more rental homes that get City subsidy or City land",
@@ -79,7 +87,7 @@ export const IZ_PROGRAMS: IzProgram[] = [
 ];
 
 export const IZ_PROGRAMS_NOTE =
-  "Baltimore, Chicago and Detroit apply only to projects that get a City benefit; in Baltimore that includes by-right tax credits most large projects use. MIN and Pittsburgh apply only inside overlay areas.";
+  "Baltimore, Chicago and Detroit apply only to projects that get a City benefit; in Baltimore that includes by-right tax credits most large projects use. MIN and Pittsburgh's mandate apply only inside overlay areas. Chicago's and Pittsburgh's mandates, like MIN, come with no required public offset.";
 
 export const IZ_PROGRAMS_SOURCE =
   "City of Philadelphia MIN fact sheet; Portland Housing Bureau; Baltimore Department of Housing and Community Development; City of Chicago ARO rules (2021); City of Minneapolis Community Planning and Economic Development; City of Pittsburgh Department of City Planning; City of Detroit Housing and Revitalization Department; Sightline Institute for Portland's cost estimate. Checked December 2026.";
