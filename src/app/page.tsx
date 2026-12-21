@@ -14,6 +14,7 @@ import { FilingTimelineChart } from "@/components/FilingTimelineChart";
 import { ShareByYearChart } from "@/components/ShareByYearChart";
 import { SelfFinanceTable } from "@/components/SelfFinanceTable";
 import { IzProgramsTable } from "@/components/IzProgramsTable";
+import { RecommendationsList } from "@/components/RecommendationsList";
 import { SpikyPermitsChart } from "@/components/SpikyPermitsChart";
 import HOODS from "@/data/generated/min-neighborhoods.json";
 import { UNIT_LOSS, MIN_PIPELINE, INSIDE_MIN_BUILT } from "@/data/min-stats";
@@ -504,6 +505,10 @@ export default function HomePage() {
             since 2024.
           </p>
         </Callout>
+        <h3 className="font-(family-name:--font-display) text-[22px] text-bpn-ink mt-8 mb-4">What we recommend</h3>
+        <div className="max-w-[68ch]">
+          <RecommendationsList text="text-[16px]" />
+        </div>
         <div className="flex flex-wrap gap-3 mt-8">
           <Link href="/memo/" className="px-5 py-2.5 bg-bpn-green text-white rounded text-sm font-bold hover:bg-bpn-green-dark">
             Read the full memo

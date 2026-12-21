@@ -45,3 +45,11 @@ export const IZ_PROGRAMS_NOTE =
 
 export const IZ_PROGRAMS_SOURCE =
   "City of Philadelphia MIN fact sheet; Portland Housing Bureau; Baltimore Department of Housing and Community Development; City of Chicago ARO rules (2021); Sightline Institute for Portland's cost estimate. Checked December 2026.";
+
+/** ACS 2025 1-year median gross rent, Census Bureau table B25064, cities over 250,000 people. */
+export const PEER_RENTS = {
+  philadelphia: 1513,
+  baltimore: 1432,
+  chicago: 1644,
+  portland: 1659,
+} as const;
