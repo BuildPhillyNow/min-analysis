@@ -69,6 +69,20 @@ export const RECORD_EVENTS: RecordEvent[] = [
     ],
   },
   {
+    iso: "2024-04-30",
+    label: "Apr. 30, 2024",
+    cards: [
+      {
+        side: "record",
+        text: "In a sworn affidavit filed in a Right-to-Know appeal, Andrew Goodman, the Council office's director of equitable development, says the list of addresses behind the “in the pipeline” tier of the February graphic was from his own notes. He says some, but not all, of those addresses had applied for zoning permits, that he was the one who characterized them as in the pipeline for affordable housing, and that he shared the notes only with the Councilmember and two other employees. The requester, Megan Shannon, posted the affidavit and the seven addresses.",
+        sources: [
+          { label: "Shannon on X, Apr. 30, 2024", url: "https://x.com/MeganKShannon_/status/1785407875206017311" },
+          { label: "Shannon on X, July 2, 2024", url: "https://x.com/MeganKShannon_/status/1808215560616026143" },
+        ],
+      },
+    ],
+  },
+  {
     iso: "2024-05-22",
     label: "May 22, 2024",
     cards: [
