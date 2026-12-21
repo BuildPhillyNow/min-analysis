@@ -517,16 +517,26 @@ export default function MemoPage() {
           <h2 className="font-(family-name:--font-display) text-[26px] leading-tight text-bpn-ink mb-4">
             8. Other Cities Found a Better Way
           </h2>
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
+            Two places that require affordable units in new buildings now pay part or all of the cost.
+          </p>
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
+            <strong>Portland.</strong> The city began requiring affordable units in new buildings of 20 or more
+            homes in 2017, with limited offsets. In 2024, Portland and Multnomah County changed the program so
+            that property tax exemptions fully offset its cost. The Sightline Institute estimates the offset at
+            about $220,000 per affordable home.
+          </p>
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
+            <strong>Oregon.</strong> In March 2026, the state enacted SB 1521. It bars the other cities and
+            counties in the Portland region from enforcing inclusionary rules unless they offset the cost to
+            developers. For rentals, the rule starts in 2028.
+          </p>
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
+            <strong>Florida.</strong> The state has required full offsets since 2019.
+          </p>
           <p className="text-bpn-ink text-[15px] leading-relaxed mb-4">
-            Portland began requiring affordable units in new buildings of 20 or more
-            homes in 2017, with limited offsets. In 2024, Portland and Multnomah County
-            changed the program so that property tax exemptions fully offset its cost;
-            the Sightline Institute estimates the offset at about $220,000 per
-            affordable home. In March 2026, Oregon enacted SB 1521, which bars the other
-            cities and counties in the Portland region from enforcing inclusionary rules
-            unless they offset the cost to developers, starting in 2028 for rentals.
-            Florida has required full offsets since 2019. MIN, at 20% and 40% of area
-            median income with no offset, would not meet either standard.
+            MIN sets aside 20% of homes at 40% of area median income and offsets nothing. It would meet none of
+            these standards.
           </p>
         </div>
       </PageSection>
