@@ -124,7 +124,9 @@ export default function MemoPage() {
             Homes in zoning permits fell {drop(Z.main.units.insideChg)} inside MIN and{" "}
             {drop(Z.main.units.controlChg)} in comparable areas, a gap of {gapText(Z.main.units)}.
             Since July 2022, only {Z.kpi.private} privately financed projects of 10 or more homes
-            filed under MIN&rsquo;s rules have received zoning permits inside it. The drop is
+            filed under MIN&rsquo;s rules have received zoning permits inside it.</p>
+          <p className="text-bpn-ink text-[15px] leading-relaxed mb-3">
+            The drop is
             concentrated in West Philadelphia&rsquo;s part of MIN, where the number of projects fell{" "}
             <strong>{drop(Z.district3.projects.insideChg)}</strong> against {drop(Z.district3.projects.controlChg)}, a gap
             of {gapText(Z.district3.projects)}, and above all in University City, where{" "}
@@ -154,10 +156,14 @@ export default function MemoPage() {
           <p className="text-bpn-ink text-[15px] leading-relaxed">
             Near transit, the larger buildings the zoning code allows inside MIN come
             only with the 20% requirement, so transit-oriented zoning adds homes there
-            only where a project can carry the mandate. The city&rsquo;s voluntary Mixed Income Housing Bonus
+            only where a project can carry the mandate.</p>
+          <p className="text-bpn-ink text-[15px] leading-relaxed mt-3">
+            The city&rsquo;s voluntary Mixed Income Housing Bonus
             (MIHB), which trades extra floor area for affordable units or a payment, has
             produced {MIHB_CUMULATIVE.totalAffordableCreated} affordable units and{" "}
-            {MIHB_CUMULATIVE.contributionsLabel} for the Housing Trust Fund. Portland,
+            {MIHB_CUMULATIVE.contributionsLabel} for the Housing Trust Fund.</p>
+          <p className="text-bpn-ink text-[15px] leading-relaxed mt-3">
+            Portland,
             Oregon, has offset the cost of its inclusionary program with tax exemptions
             since 2024. In March 2026 Oregon barred the other cities and counties in
             the Portland region from enforcing such rules without offsetting their cost,
@@ -201,8 +207,10 @@ export default function MemoPage() {
             for under the old rules, gives {gapText(Z.excludeFirstSixMonths.units)} in homes.
             Against all areas outside MIN it is {gapText(Z.allOutside.units)}. Using only the
             City&rsquo;s current permit system, with 2020&ndash;22 as the before period, it is{" "}
-            {gapText(Z.since2020.units)}. Counting only applications filed under MIN, as
-            dated by their permit numbers, it is {gapText(Z.filedOnly.units)} in homes and{" "}
+            {gapText(Z.since2020.units)}. </p>
+          <p className="text-[13px] leading-relaxed text-bpn-muted mt-2">
+            Counting only applications filed under MIN, as
+            dated by their permit numbers, the gap is {gapText(Z.filedOnly.units)} in homes and{" "}
             {gapText(Z.filedOnly.projects)} in projects: {Z.filedBefore.inside} of the{" "}
             {Z.filedBefore.insidePost} projects inside MIN with permits issued under MIN were filed
             before it took effect, against {Z.filedBefore.control} of {Z.filedBefore.controlPost} in

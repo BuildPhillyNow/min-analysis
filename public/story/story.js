@@ -114,7 +114,8 @@
         ${b.all.buildings - N.filedBefore} were filed after.</p>
         <p>${b.bonus.buildings} of those used the voluntary bonus instead: extra floor area in exchange for affordable homes kept
         for 50 years, at least 10% of the total, rented at 50% or 60% of area median income, or a payment to the Housing Trust
-        Fund. ${b.subsidy.buildings} are subsidized housing. ${b.all.buildings - N.filedBefore} were filed after MIN took
+        Fund. ${b.subsidy.buildings} are subsidized housing.</p>
+        <p>${b.all.buildings - N.filedBefore} were filed after MIN took
         effect: the four buildings on the last map, a 32-home building financed with housing tax credits, and an 11-home
         conversion that the City says MIN does not cover, because a change of use adds no floor area.</p>`,
       legend: [["dot", C.gray, `Filed before MIN (${b.before.buildings})`], ["dot", C.green, `Filed before MIN, voluntary bonus (${b.bonus.buildings})`],
@@ -162,7 +163,8 @@
         <div style="display:flex;flex-direction:column;gap:4px;margin:8px 0 10px">${rateBars}</div>
         <p>Across the overlay the gap is <b>${sg(zu.gap)} points</b>, but its range (${sg(zu.gapLow)} to ${zu.gapHigh}) includes
         zero. In District 3 the number of projects fell <b>${pct(Z.district3.projects.insideChg)}</b>, a gap of
-        ${gt(Z.district3.projects)} that clears zero. Since July 2022, <b>${Z.kpi.private}</b> privately financed projects of 10
+        ${gt(Z.district3.projects)} that clears zero.</p>
+        <p>Since July 2022, <b>${Z.kpi.private}</b> privately financed projects of 10
         or more homes filed under MIN&rsquo;s rules have received zoning permits inside it.</p>`,
       legend: [["dot", C.min, `Inside MIN (${cnt("under", "min")} projects)`], ["dot", C.cmp, `Comparable areas (${cnt("under", "comparable")})`]],
       note: "MIN applies to zoning applications filed on or after July 18, 2022, so projects are dated by zoning permit.",
@@ -185,7 +187,7 @@
       h: "No MIN neighborhood rents high enough for the mandate to pay for itself",
       big: `${F2.clear} of ${F2.zips.length}`, bigClass: "min",
       bigLabel: `MIN ZIP codes where a new 2-bedroom rents for the ${line("two_br")} a month MIN needs`,
-      body: `<p>MIN comes with no public money, so a building pays for the affordable homes out of its market-rate homes. With 20% of
+      body: `<p>MIN comes with no public money, so a building pays for the affordable units out of its market-rate homes. With 20% of
         homes at 40% of area median income, a new 2-bedroom has to rent for about <b>${line("two_br")}</b> a month, against an
         affordable rent of <b>$${fmt(F2.aff)}</b>. What a new 2-bedroom rents for, by ZIP code:</p>
         ${rentBars}
@@ -241,8 +243,9 @@
         <table class="gap"><tr><th></th><th>A month</th><th>A year</th></tr>
         <tr><td>1 bedroom</td><td>$${fmt(N.subsidyByBed.one_br)}</td><td><b>$${fmt(N.subsidyByBed.one_br * 12)}</b></td></tr>
         <tr><td>2 bedrooms</td><td>$${fmt(N.subsidyByBed.two_br)}</td><td><b>$${fmt(N.subsidyByBed.two_br * 12)}</b></td></tr></table>
-        <p>The City can pay that difference, as Portland now does with tax exemptions, or drop the requirement. In four years
-        MIN has produced <b>${N.minAffordable}</b> affordable homes; the voluntary bonus, which asks for 10% of homes at 50% or 60% of area median income and adds floor
+        <p>The City can pay that difference, as Portland now does with tax exemptions, or drop the requirement.</p>
+        <p>In four years
+        MIN has produced <b>${N.minAffordable}</b> affordable units. The voluntary bonus, which asks for 10% of homes at 50% or 60% of area median income and adds floor
         area, has produced <b>${N.bonusAffordable}</b> citywide since 2017.</p>
         <div class="calc" id="calc">
           <div class="calc-h">What would it cost the City?</div>
@@ -258,9 +261,10 @@
     {
       id: "act", k: "What the evidence supports",
       h: "Pay for it, or drop it",
-      body: `<p>Whether or not MIN is what slowed private building, it has produced <b>${N.minAffordable}</b> affordable homes in four years, so leaving it unchanged buys neither housing nor affordability.</p>
-        <p>The City can <b>pay for the affordable homes</b> or <b>drop the requirement</b>. The evidence does not support treating the mandate as free, or waiting to see.</p>
-        <p><b>Portland tried paying.</b> Its 2017 mandate came with only a modest property tax break, and the share of projects built just under the 20-home threshold doubled to almost half. After the City and Multnomah County expanded the ten-year tax exemption in 2024, that share returned to normal. In March 2026 Oregon passed SB 1521 (Senate 21&ndash;6, House 32&ndash;21), which bars underfunded inclusionary mandates in the Portland area. Backers ranged from tenant groups to the Portland Metro Chamber. Sightline Institute: <a href="https://www.sightline.org/2025/11/25/portlands-inclusionary-zoning-program-is-finally-performing-new-data-suggests/" target="_blank" rel="noopener">Portland&rsquo;s program is performing</a> and <a href="https://www.sightline.org/2026/03/05/oregons-new-path-to-inclusionary-housing-fully-funded-and-flexible/" target="_blank" rel="noopener">Oregon&rsquo;s new path</a>.</p>
+      body: `<p>Whether or not MIN is what slowed private building, it has produced <b>${N.minAffordable}</b> affordable units in four years, so leaving it unchanged buys neither housing nor affordability.</p>
+        <p>The City can <b>pay for the affordable units</b> or <b>drop the requirement</b>. The evidence does not support treating the mandate as free, or waiting to see.</p>
+        <p><b>Portland tried paying.</b> Its 2017 mandate came with only a modest property tax break, and the share of projects built just under the 20-home threshold doubled to almost half. The City and Multnomah County expanded the ten-year tax exemption in 2024, and that share returned to normal.</p>
+        <p>In March 2026 Oregon passed SB 1521 (Senate 21&ndash;6, House 32&ndash;21). It bars underfunded inclusionary mandates in the Portland area. Backers included tenant groups and the Portland Metro Chamber. Sightline Institute: <a href="https://www.sightline.org/2025/11/25/portlands-inclusionary-zoning-program-is-finally-performing-new-data-suggests/" target="_blank" rel="noopener">Portland&rsquo;s program is performing</a> and <a href="https://www.sightline.org/2026/03/05/oregons-new-path-to-inclusionary-housing-fully-funded-and-flexible/" target="_blank" rel="noopener">Oregon&rsquo;s new path</a>.</p>
         <p class="note">The full analysis, the tests and their limits, every number and the data files are on the other pages.</p>
         <p><a href="/">Read the analysis</a> &middot; <a href="/data/">Data and downloads</a> &middot; <a href="/memo/">Memo</a></p>`,
       view: { center: [-75.175, 39.975], zoom: 11.2 },
