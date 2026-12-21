@@ -48,8 +48,8 @@ export const IZ_PROGRAMS: IzProgram[] = [
     program: "Chicago",
     since: "2021 rules",
     appliesTo: "10 or more homes that get a zoning entitlement (including floor area bonuses), City land or City financing",
-    required: "Generally 20% of homes, at incomes up to about 60% of median income, for 30 years",
-    offset: "None required; developers may build on site, off site or pay a fee in lieu",
+    required: "10% of homes in most of the city, 20% downtown and in areas at risk of displacement, at an average of 60% of median income, for 30 years",
+    offset: "None required; at least a quarter of the affordable homes must be built, and a fee of about $50,000 to $175,000 per home covers the rest",
     type: "Mandatory",
   },
   {
@@ -70,10 +70,10 @@ export const IZ_PROGRAMS: IzProgram[] = [
   },
   {
     program: "Pittsburgh bonus program",
-    since: "Passed October 2026",
-    appliesTo: "Projects outside the overlay districts that opt in",
-    required: "10% of homes at 50% of median income (rentals) or 80% (for sale), for 20 years",
-    offset: "Bonus points toward a larger building",
+    since: "Council passed Oct. 27, 2026; sent to the Mayor",
+    appliesTo: "Projects that opt in, where 4 or more homes are allowed (not the Golden Triangle)",
+    required: "10% of homes at 50% of median income (rentals) or 80% (for sale), or 20% for more bonus, for 35 years",
+    offset: "2 to 6 bonus points, each worth 15 feet of height",
     type: "Voluntary",
   },
   {
